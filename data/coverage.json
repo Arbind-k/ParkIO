@@ -1,0 +1,366 @@
+{
+  "metadata": {
+    "as_of_local": "2026-12-21",
+    "currency": "CAD",
+    "timezone": "America/Vancouver",
+    "scope": [
+      "Downtown",
+      "West End",
+      "Main St east curb",
+      "Stanley Park"
+    ],
+    "boundary": "City Downtown and West End local areas on the north shore of False Creek, plus Stanley Park and both Main Street curbs. East curb pins are separately labelled. No south bank or other Strathcona side streets.",
+    "live_availability": false,
+    "city_attribution": "Contains information licensed under the Open Government Licence – Vancouver.",
+    "city_licence_url": "https://opendata.vancouver.ca/pages/licence/",
+    "notice": "Do not add capacities or assume availability. Follow the exact sign, vehicle eligibility, closure, gate and event rules. Prices and payment zones are snapshots. Unpriced does not mean free.",
+    "version": "2.0"
+  },
+  "tables": {
+    "locations": 1170,
+    "meter_price_changes": 830,
+    "property_evidence": 59,
+    "off_street": 250,
+    "street_meters": 920,
+    "rates": 5481,
+    "free_parking": 549,
+    "conditional_offers": 14,
+    "restrictions": 415,
+    "stanley_park_stations": 51,
+    "park_board_2027": 19,
+    "city_facilities": 28,
+    "parking_licences": 207,
+    "city_rules": 16,
+    "quick_picks": 27,
+    "caps_and_discounts": 375,
+    "weekly_and_multiday": 17,
+    "special_curb": 24,
+    "research_leads": 46,
+    "sources": 50,
+    "changes": 18,
+    "operators": 19
+  },
+  "counts": {
+    "all": {
+      "meter_records": 920,
+      "meter_coordinates": 850,
+      "in_service_by_vehicle": {
+        "Any Vehicle": 831,
+        "Accessibility": 33,
+        "Motorcycle": 52,
+        "Electric Vehicle": 2
+      },
+      "ordinary_records": 831,
+      "ordinary_search_records": 830,
+      "ordinary_points": 762,
+      "ordinary_zones": 701,
+      "day_rates": {
+        "4.0": 53,
+        "1.5": 89,
+        "6.5": 91,
+        "5.0": 156,
+        "2.0": 206,
+        "2.5": 90,
+        "3.0": 24,
+        "3.5": 122
+      },
+      "evening_rates": {
+        "4.0": 199,
+        "1.5": 152,
+        "3.0": 30,
+        "3.5": 227,
+        "2.0": 202,
+        "2.5": 21
+      },
+      "changes": {
+        "same": 345,
+        "lower": 431,
+        "higher": 55
+      },
+      "night_records": 535,
+      "night_coordinates": 511,
+      "night_zones": 431,
+      "off_street_records": 250,
+      "off_street_rate_status": {
+        "public_short_stay_listed": 134,
+        "conditional_or_verify": 33,
+        "monthly_rates_only": 24,
+        "price_missing": 50,
+        "cruise_only": 4,
+        "customer_offer_only": 5
+      },
+      "off_street_ownership_basis": {
+        "unresolved": 191,
+        "private complex": 18,
+        "public campus": 2,
+        "City schedule": 23,
+        "Park Board schedule": 8,
+        "provincial venue": 4,
+        "private parkade": 1,
+        "port venue": 1,
+        "school site": 2
+      },
+      "by_operator": {
+        "Advanced Parking": 29,
+        "Concord Parking": 1,
+        "Diamond Parking": 6,
+        "EasyPark": 42,
+        "Hilton": 1,
+        "Impark": 87,
+        "Indigo": 51,
+        "Marriott": 1,
+        "ParkChamp / clicknpark": 1,
+        "Parq Casino": 1,
+        "Pinnacle Parking": 3,
+        "Precise ParkLink": 19,
+        "Quality Inn": 1,
+        "Rogers Arena": 1,
+        "Tutto": 1,
+        "Viti": 1,
+        "Howe Dental": 1,
+        "Everyday Athletes": 1,
+        "Fairmont": 2
+      },
+      "geocoded_off_street_points": 249,
+      "with_any_paid_price": 195,
+      "conditional_offers": 14,
+      "offer_locations": 13
+    },
+    "Downtown": {
+      "meter_records": 737,
+      "meter_coordinates": 669,
+      "in_service_by_vehicle": {
+        "Any Vehicle": 661,
+        "Accessibility": 25,
+        "Motorcycle": 47,
+        "Electric Vehicle": 2
+      },
+      "ordinary_records": 661,
+      "ordinary_search_records": 660,
+      "ordinary_points": 594,
+      "ordinary_zones": 555,
+      "day_rates": {
+        "4.0": 53,
+        "1.5": 55,
+        "6.5": 91,
+        "5.0": 130,
+        "2.0": 120,
+        "2.5": 90,
+        "3.5": 122
+      },
+      "evening_rates": {
+        "4.0": 144,
+        "1.5": 144,
+        "3.0": 30,
+        "3.5": 201,
+        "2.0": 121,
+        "2.5": 21
+      },
+      "changes": {
+        "same": 261,
+        "lower": 400
+      },
+      "night_records": 403,
+      "night_coordinates": 380,
+      "night_zones": 322,
+      "off_street_records": 183,
+      "off_street_rate_status": {
+        "public_short_stay_listed": 97,
+        "conditional_or_verify": 27,
+        "monthly_rates_only": 19,
+        "price_missing": 31,
+        "cruise_only": 4,
+        "customer_offer_only": 5
+      },
+      "off_street_ownership_basis": {
+        "unresolved": 132,
+        "private complex": 18,
+        "public campus": 2,
+        "City schedule": 22,
+        "Park Board schedule": 3,
+        "provincial venue": 4,
+        "private parkade": 1,
+        "port venue": 1
+      },
+      "by_operator": {
+        "Advanced Parking": 24,
+        "Concord Parking": 1,
+        "Diamond Parking": 3,
+        "EasyPark": 30,
+        "Hilton": 1,
+        "Impark": 64,
+        "Indigo": 34,
+        "Marriott": 1,
+        "ParkChamp / clicknpark": 1,
+        "Parq Casino": 1,
+        "Pinnacle Parking": 3,
+        "Precise ParkLink": 12,
+        "Quality Inn": 1,
+        "Rogers Arena": 1,
+        "Tutto": 1,
+        "Viti": 1,
+        "Howe Dental": 1,
+        "Everyday Athletes": 1,
+        "Fairmont": 2
+      },
+      "geocoded_off_street_points": 183,
+      "with_any_paid_price": 147,
+      "conditional_offers": 13,
+      "offer_locations": 12
+    },
+    "West End": {
+      "meter_records": 175,
+      "meter_coordinates": 174,
+      "in_service_by_vehicle": {
+        "Any Vehicle": 162,
+        "Accessibility": 8,
+        "Motorcycle": 5
+      },
+      "ordinary_records": 162,
+      "ordinary_search_records": 162,
+      "ordinary_points": 161,
+      "ordinary_zones": 138,
+      "day_rates": {
+        "2.0": 81,
+        "1.5": 31,
+        "3.0": 24,
+        "5.0": 26
+      },
+      "evening_rates": {
+        "2.0": 81,
+        "4.0": 55,
+        "3.5": 26
+      },
+      "changes": {
+        "same": 81,
+        "higher": 55,
+        "lower": 26
+      },
+      "night_records": 124,
+      "night_coordinates": 124,
+      "night_zones": 101,
+      "off_street_records": 66,
+      "off_street_rate_status": {
+        "public_short_stay_listed": 36,
+        "monthly_rates_only": 5,
+        "conditional_or_verify": 6,
+        "price_missing": 19
+      },
+      "off_street_ownership_basis": {
+        "unresolved": 59,
+        "Park Board schedule": 4,
+        "school site": 2,
+        "City schedule": 1
+      },
+      "by_operator": {
+        "Advanced Parking": 5,
+        "Diamond Parking": 3,
+        "EasyPark": 11,
+        "Impark": 23,
+        "Indigo": 17,
+        "Precise ParkLink": 7
+      },
+      "geocoded_off_street_points": 65,
+      "with_any_paid_price": 47,
+      "conditional_offers": 1,
+      "offer_locations": 1
+    },
+    "Main St east curb": {
+      "meter_records": 8,
+      "meter_coordinates": 7,
+      "in_service_by_vehicle": {
+        "Any Vehicle": 8
+      },
+      "ordinary_records": 8,
+      "ordinary_search_records": 8,
+      "ordinary_points": 7,
+      "ordinary_zones": 8,
+      "day_rates": {
+        "1.5": 3,
+        "2.0": 5
+      },
+      "evening_rates": {
+        "1.5": 8
+      },
+      "changes": {
+        "same": 3,
+        "lower": 5
+      },
+      "night_records": 8,
+      "night_coordinates": 7,
+      "night_zones": 8,
+      "off_street_records": 0,
+      "off_street_rate_status": {},
+      "off_street_ownership_basis": {},
+      "by_operator": {},
+      "geocoded_off_street_points": 0,
+      "with_any_paid_price": 0,
+      "conditional_offers": 0,
+      "offer_locations": 0
+    },
+    "Stanley Park": {
+      "meter_records": 0,
+      "meter_coordinates": 0,
+      "in_service_by_vehicle": {},
+      "ordinary_records": 0,
+      "ordinary_search_records": 0,
+      "ordinary_points": 0,
+      "ordinary_zones": 0,
+      "day_rates": {},
+      "evening_rates": {},
+      "changes": {},
+      "night_records": 0,
+      "night_coordinates": 0,
+      "night_zones": 0,
+      "off_street_records": 1,
+      "off_street_rate_status": {
+        "public_short_stay_listed": 1
+      },
+      "off_street_ownership_basis": {
+        "Park Board schedule": 1
+      },
+      "by_operator": {
+        "EasyPark": 1
+      },
+      "geocoded_off_street_points": 1,
+      "with_any_paid_price": 1,
+      "conditional_offers": 0,
+      "offer_locations": 0
+    }
+  },
+  "municipal_lot_numbers": 28,
+  "lot_numbers_with_public_or_limited_prices": 23,
+  "station_flags": {
+    "day_candidate": 40,
+    "closure": 2,
+    "hourly_only": 5,
+    "disputed": 4
+  },
+  "licence_links": {
+    "same_address": 124,
+    "possible_site_or_entrance": 10,
+    "operator_and_number": 31,
+    "unmatched": 40,
+    "schedule_and_licence": 2
+  },
+  "numeric_check": {
+    "amount_matched": 925,
+    "conflict": 16,
+    "quote_needed": 5,
+    "city_export": 3668,
+    "bylaw": 830,
+    "offer_terms": 13,
+    "published_rate_read": 23,
+    "sponsored_terms": 1
+  },
+  "checks": [
+    "Original meter IDs matched current City export, including numeric rates, rounded locations, schedules and flags.",
+    "Original licence IDs matched issued City records for the two areas.",
+    "Unique location keys and link integrity verified.",
+    "Restricted passenger zone 180319 and two inactive records excluded from price suggestions.",
+    "Off-hours shortlist validated against vehicle, status, restriction and location flags.",
+    "All application tables exported with the same row counts as their CSV counterparts."
+  ],
+  "original_zip_sha256": "542da213a6f1b985e87a8474b8b04cc5a8f095c4ced3e164042c4d3dbfecac0f",
+  "city_meter_export_sha256": "85e1834504ed63aeb920c5a5087a9e45246f057f71eecad82956619dc5e603a8"
+}

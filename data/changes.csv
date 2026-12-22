@@ -1,0 +1,19 @@
+subject,original,checked,reason,source_url
+City block records,912,920,Original 912 matched. Eight east-side Main records were tagged Strathcona.,https://opendata.vancouver.ca/explore/assets/parking-meters/
+"In service, Any Vehicle",823,831,Counts the source label. One passenger-only zone is removed from ordinary suggestions.,https://opendata.vancouver.ca/explore/assets/parking-meters/
+Screened off-hours references,527,535,511 unique points and 431 zones after expansion. Sign checks required.,https://bylaws.vancouver.ca/2952c.pdf
+Off-street listings,244,250,"Added Stanley Park, 870 Denman licence and four venue records. Each has its own source.",https://vancouver.ca/files/cov/2024-248-release.pdf#page=27
+Eligible offers,9,14,"Added LIFT, a gym, a dental office, one dated hotel package and one short shopping promotion.",https://www.liftbarandgrill.com/parking/
+EasyPark 179 • evening maximum,17,18,443 Seymour. Day total conflict remains.,https://findparking.easypark.ca/lots/443-seymour-st
+EasyPark 31 • monthly ungated,200,215,160 Water. $245 gated price separate.,https://findparking.easypark.ca/lots/160-water-st
+Lot 35 • hour equivalent,3,6,Operator headline and Park Board align at $3 per 30 min. Operator detailed rate conflicts. Confirm on site.,https://parkboardmeetings.vancouver.ca/2026/20261214/REPORT-2027FeesCharges-ParksRecreation-20261214.pdf#page=21
+Lot 64 • check both schedules,operator rates,operator plus Board,Different rates in 2026 column. Compare before paying.,https://parkboardmeetings.vancouver.ca/2026/20261214/REPORT-2027FeesCharges-ParksRecreation-20261214.pdf#page=22
+Lot 63 • event rate,28.09,28.09 vs 29,Operator event rate differs from Board current column.,https://parkboardmeetings.vancouver.ca/2026/20261214/REPORT-2027FeesCharges-ParksRecreation-20261214.pdf#page=21
+180319,general rate rows,suppressed,Passenger zone at all times on Water St. Raw rate retained for audit only.,https://opendata.vancouver.ca/explore/assets/parking-meters/
+Stanley Park,outside,51 station references,Two closures and four purchase discrepancies. Retain city labels and EasyPark exceptions separately.,https://vanmapp1.vancouver.ca/gmaps/citymapCluster.htm?map=parks_pay_parking_stanley_park&zoom=14
+Indigo cruise,missing,4 products,Cruise rates separate from regular short-stay quotes.,https://indigoneo.ca/long-term-and-cruise-ship-parking
+Licences,207,207,Record IDs reconciled. Added Lot 62 and Lot 40 links. Unlinked addresses remain leads only.,https://opendata.vancouver.ca/explore/assets/business-licences/
+VCC Downtown,public hourly,verify access,VCC explicitly says no public parking. Removed from general suggestions.,https://www.vcc.ca/about/downtown-campus/
+Lot 40,licence only,do not route,Centre directs drivers to the street. Keep only for licence reconciliation.,https://westendcc.ca/west-end/parking/
+King George Secondary School,limited public,check after hours,Impark publishes after-hours rates. Follow posted school restrictions and exceptions.,https://www.vsb.bc.ca/king-george/parking
+Lord Roberts Elementary School,limited public,check after hours,Impark publishes after-hours rates. Follow posted school restrictions and exceptions.,https://www.vsb.bc.ca/lord-roberts/parking
