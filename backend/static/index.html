@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>ParkIO · Downtown Vancouver</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="ParkIO home">
+        <svg viewBox="0 0 36 40" width="31" height="35" aria-hidden="true">
+          <path
+            d="M18 40C16 36 1 26 1 17A17 17 0 0 1 35 17C35 26 20 36 18 40Z"
+            fill="#087665"
+          />
+          <path
+            d="M14 24V10h5a5 5 0 0 1 0 10h-5"
+            stroke="#fff"
+            stroke-width="3.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </svg>
+        <span>Park<span>IO</span></span>
+      </a>
+      <span class="region">Downtown Vancouver</span>
+      <span class="snapshot" id="snapshot">Local parking data</span>
+    </header>
+    <main>
+      <form id="filters" autocomplete="off">
+        <div class="searchbox">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" />
+          </svg>
+          <input
+            id="address"
+            type="search"
+            placeholder="Address, place or intersection"
+            maxlength="180"
+            aria-label="Search address, place or intersection"
+            aria-controls="suggestions"
+            aria-autocomplete="list"
+          />
+          <button id="go" type="submit" aria-label="Find parking">
+            Search
+          </button>
+          <div id="suggestions" hidden></div>
+        </div>
+        <div class="fields">
+          <label
+            >Arrival · Vancouver<input
+              type="datetime-local"
+              id="arrival"
+              min="2026-01-01T00:00"
+              max="2027-12-31T23:59"
+              required
+          /></label>
+          <label
+            >Stay<select id="duration">
+              <option value="15">15 min</option>
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+              <option value="60">1 hour</option>
+              <option value="90">1½ hours</option>
+              <option value="120" selected>2 hours</option>
+              <option value="180">3 hours</option>
+              <option value="240">4 hours</option>
+              <option value="360">6 hours</option>
+              <option value="480">8 hours</option>
+              <option value="540">9 hours</option>
+              <option value="720">12 hours</option>
+              <option value="1440">24 hours</option>
+            </select></label
+          >
+          <label
+            >Max drive<select id="radius">
+              <option>0.25 km</option>
+              <option>0.5 km</option>
+              <option>1 km</option>
+              <option selected>1.5 km</option>
+              <option>3 km</option>
+              <option>5 km</option>
+              <option>8 km</option>
+              <option>12 km</option>
+            </select></label
+          >
+        </div>
+        <div class="options">
+          <label class="check"
+            ><input type="checkbox" id="event" /> Event parking</label
+          >
+          <label class="sort"
+            >Sort paid by
+            <select id="sort">
+              <option value="cheapest">Lowest total</option>
+              <option value="nearest">Nearest</option>
+            </select></label
+          >
+        </div>
+      </form>
+      <section class="map" aria-label="Parking map">
+        <canvas
+          id="map"
+          aria-label="Tap the map or drag the coral pin to change your starting point. You can also use the search field."
+        ></canvas>
+        <div class="mapnote" id="mapnote">Tap the map or drag the pin</div>
+        <div class="zoom">
+          <button type="button" id="plus" aria-label="Zoom in">+</button>
+          <button type="button" id="minus" aria-label="Zoom out">−</button>
+          <button
+            type="button"
+            id="focus"
+            title="Fit results"
+            aria-label="Fit results"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <circle cx="12" cy="12" r="7" />
+              <circle cx="12" cy="12" r="2" />
+              <path d="M12 1v5m0 12v5M1 12h5m12 0h5" />
+            </svg>
+          </button>
+        </div>
+        <div class="route" id="route" hidden></div>
+        <div class="credits">
+          <a
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noopener"
+            >© OpenStreetMap contributors</a
+          >
+          ·
+          <a
+            href="https://opendata.vancouver.ca/pages/licence/"
+            target="_blank"
+            rel="noopener"
+            >City of Vancouver · OGL</a
+          >
+        </div>
+      </section>
+      <section id="results" aria-label="Parking options">
+        <div id="tabs" aria-label="Result categories"></div>
+        <div id="status" role="status" aria-live="polite">
+          Loading parking rates…
+        </div>
+        <div id="cards"></div>
+        <div id="fine"></div>
+      </section>
+    </main>
+  </body>
+</html>
