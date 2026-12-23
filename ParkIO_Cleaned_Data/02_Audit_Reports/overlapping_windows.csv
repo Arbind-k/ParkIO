@@ -1,0 +1,16 @@
+location_id,left_row,right_row,product,days,left_minutes,right_minutes,left_cad,right_cad
+i1646,4981,4982,duration,Mon-Fri,60,90,7.0,9.5
+i1646,4981,4983,duration,Mon-Fri,60,120,7.0,13.0
+i1646,4982,4983,duration,Mon-Fri,90,120,9.5,13.0
+i2212,5101,5104,day_cap,unspecified,,,13.0,15.0
+precise-sutton-place-hotel-vancouver,5386,5387,duration,daily,60,120,10.0,20.0
+precise-sutton-place-hotel-vancouver,5386,5388,duration,daily,60,180,10.0,30.0
+precise-sutton-place-hotel-vancouver,5386,5389,duration,daily,60,240,10.0,40.0
+precise-sutton-place-hotel-vancouver,5386,5390,duration,daily,60,300,10.0,50.0
+precise-sutton-place-hotel-vancouver,5387,5388,duration,daily,120,180,20.0,30.0
+precise-sutton-place-hotel-vancouver,5387,5389,duration,daily,120,240,20.0,40.0
+precise-sutton-place-hotel-vancouver,5387,5390,duration,daily,120,300,20.0,50.0
+precise-sutton-place-hotel-vancouver,5388,5389,duration,daily,180,240,30.0,40.0
+precise-sutton-place-hotel-vancouver,5388,5390,duration,daily,180,300,30.0,50.0
+precise-sutton-place-hotel-vancouver,5389,5390,duration,daily,240,300,40.0,50.0
+precise-sutton-place-hotel-vancouver,5392,5393,duration,daily,60,120,10.0,20.0

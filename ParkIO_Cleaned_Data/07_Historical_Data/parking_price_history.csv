@@ -1,0 +1,39 @@
+history_id,schedule_id,lot_number,product,schedule_year,amount_cad,currency,effective_date,tariff_basis,source_id
+park_b961611b0f5e3dd0_2026,park_b961611b0f5e3dd0,62,Oct through Mar • hourly,2026,4.25,CAD,,board_reference,src_09ae4b402b91f078
+park_b961611b0f5e3dd0_2027,park_b961611b0f5e3dd0,62,Oct through Mar • hourly,2027,4.50,CAD,2027-01-01,future_approved,src_09ae4b402b91f078
+park_79747f7da8e9c0a8_2026,park_79747f7da8e9c0a8,62,Oct through Mar • day pass,2026,12.75,CAD,,board_reference,src_09ae4b402b91f078
+park_79747f7da8e9c0a8_2027,park_79747f7da8e9c0a8,62,Oct through Mar • day pass,2027,13.75,CAD,2027-01-01,future_approved,src_09ae4b402b91f078
+park_0c3daba7dbdceac1_2026,park_0c3daba7dbdceac1,62,Apr through Sep • hourly,2026,4.75,CAD,,board_reference,src_09ae4b402b91f078
+park_0c3daba7dbdceac1_2027,park_0c3daba7dbdceac1,62,Apr through Sep • hourly,2027,5.25,CAD,2027-01-01,future_approved,src_09ae4b402b91f078
+park_c63a469bb316125d_2026,park_c63a469bb316125d,62,Apr through Sep • day pass,2026,17.75,CAD,,board_reference,src_09ae4b402b91f078
+park_c63a469bb316125d_2027,park_c63a469bb316125d,62,Apr through Sep • day pass,2027,19.25,CAD,2027-01-01,future_approved,src_09ae4b402b91f078
+park_3403f3122f0ef331_2026,park_3403f3122f0ef331,63,Hourly,2026,5.25,CAD,,board_reference,src_d50f32ed015508a3
+park_3403f3122f0ef331_2027,park_3403f3122f0ef331,63,Hourly,2027,5.50,CAD,2027-01-01,future_approved,src_d50f32ed015508a3
+park_4c2cbf21629c457c_2026,park_4c2cbf21629c457c,63,Day,2026,17.00,CAD,,board_reference,src_d50f32ed015508a3
+park_4c2cbf21629c457c_2027,park_4c2cbf21629c457c,63,Day,2027,18.25,CAD,2027-01-01,future_approved,src_d50f32ed015508a3
+park_1198a2be0a66c843_2026,park_1198a2be0a66c843,63,Event,2026,29.00,CAD,,board_reference,src_d50f32ed015508a3
+park_1198a2be0a66c843_2027,park_1198a2be0a66c843,63,Event,2027,31.00,CAD,2027-01-01,future_approved,src_d50f32ed015508a3
+park_3f5bdb95c9c1fe2c_2026,park_3f5bdb95c9c1fe2c,35,Half hour,2026,3.00,CAD,,board_reference,src_d50f32ed015508a3
+park_3f5bdb95c9c1fe2c_2027,park_3f5bdb95c9c1fe2c,35,Half hour,2027,3.25,CAD,2027-01-01,future_approved,src_d50f32ed015508a3
+park_ff9f81a6b84d4e52_2026,park_ff9f81a6b84d4e52,35,Hourly,2026,6.00,CAD,,board_reference,src_d50f32ed015508a3
+park_ff9f81a6b84d4e52_2027,park_ff9f81a6b84d4e52,35,Hourly,2027,6.50,CAD,2027-01-01,future_approved,src_d50f32ed015508a3
+park_74d95b00d05673d0_2026,park_74d95b00d05673d0,35,Day,2026,19.50,CAD,,board_reference,src_d50f32ed015508a3
+park_74d95b00d05673d0_2027,park_74d95b00d05673d0,35,Day,2027,21.00,CAD,2027-01-01,future_approved,src_d50f32ed015508a3
+park_871782df8e344f66_2026,park_871782df8e344f66,35,Evening,2026,14.25,CAD,,board_reference,src_d50f32ed015508a3
+park_871782df8e344f66_2027,park_871782df8e344f66,35,Evening,2027,15.50,CAD,2027-01-01,future_approved,src_d50f32ed015508a3
+park_8b1193441ea20741_2026,park_8b1193441ea20741,35,Event,2026,28.50,CAD,,board_reference,src_d50f32ed015508a3
+park_8b1193441ea20741_2027,park_8b1193441ea20741,35,Event,2027,30.75,CAD,2027-01-01,future_approved,src_d50f32ed015508a3
+park_46ae3300a56a4a16_2026,park_46ae3300a56a4a16,64,Hourly,2026,4.25,CAD,,board_reference,src_09ae4b402b91f078
+park_46ae3300a56a4a16_2027,park_46ae3300a56a4a16,64,Hourly,2027,4.50,CAD,2027-01-01,future_approved,src_09ae4b402b91f078
+park_321947625e310520_2026,park_321947625e310520,64,Evening per 90 min,2026,4.25,CAD,,board_reference,src_09ae4b402b91f078
+park_321947625e310520_2027,park_321947625e310520,64,Evening per 90 min,2027,4.50,CAD,2027-01-01,future_approved,src_09ae4b402b91f078
+park_f7829ae9e65eda33_2026,park_f7829ae9e65eda33,64,Day,2026,19.25,CAD,,board_reference,src_09ae4b402b91f078
+park_f7829ae9e65eda33_2027,park_f7829ae9e65eda33,64,Day,2027,20.75,CAD,2027-01-01,future_approved,src_09ae4b402b91f078
+park_a88747fa58ca0df0_2026,park_a88747fa58ca0df0,64,Evening,2026,9.50,CAD,,board_reference,src_09ae4b402b91f078
+park_a88747fa58ca0df0_2027,park_a88747fa58ca0df0,64,Evening,2027,10.25,CAD,2027-01-01,future_approved,src_09ae4b402b91f078
+park_106e29fa3107b76b_2026,park_106e29fa3107b76b,65,Hourly,2026,4.50,CAD,,board_reference,src_09ae4b402b91f078
+park_106e29fa3107b76b_2027,park_106e29fa3107b76b,65,Hourly,2027,4.75,CAD,2027-01-01,future_approved,src_09ae4b402b91f078
+park_f22902a6a3fe8dca_2026,park_f22902a6a3fe8dca,65,Evening,2026,10.25,CAD,,board_reference,src_09ae4b402b91f078
+park_f22902a6a3fe8dca_2027,park_f22902a6a3fe8dca,65,Evening,2027,11.00,CAD,2027-01-01,future_approved,src_09ae4b402b91f078
+park_f567a7cc7b07b44f_2026,park_f567a7cc7b07b44f,65,Weekend and holiday day,2026,18.50,CAD,,board_reference,src_09ae4b402b91f078
+park_f567a7cc7b07b44f_2027,park_f567a7cc7b07b44f,65,Weekend and holiday day,2027,20.00,CAD,2027-01-01,future_approved,src_09ae4b402b91f078

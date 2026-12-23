@@ -1,0 +1,1110 @@
+pricing_test_row,location_id,restriction_row,day_group,start_local,duration_minutes,theoretical_fee_cad,guide_flag,restriction,restriction_time,decision
+88,cov-050012,25,Mon-Thu,10:00,720,48,Exceeds listed limit,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+89,cov-050012,25,Mon-Thu,10:00,1440,52,Exceeds listed limit,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+90,cov-050012,25,Friday,17:00,120,8,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+91,cov-050012,25,Friday,21:00,120,4,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+93,cov-050012,25,Sunday,19:00,240,12,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+94,cov-050012,25,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+95,cov-050012,25,Saturday,23:00,720,8,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+96,cov-050012,25,Friday,22:30,720,6,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+97,cov-050012,25,Holiday,17:30,90,6,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+100,cov-050012,25,Saturday,15:00,360,24,Exceeds listed limit,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+101,cov-050012,25,Mon-Thu,18:00,90,6,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+108,cov-050014,27,Mon-Thu,10:00,720,48,Exceeds listed limit,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+109,cov-050014,27,Mon-Thu,10:00,1440,52,Exceeds listed limit,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+110,cov-050014,27,Friday,17:00,120,8,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+111,cov-050014,27,Friday,21:00,120,4,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+113,cov-050014,27,Sunday,19:00,240,12,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+114,cov-050014,27,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+115,cov-050014,27,Saturday,23:00,720,8,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+116,cov-050014,27,Friday,22:30,720,6,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+117,cov-050014,27,Holiday,17:30,90,6,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+120,cov-050014,27,Saturday,15:00,360,24,Exceeds listed limit,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+121,cov-050014,27,Mon-Thu,18:00,90,6,Review signs,PASSENGER ZONE,6:00pm to 3:00am,hold for restriction check
+488,cov-400051,187,Mon-Thu,10:00,720,28,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+489,cov-400051,187,Mon-Thu,10:00,1440,30.5,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+490,cov-400051,187,Friday,17:00,120,4.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+491,cov-400051,187,Friday,21:00,120,2,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+493,cov-400051,187,Sunday,19:00,240,6,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+494,cov-400051,187,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+495,cov-400051,187,Saturday,23:00,720,5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+496,cov-400051,187,Friday,22:30,720,3.75,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+497,cov-400051,187,Holiday,17:30,90,3.25,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+500,cov-400051,187,Saturday,15:00,360,13.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+501,cov-400051,187,Mon-Thu,18:00,90,3,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+508,cov-400053,188,Mon-Thu,10:00,720,28,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+509,cov-400053,188,Mon-Thu,10:00,1440,30.5,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+510,cov-400053,188,Friday,17:00,120,4.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+511,cov-400053,188,Friday,21:00,120,2,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+513,cov-400053,188,Sunday,19:00,240,6,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+514,cov-400053,188,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+515,cov-400053,188,Saturday,23:00,720,5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+516,cov-400053,188,Friday,22:30,720,3.75,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+517,cov-400053,188,Holiday,17:30,90,3.25,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+520,cov-400053,188,Saturday,15:00,360,13.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+521,cov-400053,188,Mon-Thu,18:00,90,3,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+1567,cov-0701NPB,75,Mon-Thu,10:00,480,12,Exceeds listed limit,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1568,cov-0701NPB,75,Mon-Thu,10:00,720,18,Exceeds listed limit,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1569,cov-0701NPB,75,Mon-Thu,10:00,1440,19.5,Exceeds listed limit,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1570,cov-0701NPB,75,Friday,17:00,120,3,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1571,cov-0701NPB,75,Friday,21:00,120,1.5,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1572,cov-0701NPB,75,Saturday,09:00,180,4.5,Exceeds listed limit,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1573,cov-0701NPB,75,Sunday,19:00,240,4.5,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1574,cov-0701NPB,75,Sunday,22:00,660,0,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1575,cov-0701NPB,75,Saturday,23:00,720,3,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1576,cov-0701NPB,75,Friday,22:30,720,2.25,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1577,cov-0701NPB,75,Holiday,17:30,90,2.25,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1578,cov-0701NPB,75,Mon-Thu,08:45,30,0.375,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1579,cov-0701NPB,75,Mon-Thu,13:00,300,7.5,Exceeds listed limit,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1580,cov-0701NPB,75,Saturday,15:00,360,9,Exceeds listed limit,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1581,cov-0701NPB,75,Mon-Thu,18:00,90,2.25,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1587,cov-0701SPB,76,Mon-Thu,10:00,480,12,Exceeds listed limit,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1588,cov-0701SPB,76,Mon-Thu,10:00,720,18,Exceeds listed limit,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1589,cov-0701SPB,76,Mon-Thu,10:00,1440,19.5,Exceeds listed limit,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1590,cov-0701SPB,76,Friday,17:00,120,3,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1591,cov-0701SPB,76,Friday,21:00,120,1.5,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1592,cov-0701SPB,76,Saturday,09:00,180,4.5,Exceeds listed limit,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1593,cov-0701SPB,76,Sunday,19:00,240,4.5,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1594,cov-0701SPB,76,Sunday,22:00,660,0,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1595,cov-0701SPB,76,Saturday,23:00,720,3,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1596,cov-0701SPB,76,Friday,22:30,720,2.25,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1597,cov-0701SPB,76,Holiday,17:30,90,2.25,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1598,cov-0701SPB,76,Mon-Thu,08:45,30,0.375,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1599,cov-0701SPB,76,Mon-Thu,13:00,300,7.5,Exceeds listed limit,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1600,cov-0701SPB,76,Saturday,15:00,360,9,Exceeds listed limit,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1601,cov-0701SPB,76,Mon-Thu,18:00,90,2.25,Review signs,NO STOPPING,3:00pm to 9:30am,hold for restriction check
+1942,cov-1201SLZ,112,Mon-Thu,10:00,15,0.625,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1943,cov-1201SLZ,112,Mon-Thu,10:00,30,1.25,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1944,cov-1201SLZ,112,Mon-Thu,10:00,60,2.5,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1945,cov-1201SLZ,112,Mon-Thu,10:00,120,5,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1946,cov-1201SLZ,112,Mon-Thu,10:00,240,10,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1947,cov-1201SLZ,112,Mon-Thu,10:00,480,20,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1948,cov-1201SLZ,112,Mon-Thu,10:00,720,28,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1949,cov-1201SLZ,112,Mon-Thu,10:00,1440,30.5,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1950,cov-1201SLZ,112,Friday,17:00,120,4.5,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1952,cov-1201SLZ,112,Saturday,09:00,180,7.5,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1954,cov-1201SLZ,112,Sunday,22:00,660,0,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1955,cov-1201SLZ,112,Saturday,23:00,720,5,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1956,cov-1201SLZ,112,Friday,22:30,720,3.75,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1957,cov-1201SLZ,112,Holiday,17:30,90,3.25,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1958,cov-1201SLZ,112,Mon-Thu,08:45,30,0.625,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1959,cov-1201SLZ,112,Mon-Thu,13:00,300,12.5,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1960,cov-1201SLZ,112,Saturday,15:00,360,13.5,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+1962,cov-040106,6,Mon-Thu,10:00,15,1,Review signs,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1963,cov-040106,6,Mon-Thu,10:00,30,2,Review signs,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1964,cov-040106,6,Mon-Thu,10:00,60,4,Review signs,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1965,cov-040106,6,Mon-Thu,10:00,120,8,Review signs,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1966,cov-040106,6,Mon-Thu,10:00,240,16,Exceeds listed limit,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1967,cov-040106,6,Mon-Thu,10:00,480,32,Exceeds listed limit,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1968,cov-040106,6,Mon-Thu,10:00,720,48,Exceeds listed limit,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1969,cov-040106,6,Mon-Thu,10:00,1440,52,Exceeds listed limit,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1970,cov-040106,6,Friday,17:00,120,8,Review signs,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1972,cov-040106,6,Saturday,09:00,180,12,Exceeds listed limit,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1975,cov-040106,6,Saturday,23:00,720,8,Review signs,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1976,cov-040106,6,Friday,22:30,720,6,Review signs,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1977,cov-040106,6,Holiday,17:30,90,6,Review signs,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1978,cov-040106,6,Mon-Thu,08:45,30,1,Review signs,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1979,cov-040106,6,Mon-Thu,13:00,300,20,Exceeds listed limit,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+1980,cov-040106,6,Saturday,15:00,360,24,Exceeds listed limit,TOUR BUS ZONE,9:00am to 6:00pm,hold for restriction check
+2108,cov-110114,106,Mon-Thu,10:00,720,28,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2109,cov-110114,106,Mon-Thu,10:00,1440,30.5,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2110,cov-110114,106,Friday,17:00,120,4.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2111,cov-110114,106,Friday,21:00,120,2,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2113,cov-110114,106,Sunday,19:00,240,6,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2114,cov-110114,106,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2115,cov-110114,106,Saturday,23:00,720,5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2116,cov-110114,106,Friday,22:30,720,3.75,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2117,cov-110114,106,Holiday,17:30,90,3.25,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2120,cov-110114,106,Saturday,15:00,360,13.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2121,cov-110114,106,Mon-Thu,18:00,90,3,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2128,cov-110116,107,Mon-Thu,10:00,720,28,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2129,cov-110116,107,Mon-Thu,10:00,1440,30.5,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2130,cov-110116,107,Friday,17:00,120,4.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2131,cov-110116,107,Friday,21:00,120,2,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2133,cov-110116,107,Sunday,19:00,240,6,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2134,cov-110116,107,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2135,cov-110116,107,Saturday,23:00,720,5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2136,cov-110116,107,Friday,22:30,720,3.75,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2137,cov-110116,107,Holiday,17:30,90,3.25,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2140,cov-110116,107,Saturday,15:00,360,13.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2141,cov-110116,107,Mon-Thu,18:00,90,3,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+2362,cov-101027,105,Mon-Thu,10:00,15,1.25,Review signs,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2363,cov-101027,105,Mon-Thu,10:00,30,2.5,Review signs,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2364,cov-101027,105,Mon-Thu,10:00,60,5,Review signs,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2365,cov-101027,105,Mon-Thu,10:00,120,10,Review signs,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2366,cov-101027,105,Mon-Thu,10:00,240,20,Exceeds listed limit,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2367,cov-101027,105,Mon-Thu,10:00,480,40,Exceeds listed limit,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2368,cov-101027,105,Mon-Thu,10:00,720,54,Exceeds listed limit,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2369,cov-101027,105,Mon-Thu,10:00,1440,59,Exceeds listed limit,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2370,cov-101027,105,Friday,17:00,120,8.5,Review signs,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2372,cov-101027,105,Saturday,09:00,180,15,Exceeds listed limit,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2374,cov-101027,105,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2375,cov-101027,105,Saturday,23:00,720,10,Review signs,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2376,cov-101027,105,Friday,22:30,720,7.5,Review signs,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2377,cov-101027,105,Holiday,17:30,90,6,Review signs,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2378,cov-101027,105,Mon-Thu,08:45,30,1.25,Review signs,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2379,cov-101027,105,Mon-Thu,13:00,300,25,Exceeds listed limit,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2380,cov-101027,105,Saturday,15:00,360,25.5,Exceeds listed limit,PASSENGER ZONE,7:00am to 6:00pm,hold for restriction check
+2402,cov-571005,214,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2403,cov-571005,214,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2404,cov-571005,214,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2405,cov-571005,214,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2406,cov-571005,214,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2407,cov-571005,214,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2408,cov-571005,214,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2409,cov-571005,214,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2412,cov-571005,214,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2414,cov-571005,214,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2415,cov-571005,214,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2416,cov-571005,214,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2418,cov-571005,214,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2422,cov-571007,215,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2423,cov-571007,215,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2424,cov-571007,215,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2425,cov-571007,215,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2426,cov-571007,215,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2427,cov-571007,215,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2428,cov-571007,215,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2429,cov-571007,215,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2432,cov-571007,215,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2434,cov-571007,215,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2435,cov-571007,215,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2436,cov-571007,215,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2438,cov-571007,215,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2442,cov-571009,216,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2443,cov-571009,216,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2444,cov-571009,216,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2445,cov-571009,216,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2446,cov-571009,216,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2447,cov-571009,216,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2448,cov-571009,216,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2449,cov-571009,216,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2452,cov-571009,216,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2454,cov-571009,216,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2455,cov-571009,216,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2456,cov-571009,216,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2458,cov-571009,216,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2522,cov-571057,217,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2523,cov-571057,217,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2524,cov-571057,217,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2525,cov-571057,217,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2526,cov-571057,217,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2527,cov-571057,217,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2528,cov-571057,217,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2529,cov-571057,217,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2532,cov-571057,217,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2534,cov-571057,217,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2535,cov-571057,217,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2536,cov-571057,217,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2538,cov-571057,217,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2542,cov-571059,218,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2543,cov-571059,218,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2544,cov-571059,218,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2545,cov-571059,218,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2546,cov-571059,218,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2547,cov-571059,218,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2548,cov-571059,218,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2549,cov-571059,218,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2552,cov-571059,218,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2554,cov-571059,218,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2555,cov-571059,218,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2556,cov-571059,218,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2558,cov-571059,218,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2562,cov-571061,219,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2563,cov-571061,219,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2564,cov-571061,219,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2565,cov-571061,219,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2566,cov-571061,219,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2567,cov-571061,219,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2568,cov-571061,219,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2569,cov-571061,219,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+2572,cov-571061,219,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2574,cov-571061,219,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2575,cov-571061,219,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2576,cov-571061,219,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2578,cov-571061,219,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+2702,cov-5810EPZ,234,Mon-Thu,10:00,15,0.875,Review signs,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2703,cov-5810EPZ,234,Mon-Thu,10:00,30,1.75,Review signs,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2704,cov-5810EPZ,234,Mon-Thu,10:00,60,3.5,Review signs,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2705,cov-5810EPZ,234,Mon-Thu,10:00,120,7,Review signs,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2706,cov-5810EPZ,234,Mon-Thu,10:00,240,14,Exceeds listed limit,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2707,cov-5810EPZ,234,Mon-Thu,10:00,480,28,Exceeds listed limit,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2708,cov-5810EPZ,234,Mon-Thu,10:00,720,42,Exceeds listed limit,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2709,cov-5810EPZ,234,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2710,cov-5810EPZ,234,Friday,17:00,120,7,Review signs,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2712,cov-5810EPZ,234,Saturday,09:00,180,10.5,Exceeds listed limit,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2714,cov-5810EPZ,234,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2715,cov-5810EPZ,234,Saturday,23:00,720,7,Review signs,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2716,cov-5810EPZ,234,Friday,22:30,720,5.25,Review signs,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2717,cov-5810EPZ,234,Holiday,17:30,90,5.25,Review signs,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2718,cov-5810EPZ,234,Mon-Thu,08:45,30,0.875,Review signs,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2719,cov-5810EPZ,234,Mon-Thu,13:00,300,17.5,Exceeds listed limit,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2720,cov-5810EPZ,234,Saturday,15:00,360,21,Exceeds listed limit,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2721,cov-5810EPZ,234,Mon-Thu,18:00,90,5.25,Review signs,PASSENGER ZONE,7:00am to 7:00pm,hold for restriction check
+2822,cov-291001,176,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2823,cov-291001,176,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2824,cov-291001,176,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2825,cov-291001,176,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2826,cov-291001,176,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2827,cov-291001,176,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2828,cov-291001,176,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2829,cov-291001,176,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2832,cov-291001,176,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2834,cov-291001,176,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2835,cov-291001,176,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2836,cov-291001,176,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2838,cov-291001,176,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2842,cov-291003,177,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2843,cov-291003,177,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2844,cov-291003,177,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2845,cov-291003,177,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2846,cov-291003,177,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2847,cov-291003,177,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2848,cov-291003,177,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2849,cov-291003,177,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2852,cov-291003,177,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2854,cov-291003,177,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2855,cov-291003,177,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2856,cov-291003,177,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2858,cov-291003,177,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2862,cov-291005,178,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2863,cov-291005,178,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2864,cov-291005,178,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2865,cov-291005,178,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2866,cov-291005,178,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2867,cov-291005,178,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2868,cov-291005,178,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2869,cov-291005,178,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2872,cov-291005,178,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2874,cov-291005,178,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2875,cov-291005,178,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2876,cov-291005,178,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2878,cov-291005,178,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2882,cov-291007,179,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2883,cov-291007,179,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2884,cov-291007,179,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2885,cov-291007,179,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2886,cov-291007,179,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2887,cov-291007,179,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2888,cov-291007,179,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2889,cov-291007,179,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+2892,cov-291007,179,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2894,cov-291007,179,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2895,cov-291007,179,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2896,cov-291007,179,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+2898,cov-291007,179,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+3422,cov-1110NNS,108,Mon-Thu,10:00,15,1.25,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3423,cov-1110NNS,108,Mon-Thu,10:00,30,2.5,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3424,cov-1110NNS,108,Mon-Thu,10:00,60,5,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3425,cov-1110NNS,108,Mon-Thu,10:00,120,10,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3426,cov-1110NNS,108,Mon-Thu,10:00,240,20,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3427,cov-1110NNS,108,Mon-Thu,10:00,480,40,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3428,cov-1110NNS,108,Mon-Thu,10:00,720,54,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3429,cov-1110NNS,108,Mon-Thu,10:00,1440,59,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3430,cov-1110NNS,108,Friday,17:00,120,8.5,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3432,cov-1110NNS,108,Saturday,09:00,180,15,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3434,cov-1110NNS,108,Sunday,22:00,660,0,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3435,cov-1110NNS,108,Saturday,23:00,720,10,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3436,cov-1110NNS,108,Friday,22:30,720,7.5,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3437,cov-1110NNS,108,Holiday,17:30,90,6,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3438,cov-1110NNS,108,Mon-Thu,08:45,30,1.25,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3439,cov-1110NNS,108,Mon-Thu,13:00,300,25,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3440,cov-1110NNS,108,Saturday,15:00,360,25.5,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3441,cov-1110NNS,108,Mon-Thu,18:00,90,5.25,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+3542,cov-061036,66,Mon-Thu,10:00,15,1.25,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3543,cov-061036,66,Mon-Thu,10:00,30,2.5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3544,cov-061036,66,Mon-Thu,10:00,60,5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3545,cov-061036,66,Mon-Thu,10:00,120,10,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3546,cov-061036,66,Mon-Thu,10:00,240,20,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3547,cov-061036,66,Mon-Thu,10:00,480,40,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3548,cov-061036,66,Mon-Thu,10:00,720,54,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3549,cov-061036,66,Mon-Thu,10:00,1440,59,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3552,cov-061036,66,Saturday,09:00,180,15,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3554,cov-061036,66,Sunday,22:00,660,0,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3555,cov-061036,66,Saturday,23:00,720,10,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3556,cov-061036,66,Friday,22:30,720,7.5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3558,cov-061036,66,Mon-Thu,08:45,30,1.25,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3562,cov-061037,67,Mon-Thu,10:00,15,1.25,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3563,cov-061037,67,Mon-Thu,10:00,30,2.5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3564,cov-061037,67,Mon-Thu,10:00,60,5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3565,cov-061037,67,Mon-Thu,10:00,120,10,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3566,cov-061037,67,Mon-Thu,10:00,240,20,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3567,cov-061037,67,Mon-Thu,10:00,480,40,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3568,cov-061037,67,Mon-Thu,10:00,720,54,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3569,cov-061037,67,Mon-Thu,10:00,1440,59,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3572,cov-061037,67,Saturday,09:00,180,15,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3574,cov-061037,67,Sunday,22:00,660,0,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3575,cov-061037,67,Saturday,23:00,720,10,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3576,cov-061037,67,Friday,22:30,720,7.5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3578,cov-061037,67,Mon-Thu,08:45,30,1.25,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3582,cov-061038,68,Mon-Thu,10:00,15,1.25,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3583,cov-061038,68,Mon-Thu,10:00,30,2.5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3584,cov-061038,68,Mon-Thu,10:00,60,5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3585,cov-061038,68,Mon-Thu,10:00,120,10,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3586,cov-061038,68,Mon-Thu,10:00,240,20,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3587,cov-061038,68,Mon-Thu,10:00,480,40,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3588,cov-061038,68,Mon-Thu,10:00,720,54,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3589,cov-061038,68,Mon-Thu,10:00,1440,59,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3592,cov-061038,68,Saturday,09:00,180,15,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3594,cov-061038,68,Sunday,22:00,660,0,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3595,cov-061038,68,Saturday,23:00,720,10,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3596,cov-061038,68,Friday,22:30,720,7.5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3598,cov-061038,68,Mon-Thu,08:45,30,1.25,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3602,cov-061039,69,Mon-Thu,10:00,15,1.25,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3603,cov-061039,69,Mon-Thu,10:00,30,2.5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3604,cov-061039,69,Mon-Thu,10:00,60,5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3605,cov-061039,69,Mon-Thu,10:00,120,10,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3606,cov-061039,69,Mon-Thu,10:00,240,20,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3607,cov-061039,69,Mon-Thu,10:00,480,40,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3608,cov-061039,69,Mon-Thu,10:00,720,54,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3609,cov-061039,69,Mon-Thu,10:00,1440,59,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3612,cov-061039,69,Saturday,09:00,180,15,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+3614,cov-061039,69,Sunday,22:00,660,0,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3615,cov-061039,69,Saturday,23:00,720,10,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3616,cov-061039,69,Friday,22:30,720,7.5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3618,cov-061039,69,Mon-Thu,08:45,30,1.25,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+3742,cov-0810NPZ,87,Mon-Thu,10:00,15,1.25,Review signs,LOADING ZONE,9:30am to 3:00pm,hold for restriction check
+3743,cov-0810NPZ,87,Mon-Thu,10:00,30,2.5,Review signs,LOADING ZONE,9:30am to 3:00pm,hold for restriction check
+3744,cov-0810NPZ,87,Mon-Thu,10:00,60,5,Review signs,LOADING ZONE,9:30am to 3:00pm,hold for restriction check
+3745,cov-0810NPZ,87,Mon-Thu,10:00,120,10,Review signs,LOADING ZONE,9:30am to 3:00pm,hold for restriction check
+3746,cov-0810NPZ,87,Mon-Thu,10:00,240,20,Exceeds listed limit,LOADING ZONE,9:30am to 3:00pm,hold for restriction check
+3747,cov-0810NPZ,87,Mon-Thu,10:00,480,40,Exceeds listed limit,LOADING ZONE,9:30am to 3:00pm,hold for restriction check
+3748,cov-0810NPZ,87,Mon-Thu,10:00,720,54,Exceeds listed limit,LOADING ZONE,9:30am to 3:00pm,hold for restriction check
+3749,cov-0810NPZ,87,Mon-Thu,10:00,1440,59,Exceeds listed limit,LOADING ZONE,9:30am to 3:00pm,hold for restriction check
+3752,cov-0810NPZ,87,Saturday,09:00,180,15,Exceeds listed limit,LOADING ZONE,9:30am to 3:00pm,hold for restriction check
+3755,cov-0810NPZ,87,Saturday,23:00,720,10,Review signs,LOADING ZONE,9:30am to 3:00pm,hold for restriction check
+3756,cov-0810NPZ,87,Friday,22:30,720,7.5,Review signs,LOADING ZONE,9:30am to 3:00pm,hold for restriction check
+3759,cov-0810NPZ,87,Mon-Thu,13:00,300,25,Exceeds listed limit,LOADING ZONE,9:30am to 3:00pm,hold for restriction check
+3862,cov-571161,220,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3863,cov-571161,220,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3864,cov-571161,220,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3865,cov-571161,220,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3866,cov-571161,220,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3867,cov-571161,220,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3868,cov-571161,220,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3869,cov-571161,220,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3872,cov-571161,220,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3874,cov-571161,220,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3875,cov-571161,220,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3876,cov-571161,220,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3878,cov-571161,220,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3882,cov-571163,221,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3883,cov-571163,221,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3884,cov-571163,221,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3885,cov-571163,221,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3886,cov-571163,221,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3887,cov-571163,221,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3888,cov-571163,221,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3889,cov-571163,221,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3892,cov-571163,221,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3894,cov-571163,221,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3895,cov-571163,221,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3896,cov-571163,221,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3898,cov-571163,221,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3902,cov-571165,222,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3903,cov-571165,222,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3904,cov-571165,222,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3905,cov-571165,222,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3906,cov-571165,222,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3907,cov-571165,222,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3908,cov-571165,222,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3909,cov-571165,222,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3912,cov-571165,222,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3914,cov-571165,222,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3915,cov-571165,222,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3916,cov-571165,222,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3918,cov-571165,222,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3922,cov-571167,223,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3923,cov-571167,223,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3924,cov-571167,223,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3925,cov-571167,223,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3926,cov-571167,223,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3927,cov-571167,223,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3928,cov-571167,223,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3929,cov-571167,223,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+3932,cov-571167,223,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3934,cov-571167,223,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3935,cov-571167,223,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3936,cov-571167,223,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+3938,cov-571167,223,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+4182,cov-291101,180,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4183,cov-291101,180,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4184,cov-291101,180,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4185,cov-291101,180,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4186,cov-291101,180,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4187,cov-291101,180,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4188,cov-291101,180,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4189,cov-291101,180,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4192,cov-291101,180,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4194,cov-291101,180,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4195,cov-291101,180,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4196,cov-291101,180,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4198,cov-291101,180,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4222,cov-291105,182,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4223,cov-291105,182,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4224,cov-291105,182,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4225,cov-291105,182,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4226,cov-291105,182,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4227,cov-291105,182,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4228,cov-291105,182,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4229,cov-291105,182,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4232,cov-291105,182,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4234,cov-291105,182,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4235,cov-291105,182,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4236,cov-291105,182,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4238,cov-291105,182,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4242,cov-291107,183,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4243,cov-291107,183,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4244,cov-291107,183,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4245,cov-291107,183,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4246,cov-291107,183,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4247,cov-291107,183,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4248,cov-291107,183,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4249,cov-291107,183,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4252,cov-291107,183,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4254,cov-291107,183,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4255,cov-291107,183,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4256,cov-291107,183,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4258,cov-291107,183,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4262,cov-291109,184,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4263,cov-291109,184,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4264,cov-291109,184,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4265,cov-291109,184,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4266,cov-291109,184,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4267,cov-291109,184,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4268,cov-291109,184,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4269,cov-291109,184,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 11:00am,hold for restriction check
+4272,cov-291109,184,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4274,cov-291109,184,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4275,cov-291109,184,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4276,cov-291109,184,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4278,cov-291109,184,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 11:00am,hold for restriction check
+4348,cov-2911WPZ,185,Mon-Thu,10:00,720,42,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+4349,cov-2911WPZ,185,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+4350,cov-2911WPZ,185,Friday,17:00,120,7,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+4351,cov-2911WPZ,185,Friday,21:00,120,3.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+4353,cov-2911WPZ,185,Sunday,19:00,240,10.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+4354,cov-2911WPZ,185,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+4355,cov-2911WPZ,185,Saturday,23:00,720,7,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+4356,cov-2911WPZ,185,Friday,22:30,720,5.25,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+4357,cov-2911WPZ,185,Holiday,17:30,90,5.25,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+4360,cov-2911WPZ,185,Saturday,15:00,360,21,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+4361,cov-2911WPZ,185,Mon-Thu,18:00,90,5.25,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+4782,cov-1111NNS,109,Mon-Thu,10:00,15,1.25,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4783,cov-1111NNS,109,Mon-Thu,10:00,30,2.5,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4784,cov-1111NNS,109,Mon-Thu,10:00,60,5,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4785,cov-1111NNS,109,Mon-Thu,10:00,120,10,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4786,cov-1111NNS,109,Mon-Thu,10:00,240,20,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4787,cov-1111NNS,109,Mon-Thu,10:00,480,40,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4788,cov-1111NNS,109,Mon-Thu,10:00,720,54,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4789,cov-1111NNS,109,Mon-Thu,10:00,1440,59,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4790,cov-1111NNS,109,Friday,17:00,120,8.5,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4792,cov-1111NNS,109,Saturday,09:00,180,15,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4794,cov-1111NNS,109,Sunday,22:00,660,0,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4795,cov-1111NNS,109,Saturday,23:00,720,10,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4796,cov-1111NNS,109,Friday,22:30,720,7.5,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4797,cov-1111NNS,109,Holiday,17:30,90,6,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4798,cov-1111NNS,109,Mon-Thu,08:45,30,1.25,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4799,cov-1111NNS,109,Mon-Thu,13:00,300,25,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4800,cov-1111NNS,109,Saturday,15:00,360,25.5,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+4801,cov-1111NNS,109,Mon-Thu,18:00,90,5.25,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5142,cov-6412EPZ,379,Mon-Thu,10:00,15,0.5,Review signs,PASSENGER ZONE,10:00am to 3:00pm,hold for restriction check
+5143,cov-6412EPZ,379,Mon-Thu,10:00,30,1,Review signs,PASSENGER ZONE,10:00am to 3:00pm,hold for restriction check
+5144,cov-6412EPZ,379,Mon-Thu,10:00,60,2,Review signs,PASSENGER ZONE,10:00am to 3:00pm,hold for restriction check
+5145,cov-6412EPZ,379,Mon-Thu,10:00,120,4,Review signs,PASSENGER ZONE,10:00am to 3:00pm,hold for restriction check
+5146,cov-6412EPZ,379,Mon-Thu,10:00,240,8,Exceeds listed limit,PASSENGER ZONE,10:00am to 3:00pm,hold for restriction check
+5147,cov-6412EPZ,379,Mon-Thu,10:00,480,16,Exceeds listed limit,PASSENGER ZONE,10:00am to 3:00pm,hold for restriction check
+5148,cov-6412EPZ,379,Mon-Thu,10:00,720,24,Exceeds listed limit,PASSENGER ZONE,10:00am to 3:00pm,hold for restriction check
+5149,cov-6412EPZ,379,Mon-Thu,10:00,1440,26,Exceeds listed limit,PASSENGER ZONE,10:00am to 3:00pm,hold for restriction check
+5152,cov-6412EPZ,379,Saturday,09:00,180,6,Review signs,PASSENGER ZONE,10:00am to 3:00pm,hold for restriction check
+5155,cov-6412EPZ,379,Saturday,23:00,720,4,Review signs,PASSENGER ZONE,10:00am to 3:00pm,hold for restriction check
+5156,cov-6412EPZ,379,Friday,22:30,720,3,Review signs,PASSENGER ZONE,10:00am to 3:00pm,hold for restriction check
+5159,cov-6412EPZ,379,Mon-Thu,13:00,300,10,Exceeds listed limit,PASSENGER ZONE,10:00am to 3:00pm,hold for restriction check
+5162,cov-571201,224,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5163,cov-571201,224,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5164,cov-571201,224,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5165,cov-571201,224,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5166,cov-571201,224,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+5167,cov-571201,224,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+5168,cov-571201,224,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+5169,cov-571201,224,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+5172,cov-571201,224,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5174,cov-571201,224,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5175,cov-571201,224,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5176,cov-571201,224,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5178,cov-571201,224,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5182,cov-571203,225,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5183,cov-571203,225,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5184,cov-571203,225,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5185,cov-571203,225,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5186,cov-571203,225,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+5187,cov-571203,225,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+5188,cov-571203,225,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+5189,cov-571203,225,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+5192,cov-571203,225,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5194,cov-571203,225,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5195,cov-571203,225,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5196,cov-571203,225,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5198,cov-571203,225,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5202,cov-571205,226,Mon-Thu,10:00,15,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5203,cov-571205,226,Mon-Thu,10:00,30,1.75,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5204,cov-571205,226,Mon-Thu,10:00,60,3.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5205,cov-571205,226,Mon-Thu,10:00,120,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5206,cov-571205,226,Mon-Thu,10:00,240,14,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+5207,cov-571205,226,Mon-Thu,10:00,480,28,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+5208,cov-571205,226,Mon-Thu,10:00,720,42,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+5209,cov-571205,226,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,CVLZ,7:00am to 1:00pm,hold for restriction check
+5212,cov-571205,226,Saturday,09:00,180,10.5,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5214,cov-571205,226,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5215,cov-571205,226,Saturday,23:00,720,7,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5216,cov-571205,226,Friday,22:30,720,5.25,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5218,cov-571205,226,Mon-Thu,08:45,30,0.875,Review signs,CVLZ,7:00am to 1:00pm,hold for restriction check
+5702,cov-591214,241,Mon-Thu,10:00,15,0.5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+5703,cov-591214,241,Mon-Thu,10:00,30,1,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+5704,cov-591214,241,Mon-Thu,10:00,60,2,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+5705,cov-591214,241,Mon-Thu,10:00,120,4,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+5706,cov-591214,241,Mon-Thu,10:00,240,8,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+5707,cov-591214,241,Mon-Thu,10:00,480,16,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+5708,cov-591214,241,Mon-Thu,10:00,720,22,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+5709,cov-591214,241,Mon-Thu,10:00,1440,24,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+5712,cov-591214,241,Saturday,09:00,180,6,Exceeds listed limit,LOADING ZONE,7:00am to Noon,hold for restriction check
+5714,cov-591214,241,Sunday,22:00,660,0,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+5715,cov-591214,241,Saturday,23:00,720,4,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+5716,cov-591214,241,Friday,22:30,720,3,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+5718,cov-591214,241,Mon-Thu,08:45,30,0.5,Review signs,LOADING ZONE,7:00am to Noon,hold for restriction check
+5822,cov-1112NNS,110,Mon-Thu,10:00,15,1.25,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5823,cov-1112NNS,110,Mon-Thu,10:00,30,2.5,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5824,cov-1112NNS,110,Mon-Thu,10:00,60,5,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5825,cov-1112NNS,110,Mon-Thu,10:00,120,10,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5826,cov-1112NNS,110,Mon-Thu,10:00,240,20,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5827,cov-1112NNS,110,Mon-Thu,10:00,480,40,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5828,cov-1112NNS,110,Mon-Thu,10:00,720,54,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5829,cov-1112NNS,110,Mon-Thu,10:00,1440,59,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5830,cov-1112NNS,110,Friday,17:00,120,8.5,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5832,cov-1112NNS,110,Saturday,09:00,180,15,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5834,cov-1112NNS,110,Sunday,22:00,660,0,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5835,cov-1112NNS,110,Saturday,23:00,720,10,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5836,cov-1112NNS,110,Friday,22:30,720,7.5,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5837,cov-1112NNS,110,Holiday,17:30,90,6,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5838,cov-1112NNS,110,Mon-Thu,08:45,30,1.25,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5839,cov-1112NNS,110,Mon-Thu,13:00,300,25,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5840,cov-1112NNS,110,Saturday,15:00,360,25.5,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+5841,cov-1112NNS,110,Mon-Thu,18:00,90,5.25,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6042,cov-6413ELZ,382,Mon-Thu,10:00,15,0.5,Review signs,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6043,cov-6413ELZ,382,Mon-Thu,10:00,30,1,Review signs,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6044,cov-6413ELZ,382,Mon-Thu,10:00,60,2,Review signs,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6045,cov-6413ELZ,382,Mon-Thu,10:00,120,4,Review signs,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6046,cov-6413ELZ,382,Mon-Thu,10:00,240,8,Exceeds listed limit,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6047,cov-6413ELZ,382,Mon-Thu,10:00,480,16,Exceeds listed limit,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6048,cov-6413ELZ,382,Mon-Thu,10:00,720,24,Exceeds listed limit,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6049,cov-6413ELZ,382,Mon-Thu,10:00,1440,26,Exceeds listed limit,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6050,cov-6413ELZ,382,Friday,17:00,120,4,Review signs,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6052,cov-6413ELZ,382,Saturday,09:00,180,6,Review signs,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6055,cov-6413ELZ,382,Saturday,23:00,720,4,Review signs,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6056,cov-6413ELZ,382,Friday,22:30,720,3,Review signs,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6057,cov-6413ELZ,382,Holiday,17:30,90,3,Review signs,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6059,cov-6413ELZ,382,Mon-Thu,13:00,300,10,Exceeds listed limit,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6060,cov-6413ELZ,382,Saturday,15:00,360,12,Review signs,LOADING ZONE,9:30am to 6:00pm,hold for restriction check
+6382,cov-1113NNS,111,Mon-Thu,10:00,15,0.375,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6383,cov-1113NNS,111,Mon-Thu,10:00,30,0.75,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6384,cov-1113NNS,111,Mon-Thu,10:00,60,1.5,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6385,cov-1113NNS,111,Mon-Thu,10:00,120,3,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6386,cov-1113NNS,111,Mon-Thu,10:00,240,6,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6387,cov-1113NNS,111,Mon-Thu,10:00,480,12,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6388,cov-1113NNS,111,Mon-Thu,10:00,720,18,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6389,cov-1113NNS,111,Mon-Thu,10:00,1440,19.5,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6390,cov-1113NNS,111,Friday,17:00,120,3,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6392,cov-1113NNS,111,Saturday,09:00,180,4.5,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6394,cov-1113NNS,111,Sunday,22:00,660,0,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6395,cov-1113NNS,111,Saturday,23:00,720,3,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6396,cov-1113NNS,111,Friday,22:30,720,2.25,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6397,cov-1113NNS,111,Holiday,17:30,90,2.25,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6398,cov-1113NNS,111,Mon-Thu,08:45,30,0.375,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6399,cov-1113NNS,111,Mon-Thu,13:00,300,7.5,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6400,cov-1113NNS,111,Saturday,15:00,360,9,Exceeds listed limit,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+6401,cov-1113NNS,111,Mon-Thu,18:00,90,2.25,Review signs,NO STOPPING,7:00am to 7:00pm,hold for restriction check
+8168,cov-1503NPZ,151,Mon-Thu,10:00,720,42,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+8169,cov-1503NPZ,151,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+8170,cov-1503NPZ,151,Friday,17:00,120,7,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+8171,cov-1503NPZ,151,Friday,21:00,120,3.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+8173,cov-1503NPZ,151,Sunday,19:00,240,10.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+8174,cov-1503NPZ,151,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+8175,cov-1503NPZ,151,Saturday,23:00,720,7,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+8176,cov-1503NPZ,151,Friday,22:30,720,5.25,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+8177,cov-1503NPZ,151,Holiday,17:30,90,5.25,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+8180,cov-1503NPZ,151,Saturday,15:00,360,21,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+8181,cov-1503NPZ,151,Mon-Thu,18:00,90,5.25,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+8448,cov-1203SLZ,113,Mon-Thu,10:00,720,28,Exceeds listed limit,LOADING ZONE,8:00pm to 8:00am,hold for restriction check
+8449,cov-1203SLZ,113,Mon-Thu,10:00,1440,30.5,Exceeds listed limit,LOADING ZONE,8:00pm to 8:00am,hold for restriction check
+8451,cov-1203SLZ,113,Friday,21:00,120,2,Review signs,LOADING ZONE,8:00pm to 8:00am,hold for restriction check
+8453,cov-1203SLZ,113,Sunday,19:00,240,6,Review signs,LOADING ZONE,8:00pm to 8:00am,hold for restriction check
+8454,cov-1203SLZ,113,Sunday,22:00,660,0,Review signs,LOADING ZONE,8:00pm to 8:00am,hold for restriction check
+8455,cov-1203SLZ,113,Saturday,23:00,720,5,Review signs,LOADING ZONE,8:00pm to 8:00am,hold for restriction check
+8456,cov-1203SLZ,113,Friday,22:30,720,3.75,Review signs,LOADING ZONE,8:00pm to 8:00am,hold for restriction check
+8460,cov-1203SLZ,113,Saturday,15:00,360,13.5,Exceeds listed limit,LOADING ZONE,8:00pm to 8:00am,hold for restriction check
+8748,cov-540409,196,Mon-Thu,10:00,720,52,Exceeds listed limit,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8749,cov-540409,196,Mon-Thu,10:00,1440,57,Exceeds listed limit,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8750,cov-540409,196,Friday,17:00,120,8,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8751,cov-540409,196,Friday,21:00,120,3,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8753,cov-540409,196,Sunday,19:00,240,9,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8754,cov-540409,196,Sunday,22:00,660,0,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8755,cov-540409,196,Saturday,23:00,720,10,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8756,cov-540409,196,Friday,22:30,720,7.5,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8757,cov-540409,196,Holiday,17:30,90,5.5,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8760,cov-540409,196,Saturday,15:00,360,24,Exceeds listed limit,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8761,cov-540409,196,Mon-Thu,18:00,90,4.5,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8788,cov-540411,198,Mon-Thu,10:00,720,52,Exceeds listed limit,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8789,cov-540411,198,Mon-Thu,10:00,1440,57,Exceeds listed limit,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8790,cov-540411,198,Friday,17:00,120,8,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8791,cov-540411,198,Friday,21:00,120,3,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8793,cov-540411,198,Sunday,19:00,240,9,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8794,cov-540411,198,Sunday,22:00,660,0,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8795,cov-540411,198,Saturday,23:00,720,10,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8796,cov-540411,198,Friday,22:30,720,7.5,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8797,cov-540411,198,Holiday,17:30,90,5.5,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8800,cov-540411,198,Saturday,15:00,360,24,Exceeds listed limit,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+8801,cov-540411,198,Mon-Thu,18:00,90,4.5,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+9642,cov-040403,17,Mon-Thu,10:00,15,1,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9643,cov-040403,17,Mon-Thu,10:00,30,2,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9644,cov-040403,17,Mon-Thu,10:00,60,4,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9645,cov-040403,17,Mon-Thu,10:00,120,8,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9646,cov-040403,17,Mon-Thu,10:00,240,16,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+9647,cov-040403,17,Mon-Thu,10:00,480,32,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+9648,cov-040403,17,Mon-Thu,10:00,720,48,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+9649,cov-040403,17,Mon-Thu,10:00,1440,52,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+9650,cov-040403,17,Friday,17:00,120,8,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9652,cov-040403,17,Saturday,09:00,180,12,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+9654,cov-040403,17,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9655,cov-040403,17,Saturday,23:00,720,8,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9656,cov-040403,17,Friday,22:30,720,6,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9657,cov-040403,17,Holiday,17:30,90,6,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9658,cov-040403,17,Mon-Thu,08:45,30,1,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9659,cov-040403,17,Mon-Thu,13:00,300,20,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+9660,cov-040403,17,Saturday,15:00,360,24,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+9662,cov-040405,18,Mon-Thu,10:00,15,1,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9663,cov-040405,18,Mon-Thu,10:00,30,2,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9664,cov-040405,18,Mon-Thu,10:00,60,4,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9665,cov-040405,18,Mon-Thu,10:00,120,8,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9666,cov-040405,18,Mon-Thu,10:00,240,16,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+9667,cov-040405,18,Mon-Thu,10:00,480,32,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+9668,cov-040405,18,Mon-Thu,10:00,720,48,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+9669,cov-040405,18,Mon-Thu,10:00,1440,52,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+9670,cov-040405,18,Friday,17:00,120,8,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9672,cov-040405,18,Saturday,09:00,180,12,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+9674,cov-040405,18,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9675,cov-040405,18,Saturday,23:00,720,8,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9676,cov-040405,18,Friday,22:30,720,6,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9677,cov-040405,18,Holiday,17:30,90,6,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9678,cov-040405,18,Mon-Thu,08:45,30,1,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+9679,cov-040405,18,Mon-Thu,13:00,300,20,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+9680,cov-040405,18,Saturday,15:00,360,24,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+10202,cov-5705WCV,212,Mon-Thu,10:00,15,1.25,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+10203,cov-5705WCV,212,Mon-Thu,10:00,30,2.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+10204,cov-5705WCV,212,Mon-Thu,10:00,60,5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+10205,cov-5705WCV,212,Mon-Thu,10:00,120,10,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+10206,cov-5705WCV,212,Mon-Thu,10:00,240,20,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+10207,cov-5705WCV,212,Mon-Thu,10:00,480,40,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+10208,cov-5705WCV,212,Mon-Thu,10:00,720,52,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+10209,cov-5705WCV,212,Mon-Thu,10:00,1440,57,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+10210,cov-5705WCV,212,Friday,17:00,120,8,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+10212,cov-5705WCV,212,Saturday,09:00,180,15,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+10214,cov-5705WCV,212,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+10215,cov-5705WCV,212,Saturday,23:00,720,10,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+10216,cov-5705WCV,212,Friday,22:30,720,7.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+10217,cov-5705WCV,212,Holiday,17:30,90,5.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+10218,cov-5705WCV,212,Mon-Thu,08:45,30,1.25,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+10219,cov-5705WCV,212,Mon-Thu,13:00,300,25,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+10220,cov-5705WCV,212,Saturday,15:00,360,24,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+10748,cov-600526,255,Mon-Thu,10:00,720,68,Exceeds listed limit,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10749,cov-600526,255,Mon-Thu,10:00,1440,74.5,Exceeds listed limit,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10751,cov-600526,255,Friday,21:00,120,4,Review signs,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10753,cov-600526,255,Sunday,19:00,240,12,Review signs,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10754,cov-600526,255,Sunday,22:00,660,0,Review signs,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10755,cov-600526,255,Saturday,23:00,720,13,Review signs,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10756,cov-600526,255,Friday,22:30,720,9.75,Review signs,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10768,cov-600528,258,Mon-Thu,10:00,720,68,Exceeds listed limit,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10769,cov-600528,258,Mon-Thu,10:00,1440,74.5,Exceeds listed limit,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10771,cov-600528,258,Friday,21:00,120,4,Review signs,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10773,cov-600528,258,Sunday,19:00,240,12,Review signs,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10774,cov-600528,258,Sunday,22:00,660,0,Review signs,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10775,cov-600528,258,Saturday,23:00,720,13,Review signs,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10776,cov-600528,258,Friday,22:30,720,9.75,Review signs,TAXI ZONE,9:00pm to 4:00am,hold for restriction check
+10788,cov-600530,261,Mon-Thu,10:00,720,68,Exceeds listed limit,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+10789,cov-600530,261,Mon-Thu,10:00,1440,74.5,Exceeds listed limit,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+10791,cov-600530,261,Friday,21:00,120,4,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+10793,cov-600530,261,Sunday,19:00,240,12,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+10794,cov-600530,261,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+10795,cov-600530,261,Saturday,23:00,720,13,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+10796,cov-600530,261,Friday,22:30,720,9.75,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+10808,cov-600532,264,Mon-Thu,10:00,720,68,Exceeds listed limit,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+10809,cov-600532,264,Mon-Thu,10:00,1440,74.5,Exceeds listed limit,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+10811,cov-600532,264,Friday,21:00,120,4,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+10813,cov-600532,264,Sunday,19:00,240,12,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+10814,cov-600532,264,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+10815,cov-600532,264,Saturday,23:00,720,13,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+10816,cov-600532,264,Friday,22:30,720,9.75,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+11408,cov-1506NPB,152,Mon-Thu,10:00,720,22,Exceeds listed limit,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+11409,cov-1506NPB,152,Mon-Thu,10:00,1440,24,Exceeds listed limit,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+11411,cov-1506NPB,152,Friday,21:00,120,1.5,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+11413,cov-1506NPB,152,Sunday,19:00,240,4.5,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+11414,cov-1506NPB,152,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+11415,cov-1506NPB,152,Saturday,23:00,720,4,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+11416,cov-1506NPB,152,Friday,22:30,720,3,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+11582,cov-620641,318,Mon-Thu,10:00,15,1.625,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11583,cov-620641,318,Mon-Thu,10:00,30,3.25,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11584,cov-620641,318,Mon-Thu,10:00,60,6.5,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11585,cov-620641,318,Mon-Thu,10:00,120,13,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11586,cov-620641,318,Mon-Thu,10:00,240,26,Exceeds listed limit,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11587,cov-620641,318,Mon-Thu,10:00,480,52,Exceeds listed limit,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11588,cov-620641,318,Mon-Thu,10:00,720,68,Exceeds listed limit,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11589,cov-620641,318,Mon-Thu,10:00,1440,74.5,Exceeds listed limit,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11592,cov-620641,318,Saturday,09:00,180,19.5,Exceeds listed limit,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11595,cov-620641,318,Saturday,23:00,720,13,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11596,cov-620641,318,Friday,22:30,720,9.75,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11598,cov-620641,318,Mon-Thu,08:45,30,1.625,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11599,cov-620641,318,Mon-Thu,13:00,300,32.5,Exceeds listed limit,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11602,cov-620643,320,Mon-Thu,10:00,15,1.625,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11603,cov-620643,320,Mon-Thu,10:00,30,3.25,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11604,cov-620643,320,Mon-Thu,10:00,60,6.5,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11605,cov-620643,320,Mon-Thu,10:00,120,13,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11606,cov-620643,320,Mon-Thu,10:00,240,26,Exceeds listed limit,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11607,cov-620643,320,Mon-Thu,10:00,480,52,Exceeds listed limit,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11608,cov-620643,320,Mon-Thu,10:00,720,68,Exceeds listed limit,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11609,cov-620643,320,Mon-Thu,10:00,1440,74.5,Exceeds listed limit,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11612,cov-620643,320,Saturday,09:00,180,19.5,Exceeds listed limit,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11615,cov-620643,320,Saturday,23:00,720,13,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11616,cov-620643,320,Friday,22:30,720,9.75,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11618,cov-620643,320,Mon-Thu,08:45,30,1.625,Review signs,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11619,cov-620643,320,Mon-Thu,13:00,300,32.5,Exceeds listed limit,LOADING ZONE,9:00am to 3:00pm,hold for restriction check
+11709,cov-140611,133,Mon-Thu,10:00,1440,24,Exceeds listed limit,TAXI ZONE,10:00pm to 5:00am,hold for restriction check
+11711,cov-140611,133,Friday,21:00,120,1.5,Review signs,TAXI ZONE,10:00pm to 5:00am,hold for restriction check
+11713,cov-140611,133,Sunday,19:00,240,4.5,Review signs,TAXI ZONE,10:00pm to 5:00am,hold for restriction check
+11714,cov-140611,133,Sunday,22:00,660,0,Review signs,TAXI ZONE,10:00pm to 5:00am,hold for restriction check
+11715,cov-140611,133,Saturday,23:00,720,4,Review signs,TAXI ZONE,10:00pm to 5:00am,hold for restriction check
+11716,cov-140611,133,Friday,22:30,720,3,Review signs,TAXI ZONE,10:00pm to 5:00am,hold for restriction check
+11988,cov-060612,45,Mon-Thu,10:00,720,68,Exceeds listed limit,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+11989,cov-060612,45,Mon-Thu,10:00,1440,74.5,Exceeds listed limit,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+11991,cov-060612,45,Friday,21:00,120,4,Review signs,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+11993,cov-060612,45,Sunday,19:00,240,12,Review signs,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+11994,cov-060612,45,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+11995,cov-060612,45,Saturday,23:00,720,13,Review signs,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+11996,cov-060612,45,Friday,22:30,720,9.75,Review signs,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+12000,cov-060612,45,Saturday,15:00,360,31.5,Exceeds listed limit,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+12001,cov-060612,45,Mon-Thu,18:00,90,6,Review signs,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+12008,cov-060614,48,Mon-Thu,10:00,720,68,Exceeds listed limit,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+12009,cov-060614,48,Mon-Thu,10:00,1440,74.5,Exceeds listed limit,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+12011,cov-060614,48,Friday,21:00,120,4,Review signs,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+12013,cov-060614,48,Sunday,19:00,240,12,Review signs,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+12014,cov-060614,48,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+12015,cov-060614,48,Saturday,23:00,720,13,Review signs,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+12016,cov-060614,48,Friday,22:30,720,9.75,Review signs,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+12020,cov-060614,48,Saturday,15:00,360,31.5,Exceeds listed limit,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+12021,cov-060614,48,Mon-Thu,18:00,90,6,Review signs,PASSENGER ZONE,7:00pm to 2:00am,hold for restriction check
+12262,cov-5707WCV,213,Mon-Thu,10:00,15,0.625,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12263,cov-5707WCV,213,Mon-Thu,10:00,30,1.25,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12264,cov-5707WCV,213,Mon-Thu,10:00,60,2.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12265,cov-5707WCV,213,Mon-Thu,10:00,120,5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12266,cov-5707WCV,213,Mon-Thu,10:00,240,10,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+12267,cov-5707WCV,213,Mon-Thu,10:00,480,20,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+12268,cov-5707WCV,213,Mon-Thu,10:00,720,28,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+12269,cov-5707WCV,213,Mon-Thu,10:00,1440,30.5,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+12270,cov-5707WCV,213,Friday,17:00,120,4.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12272,cov-5707WCV,213,Saturday,09:00,180,7.5,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+12274,cov-5707WCV,213,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12275,cov-5707WCV,213,Saturday,23:00,720,5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12276,cov-5707WCV,213,Friday,22:30,720,3.75,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12277,cov-5707WCV,213,Holiday,17:30,90,3.25,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12278,cov-5707WCV,213,Mon-Thu,08:45,30,0.625,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12279,cov-5707WCV,213,Mon-Thu,13:00,300,12.5,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+12280,cov-5707WCV,213,Saturday,15:00,360,13.5,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+12289,cov-150711,153,Mon-Thu,10:00,1440,24,Exceeds listed limit,PASSENGER ZONE,10:00pm to 6:00am,hold for restriction check
+12291,cov-150711,153,Friday,21:00,120,1.5,Review signs,PASSENGER ZONE,10:00pm to 6:00am,hold for restriction check
+12293,cov-150711,153,Sunday,19:00,240,4.5,Review signs,PASSENGER ZONE,10:00pm to 6:00am,hold for restriction check
+12294,cov-150711,153,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,10:00pm to 6:00am,hold for restriction check
+12295,cov-150711,153,Saturday,23:00,720,4,Review signs,PASSENGER ZONE,10:00pm to 6:00am,hold for restriction check
+12296,cov-150711,153,Friday,22:30,720,3,Review signs,PASSENGER ZONE,10:00pm to 6:00am,hold for restriction check
+12308,cov-1507SPB,154,Mon-Thu,10:00,720,22,Exceeds listed limit,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+12309,cov-1507SPB,154,Mon-Thu,10:00,1440,24,Exceeds listed limit,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+12311,cov-1507SPB,154,Friday,21:00,120,1.5,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+12313,cov-1507SPB,154,Sunday,19:00,240,4.5,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+12314,cov-1507SPB,154,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+12315,cov-1507SPB,154,Saturday,23:00,720,4,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+12316,cov-1507SPB,154,Friday,22:30,720,3,Review signs,PASSENGER ZONE,9:00pm to 4:00am,hold for restriction check
+12468,cov-140711,138,Mon-Thu,10:00,720,22,Exceeds listed limit,TAXI ZONE,9:00pm to 5:00am,hold for restriction check
+12469,cov-140711,138,Mon-Thu,10:00,1440,24,Exceeds listed limit,TAXI ZONE,9:00pm to 5:00am,hold for restriction check
+12471,cov-140711,138,Friday,21:00,120,1.5,Review signs,TAXI ZONE,9:00pm to 5:00am,hold for restriction check
+12473,cov-140711,138,Sunday,19:00,240,4.5,Review signs,TAXI ZONE,9:00pm to 5:00am,hold for restriction check
+12474,cov-140711,138,Sunday,22:00,660,0,Review signs,TAXI ZONE,9:00pm to 5:00am,hold for restriction check
+12475,cov-140711,138,Saturday,23:00,720,4,Review signs,TAXI ZONE,9:00pm to 5:00am,hold for restriction check
+12476,cov-140711,138,Friday,22:30,720,3,Review signs,TAXI ZONE,9:00pm to 5:00am,hold for restriction check
+12786,cov-060721,51,Mon-Thu,10:00,240,26,Exceeds listed limit,PASSENGER ZONE,Noon to 6:00pm,hold for restriction check
+12787,cov-060721,51,Mon-Thu,10:00,480,52,Exceeds listed limit,PASSENGER ZONE,Noon to 6:00pm,hold for restriction check
+12788,cov-060721,51,Mon-Thu,10:00,720,68,Exceeds listed limit,PASSENGER ZONE,Noon to 6:00pm,hold for restriction check
+12789,cov-060721,51,Mon-Thu,10:00,1440,74.5,Exceeds listed limit,PASSENGER ZONE,Noon to 6:00pm,hold for restriction check
+12790,cov-060721,51,Friday,17:00,120,10.5,Review signs,PASSENGER ZONE,Noon to 6:00pm,hold for restriction check
+12797,cov-060721,51,Holiday,17:30,90,7.25,Review signs,PASSENGER ZONE,Noon to 6:00pm,hold for restriction check
+12799,cov-060721,51,Mon-Thu,13:00,300,32.5,Exceeds listed limit,PASSENGER ZONE,Noon to 6:00pm,hold for restriction check
+12800,cov-060721,51,Saturday,15:00,360,31.5,Exceeds listed limit,PASSENGER ZONE,Noon to 6:00pm,hold for restriction check
+12962,cov-5608ECV,208,Mon-Thu,10:00,15,0.625,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12963,cov-5608ECV,208,Mon-Thu,10:00,30,1.25,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12964,cov-5608ECV,208,Mon-Thu,10:00,60,2.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12965,cov-5608ECV,208,Mon-Thu,10:00,120,5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12966,cov-5608ECV,208,Mon-Thu,10:00,240,10,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+12967,cov-5608ECV,208,Mon-Thu,10:00,480,20,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+12968,cov-5608ECV,208,Mon-Thu,10:00,720,28,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+12969,cov-5608ECV,208,Mon-Thu,10:00,1440,30.5,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+12970,cov-5608ECV,208,Friday,17:00,120,4.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12972,cov-5608ECV,208,Saturday,09:00,180,7.5,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+12974,cov-5608ECV,208,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12975,cov-5608ECV,208,Saturday,23:00,720,5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12976,cov-5608ECV,208,Friday,22:30,720,3.75,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12977,cov-5608ECV,208,Holiday,17:30,90,3.25,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12978,cov-5608ECV,208,Mon-Thu,08:45,30,0.625,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+12979,cov-5608ECV,208,Mon-Thu,13:00,300,12.5,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+12980,cov-5608ECV,208,Saturday,15:00,360,13.5,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+13642,cov-040811,21,Mon-Thu,10:00,15,1.625,Review signs,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13643,cov-040811,21,Mon-Thu,10:00,30,3.25,Review signs,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13644,cov-040811,21,Mon-Thu,10:00,60,6.5,Review signs,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13645,cov-040811,21,Mon-Thu,10:00,120,13,Review signs,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13646,cov-040811,21,Mon-Thu,10:00,240,26,Exceeds listed limit,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13647,cov-040811,21,Mon-Thu,10:00,480,52,Exceeds listed limit,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13648,cov-040811,21,Mon-Thu,10:00,720,68,Exceeds listed limit,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13649,cov-040811,21,Mon-Thu,10:00,1440,74.5,Exceeds listed limit,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13650,cov-040811,21,Friday,17:00,120,10.5,Review signs,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13652,cov-040811,21,Saturday,09:00,180,19.5,Exceeds listed limit,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13654,cov-040811,21,Sunday,22:00,660,0,Review signs,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13655,cov-040811,21,Saturday,23:00,720,13,Review signs,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13656,cov-040811,21,Friday,22:30,720,9.75,Review signs,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13657,cov-040811,21,Holiday,17:30,90,7.25,Review signs,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13658,cov-040811,21,Mon-Thu,08:45,30,1.625,Review signs,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13659,cov-040811,21,Mon-Thu,13:00,300,32.5,Exceeds listed limit,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13660,cov-040811,21,Saturday,15:00,360,31.5,Exceeds listed limit,TOUR BUS ZONE,7:00am to 6:00pm,hold for restriction check
+13762,cov-5509WPZ,200,Mon-Thu,10:00,15,0.625,Review signs,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13763,cov-5509WPZ,200,Mon-Thu,10:00,30,1.25,Review signs,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13764,cov-5509WPZ,200,Mon-Thu,10:00,60,2.5,Review signs,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13765,cov-5509WPZ,200,Mon-Thu,10:00,120,5,Review signs,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13766,cov-5509WPZ,200,Mon-Thu,10:00,240,10,Exceeds listed limit,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13767,cov-5509WPZ,200,Mon-Thu,10:00,480,20,Exceeds listed limit,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13768,cov-5509WPZ,200,Mon-Thu,10:00,720,28,Exceeds listed limit,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13769,cov-5509WPZ,200,Mon-Thu,10:00,1440,30.5,Exceeds listed limit,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13770,cov-5509WPZ,200,Friday,17:00,120,4.5,Review signs,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13772,cov-5509WPZ,200,Saturday,09:00,180,7.5,Exceeds listed limit,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13775,cov-5509WPZ,200,Saturday,23:00,720,5,Review signs,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13776,cov-5509WPZ,200,Friday,22:30,720,3.75,Review signs,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13777,cov-5509WPZ,200,Holiday,17:30,90,3.25,Review signs,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13778,cov-5509WPZ,200,Mon-Thu,08:45,30,0.625,Review signs,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13779,cov-5509WPZ,200,Mon-Thu,13:00,300,12.5,Exceeds listed limit,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+13780,cov-5509WPZ,200,Saturday,15:00,360,13.5,Exceeds listed limit,PASSENGER ZONE,9:00am to 6:00pm,hold for restriction check
+14302,cov-5809WLZ,231,Mon-Thu,10:00,15,0.875,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14303,cov-5809WLZ,231,Mon-Thu,10:00,30,1.75,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14304,cov-5809WLZ,231,Mon-Thu,10:00,60,3.5,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14305,cov-5809WLZ,231,Mon-Thu,10:00,120,7,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14306,cov-5809WLZ,231,Mon-Thu,10:00,240,14,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14307,cov-5809WLZ,231,Mon-Thu,10:00,480,28,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14308,cov-5809WLZ,231,Mon-Thu,10:00,720,42,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14309,cov-5809WLZ,231,Mon-Thu,10:00,1440,45.5,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14310,cov-5809WLZ,231,Friday,17:00,120,7,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14312,cov-5809WLZ,231,Saturday,09:00,180,10.5,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14314,cov-5809WLZ,231,Sunday,22:00,660,0,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14315,cov-5809WLZ,231,Saturday,23:00,720,7,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14316,cov-5809WLZ,231,Friday,22:30,720,5.25,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14317,cov-5809WLZ,231,Holiday,17:30,90,5.25,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14318,cov-5809WLZ,231,Mon-Thu,08:45,30,0.875,Review signs,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14319,cov-5809WLZ,231,Mon-Thu,13:00,300,17.5,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14320,cov-5809WLZ,231,Saturday,15:00,360,21,Exceeds listed limit,LOADING ZONE,7:00am to 6:00pm,hold for restriction check
+14882,cov-2010NCV,170,Mon-Thu,10:00,15,1.25,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14883,cov-2010NCV,170,Mon-Thu,10:00,30,2.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14884,cov-2010NCV,170,Mon-Thu,10:00,60,5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14885,cov-2010NCV,170,Mon-Thu,10:00,120,10,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14886,cov-2010NCV,170,Mon-Thu,10:00,240,20,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+14887,cov-2010NCV,170,Mon-Thu,10:00,480,40,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+14888,cov-2010NCV,170,Mon-Thu,10:00,720,54,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+14889,cov-2010NCV,170,Mon-Thu,10:00,1440,59,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+14890,cov-2010NCV,170,Friday,17:00,120,8.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14892,cov-2010NCV,170,Saturday,09:00,180,15,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+14894,cov-2010NCV,170,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14895,cov-2010NCV,170,Saturday,23:00,720,10,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14896,cov-2010NCV,170,Friday,22:30,720,7.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14897,cov-2010NCV,170,Holiday,17:30,90,6,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14898,cov-2010NCV,170,Mon-Thu,08:45,30,1.25,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14899,cov-2010NCV,170,Mon-Thu,13:00,300,25,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+14900,cov-2010NCV,170,Saturday,15:00,360,25.5,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+14942,cov-2310NSZ,173,Mon-Thu,10:00,15,0.5,Review signs,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14943,cov-2310NSZ,173,Mon-Thu,10:00,30,1,Review signs,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14944,cov-2310NSZ,173,Mon-Thu,10:00,60,2,Review signs,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14945,cov-2310NSZ,173,Mon-Thu,10:00,120,4,Review signs,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14946,cov-2310NSZ,173,Mon-Thu,10:00,240,8,Exceeds listed limit,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14947,cov-2310NSZ,173,Mon-Thu,10:00,480,16,Exceeds listed limit,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14948,cov-2310NSZ,173,Mon-Thu,10:00,720,24,Exceeds listed limit,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14949,cov-2310NSZ,173,Mon-Thu,10:00,1440,26,Exceeds listed limit,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14950,cov-2310NSZ,173,Friday,17:00,120,4,Review signs,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14952,cov-2310NSZ,173,Saturday,09:00,180,6,Exceeds listed limit,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14955,cov-2310NSZ,173,Saturday,23:00,720,4,Review signs,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14956,cov-2310NSZ,173,Friday,22:30,720,3,Review signs,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14957,cov-2310NSZ,173,Holiday,17:30,90,3,Review signs,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14958,cov-2310NSZ,173,Mon-Thu,08:45,30,0.5,Review signs,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14959,cov-2310NSZ,173,Mon-Thu,13:00,300,10,Exceeds listed limit,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14960,cov-2310NSZ,173,Saturday,15:00,360,12,Exceeds listed limit,AUTHORIZED VEHICLES ONLY,9:00am to 6:00pm,hold for restriction check
+14982,cov-JY17NCV,410,Mon-Thu,10:00,15,0.75,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14983,cov-JY17NCV,410,Mon-Thu,10:00,30,1.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14984,cov-JY17NCV,410,Mon-Thu,10:00,60,3,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14985,cov-JY17NCV,410,Mon-Thu,10:00,120,6,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14986,cov-JY17NCV,410,Mon-Thu,10:00,240,12,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+14987,cov-JY17NCV,410,Mon-Thu,10:00,480,24,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+14988,cov-JY17NCV,410,Mon-Thu,10:00,720,40,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+14989,cov-JY17NCV,410,Mon-Thu,10:00,1440,43,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+14990,cov-JY17NCV,410,Friday,17:00,120,7,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14992,cov-JY17NCV,410,Saturday,09:00,180,9,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+14994,cov-JY17NCV,410,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14995,cov-JY17NCV,410,Saturday,23:00,720,6,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14996,cov-JY17NCV,410,Friday,22:30,720,4.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14997,cov-JY17NCV,410,Holiday,17:30,90,5.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14998,cov-JY17NCV,410,Mon-Thu,08:45,30,0.75,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+14999,cov-JY17NCV,410,Mon-Thu,13:00,300,15,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+15000,cov-JY17NCV,410,Saturday,15:00,360,21,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+15282,cov-1210SLZ,114,Mon-Thu,10:00,15,0.5,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15283,cov-1210SLZ,114,Mon-Thu,10:00,30,1,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15284,cov-1210SLZ,114,Mon-Thu,10:00,60,2,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15285,cov-1210SLZ,114,Mon-Thu,10:00,120,4,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15286,cov-1210SLZ,114,Mon-Thu,10:00,240,8,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15287,cov-1210SLZ,114,Mon-Thu,10:00,480,16,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15288,cov-1210SLZ,114,Mon-Thu,10:00,720,24,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15289,cov-1210SLZ,114,Mon-Thu,10:00,1440,26,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15290,cov-1210SLZ,114,Friday,17:00,120,4,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15292,cov-1210SLZ,114,Saturday,09:00,180,6,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15295,cov-1210SLZ,114,Saturday,23:00,720,4,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15296,cov-1210SLZ,114,Friday,22:30,720,3,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15297,cov-1210SLZ,114,Holiday,17:30,90,3,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15298,cov-1210SLZ,114,Mon-Thu,08:45,30,0.5,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15299,cov-1210SLZ,114,Mon-Thu,13:00,300,10,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15300,cov-1210SLZ,114,Saturday,15:00,360,12,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+15842,cov-SM17SCV,414,Mon-Thu,10:00,15,0.75,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+15843,cov-SM17SCV,414,Mon-Thu,10:00,30,1.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+15844,cov-SM17SCV,414,Mon-Thu,10:00,60,3,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+15845,cov-SM17SCV,414,Mon-Thu,10:00,120,6,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+15846,cov-SM17SCV,414,Mon-Thu,10:00,240,12,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+15847,cov-SM17SCV,414,Mon-Thu,10:00,480,24,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+15848,cov-SM17SCV,414,Mon-Thu,10:00,720,40,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+15849,cov-SM17SCV,414,Mon-Thu,10:00,1440,43,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+15850,cov-SM17SCV,414,Friday,17:00,120,7,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+15852,cov-SM17SCV,414,Saturday,09:00,180,9,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+15854,cov-SM17SCV,414,Sunday,22:00,660,0,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+15855,cov-SM17SCV,414,Saturday,23:00,720,6,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+15856,cov-SM17SCV,414,Friday,22:30,720,4.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+15857,cov-SM17SCV,414,Holiday,17:30,90,5.5,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+15858,cov-SM17SCV,414,Mon-Thu,08:45,30,0.75,Review signs,CVLZ,7:00am to 6:00pm,hold for restriction check
+15859,cov-SM17SCV,414,Mon-Thu,13:00,300,15,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+15860,cov-SM17SCV,414,Saturday,15:00,360,21,Exceeds listed limit,CVLZ,7:00am to 6:00pm,hold for restriction check
+16002,cov-1211SLZ,115,Mon-Thu,10:00,15,0.5,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16003,cov-1211SLZ,115,Mon-Thu,10:00,30,1,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16004,cov-1211SLZ,115,Mon-Thu,10:00,60,2,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16005,cov-1211SLZ,115,Mon-Thu,10:00,120,4,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16006,cov-1211SLZ,115,Mon-Thu,10:00,240,8,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16007,cov-1211SLZ,115,Mon-Thu,10:00,480,16,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16008,cov-1211SLZ,115,Mon-Thu,10:00,720,24,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16009,cov-1211SLZ,115,Mon-Thu,10:00,1440,26,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16010,cov-1211SLZ,115,Friday,17:00,120,4,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16012,cov-1211SLZ,115,Saturday,09:00,180,6,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16015,cov-1211SLZ,115,Saturday,23:00,720,4,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16016,cov-1211SLZ,115,Friday,22:30,720,3,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16017,cov-1211SLZ,115,Holiday,17:30,90,3,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16018,cov-1211SLZ,115,Mon-Thu,08:45,30,0.5,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16019,cov-1211SLZ,115,Mon-Thu,13:00,300,10,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16020,cov-1211SLZ,115,Saturday,15:00,360,12,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16342,cov-1212SLZ,116,Mon-Thu,10:00,15,0.5,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16343,cov-1212SLZ,116,Mon-Thu,10:00,30,1,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16344,cov-1212SLZ,116,Mon-Thu,10:00,60,2,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16345,cov-1212SLZ,116,Mon-Thu,10:00,120,4,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16346,cov-1212SLZ,116,Mon-Thu,10:00,240,8,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16347,cov-1212SLZ,116,Mon-Thu,10:00,480,16,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16348,cov-1212SLZ,116,Mon-Thu,10:00,720,24,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16349,cov-1212SLZ,116,Mon-Thu,10:00,1440,26,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16350,cov-1212SLZ,116,Friday,17:00,120,4,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16352,cov-1212SLZ,116,Saturday,09:00,180,6,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16355,cov-1212SLZ,116,Saturday,23:00,720,4,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16356,cov-1212SLZ,116,Friday,22:30,720,3,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16357,cov-1212SLZ,116,Holiday,17:30,90,3,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16358,cov-1212SLZ,116,Mon-Thu,08:45,30,0.5,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16359,cov-1212SLZ,116,Mon-Thu,13:00,300,10,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16360,cov-1212SLZ,116,Saturday,15:00,360,12,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16362,cov-651205,408,Mon-Thu,10:00,15,0.5,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16363,cov-651205,408,Mon-Thu,10:00,30,1,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16364,cov-651205,408,Mon-Thu,10:00,60,2,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16365,cov-651205,408,Mon-Thu,10:00,120,4,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16366,cov-651205,408,Mon-Thu,10:00,240,8,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16367,cov-651205,408,Mon-Thu,10:00,480,16,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16368,cov-651205,408,Mon-Thu,10:00,720,24,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16369,cov-651205,408,Mon-Thu,10:00,1440,26,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16370,cov-651205,408,Friday,17:00,120,4,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16372,cov-651205,408,Saturday,09:00,180,6,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16375,cov-651205,408,Saturday,23:00,720,4,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16376,cov-651205,408,Friday,22:30,720,3,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16377,cov-651205,408,Holiday,17:30,90,3,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16378,cov-651205,408,Mon-Thu,08:45,30,0.5,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16379,cov-651205,408,Mon-Thu,13:00,300,10,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16380,cov-651205,408,Saturday,15:00,360,12,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16502,cov-2013SLZ,171,Mon-Thu,10:00,15,0.375,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16503,cov-2013SLZ,171,Mon-Thu,10:00,30,0.75,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16504,cov-2013SLZ,171,Mon-Thu,10:00,60,1.5,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16505,cov-2013SLZ,171,Mon-Thu,10:00,120,3,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16506,cov-2013SLZ,171,Mon-Thu,10:00,240,6,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16507,cov-2013SLZ,171,Mon-Thu,10:00,480,12,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16508,cov-2013SLZ,171,Mon-Thu,10:00,720,28,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16509,cov-2013SLZ,171,Mon-Thu,10:00,1440,29.5,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16510,cov-2013SLZ,171,Friday,17:00,120,5.5,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16512,cov-2013SLZ,171,Saturday,09:00,180,4.5,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16515,cov-2013SLZ,171,Saturday,23:00,720,3,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16516,cov-2013SLZ,171,Friday,22:30,720,2.25,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16517,cov-2013SLZ,171,Holiday,17:30,90,4.75,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16518,cov-2013SLZ,171,Mon-Thu,08:45,30,0.375,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16519,cov-2013SLZ,171,Mon-Thu,13:00,300,7.5,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16520,cov-2013SLZ,171,Saturday,15:00,360,16.5,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16842,cov-2016SLZ,172,Mon-Thu,10:00,15,0.375,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16843,cov-2016SLZ,172,Mon-Thu,10:00,30,0.75,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16844,cov-2016SLZ,172,Mon-Thu,10:00,60,1.5,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16845,cov-2016SLZ,172,Mon-Thu,10:00,120,3,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16846,cov-2016SLZ,172,Mon-Thu,10:00,240,6,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16847,cov-2016SLZ,172,Mon-Thu,10:00,480,12,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16848,cov-2016SLZ,172,Mon-Thu,10:00,720,28,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16849,cov-2016SLZ,172,Mon-Thu,10:00,1440,29.5,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16850,cov-2016SLZ,172,Friday,17:00,120,5.5,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16852,cov-2016SLZ,172,Saturday,09:00,180,4.5,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16855,cov-2016SLZ,172,Saturday,23:00,720,3,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16856,cov-2016SLZ,172,Friday,22:30,720,2.25,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16857,cov-2016SLZ,172,Holiday,17:30,90,4.75,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16858,cov-2016SLZ,172,Mon-Thu,08:45,30,0.375,Review signs,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16859,cov-2016SLZ,172,Mon-Thu,13:00,300,7.5,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+16860,cov-2016SLZ,172,Saturday,15:00,360,16.5,Exceeds listed limit,LOADING ZONE,9:00am to 6:00pm,hold for restriction check
+17828,cov-6507EPZ,399,Mon-Thu,10:00,720,54,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+17829,cov-6507EPZ,399,Mon-Thu,10:00,1440,59,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+17830,cov-6507EPZ,399,Friday,17:00,120,8.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+17831,cov-6507EPZ,399,Friday,21:00,120,3.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+17833,cov-6507EPZ,399,Sunday,19:00,240,10.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+17834,cov-6507EPZ,399,Sunday,22:00,660,0,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+17835,cov-6507EPZ,399,Saturday,23:00,720,10,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+17836,cov-6507EPZ,399,Friday,22:30,720,7.5,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+17837,cov-6507EPZ,399,Holiday,17:30,90,6,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+17840,cov-6507EPZ,399,Saturday,15:00,360,25.5,Exceeds listed limit,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+17841,cov-6507EPZ,399,Mon-Thu,18:00,90,5.25,Review signs,PASSENGER ZONE,6:00pm to 2:00am,hold for restriction check
+17848,cov-6507WTZ,402,Mon-Thu,10:00,720,54,Exceeds listed limit,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+17849,cov-6507WTZ,402,Mon-Thu,10:00,1440,59,Exceeds listed limit,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+17850,cov-6507WTZ,402,Friday,17:00,120,8.5,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+17851,cov-6507WTZ,402,Friday,21:00,120,3.5,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+17853,cov-6507WTZ,402,Sunday,19:00,240,10.5,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+17854,cov-6507WTZ,402,Sunday,22:00,660,0,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+17855,cov-6507WTZ,402,Saturday,23:00,720,10,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+17856,cov-6507WTZ,402,Friday,22:30,720,7.5,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+17857,cov-6507WTZ,402,Holiday,17:30,90,6,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+17860,cov-6507WTZ,402,Saturday,15:00,360,25.5,Exceeds listed limit,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+17861,cov-6507WTZ,402,Mon-Thu,18:00,90,5.25,Review signs,TAXI ZONE,6:00pm to 2:00am,hold for restriction check
+18008,cov-6508WPZ,404,Mon-Thu,10:00,720,24,Exceeds listed limit,POLICE ZONE,6:00pm to 7:00am,hold for restriction check
+18009,cov-6508WPZ,404,Mon-Thu,10:00,1440,26,Exceeds listed limit,POLICE ZONE,6:00pm to 7:00am,hold for restriction check
+18010,cov-6508WPZ,404,Friday,17:00,120,4,Review signs,POLICE ZONE,6:00pm to 7:00am,hold for restriction check
+18011,cov-6508WPZ,404,Friday,21:00,120,2,Review signs,POLICE ZONE,6:00pm to 7:00am,hold for restriction check
+18013,cov-6508WPZ,404,Sunday,19:00,240,6,Review signs,POLICE ZONE,6:00pm to 7:00am,hold for restriction check
+18014,cov-6508WPZ,404,Sunday,22:00,660,0,Review signs,POLICE ZONE,6:00pm to 7:00am,hold for restriction check
+18015,cov-6508WPZ,404,Saturday,23:00,720,4,Review signs,POLICE ZONE,6:00pm to 7:00am,hold for restriction check
+18016,cov-6508WPZ,404,Friday,22:30,720,3,Review signs,POLICE ZONE,6:00pm to 7:00am,hold for restriction check
+18017,cov-6508WPZ,404,Holiday,17:30,90,3,Review signs,POLICE ZONE,6:00pm to 7:00am,hold for restriction check
+18020,cov-6508WPZ,404,Saturday,15:00,360,12,Exceeds listed limit,POLICE ZONE,6:00pm to 7:00am,hold for restriction check
+18021,cov-6508WPZ,404,Mon-Thu,18:00,90,3,Review signs,POLICE ZONE,6:00pm to 7:00am,hold for restriction check

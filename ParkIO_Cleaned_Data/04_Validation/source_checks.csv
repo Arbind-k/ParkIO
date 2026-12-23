@@ -1,0 +1,187 @@
+scope,check,units_tested,exceptions,outcome,detail
+parking.sqlite,integrity_check,1,0,PASS,
+parking.sqlite,foreign_key_check,1,0,PASS,
+point_index,Spatial envelopes cover rowid-linked points,1170,0,PASS,
+caps_and_discounts,CSV width and header,376,0,PASS,
+caps_and_discounts,SQLite shape and coverage.json count,375,0,PASS,
+caps_and_discounts.sqlite,SQLite vs CSV,9375,0,PASS,Shared fields only
+caps_and_discounts,Location keys,375,0,PASS,
+caps_and_discounts,No full-row duplicates,375,0,PASS,
+changes,CSV width and header,19,0,PASS,
+changes,SQLite shape and coverage.json count,18,0,PASS,
+changes.sqlite,SQLite vs CSV,90,0,PASS,Shared fields only
+changes,No full-row duplicates,18,0,PASS,
+city_facilities,CSV width and header,29,0,PASS,
+city_facilities,SQLite shape and coverage.json count,28,0,PASS,
+city_facilities.sqlite,SQLite vs CSV,336,0,PASS,Shared fields only
+city_facilities,No full-row duplicates,28,0,PASS,
+city_rules,CSV width and header,17,0,PASS,
+city_rules,SQLite shape and coverage.json count,16,0,PASS,
+city_rules.sqlite,SQLite vs CSV,96,0,PASS,Shared fields only
+city_rules,No full-row duplicates,16,0,PASS,
+conditional_offers,CSV width and header,15,0,PASS,
+conditional_offers,SQLite shape and coverage.json count,14,0,PASS,
+conditional_offers.sqlite,SQLite vs CSV,322,0,PASS,Shared fields only
+conditional_offers,Location keys,14,0,PASS,
+conditional_offers,No full-row duplicates,14,0,PASS,
+conditional_offers,Map coordinates in URL,14,0,PASS,[]
+free_parking,CSV width and header,550,0,PASS,
+free_parking,SQLite shape and coverage.json count,549,0,PASS,
+free_parking.sqlite,SQLite vs CSV,12627,0,PASS,Shared fields only
+free_parking,Location keys,549,0,PASS,
+free_parking,No full-row duplicates,549,0,PASS,
+free_parking,Map coordinates in URL,549,0,PASS,[]
+locations,CSV width and header,1171,0,PASS,
+locations,SQLite shape and coverage.json count,1170,0,PASS,
+locations.sqlite,SQLite vs CSV,47970,0,PASS,Shared fields only
+locations,No full-row duplicates,1170,0,PASS,
+locations,Map coordinates in URL,1170,0,PASS,[]
+meter_price_changes,CSV width and header,831,0,PASS,
+meter_price_changes,SQLite shape and coverage.json count,830,0,PASS,
+meter_price_changes.sqlite,SQLite vs CSV,14110,0,PASS,Shared fields only
+meter_price_changes,Location keys,830,0,PASS,
+meter_price_changes,No full-row duplicates,830,0,PASS,
+off_street,CSV width and header,251,0,PASS,
+off_street,SQLite shape and coverage.json count,250,0,PASS,
+off_street.sqlite,SQLite vs CSV,10500,0,PASS,Shared fields only
+off_street,Location keys,250,0,PASS,
+off_street,No full-row duplicates,250,0,PASS,
+off_street,Map coordinates in URL,250,0,PASS,[]
+operators,CSV width and header,20,0,PASS,
+operators,SQLite shape and coverage.json count,19,0,PASS,
+operators.sqlite,SQLite vs CSV,190,0,PASS,Shared fields only
+operators,No full-row duplicates,19,0,PASS,
+park_board_2027,CSV width and header,20,0,PASS,
+park_board_2027,SQLite shape and coverage.json count,19,0,PASS,
+park_board_2027.sqlite,SQLite vs CSV,171,0,PASS,Shared fields only
+park_board_2027,No full-row duplicates,19,0,PASS,
+parking_licences,CSV width and header,208,0,PASS,
+parking_licences,SQLite shape and coverage.json count,207,0,PASS,
+parking_licences.sqlite,SQLite vs CSV,3726,0,PASS,Shared fields only
+parking_licences,No full-row duplicates,207,0,PASS,
+parking_licences,Map coordinates in URL,201,0,PASS,[]
+property_evidence,CSV width and header,60,0,PASS,
+property_evidence,SQLite shape and coverage.json count,59,0,PASS,
+property_evidence.sqlite,SQLite vs CSV,767,0,PASS,Shared fields only
+property_evidence,Location keys,59,0,PASS,
+property_evidence,No full-row duplicates,59,0,PASS,
+quick_picks,CSV width and header,28,0,PASS,
+quick_picks,SQLite shape and coverage.json count,27,0,PASS,
+quick_picks.sqlite,SQLite vs CSV,270,0,PASS,Shared fields only
+quick_picks,Location keys,27,0,PASS,
+quick_picks,No full-row duplicates,27,0,PASS,
+rates,CSV width and header,5482,0,PASS,
+rates,SQLite shape and coverage.json count,5481,0,PASS,
+rates.sqlite,SQLite vs CSV,109620,0,PASS,Shared fields only
+rates,Location keys,5481,0,PASS,
+rates,No full-row duplicates,5481,0,PASS,
+research_leads,CSV width and header,47,0,PASS,
+research_leads,SQLite shape and coverage.json count,46,0,PASS,
+research_leads.sqlite,SQLite vs CSV,690,0,PASS,Shared fields only
+research_leads,No full-row duplicates,46,0,PASS,
+research_leads,Map coordinates in URL,40,0,PASS,[]
+restrictions,CSV width and header,416,0,PASS,
+restrictions,SQLite shape and coverage.json count,415,0,PASS,
+restrictions.sqlite,SQLite vs CSV,2905,0,PASS,Shared fields only
+restrictions,Location keys,415,0,PASS,
+restrictions,No full-row duplicates,415,0,PASS,
+sources,CSV width and header,51,0,PASS,
+sources,SQLite shape and coverage.json count,50,0,PASS,
+sources.sqlite,SQLite vs CSV,350,0,PASS,Shared fields only
+sources,No full-row duplicates,50,0,PASS,
+special_curb,CSV width and header,25,0,PASS,
+special_curb,SQLite shape and coverage.json count,24,0,PASS,
+special_curb.sqlite,SQLite vs CSV,216,0,PASS,Shared fields only
+special_curb,No full-row duplicates,24,0,PASS,
+stanley_park_stations,CSV width and header,52,0,PASS,
+stanley_park_stations,SQLite shape and coverage.json count,51,0,PASS,
+stanley_park_stations.sqlite,SQLite vs CSV,714,0,PASS,Shared fields only
+stanley_park_stations,No full-row duplicates,51,0,PASS,
+stanley_park_stations,Map coordinates in URL,51,0,PASS,[]
+street_meters,CSV width and header,921,0,PASS,
+street_meters,SQLite shape and coverage.json count,920,0,PASS,
+street_meters.sqlite,SQLite vs CSV,34960,0,PASS,Shared fields only
+street_meters,Location keys,920,0,PASS,
+street_meters,No full-row duplicates,920,0,PASS,
+street_meters,Map coordinates in URL,920,0,PASS,[]
+weekly_and_multiday,CSV width and header,18,0,PASS,
+weekly_and_multiday,SQLite shape and coverage.json count,17,0,PASS,
+weekly_and_multiday.sqlite,SQLite vs CSV,425,0,PASS,Shared fields only
+weekly_and_multiday,Location keys,17,0,PASS,
+weekly_and_multiday,No full-row duplicates,17,0,PASS,
+locations,JSON row count,1170,0,PASS,
+locations.json,Top-level JSON,44290,0,PASS,Shared fields only
+city_rules,JSON row count,16,0,PASS,
+city_rules.json,Top-level JSON,96,0,PASS,Shared fields only
+sources,JSON row count,50,0,PASS,
+sources.json,Top-level JSON,350,0,PASS,Shared fields only
+research_leads,JSON row count,46,0,PASS,
+research_leads.json,Top-level JSON,690,0,PASS,Shared fields only
+city_facilities,JSON row count,28,0,PASS,
+city_facilities.json,Top-level JSON,336,0,PASS,Shared fields only
+rates,JSON children per location,5481,0,PASS,
+rates.json,Nested JSON,93177,0,PASS,Shared fields only
+restrictions,JSON children per location,415,0,PASS,
+restrictions.json,Nested JSON,2490,0,PASS,Shared fields only
+street_meters,JSON children per location,920,0,PASS,
+street_meters.json,Nested JSON,34040,0,PASS,Shared fields only
+free_parking,JSON children per location,549,0,PASS,
+free_parking.json,Nested JSON,9333,0,PASS,Shared fields only
+stanley_park_stations,JSON children per location,51,0,PASS,
+stanley_park_stations.json,Nested JSON,714,0,PASS,Shared fields only
+board.json,Board fees including repeated facility references,252,0,PASS,Shared fields only
+parking,GeoJSON valid points and exact key set,1170,0,PASS,
+parking.geojson,GeoJSON properties and coordinates,44290,0,PASS,Shared fields only
+stanley_park_stations,GeoJSON valid points and exact key set,51,0,PASS,
+stanley_park_stations.geojson,GeoJSON properties and coordinates,714,0,PASS,Shared fields only
+areas.geojson,Valid geometry,4,0,PASS,
+off_street,Shared master attributes,10250,0,PASS,Shared fields only
+property_evidence,Shared master attributes,767,0,PASS,Shared fields only
+free_parking,Shared master attributes,4941,0,PASS,Shared fields only
+locations,restriction_count,1170,0,PASS,
+locations,rate_count,1170,0,PASS,
+locations,free_offer_count,1170,0,PASS,
+caps_and_discounts,Exact subset of parent,375,0,PASS,
+weekly_and_multiday,Exact subset of parent,17,0,PASS,
+conditional_offers,Exact subset of parent,14,0,PASS,
+meter_price_changes,Exact subset of parent,830,0,PASS,
+operators,Advanced Parking,9,0,PASS,
+operators,Concord Parking,9,0,PASS,
+operators,Diamond Parking,9,0,PASS,
+operators,EasyPark,9,0,PASS,
+operators,Everyday Athletes,9,0,PASS,
+operators,Fairmont,9,0,PASS,
+operators,Hilton,9,0,PASS,
+operators,Howe Dental,9,0,PASS,
+operators,Impark,9,0,PASS,
+operators,Indigo,9,0,PASS,
+operators,Marriott,9,0,PASS,
+operators,ParkChamp / clicknpark,9,0,PASS,
+operators,Parq Casino,9,0,PASS,
+operators,Pinnacle Parking,9,0,PASS,
+operators,Precise ParkLink,9,0,PASS,
+operators,Quality Inn,9,0,PASS,
+operators,Rogers Arena,9,0,PASS,
+operators,Tutto,9,0,PASS,
+operators,Viti,9,0,PASS,
+city_facilities,listing_ids,31,0,PASS,
+parking_licences,possible_ids,187,0,PASS,
+stanley_park_stations,lot_id,51,0,PASS,
+research_leads,reference_id,30,0,PASS,
+coverage.json,Counts all,21,0,PASS,[]
+coverage.json,Counts Downtown,21,0,PASS,[]
+coverage.json,Counts West End,21,0,PASS,[]
+coverage.json,Counts Main St east curb,21,0,PASS,[]
+coverage.json,Counts Stanley Park,21,0,PASS,[]
+coverage.json,licence_links,207,0,PASS,
+coverage.json,station_flags,51,0,PASS,
+coverage.json,numeric_check,5481,0,PASS,
+coverage.json,Shared metadata,10,0,PASS,
+data/README.md,Scope and headline claims,12,0,PASS,
+HTML,id,1170,0,PASS,
+HTML,station_id,51,0,PASS,
+HTML,Displayed fields and meter flags,1306,0,PASS,
+HTML.rates,Embedded tariff fields,12597,0,PASS,Shared fields only
+HTML,Quick picks,27,0,PASS,
+HTML,Conditional offer count,14,0,PASS,
+HTML,Lead coverage,46,1,REVIEW,The i143 zero-base subscription lead is omitted from the guide. It is preserved as excluded research.

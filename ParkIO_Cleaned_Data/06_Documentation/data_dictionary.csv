@@ -1,0 +1,735 @@
+table_file,column,logical_type,unit,primary_key,references,rows,blanks,definition,example
+area_vertices.csv,vertex_id,text,,TRUE,,3536,0,Unique key for area vertices,West End_0_0
+area_vertices.csv,area,text,,FALSE,parking_areas.area,3536,0,Link to parking_areas.area,West End
+area_vertices.csv,geometry_type,text,,FALSE,,3536,0,Reported geometry type for area vertices,Polygon
+area_vertices.csv,ring_index,integer,,FALSE,,3536,0,Reported ring index for area vertices,0
+area_vertices.csv,vertex_index,integer,,FALSE,,3536,0,Reported vertex index for area vertices,0
+area_vertices.csv,longitude,decimal,WGS 84 degrees,FALSE,,3536,0,Reported longitude for area vertices,-123.13768005371092
+area_vertices.csv,latitude,decimal,WGS 84 degrees,FALSE,,3536,0,Reported latitude for area vertices,49.27531814481966
+caps_and_discounts.csv,rate_id,text,,TRUE,parking_rates.rate_id,375,0,Stable hash of the original tariff row. Reused in derived subsets.,rate_3e321eb3d08eb80d
+caps_and_discounts.csv,address_label,text,,FALSE,,375,0,"Original address, site descriptor or block. No guarantee of vehicle entrance.",588 Cardero Street
+caps_and_discounts.csv,operator,text,,FALSE,,375,0,Reported operator for caps and discounts,Advanced Parking
+caps_and_discounts.csv,access,text,,FALSE,,375,0,Source eligibility classification. Public still requires sign and schedule checks.,public
+caps_and_discounts.csv,gate,text,,FALSE,,375,66,Reported gate for caps and discounts,"maximum height clearance 6' 4"". lot is open 6am - 1am"
+caps_and_discounts.csv,review,text,,FALSE,,375,277,Source-specific warnings. Blank does not imply independent verification.,Two early bird offers. Check channel.
+caps_and_discounts.csv,location_id,text,,FALSE,parking_locations.location_id,375,0,Master parking reference. One ID can represent several stalls or an entire system.,a169
+caps_and_discounts.csv,product,text,,FALSE,,375,0,"Billing or benefit category. Caps, waivers and flat fees have distinct semantics.",day_cap
+caps_and_discounts.csv,amount_cad,decimal,CAD,FALSE,,375,5,Lower or single reported price. Blank means unavailable or outside the scope of this rule.,17.61
+caps_and_discounts.csv,upper_amount_cad,decimal,CAD,FALSE,,375,365,Upper endpoint when a published range is known.,42.65
+caps_and_discounts.csv,minutes,integer,min,FALSE,,375,369,Billing interval or product length in minutes.,60
+caps_and_discounts.csv,days,text,,FALSE,,375,0,Calendar applicability or explicit uncertainty. Preserve holiday qualifiers.,unspecified
+caps_and_discounts.csv,start_local,time,America/Vancouver,FALSE,,375,112,Start of applicable local window. Blank means unavailable or conditional.,18:00
+caps_and_discounts.csv,end_local,time,America/Vancouver,FALSE,,375,62,Local cutoff. Refer to window_type for overnight handling.,18:00
+caps_and_discounts.csv,limit_minutes,integer,min,FALSE,,375,375,Maximum duration. See the limit status and the raw City fields when blank.,
+caps_and_discounts.csv,eligibility,text,,FALSE,,375,0,Reported eligibility for caps and discounts,public
+caps_and_discounts.csv,tax,text,,FALSE,,375,0,Treatment as reported. Check and extra require review of the payable total.,check
+caps_and_discounts.csv,terms,text,,FALSE,,375,277,Conditions that may override a simple calculation.,Tax extra. Three hours before to two hours after stadium event.
+caps_and_discounts.csv,source_url,text,,FALSE,,375,0,Link to source,https://advancedlots.myparkingworld.com/ADV/en/details/52/169?csr=0
+caps_and_discounts.csv,currency,text,,FALSE,,375,0,Reported currency for caps and discounts,CAD
+caps_and_discounts.csv,source_checked_on,date,,FALSE,,375,0,Review date claimed by the input.,2026-12-21
+caps_and_discounts.csv,fee_scope,text,,FALSE,,375,0,"Input distinction between charge, waiver, conflict and quote.",listed_price
+caps_and_discounts.csv,effective_date,date,,FALSE,,375,375,First documented date for this version or schedule.,
+caps_and_discounts.csv,expiration_date,date,,FALSE,,375,370,"Last stated day, subject to further conditions.",2026-12-31
+caps_and_discounts.csv,season,text,,FALSE,,375,370,Reported season for caps and discounts,Oct 1 – Mar 31
+caps_and_discounts.csv,amount_check,text,,FALSE,,375,0,Original publisher check label. Separate from the independent verification.,amount_matched
+caps_and_discounts.csv,operator_id,text,,FALSE,parking_operators.operator_id,375,0,Link to parking_operators.operator_id,op_advanced_parking
+caps_and_discounts.csv,address_key,text,,FALSE,,375,0,Uppercase matching key with standard street and direction abbreviations.,588 CARDERO ST
+caps_and_discounts.csv,source_id,text,,FALSE,parking_sources.source_id,375,0,Key for the original cited page or export in parking_sources.,src_de88d2aaf1871f85
+caps_and_discounts.csv,verification_status,text,,FALSE,,375,0,Independent status for the stated scope only.,Partially verified
+caps_and_discounts.csv,verification_scope,text,,FALSE,,375,0,Reported verification scope for caps and discounts,amount_token_only
+caps_and_discounts.csv,use_policy,text,,FALSE,,375,0,Most restrictive of location and tariff policies governs use.,manual_comparison
+caps_and_discounts.csv,window_type,text,,FALSE,,375,0,Local boundary interpretation. Same-clock tariffs need explicit reset confirmation.,partial
+caps_and_discounts.csv,original_row,integer,,FALSE,,375,0,One-based source CSV line with header on line 1.,2
+change_history.csv,change_id,text,,TRUE,,18,0,Unique key for change history,chan_68b632a409273f2c
+change_history.csv,subject,text,,FALSE,,18,0,Reported subject for change history,City block records
+change_history.csv,original,text,,FALSE,,18,0,Reported original for change history,912
+change_history.csv,checked,text,,FALSE,,18,0,Recorded revision in the prior change history.,920
+change_history.csv,reason,text,,FALSE,,18,0,Reported reason for change history,Original 912 matched. Eight east-side Main records were tagged Strathcona.
+change_history.csv,source_url,text,,FALSE,,18,0,Link to source,https://opendata.vancouver.ca/explore/assets/parking-meters/
+change_history.csv,source_id,text,,FALSE,parking_sources.source_id,18,0,Key for the original cited page or export in parking_sources.,src_b14ab75ba672bd32
+change_history.csv,original_row,integer,,FALSE,,18,0,One-based source CSV line with header on line 1.,2
+city_facilities.csv,lot_number,text,,TRUE,,28,0,Unique key for city facilities,1
+city_facilities.csv,schedule,text,,FALSE,,28,0,Reported schedule for city facilities,City schedule
+city_facilities.csv,schedule_label,text,,FALSE,,28,0,Reported schedule label for city facilities,535 Hornby
+city_facilities.csv,listing_ids,text,,FALSE,,28,0,Reported listing ids for city facilities,easy-1
+city_facilities.csv,operator_addresses,text,,FALSE,,28,0,Reported operator addresses for city facilities,535 Hornby St
+city_facilities.csv,short_stay,boolean,,FALSE,,28,0,Reported short stay for city facilities,TRUE
+city_facilities.csv,rate_status,text,,FALSE,,28,0,Source pricing category retained independently of audit policy.,public_short_stay_listed
+city_facilities.csv,reported_capacity,text,,FALSE,,28,2,"Source statement, sometimes containing multiple capacities. Preserve as text.",748
+city_facilities.csv,qualification,text,,FALSE,,28,0,Reported qualification for city facilities,"Schedule A, lot 1 • 535 Hornby. Service portfolio, not a title search."
+city_facilities.csv,review,text,,FALSE,,28,18,Source-specific warnings. Blank does not imply independent verification.,Detail quotes $43.69 daily vs $44 headline.
+city_facilities.csv,lot_url,text,,FALSE,,28,0,Link to lot,https://findparking.easypark.ca/lots/535-hornby-st
+city_facilities.csv,schedule_url,text,,FALSE,,28,0,Link to schedule,https://vancouver.ca/files/cov/2024-248-release.pdf#page=27
+city_facilities.csv,source_id,text,,FALSE,parking_sources.source_id,28,0,Key for the original cited page or export in parking_sources.,src_fc5aef0141d7428f
+city_facilities.csv,original_row,integer,,FALSE,,28,0,One-based source CSV line with header on line 1.,2
+city_rules.csv,rule_id,text,,TRUE,,16,0,Unique key for city rules,city_4960d1492abfffc8
+city_rules.csv,rule,text,,FALSE,,16,0,Reported rule for city rules,Meter billing
+city_rules.csv,applies_to,text,,FALSE,,16,0,Reported applies to for city rules,Ordinary City meters
+city_rules.csv,terms,text,,FALSE,,16,0,Conditions that may override a simple calculation.,Daily 09:00–22:00 including statutory holidays unless signs specify otherwise. Rates 
+city_rules.csv,price_cad,decimal,CAD,FALSE,,16,9,Published numeric amount for a specific City benefit or permit.,0.00
+city_rules.csv,source_url,text,,FALSE,,16,0,Link to source,https://vancouver.ca/streets-transportation/time-limited-metered-parking.aspx
+city_rules.csv,source_checked_on,date,,FALSE,,16,0,Review date claimed by the input.,2026-12-21
+city_rules.csv,source_id,text,,FALSE,parking_sources.source_id,16,0,Key for the original cited page or export in parking_sources.,src_a9e0cb44c88b3ee0
+city_rules.csv,original_row,integer,,FALSE,,16,0,One-based source CSV line with header on line 1.,2
+conditional_offers.csv,offer_id,text,,TRUE,free_parking.offer_id,14,0,Link to free_parking.offer_id,offer_8a42374801010e4e
+conditional_offers.csv,location_id,text,,FALSE,parking_locations.location_id,14,0,Master parking reference. One ID can represent several stalls or an entire system.,i1301
+conditional_offers.csv,area,text,,FALSE,parking_areas.area,14,0,Link to parking_areas.area,Downtown
+conditional_offers.csv,name,text,,FALSE,,14,0,Reported name for conditional offers,Aquarius Parkade
+conditional_offers.csv,address_label,text,,FALSE,,14,0,"Original address, site descriptor or block. No guarantee of vehicle entrance.",189 Davie Street
+conditional_offers.csv,latitude,decimal,WGS 84 degrees,FALSE,,14,0,Reported latitude for conditional offers,49.273814
+conditional_offers.csv,longitude,decimal,WGS 84 degrees,FALSE,,14,0,Reported longitude for conditional offers,-123.120756
+conditional_offers.csv,type,text,,FALSE,,14,0,Reported type for conditional offers,customer_free
+conditional_offers.csv,amount_cad,decimal,CAD,FALSE,,14,0,Lower or single reported price. Blank means unavailable or outside the scope of this rule.,0.00
+conditional_offers.csv,eligibility,text,,FALSE,,14,0,Reported eligibility for conditional offers,Aquarius Chiropractic patients
+conditional_offers.csv,days,text,,FALSE,,14,0,Calendar applicability or explicit uncertainty. Preserve holiday qualifiers.,unspecified
+conditional_offers.csv,start_local,time,America/Vancouver,FALSE,,14,12,Start of applicable local window. Blank means unavailable or conditional.,07:00
+conditional_offers.csv,end_local,time,America/Vancouver,FALSE,,14,13,Local cutoff. Refer to window_type for overnight handling.,18:30
+conditional_offers.csv,limit_minutes,integer,min,FALSE,,14,9,Maximum duration. See the limit status and the raw City fields when blank.,60
+conditional_offers.csv,conditions,text,,FALSE,,14,0,Reported conditions for conditional offers,Use the Aquarius parkade below Urban Fare. Register the plate at clinic reception on 
+conditional_offers.csv,evidence,text,,FALSE,,14,0,Reported evidence for conditional offers,first_party
+conditional_offers.csv,source_url,text,,FALSE,,14,0,Link to source,https://drgerrard.com/contact/
+conditional_offers.csv,source_checked_on,date,,FALSE,,14,0,Review date claimed by the input.,2026-12-21
+conditional_offers.csv,payment_zone,text,,FALSE,,14,13,"Original payment reference, possibly multiple codes. Use location_zones for joins.",2548
+conditional_offers.csv,map_reference,text,,FALSE,,14,0,Reported map reference for conditional offers,operator_pin
+conditional_offers.csv,live_availability,text,,FALSE,,14,0,Always unknown. No live observations were provided.,unknown
+conditional_offers.csv,effective_date,date,,FALSE,,14,13,First documented date for this version or schedule.,2026-12-01
+conditional_offers.csv,expiration_date,date,,FALSE,,14,12,"Last stated day, subject to further conditions.",2026-12-24
+conditional_offers.csv,map_url,text,,FALSE,,14,0,Link to map,"https://www.google.com/maps/search/?api=1&query=49.273814,-123.120756"
+conditional_offers.csv,rate_id,text,,FALSE,parking_rates.rate_id,14,0,Stable hash of the original tariff row. Reused in derived subsets.,rate_8a42374801010e4e
+conditional_offers.csv,address_key,text,,FALSE,,14,0,Uppercase matching key with standard street and direction abbreviations.,189 DAVIE ST
+conditional_offers.csv,source_id,text,,FALSE,parking_sources.source_id,14,0,Key for the original cited page or export in parking_sources.,src_0559421ac8f5eb1c
+conditional_offers.csv,verification_status,text,,FALSE,,14,0,Independent status for the stated scope only.,Verified
+conditional_offers.csv,verification_scope,text,,FALSE,,14,0,Reported verification scope for conditional offers,offer_terms
+conditional_offers.csv,use_policy,text,,FALSE,,14,0,Most restrictive of location and tariff policies governs use.,conditions_only
+conditional_offers.csv,public_quote_allowed,boolean,,FALSE,,14,0,Always FALSE. Published prices cannot certify parking permission or a final charge.,FALSE
+conditional_offers.csv,unrestricted_free,boolean,,FALSE,,14,0,Reported unrestricted free for conditional offers,FALSE
+conditional_offers.csv,window_type,text,,FALSE,,14,0,Local boundary interpretation. Same-clock tariffs need explicit reset confirmation.,unspecified
+conditional_offers.csv,original_row,integer,,FALSE,,14,0,One-based source CSV line with header on line 1.,2
+coverage_snapshot.csv,json_path,text,,TRUE,,275,0,Unique key for coverage snapshot,/metadata/as_of_local
+coverage_snapshot.csv,source_value_json,JSON,,FALSE,,275,0,Reported source value json for coverage snapshot,"""2026-12-21"""
+free_parking.csv,offer_id,text,,TRUE,,549,0,Unique key for free parking,offer_8a42374801010e4e
+free_parking.csv,location_id,text,,FALSE,parking_locations.location_id,549,0,Master parking reference. One ID can represent several stalls or an entire system.,i1301
+free_parking.csv,area,text,,FALSE,parking_areas.area,549,0,Link to parking_areas.area,Downtown
+free_parking.csv,name,text,,FALSE,,549,0,Reported name for free parking,Aquarius Parkade
+free_parking.csv,address_label,text,,FALSE,,549,0,"Original address, site descriptor or block. No guarantee of vehicle entrance.",189 Davie Street
+free_parking.csv,latitude,decimal,WGS 84 degrees,FALSE,,549,0,Reported latitude for free parking,49.273814
+free_parking.csv,longitude,decimal,WGS 84 degrees,FALSE,,549,0,Reported longitude for free parking,-123.120756
+free_parking.csv,type,text,,FALSE,,549,0,Reported type for free parking,customer_free
+free_parking.csv,amount_cad,decimal,CAD,FALSE,,549,0,Lower or single reported price. Blank means unavailable or outside the scope of this rule.,0.00
+free_parking.csv,eligibility,text,,FALSE,,549,0,Reported eligibility for free parking,Aquarius Chiropractic patients
+free_parking.csv,days,text,,FALSE,,549,0,Calendar applicability or explicit uncertainty. Preserve holiday qualifiers.,unspecified
+free_parking.csv,start_local,time,America/Vancouver,FALSE,,549,12,Start of applicable local window. Blank means unavailable or conditional.,07:00
+free_parking.csv,end_local,time,America/Vancouver,FALSE,,549,13,Local cutoff. Refer to window_type for overnight handling.,18:30
+free_parking.csv,limit_minutes,integer,min,FALSE,,549,544,Maximum duration. See the limit status and the raw City fields when blank.,60
+free_parking.csv,conditions,text,,FALSE,,549,0,Reported conditions for free parking,Use the Aquarius parkade below Urban Fare. Register the plate at clinic reception on 
+free_parking.csv,evidence,text,,FALSE,,549,0,Reported evidence for free parking,first_party
+free_parking.csv,source_url,text,,FALSE,,549,0,Link to source,https://drgerrard.com/contact/
+free_parking.csv,source_checked_on,date,,FALSE,,549,0,Review date claimed by the input.,2026-12-21
+free_parking.csv,payment_zone,text,,FALSE,,549,13,"Original payment reference, possibly multiple codes. Use location_zones for joins.",2548
+free_parking.csv,map_reference,text,,FALSE,,549,0,Reported map reference for free parking,operator_pin
+free_parking.csv,live_availability,text,,FALSE,,549,0,Always unknown. No live observations were provided.,unknown
+free_parking.csv,effective_date,date,,FALSE,,549,548,First documented date for this version or schedule.,2026-12-01
+free_parking.csv,expiration_date,date,,FALSE,,549,547,"Last stated day, subject to further conditions.",2026-12-24
+free_parking.csv,map_url,text,,FALSE,,549,0,Link to map,"https://www.google.com/maps/search/?api=1&query=49.273814,-123.120756"
+free_parking.csv,rate_id,text,,FALSE,parking_rates.rate_id,549,0,Stable hash of the original tariff row. Reused in derived subsets.,rate_8a42374801010e4e
+free_parking.csv,address_key,text,,FALSE,,549,0,Uppercase matching key with standard street and direction abbreviations.,189 DAVIE ST
+free_parking.csv,source_id,text,,FALSE,parking_sources.source_id,549,0,Key for the original cited page or export in parking_sources.,src_0559421ac8f5eb1c
+free_parking.csv,verification_status,text,,FALSE,,549,0,Independent status for the stated scope only.,Verified
+free_parking.csv,verification_scope,text,,FALSE,,549,0,Reported verification scope for free parking,offer_terms
+free_parking.csv,use_policy,text,,FALSE,,549,0,Most restrictive of location and tariff policies governs use.,conditions_only
+free_parking.csv,public_quote_allowed,boolean,,FALSE,,549,0,Always FALSE. Published prices cannot certify parking permission or a final charge.,FALSE
+free_parking.csv,unrestricted_free,boolean,,FALSE,,549,0,Reported unrestricted free for free parking,FALSE
+free_parking.csv,window_type,text,,FALSE,,549,0,Local boundary interpretation. Same-clock tariffs need explicit reset confirmation.,unspecified
+free_parking.csv,original_row,integer,,FALSE,,549,0,One-based source CSV line with header on line 1.,2
+guide_snapshot.csv,card_id,text,,TRUE,,1306,0,Unique key for guide snapshot,a9118
+guide_snapshot.csv,card_type,text,,FALSE,,1306,0,Reported card type for guide snapshot,lot
+guide_snapshot.csv,original_card_json,JSON,,FALSE,,1306,0,Reported original card json for guide snapshot,"{""id"":""a9118"",""xy"":[554.23,534.57],""z"":"""",""label"":""1067 West Cordova St."",""area"":""Dow"
+licence_links.csv,link_id,text,,TRUE,,187,0,Unique key for licence links,ln_583b9c69fc06ccac
+licence_links.csv,licence_id,text,,FALSE,parking_licences.licence_id,187,0,Link to parking_licences.licence_id,26-158925
+licence_links.csv,location_id,text,,FALSE,parking_locations.location_id,187,0,Master parking reference. One ID can represent several stalls or an entire system.,hilton
+licence_links.csv,basis,text,,FALSE,,187,0,Reported basis for licence links,same_address
+location_zones.csv,zone_link_id,text,,TRUE,,965,0,Unique key for location zones,zlink_64fa4d13eac31029
+location_zones.csv,zone_id,text,,FALSE,parking_zones.zone_id,965,0,Operator-scoped payment-code key. A zone can serve multiple vehicle types.,zone_92397155c56135a9
+location_zones.csv,location_id,text,,FALSE,parking_locations.location_id,965,0,Master parking reference. One ID can represent several stalls or an entire system.,easy-18
+meter_price_changes.csv,location_id,text,,TRUE,parking_locations.location_id,830,0,Master parking reference. One ID can represent several stalls or an entire system.,cov-631036
+meter_price_changes.csv,area,text,,FALSE,parking_areas.area,830,0,Link to parking_areas.area,Downtown
+meter_price_changes.csv,near_block,text,,FALSE,,830,0,Reported near block for meter price changes,1000 HORNBY ST
+meter_price_changes.csv,mobile_payment_number,text,,FALSE,,830,0,Reported mobile payment number for meter price changes,62582
+meter_price_changes.csv,day_cad_per_hour,decimal,CAD/hour,FALSE,,830,0,Reported day cad per hour for meter price changes,5.00
+meter_price_changes.csv,evening_cad_per_hour,decimal,CAD/hour,FALSE,,830,0,Reported evening cad per hour for meter price changes,2.50
+meter_price_changes.csv,evening_minus_day_cad_h,decimal,CAD/hour,FALSE,,830,0,Reported evening minus day cad h for meter price changes,-2.50
+meter_price_changes.csv,change_at_1800,text,,FALSE,,830,0,Reported change at 1800 for meter price changes,lower
+meter_price_changes.csv,time_limit_9am_6pm,text,,FALSE,,830,0,Reported time limit 9am 6pm for meter price changes,2 Hr
+meter_price_changes.csv,time_limit_6pm_10pm,text,,FALSE,,830,1,Reported time limit 6pm 10pm for meter price changes,4 Hr
+meter_price_changes.csv,time_limit_weekend_9am_6pm,text,,FALSE,,830,0,Reported time limit weekend 9am 6pm for meter price changes,2 Hr
+meter_price_changes.csv,time_limit_weekend_6pm_10pm,text,,FALSE,,830,1,Reported time limit weekend 6pm 10pm for meter price changes,4 Hr
+meter_price_changes.csv,overnight_shortlist,boolean,,FALSE,,830,0,Conservative source candidate only. Always verify signs.,TRUE
+meter_price_changes.csv,check_notes,text,,FALSE,,830,559,Reported check notes for meter price changes,PM rush verify posted days 3:00pm to 6:00pm
+meter_price_changes.csv,full_sign_check,text,,FALSE,,830,535,Reported full sign check for meter price changes,pm_rush_hours
+meter_price_changes.csv,map_url,text,,FALSE,,830,0,Link to map,"https://www.google.com/maps/search/?api=1&query=49.2797234,-123.1260553"
+meter_price_changes.csv,source_url,text,,FALSE,,830,0,Link to source,https://opendata.vancouver.ca/explore/assets/parking-meters/
+meter_price_changes.csv,source_id,text,,FALSE,parking_sources.source_id,830,0,Key for the original cited page or export in parking_sources.,src_b14ab75ba672bd32
+meter_price_changes.csv,limit_minutes_9am_6pm,integer,min,FALSE,,830,12,Reported limit minutes 9am 6pm for meter price changes,120
+meter_price_changes.csv,limit_minutes_6pm_10pm,integer,min,FALSE,,830,13,Reported limit minutes 6pm 10pm for meter price changes,240
+meter_price_changes.csv,limit_minutes_weekend_9am_6pm,integer,min,FALSE,,830,12,Reported limit minutes weekend 9am 6pm for meter price changes,120
+meter_price_changes.csv,limit_minutes_weekend_6pm_10pm,integer,min,FALSE,,830,13,Reported limit minutes weekend 6pm 10pm for meter price changes,240
+meter_price_changes.csv,ordinary_search,boolean,,FALSE,,830,0,Any Vehicle in service after the 24-hour passenger-zone exclusion.,TRUE
+meter_price_changes.csv,price_delta_scope,text,,FALSE,,830,0,Reported price delta scope for meter price changes,source ordinary vehicle class only
+meter_price_changes.csv,original_row,integer,,FALSE,,830,0,One-based source CSV line with header on line 1.,2
+municipal_lot_links.csv,link_id,text,,TRUE,,31,0,Unique key for municipal lot links,ln_b155e9307948783b
+municipal_lot_links.csv,lot_number,text,,FALSE,city_facilities.lot_number,31,0,Link to city_facilities.lot_number,1
+municipal_lot_links.csv,location_id,text,,FALSE,parking_locations.location_id,31,0,Master parking reference. One ID can represent several stalls or an entire system.,easy-1
+municipal_lot_links.csv,basis,text,,FALSE,,31,0,Reported basis for municipal lot links,scheduled_group
+operator_summary.csv,operator_id,text,,TRUE,parking_operators.operator_id,19,0,Link to parking_operators.operator_id,op_advanced_parking
+operator_summary.csv,operator,text,,FALSE,,19,0,Reported operator for operator summary,Advanced Parking
+operator_summary.csv,listings,integer,,FALSE,,19,0,Reported listings for operator summary,29
+operator_summary.csv,ordinary_or_limited_short_stay,integer,,FALSE,,19,0,Public or limited-public short-stay count in the operator summary.,22
+operator_summary.csv,conditional_or_verify,integer,,FALSE,,19,0,Reported conditional or verify for operator summary,5
+operator_summary.csv,monthly_only,integer,,FALSE,,19,0,Reported monthly only for operator summary,2
+operator_summary.csv,cruise_only,integer,,FALSE,,19,0,Reported cruise only for operator summary,0
+operator_summary.csv,customer_only_no_paid_price,integer,,FALSE,,19,0,Reported customer only no paid price for operator summary,0
+operator_summary.csv,no_price,integer,,FALSE,,19,0,Reported no price for operator summary,0
+operator_summary.csv,city_schedule_rows,integer,,FALSE,,19,0,Reported city schedule rows for operator summary,0
+operator_summary.csv,offer_count,integer,,FALSE,,19,0,Reported offer count for operator summary,0
+operator_summary.csv,original_row,integer,,FALSE,,19,0,One-based source CSV line with header on line 1.,2
+park_board_2027.csv,schedule_id,text,,TRUE,,19,0,Unique key for park board 2027,park_b961611b0f5e3dd0
+park_board_2027.csv,lot,text,,FALSE,city_facilities.lot_number,19,0,Link to city_facilities.lot_number,62
+park_board_2027.csv,address_label,text,,FALSE,,19,0,"Original address, site descriptor or block. No guarantee of vehicle entrance.",Stanley Park
+park_board_2027.csv,product,text,,FALSE,,19,0,"Billing or benefit category. Caps, waivers and flat fees have distinct semantics.",Oct through Mar • hourly
+park_board_2027.csv,board_2026_cad,decimal,CAD,FALSE,,19,0,Reported board 2026 cad for park board 2027,4.25
+park_board_2027.csv,approved_2027_cad,decimal,CAD,FALSE,,19,0,Reported approved 2027 cad for park board 2027,4.50
+park_board_2027.csv,effective_date,date,,FALSE,,19,0,First documented date for this version or schedule.,2027-01-01
+park_board_2027.csv,note,text,,FALSE,,19,0,Reported note for park board 2027,"Park Board schedule. Confirm implementation, eligible times and event rules on arriva"
+park_board_2027.csv,source_url,text,,FALSE,,19,0,Link to source,https://parkboardmeetings.vancouver.ca/2026/20261214/REPORT-2027FeesCharges-ParksRecr
+park_board_2027.csv,decision,text,,FALSE,,19,0,Reported decision for park board 2027,https://parkboardmeetings.vancouver.ca/2026/20261214/DECISION-2027FeesCharges-ParksRe
+park_board_2027.csv,address_key,text,,FALSE,,19,0,Uppercase matching key with standard street and direction abbreviations.,STANLEY PARK
+park_board_2027.csv,source_id,text,,FALSE,parking_sources.source_id,19,0,Key for the original cited page or export in parking_sources.,src_09ae4b402b91f078
+park_board_2027.csv,active_on_audit_date,boolean,,FALSE,,19,0,Reported active on audit date for park board 2027,FALSE
+park_board_2027.csv,audit_scope,text,,FALSE,,19,0,Reported audit scope for park board 2027,Published Board schedule only
+park_board_2027.csv,original_row,integer,,FALSE,,19,0,One-based source CSV line with header on line 1.,2
+parking_areas.csv,area,text,,TRUE,,4,0,Unique key for parking areas,West End
+parking_areas.csv,source_label,text,,FALSE,,4,0,Reported source label for parking areas,West End
+parking_areas.csv,geometry_type,text,,FALSE,,4,0,Reported geometry type for parking areas,Polygon
+parking_areas.csv,wkt,WKT,,FALSE,,4,0,Geometry in well-known text with longitude first.,"POLYGON ((-123.13768005371092 49.27531814481966, -123.1412582397461 49.27829360868688"
+parking_areas.csv,properties_json,JSON,,FALSE,,4,0,Reported properties json for parking areas,"{""name"": ""West End"", ""geo_point_2d"": {""lon"": -123.13543765302629, ""lat"": 49.285011188"
+parking_areas.csv,source_url,text,,FALSE,,4,0,Link to source,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/local-area-boundary/e
+parking_areas.csv,crs,text,,FALSE,,4,0,Reported crs for parking areas,EPSG:4326
+parking_discounts.csv,rate_id,text,,TRUE,parking_rates.rate_id,46,0,Stable hash of the original tariff row. Reused in derived subsets.,rate_bb50147626429186
+parking_discounts.csv,location_id,text,,FALSE,parking_locations.location_id,46,0,Master parking reference. One ID can represent several stalls or an entire system.,a220
+parking_discounts.csv,product,text,,FALSE,,46,0,"Billing or benefit category. Caps, waivers and flat fees have distinct semantics.",early_bird
+parking_discounts.csv,amount_cad,decimal,CAD,FALSE,,46,0,Lower or single reported price. Blank means unavailable or outside the scope of this rule.,19.50
+parking_discounts.csv,upper_amount_cad,decimal,CAD,FALSE,,46,46,Upper endpoint when a published range is known.,
+parking_discounts.csv,minutes,integer,min,FALSE,,46,46,Billing interval or product length in minutes.,
+parking_discounts.csv,days,text,,FALSE,,46,0,Calendar applicability or explicit uncertainty. Preserve holiday qualifiers.,Mon-Fri
+parking_discounts.csv,start_local,time,America/Vancouver,FALSE,,46,28,Start of applicable local window. Blank means unavailable or conditional.,06:00
+parking_discounts.csv,end_local,time,America/Vancouver,FALSE,,46,13,Local cutoff. Refer to window_type for overnight handling.,10:00
+parking_discounts.csv,limit_minutes,integer,min,FALSE,,46,41,Maximum duration. See the limit status and the raw City fields when blank.,60
+parking_discounts.csv,eligibility,text,,FALSE,,46,0,Reported eligibility for parking discounts,public
+parking_discounts.csv,tax,text,,FALSE,,46,0,Treatment as reported. Check and extra require review of the payable total.,check
+parking_discounts.csv,terms,text,,FALSE,,46,10,Conditions that may override a simple calculation.,Exit by 18:00
+parking_discounts.csv,source_url,text,,FALSE,,46,0,Link to source,https://advancedlots.myparkingworld.com/ADV/en/details/52/220?csr=0
+parking_discounts.csv,currency,text,,FALSE,,46,0,Reported currency for parking discounts,CAD
+parking_discounts.csv,source_checked_on,date,,FALSE,,46,0,Review date claimed by the input.,2026-12-21
+parking_discounts.csv,fee_scope,text,,FALSE,,46,0,"Input distinction between charge, waiver, conflict and quote.",listed_price
+parking_discounts.csv,effective_date,date,,FALSE,,46,45,First documented date for this version or schedule.,2026-12-01
+parking_discounts.csv,expiration_date,date,,FALSE,,46,44,"Last stated day, subject to further conditions.",2026-12-24
+parking_discounts.csv,season,text,,FALSE,,46,46,Reported season for parking discounts,
+parking_discounts.csv,amount_check,text,,FALSE,,46,0,Original publisher check label. Separate from the independent verification.,amount_matched
+parking_discounts.csv,source_id,text,,FALSE,parking_sources.source_id,46,0,Key for the original cited page or export in parking_sources.,src_6ad348e7bf98d180
+parking_discounts.csv,verification_status,text,,FALSE,,46,0,Independent status for the stated scope only.,Partially verified
+parking_discounts.csv,verification_scope,text,,FALSE,,46,0,Reported verification scope for parking discounts,amount_token_only
+parking_discounts.csv,use_policy,text,,FALSE,,46,0,Most restrictive of location and tariff policies governs use.,manual_comparison
+parking_discounts.csv,verification_detail,text,,FALSE,,46,0,Reported verification detail for parking discounts,"Price token found in page text. Unit, context, eligibility and taxes remain unconfirm"
+parking_discounts.csv,evidence_source_id,text,,FALSE,parking_sources.source_id,46,0,Principal independent evidence link in parking_sources.,src_6ad348e7bf98d180
+parking_discounts.csv,last_verified_date,date,,FALSE,,46,31,Audit date only for the verified scope. Blank where broader evidence is incomplete.,2026-12-21
+parking_discounts.csv,requires_review,boolean,,FALSE,,46,0,FALSE only on estimate candidates. Physical sign checks still apply.,TRUE
+parking_discounts.csv,unit_limit_status,text,,FALSE,,46,0,"Distinguishes numeric limits, an explicit uncapped period and unknown limits.",see_terms
+parking_discounts.csv,public_quote_allowed,boolean,,FALSE,,46,0,Always FALSE. Published prices cannot certify parking permission or a final charge.,FALSE
+parking_discounts.csv,window_type,text,,FALSE,,46,0,Local boundary interpretation. Same-clock tariffs need explicit reset confirmation.,within_day
+parking_discounts.csv,original_row,integer,,FALSE,,46,0,One-based source CSV line with header on line 1.,18
+parking_facilities.csv,location_id,text,,TRUE,parking_locations.location_id,250,0,Master parking reference. One ID can represent several stalls or an entire system.,a9118
+parking_facilities.csv,kind,text,,FALSE,,250,0,Reported kind for parking facilities,off_street
+parking_facilities.csv,area,text,,FALSE,parking_areas.area,250,0,Link to parking_areas.area,Downtown
+parking_facilities.csv,name,text,,FALSE,,250,0,Reported name for parking facilities,Rogers Tower
+parking_facilities.csv,address_label,text,,FALSE,,250,0,"Original address, site descriptor or block. No guarantee of vehicle entrance.",1067 West Cordova St.
+parking_facilities.csv,latitude,decimal,WGS 84 degrees,FALSE,,250,0,Reported latitude for parking facilities,49.288164
+parking_facilities.csv,longitude,decimal,WGS 84 degrees,FALSE,,250,0,Reported longitude for parking facilities,-123.118367
+parking_facilities.csv,operator,text,,FALSE,,250,0,Reported operator for parking facilities,Advanced Parking
+parking_facilities.csv,operator_ref,text,,FALSE,,250,31,"Source lot or venue reference, scoped to the operator.",9118
+parking_facilities.csv,vehicle,text,,FALSE,,250,0,Reported vehicle for parking facilities,Any Vehicle
+parking_facilities.csv,access,text,,FALSE,,250,0,Source eligibility classification. Public still requires sign and schedule checks.,public
+parking_facilities.csv,status,text,,FALSE,,250,0,Reported status for parking facilities,listed
+parking_facilities.csv,capacity_reported,integer,,FALSE,,250,45,Published facility capacity. Never sum across overlapping locations.,333
+parking_facilities.csv,coordinate_type,text,,FALSE,,250,0,"Source anchor, such as a near-block marker or operator pin.",operator_pin
+parking_facilities.csv,entrance,text,,FALSE,,250,115,Reported entrance for parking facilities,p3 off cordova st & p4 off waterfront st.
+parking_facilities.csv,hours_or_gate,text,,FALSE,,250,42,Reported hours or gate for parking facilities,attended location. lot is open 6am - 8pm
+parking_facilities.csv,conditions,text,,FALSE,,250,161,Reported conditions for parking facilities,"Normally closed weekends, possible event openings."
+parking_facilities.csv,review,text,,FALSE,,250,200,Source-specific warnings. Blank does not imply independent verification.,Rate times extend beyond gate hours.
+parking_facilities.csv,possible_overlap,text,,FALSE,,250,223,Reported possible overlap for parking facilities,515-w-pender
+parking_facilities.csv,source_url,text,,FALSE,,250,0,Link to source,https://advancedlots.myparkingworld.com/ADV/en/details/52/9118?csr=0
+parking_facilities.csv,additional_source,text,,FALSE,,250,215,Reported additional source for parking facilities,https://www.advancedparking.com/advanced-parking-howe-street-lot-9008/
+parking_facilities.csv,source_checked_on,date,,FALSE,,250,0,Review date claimed by the input.,2026-12-21
+parking_facilities.csv,rate_status,text,,FALSE,,250,0,Source pricing category retained independently of audit policy.,public_short_stay_listed
+parking_facilities.csv,live_availability,text,,FALSE,,250,0,Always unknown. No live observations were provided.,unknown
+parking_facilities.csv,free_offer_count,integer,,FALSE,,250,0,Reported free offer count for parking facilities,0
+parking_facilities.csv,rate_count,integer,,FALSE,,250,0,Reported rate count for parking facilities,6
+parking_facilities.csv,restriction_count,integer,,FALSE,,250,0,Reported restriction count for parking facilities,0
+parking_facilities.csv,same_pin_ids,text,,FALSE,,250,248,Other IDs at the same coordinates. Shared coordinates do not prove duplication.,i2379
+parking_facilities.csv,currency,text,,FALSE,,250,0,Reported currency for parking facilities,CAD
+parking_facilities.csv,timezone,text,,FALSE,,250,0,Reported timezone for parking facilities,America/Vancouver
+parking_facilities.csv,day_meter_cad_h,decimal,CAD/hour,FALSE,,250,250,Reported day meter cad h for parking facilities,
+parking_facilities.csv,evening_meter_cad_h,decimal,CAD/hour,FALSE,,250,250,Reported evening meter cad h for parking facilities,
+parking_facilities.csv,payment_zone,text,,FALSE,,250,213,"Original payment reference, possibly multiple codes. Use location_zones for joins.",2509
+parking_facilities.csv,price_summary_text,text,,FALSE,,250,0,Descriptive source summary updated for the logged hotel change. Use parking_rates for analysis.,per interval 30 min $4.50 | day cap 06:00–18:00 $27.00 | flat 18:00–06:00 $10.75 | fl
+parking_facilities.csv,scan_code,text,,FALSE,,250,162,Reported scan code for parking facilities,9023
+parking_facilities.csv,operator_group,text,,FALSE,,250,0,Reported operator group for parking facilities,Other operators and venues
+parking_facilities.csv,ownership_evidence,text,,FALSE,,250,0,Reported ownership evidence for parking facilities,unresolved
+parking_facilities.csv,property_note,text,,FALSE,,250,0,Reported property note for parking facilities,Operator or venue identified. Separate title to the parking facility has not been ver
+parking_facilities.csv,ownership_url,text,,FALSE,,250,191,Link to ownership,https://storeys.com/westbank-allied-deloitte-summit-19-duncan-sale/
+parking_facilities.csv,city_property_reference,text,,FALSE,,250,231,Reported city property reference for parking facilities,500 GEORGIA W
+parking_facilities.csv,source_verification_note,text,,FALSE,,250,0,Retained input assessment. Use audit status for new checks.,Lot page reviewed for numerical matches. See restrictions and flagged exceptions.
+parking_facilities.csv,map_url,text,,FALSE,,250,0,Link to map,"https://www.google.com/maps/search/?api=1&query=49.288164,-123.118367"
+parking_facilities.csv,operator_id,text,,FALSE,parking_operators.operator_id,250,0,Link to parking_operators.operator_id,op_advanced_parking
+parking_facilities.csv,address_key,text,,FALSE,,250,0,Uppercase matching key with standard street and direction abbreviations.,1067 W CORDOVA ST
+parking_facilities.csv,source_id,text,,FALSE,parking_sources.source_id,250,0,Key for the original cited page or export in parking_sources.,src_c3b846c5983ac4dd
+parking_facilities.csv,original_row,integer,,FALSE,,250,0,One-based source CSV line with header on line 1.,2
+parking_facilities.csv,verification_status,text,,FALSE,,250,0,Independent status for the stated scope only.,Partially verified
+parking_facilities.csv,verification_scope,text,,FALSE,,250,0,Reported verification scope for parking facilities,See individual tariff evidence. Access and position require confirmation.
+parking_facilities.csv,confidence_score,integer,,FALSE,,250,0,"Heuristic evidence score for a location, capped by eligibility and review needs.",45
+parking_facilities.csv,confidence_band,text,,FALSE,,250,0,Category assigned to the location evidence score.,Very low
+parking_facilities.csv,requires_review,boolean,,FALSE,,250,0,FALSE only on estimate candidates. Physical sign checks still apply.,TRUE
+parking_facilities.csv,use_policy,text,,FALSE,,250,0,Most restrictive of location and tariff policies governs use.,manual_comparison
+parking_facilities.csv,positive_rate_count,integer,,FALSE,,250,0,Reported positive rate count for parking facilities,6
+parking_facilities.csv,verified_positive_rate_count,integer,,FALSE,,250,0,Reported verified positive rate count for parking facilities,0
+parking_facilities.csv,conflict_count,integer,,FALSE,,250,0,Reported conflict count for parking facilities,0
+parking_facilities.csv,last_verified_date,date,,FALSE,,250,250,Audit date only for the verified scope. Blank where broader evidence is incomplete.,
+parking_facilities.csv,data_quality_notes,text,,FALSE,,250,0,Reported data quality notes for parking facilities,Rate times extend beyond gate hours. | Confirm hours
+parking_facilities.csv,public_quote_allowed,boolean,,FALSE,,250,0,Always FALSE. Published prices cannot certify parking permission or a final charge.,FALSE
+parking_hours.csv,location_id,text,,TRUE,parking_locations.location_id,1170,0,Master parking reference. One ID can represent several stalls or an entire system.,a9118
+parking_hours.csv,hours_basis,text,,FALSE,,1170,0,"Distinguishes chargeable hours, listed access and unstructured notes.",access_notes
+parking_hours.csv,days,text,,FALSE,,1170,0,Calendar applicability or explicit uncertainty. Preserve holiday qualifiers.,unspecified
+parking_hours.csv,start_local,time,America/Vancouver,FALSE,,1170,162,Start of applicable local window. Blank means unavailable or conditional.,06:00
+parking_hours.csv,end_local,time,America/Vancouver,FALSE,,1170,162,Local cutoff. Refer to window_type for overnight handling.,01:00
+parking_hours.csv,window_type,text,,FALSE,,1170,0,Local boundary interpretation. Same-clock tariffs need explicit reset confirmation.,unparsed
+parking_hours.csv,source_hours,text,,FALSE,,1170,42,Reported source hours for parking hours,attended location. lot is open 6am - 8pm
+parking_hours.csv,timezone,text,,FALSE,,1170,0,Reported timezone for parking hours,America/Vancouver
+parking_hours.csv,source_id,text,,FALSE,parking_sources.source_id,1170,0,Key for the original cited page or export in parking_sources.,src_c3b846c5983ac4dd
+parking_licences.csv,licence_id,text,,TRUE,,207,0,Unique key for parking licences,26-158925
+parking_licences.csv,area,text,,FALSE,parking_areas.area,207,0,Link to parking_areas.area,Downtown
+parking_licences.csv,address,text,,FALSE,,207,2,Reported address for parking licences,433 Robson St
+parking_licences.csv,licensee,text,,FALSE,,207,0,Reported licensee for parking licences,King Day Holdings Ltd
+parking_licences.csv,trade_name,text,,FALSE,,207,49,Reported trade name for parking licences,Easy Park Lot #32
+parking_licences.csv,subtype,text,,FALSE,,207,2,Reported subtype for parking licences,Auto Parking Lot
+parking_licences.csv,status,text,,FALSE,,207,0,Reported status for parking licences,Issued
+parking_licences.csv,expiration_date,date,,FALSE,,207,0,"Last stated day, subject to further conditions.",2026-12-31
+parking_licences.csv,latitude,decimal,WGS 84 degrees,FALSE,,207,6,Reported latitude for parking licences,49.2798429369446
+parking_licences.csv,longitude,decimal,WGS 84 degrees,FALSE,,207,6,Reported longitude for parking licences,-123.116879672977
+parking_licences.csv,coordinate_origin,text,,FALSE,,207,0,Method or source of the licence coordinate.,licence_address
+parking_licences.csv,possible_ids,text,,FALSE,,207,40,Candidate links only. See licence_links for separate rows.,hilton
+parking_licences.csv,match_basis,text,,FALSE,,207,0,Reason for a possible linkage. Does not establish public access.,same_address
+parking_licences.csv,source_url,text,,FALSE,,207,0,Link to source,https://opendata.vancouver.ca/explore/assets/business-licences/
+parking_licences.csv,city_source_area,text,,FALSE,,207,0,Reported city source area for parking licences,Downtown
+parking_licences.csv,city_property_reference,text,,FALSE,,207,183,Reported city property reference for parking licences,101-107 CORDOVA E
+parking_licences.csv,role,text,,FALSE,,207,0,Reported role for parking licences,Licence corroboration only. No separate rate or ownership inference.
+parking_licences.csv,map_url,text,,FALSE,,207,6,Link to map,"https://www.google.com/maps/search/?api=1&query=49.2798429369446,-123.116879672977"
+parking_licences.csv,address_key,text,,FALSE,,207,2,Uppercase matching key with standard street and direction abbreviations.,433 ROBSON ST
+parking_licences.csv,source_id,text,,FALSE,parking_sources.source_id,207,0,Key for the original cited page or export in parking_sources.,src_c2fbbdf6e03fbae2
+parking_licences.csv,original_row,integer,,FALSE,,207,0,One-based source CSV line with header on line 1.,2
+parking_locations.csv,location_id,text,,TRUE,,1170,0,Master parking reference. One ID can represent several stalls or an entire system.,a9118
+parking_locations.csv,kind,text,,FALSE,,1170,0,Reported kind for parking locations,off_street
+parking_locations.csv,area,text,,FALSE,parking_areas.area,1170,0,Link to parking_areas.area,Downtown
+parking_locations.csv,name,text,,FALSE,,1170,0,Reported name for parking locations,Rogers Tower
+parking_locations.csv,address_label,text,,FALSE,,1170,0,"Original address, site descriptor or block. No guarantee of vehicle entrance.",1067 West Cordova St.
+parking_locations.csv,latitude,decimal,WGS 84 degrees,FALSE,,1170,0,Reported latitude for parking locations,49.288164
+parking_locations.csv,longitude,decimal,WGS 84 degrees,FALSE,,1170,0,Reported longitude for parking locations,-123.118367
+parking_locations.csv,operator,text,,FALSE,,1170,0,Reported operator for parking locations,Advanced Parking
+parking_locations.csv,operator_ref,text,,FALSE,,1170,31,"Source lot or venue reference, scoped to the operator.",9118
+parking_locations.csv,vehicle,text,,FALSE,,1170,0,Reported vehicle for parking locations,Any Vehicle
+parking_locations.csv,access,text,,FALSE,,1170,0,Source eligibility classification. Public still requires sign and schedule checks.,public
+parking_locations.csv,status,text,,FALSE,,1170,0,Reported status for parking locations,listed
+parking_locations.csv,capacity_reported,integer,,FALSE,,1170,965,Published facility capacity. Never sum across overlapping locations.,333
+parking_locations.csv,coordinate_type,text,,FALSE,,1170,0,"Source anchor, such as a near-block marker or operator pin.",operator_pin
+parking_locations.csv,entrance,text,,FALSE,,1170,1035,Reported entrance for parking locations,p3 off cordova st & p4 off waterfront st.
+parking_locations.csv,hours_or_gate,text,,FALSE,,1170,42,Reported hours or gate for parking locations,attended location. lot is open 6am - 8pm
+parking_locations.csv,conditions,text,,FALSE,,1170,161,Reported conditions for parking locations,"Normally closed weekends, possible event openings."
+parking_locations.csv,review,text,,FALSE,,1170,735,Source-specific warnings. Blank does not imply independent verification.,Rate times extend beyond gate hours.
+parking_locations.csv,possible_overlap,text,,FALSE,,1170,1143,Reported possible overlap for parking locations,515-w-pender
+parking_locations.csv,source_url,text,,FALSE,,1170,0,Link to source,https://advancedlots.myparkingworld.com/ADV/en/details/52/9118?csr=0
+parking_locations.csv,additional_source,text,,FALSE,,1170,215,Reported additional source for parking locations,https://www.advancedparking.com/advanced-parking-howe-street-lot-9008/
+parking_locations.csv,source_checked_on,date,,FALSE,,1170,0,Review date claimed by the input.,2026-12-21
+parking_locations.csv,rate_status,text,,FALSE,,1170,0,Source pricing category retained independently of audit policy.,public_short_stay_listed
+parking_locations.csv,live_availability,text,,FALSE,,1170,0,Always unknown. No live observations were provided.,unknown
+parking_locations.csv,free_offer_count,integer,,FALSE,,1170,0,Reported free offer count for parking locations,0
+parking_locations.csv,rate_count,integer,,FALSE,,1170,0,Reported rate count for parking locations,6
+parking_locations.csv,restriction_count,integer,,FALSE,,1170,0,Reported restriction count for parking locations,0
+parking_locations.csv,same_pin_ids,text,,FALSE,,1170,1028,Other IDs at the same coordinates. Shared coordinates do not prove duplication.,cov-050014
+parking_locations.csv,currency,text,,FALSE,,1170,0,Reported currency for parking locations,CAD
+parking_locations.csv,timezone,text,,FALSE,,1170,0,Reported timezone for parking locations,America/Vancouver
+parking_locations.csv,day_meter_cad_h,decimal,CAD/hour,FALSE,,1170,252,Reported day meter cad h for parking locations,4.00
+parking_locations.csv,evening_meter_cad_h,decimal,CAD/hour,FALSE,,1170,252,Reported evening meter cad h for parking locations,4.00
+parking_locations.csv,payment_zone,text,,FALSE,,1170,213,"Original payment reference, possibly multiple codes. Use location_zones for joins.",2509
+parking_locations.csv,scan_code,text,,FALSE,,1170,1082,Reported scan code for parking locations,9023
+parking_locations.csv,operator_group,text,,FALSE,,1170,0,Reported operator group for parking locations,Other operators and venues
+parking_locations.csv,ownership_evidence,text,,FALSE,,1170,0,Reported ownership evidence for parking locations,unresolved
+parking_locations.csv,property_note,text,,FALSE,,1170,920,Reported property note for parking locations,Operator or venue identified. Separate title to the parking facility has not been ver
+parking_locations.csv,ownership_url,text,,FALSE,,1170,1111,Link to ownership,https://storeys.com/westbank-allied-deloitte-summit-19-duncan-sale/
+parking_locations.csv,city_property_reference,text,,FALSE,,1170,1151,Reported city property reference for parking locations,500 GEORGIA W
+parking_locations.csv,source_verification_note,text,,FALSE,,1170,0,Retained input assessment. Use audit status for new checks.,Lot page reviewed for numerical matches. See restrictions and flagged exceptions.
+parking_locations.csv,map_url,text,,FALSE,,1170,0,Link to map,"https://www.google.com/maps/search/?api=1&query=49.288164,-123.118367"
+parking_locations.csv,operator_id,text,,FALSE,parking_operators.operator_id,1170,0,Link to parking_operators.operator_id,op_advanced_parking
+parking_locations.csv,address_key,text,,FALSE,,1170,0,Uppercase matching key with standard street and direction abbreviations.,1067 W CORDOVA ST
+parking_locations.csv,source_id,text,,FALSE,parking_sources.source_id,1170,0,Key for the original cited page or export in parking_sources.,src_c3b846c5983ac4dd
+parking_locations.csv,original_row,integer,,FALSE,,1170,0,One-based source CSV line with header on line 1.,2
+parking_locations.csv,verification_status,text,,FALSE,,1170,0,Independent status for the stated scope only.,Partially verified
+parking_locations.csv,verification_scope,text,,FALSE,,1170,0,Reported verification scope for parking locations,See individual tariff evidence. Access and position require confirmation.
+parking_locations.csv,confidence_score,integer,,FALSE,,1170,0,"Heuristic evidence score for a location, capped by eligibility and review needs.",45
+parking_locations.csv,confidence_band,text,,FALSE,,1170,0,Category assigned to the location evidence score.,Very low
+parking_locations.csv,requires_review,boolean,,FALSE,,1170,0,FALSE only on estimate candidates. Physical sign checks still apply.,TRUE
+parking_locations.csv,use_policy,text,,FALSE,,1170,0,Most restrictive of location and tariff policies governs use.,manual_comparison
+parking_locations.csv,positive_rate_count,integer,,FALSE,,1170,0,Reported positive rate count for parking locations,6
+parking_locations.csv,verified_positive_rate_count,integer,,FALSE,,1170,0,Reported verified positive rate count for parking locations,0
+parking_locations.csv,conflict_count,integer,,FALSE,,1170,0,Reported conflict count for parking locations,0
+parking_locations.csv,last_verified_date,date,,FALSE,,1170,250,Audit date only for the verified scope. Blank where broader evidence is incomplete.,2026-12-21
+parking_locations.csv,data_quality_notes,text,,FALSE,,1170,0,Reported data quality notes for parking locations,Rate times extend beyond gate hours. | Confirm hours
+parking_locations.csv,public_quote_allowed,boolean,,FALSE,,1170,0,Always FALSE. Published prices cannot certify parking permission or a final charge.,FALSE
+parking_meters.csv,location_id,text,,TRUE,parking_locations.location_id,920,0,Master parking reference. One ID can represent several stalls or an entire system.,cov-010002
+parking_meters.csv,area,text,,FALSE,parking_areas.area,920,0,Link to parking_areas.area,Downtown
+parking_meters.csv,near_block,text,,FALSE,,920,0,Reported near block for parking meters,0 ALEXANDER ST
+parking_meters.csv,street_distance_m,decimal,m,FALSE,,920,0,Reported street distance m for parking meters,6.4
+parking_meters.csv,latitude,decimal,WGS 84 degrees,FALSE,,920,0,Reported latitude for parking meters,49.2834113
+parking_meters.csv,longitude,decimal,WGS 84 degrees,FALSE,,920,0,Reported longitude for parking meters,-123.1037379
+parking_meters.csv,day_cad_per_hour,decimal,CAD/hour,FALSE,,920,0,Reported day cad per hour for parking meters,4.00
+parking_meters.csv,evening_cad_per_hour,decimal,CAD/hour,FALSE,,920,0,Reported evening cad per hour for parking meters,4.00
+parking_meters.csv,overnight_shortlist,boolean,,FALSE,,920,0,Conservative source candidate only. Always verify signs.,TRUE
+parking_meters.csv,meter_id,text,,FALSE,,920,0,City text identifier. Preserve leading zeros and letters.,010002
+parking_meters.csv,service_status,text,,FALSE,,920,0,Reported service status for parking meters,In Service
+parking_meters.csv,meter_head,text,,FALSE,,920,0,Reported meter head for parking meters,Pay Station
+parking_meters.csv,credit_card,boolean,,FALSE,,920,0,Reported credit card for parking meters,TRUE
+parking_meters.csv,mobile_payment_number,text,,FALSE,,920,0,Reported mobile payment number for parking meters,66624
+parking_meters.csv,local_area,text,,FALSE,,920,0,Reported local area for parking meters,Downtown
+parking_meters.csv,sector,text,,FALSE,,920,0,Reported sector for parking meters,39
+parking_meters.csv,direction,text,,FALSE,,920,782,Reported direction for parking meters,East
+parking_meters.csv,time_limit_9am_6pm,text,,FALSE,,920,1,Reported time limit 9am 6pm for parking meters,2 Hr
+parking_meters.csv,time_limit_6pm_10pm,text,,FALSE,,920,2,Reported time limit 6pm 10pm for parking meters,4 Hr
+parking_meters.csv,time_limit_weekend_9am_6pm,text,,FALSE,,920,1,Reported time limit weekend 9am 6pm for parking meters,2 Hr
+parking_meters.csv,time_limit_weekend_6pm_10pm,text,,FALSE,,920,2,Reported time limit weekend 6pm 10pm for parking meters,4 Hr
+parking_meters.csv,time_limit_override,boolean,,FALSE,,920,0,Source flag for a possible time-limit exception.,FALSE
+parking_meters.csv,am_rush_hours,text,,FALSE,,920,805,Reported am rush hours for parking meters,7:00am to 9:30am
+parking_meters.csv,pm_rush_hours,text,,FALSE,,920,774,Reported pm rush hours for parking meters,3:00pm to 7:00pm
+parking_meters.csv,prohibition_1_days,text,,FALSE,,920,770,Reported prohibition 1 days for parking meters,7 Days a Week
+parking_meters.csv,prohibition_1_time,text,,FALSE,,920,769,Reported prohibition 1 time for parking meters,9:00am to 6:00pm
+parking_meters.csv,prohibition_1_zone,text,,FALSE,,920,769,Reported prohibition 1 zone for parking meters,TOUR BUS ZONE
+parking_meters.csv,prohibition_2_days,text,,FALSE,,920,917,Reported prohibition 2 days for parking meters,Thursdays
+parking_meters.csv,prohibition_2_time,text,,FALSE,,920,917,Reported prohibition 2 time for parking meters,9:00am to Noon
+parking_meters.csv,prohibition_2_zone,text,,FALSE,,920,917,Reported prohibition 2 zone for parking meters,NO STOPPING
+parking_meters.csv,prohibition_override,boolean,,FALSE,,920,0,City override flag. Check posted restrictions.,FALSE
+parking_meters.csv,vehicle_type,text,,FALSE,,920,0,Reported vehicle type for parking meters,Any Vehicle
+parking_meters.csv,source_url,text,,FALSE,,920,0,Link to source,https://opendata.vancouver.ca/explore/assets/parking-meters/
+parking_meters.csv,full_sign_check,text,,FALSE,,920,535,Reported full sign check for parking meters,special_vehicle
+parking_meters.csv,change_at_1800,text,,FALSE,,920,89,Reported change at 1800 for parking meters,same
+parking_meters.csv,evening_minus_day_cad_h,decimal,CAD/hour,FALSE,,920,89,Reported evening minus day cad h for parking meters,0.00
+parking_meters.csv,check_notes,text,,FALSE,,920,633,Reported check notes for parking meters,PM rush verify posted days 3:00pm to 7:00pm
+parking_meters.csv,map_url,text,,FALSE,,920,0,Link to map,"https://www.google.com/maps/search/?api=1&query=49.2834113,-123.1037379"
+parking_meters.csv,source_id,text,,FALSE,parking_sources.source_id,920,0,Key for the original cited page or export in parking_sources.,src_b14ab75ba672bd32
+parking_meters.csv,limit_minutes_9am_6pm,integer,min,FALSE,,920,42,Reported limit minutes 9am 6pm for parking meters,120
+parking_meters.csv,limit_minutes_6pm_10pm,integer,min,FALSE,,920,36,Reported limit minutes 6pm 10pm for parking meters,240
+parking_meters.csv,limit_minutes_weekend_9am_6pm,integer,min,FALSE,,920,43,Reported limit minutes weekend 9am 6pm for parking meters,120
+parking_meters.csv,limit_minutes_weekend_6pm_10pm,integer,min,FALSE,,920,37,Reported limit minutes weekend 6pm 10pm for parking meters,240
+parking_meters.csv,ordinary_search,boolean,,FALSE,,920,0,Any Vehicle in service after the 24-hour passenger-zone exclusion.,TRUE
+parking_meters.csv,price_delta_scope,text,,FALSE,,920,0,Reported price delta scope for parking meters,source ordinary vehicle class only
+parking_meters.csv,original_row,integer,,FALSE,,920,0,One-based source CSV line with header on line 1.,2
+parking_meters.csv,verification_status,text,,FALSE,,920,0,Independent status for the stated scope only.,Verified
+parking_meters.csv,verification_scope,text,,FALSE,,920,0,Reported verification scope for parking meters,"City identity, service, vehicle, coordinates, reported rates and limits"
+parking_meters.csv,confidence_score,integer,,FALSE,,920,0,"Heuristic evidence score for a location, capped by eligibility and review needs.",95
+parking_meters.csv,confidence_band,text,,FALSE,,920,0,Category assigned to the location evidence score.,Very high
+parking_meters.csv,requires_review,boolean,,FALSE,,920,0,FALSE only on estimate candidates. Physical sign checks still apply.,FALSE
+parking_meters.csv,use_policy,text,,FALSE,,920,0,Most restrictive of location and tariff policies governs use.,meter_estimate
+parking_meters.csv,positive_rate_count,integer,,FALSE,,920,0,Reported positive rate count for parking meters,4
+parking_meters.csv,verified_positive_rate_count,integer,,FALSE,,920,0,Reported verified positive rate count for parking meters,4
+parking_meters.csv,conflict_count,integer,,FALSE,,920,0,Reported conflict count for parking meters,0
+parking_meters.csv,last_verified_date,date,,FALSE,,920,0,Audit date only for the verified scope. Blank where broader evidence is incomplete.,2026-12-21
+parking_meters.csv,data_quality_notes,text,,FALSE,,920,0,Reported data quality notes for parking meters,City fields checked. Check exact signs and temporary conditions.
+parking_meters.csv,public_quote_allowed,boolean,,FALSE,,920,0,Always FALSE. Published prices cannot certify parking permission or a final charge.,FALSE
+parking_operators.csv,operator_id,text,,TRUE,,20,0,Unique key for parking operators,op_city_of_vancouver
+parking_operators.csv,operator,text,,FALSE,,20,0,Reported operator for parking operators,City of Vancouver
+parking_operators.csv,location_count,integer,,FALSE,,20,0,Reported location count for parking operators,920
+parking_operators.csv,inventory_kind,text,,FALSE,,20,0,Reported inventory kind for parking operators,street_meter
+parking_price_caps.csv,rate_id,text,,TRUE,parking_rates.rate_id,251,0,Stable hash of the original tariff row. Reused in derived subsets.,rate_3e321eb3d08eb80d
+parking_price_caps.csv,location_id,text,,FALSE,parking_locations.location_id,251,0,Master parking reference. One ID can represent several stalls or an entire system.,a169
+parking_price_caps.csv,product,text,,FALSE,,251,0,"Billing or benefit category. Caps, waivers and flat fees have distinct semantics.",day_cap
+parking_price_caps.csv,amount_cad,decimal,CAD,FALSE,,251,0,Lower or single reported price. Blank means unavailable or outside the scope of this rule.,17.61
+parking_price_caps.csv,upper_amount_cad,decimal,CAD,FALSE,,251,251,Upper endpoint when a published range is known.,
+parking_price_caps.csv,minutes,integer,min,FALSE,,251,249,Billing interval or product length in minutes.,1440
+parking_price_caps.csv,days,text,,FALSE,,251,0,Calendar applicability or explicit uncertainty. Preserve holiday qualifiers.,unspecified
+parking_price_caps.csv,start_local,time,America/Vancouver,FALSE,,251,41,Start of applicable local window. Blank means unavailable or conditional.,06:00
+parking_price_caps.csv,end_local,time,America/Vancouver,FALSE,,251,13,Local cutoff. Refer to window_type for overnight handling.,18:00
+parking_price_caps.csv,limit_minutes,integer,min,FALSE,,251,251,Maximum duration. See the limit status and the raw City fields when blank.,
+parking_price_caps.csv,eligibility,text,,FALSE,,251,0,Reported eligibility for parking price caps,public
+parking_price_caps.csv,tax,text,,FALSE,,251,0,Treatment as reported. Check and extra require review of the payable total.,check
+parking_price_caps.csv,terms,text,,FALSE,,251,209,Conditions that may override a simple calculation.,Check applicable days
+parking_price_caps.csv,source_url,text,,FALSE,,251,0,Link to source,https://advancedlots.myparkingworld.com/ADV/en/details/52/169?csr=0
+parking_price_caps.csv,currency,text,,FALSE,,251,0,Reported currency for parking price caps,CAD
+parking_price_caps.csv,source_checked_on,date,,FALSE,,251,0,Review date claimed by the input.,2026-12-21
+parking_price_caps.csv,fee_scope,text,,FALSE,,251,0,"Input distinction between charge, waiver, conflict and quote.",listed_price
+parking_price_caps.csv,effective_date,date,,FALSE,,251,251,First documented date for this version or schedule.,
+parking_price_caps.csv,expiration_date,date,,FALSE,,251,251,"Last stated day, subject to further conditions.",
+parking_price_caps.csv,season,text,,FALSE,,251,251,Reported season for parking price caps,
+parking_price_caps.csv,amount_check,text,,FALSE,,251,0,Original publisher check label. Separate from the independent verification.,amount_matched
+parking_price_caps.csv,source_id,text,,FALSE,parking_sources.source_id,251,0,Key for the original cited page or export in parking_sources.,src_de88d2aaf1871f85
+parking_price_caps.csv,verification_status,text,,FALSE,,251,0,Independent status for the stated scope only.,Partially verified
+parking_price_caps.csv,verification_scope,text,,FALSE,,251,0,Reported verification scope for parking price caps,amount_token_only
+parking_price_caps.csv,use_policy,text,,FALSE,,251,0,Most restrictive of location and tariff policies governs use.,manual_comparison
+parking_price_caps.csv,verification_detail,text,,FALSE,,251,0,Reported verification detail for parking price caps,"Price token found in page text. Unit, context, eligibility and taxes remain unconfirm"
+parking_price_caps.csv,evidence_source_id,text,,FALSE,parking_sources.source_id,251,0,Principal independent evidence link in parking_sources.,src_de88d2aaf1871f85
+parking_price_caps.csv,last_verified_date,date,,FALSE,,251,241,Audit date only for the verified scope. Blank where broader evidence is incomplete.,2026-12-21
+parking_price_caps.csv,requires_review,boolean,,FALSE,,251,0,FALSE only on estimate candidates. Physical sign checks still apply.,TRUE
+parking_price_caps.csv,unit_limit_status,text,,FALSE,,251,0,"Distinguishes numeric limits, an explicit uncapped period and unknown limits.",see_terms
+parking_price_caps.csv,public_quote_allowed,boolean,,FALSE,,251,0,Always FALSE. Published prices cannot certify parking permission or a final charge.,FALSE
+parking_price_caps.csv,window_type,text,,FALSE,,251,0,Local boundary interpretation. Same-clock tariffs need explicit reset confirmation.,partial
+parking_price_caps.csv,original_row,integer,,FALSE,,251,0,One-based source CSV line with header on line 1.,5
+parking_price_history.csv,history_id,text,,TRUE,,38,0,Unique key for parking price history,park_b961611b0f5e3dd0_2026
+parking_price_history.csv,schedule_id,text,,FALSE,park_board_2027.schedule_id,38,0,Link to park_board_2027.schedule_id,park_b961611b0f5e3dd0
+parking_price_history.csv,lot_number,text,,FALSE,city_facilities.lot_number,38,0,Link to city_facilities.lot_number,62
+parking_price_history.csv,product,text,,FALSE,,38,0,"Billing or benefit category. Caps, waivers and flat fees have distinct semantics.",Oct through Mar • hourly
+parking_price_history.csv,schedule_year,text,,FALSE,,38,0,Reported schedule year for parking price history,2026
+parking_price_history.csv,amount_cad,decimal,CAD,FALSE,,38,0,Lower or single reported price. Blank means unavailable or outside the scope of this rule.,4.25
+parking_price_history.csv,currency,text,,FALSE,,38,0,Reported currency for parking price history,CAD
+parking_price_history.csv,effective_date,date,,FALSE,,38,19,First documented date for this version or schedule.,2027-01-01
+parking_price_history.csv,tariff_basis,text,,FALSE,,38,0,Reported tariff basis for parking price history,board_reference
+parking_price_history.csv,source_id,text,,FALSE,parking_sources.source_id,38,0,Key for the original cited page or export in parking_sources.,src_09ae4b402b91f078
+parking_rates.csv,rate_id,text,,TRUE,,5481,0,Stable hash of the original tariff row. Reused in derived subsets.,rate_beded903038752c3
+parking_rates.csv,location_id,text,,FALSE,parking_locations.location_id,5481,0,Master parking reference. One ID can represent several stalls or an entire system.,a169
+parking_rates.csv,product,text,,FALSE,,5481,0,"Billing or benefit category. Caps, waivers and flat fees have distinct semantics.",monthly
+parking_rates.csv,amount_cad,decimal,CAD,FALSE,,5481,300,Lower or single reported price. Blank means unavailable or outside the scope of this rule.,160.00
+parking_rates.csv,upper_amount_cad,decimal,CAD,FALSE,,5481,5471,Upper endpoint when a published range is known.,42.65
+parking_rates.csv,minutes,integer,min,FALSE,,5481,1500,Billing interval or product length in minutes.,30
+parking_rates.csv,days,text,,FALSE,,5481,0,Calendar applicability or explicit uncertainty. Preserve holiday qualifiers.,unspecified
+parking_rates.csv,start_local,time,America/Vancouver,FALSE,,5481,566,Start of applicable local window. Blank means unavailable or conditional.,18:00
+parking_rates.csv,end_local,time,America/Vancouver,FALSE,,5481,499,Local cutoff. Refer to window_type for overnight handling.,18:00
+parking_rates.csv,limit_minutes,integer,min,FALSE,,5481,1966,Maximum duration. See the limit status and the raw City fields when blank.,120
+parking_rates.csv,eligibility,text,,FALSE,,5481,0,Reported eligibility for parking rates,subscription
+parking_rates.csv,tax,text,,FALSE,,5481,0,Treatment as reported. Check and extra require review of the payable total.,check
+parking_rates.csv,terms,text,,FALSE,,5481,597,Conditions that may override a simple calculation.,Random 24/7 Gated Non-Tenant
+parking_rates.csv,source_url,text,,FALSE,,5481,0,Link to source,https://advancedlots.myparkingworld.com/ADV/en/details/52/169?csr=0
+parking_rates.csv,currency,text,,FALSE,,5481,0,Reported currency for parking rates,CAD
+parking_rates.csv,source_checked_on,date,,FALSE,,5481,0,Review date claimed by the input.,2026-12-21
+parking_rates.csv,fee_scope,text,,FALSE,,5481,0,"Input distinction between charge, waiver, conflict and quote.",listed_price
+parking_rates.csv,effective_date,date,,FALSE,,5481,5480,First documented date for this version or schedule.,2026-12-01
+parking_rates.csv,expiration_date,date,,FALSE,,5481,5472,"Last stated day, subject to further conditions.",2026-12-24
+parking_rates.csv,season,text,,FALSE,,5481,5474,Reported season for parking rates,Oct 1 – Mar 31
+parking_rates.csv,amount_check,text,,FALSE,,5481,0,Original publisher check label. Separate from the independent verification.,amount_matched
+parking_rates.csv,source_id,text,,FALSE,parking_sources.source_id,5481,0,Key for the original cited page or export in parking_sources.,src_de88d2aaf1871f85
+parking_rates.csv,verification_status,text,,FALSE,,5481,0,Independent status for the stated scope only.,Partially verified
+parking_rates.csv,verification_scope,text,,FALSE,,5481,0,Reported verification scope for parking rates,amount_token_only
+parking_rates.csv,use_policy,text,,FALSE,,5481,0,Most restrictive of location and tariff policies governs use.,restricted_or_special
+parking_rates.csv,verification_detail,text,,FALSE,,5481,0,Reported verification detail for parking rates,"Price token found in page text. Unit, context, eligibility and taxes remain unconfirm"
+parking_rates.csv,evidence_source_id,text,,FALSE,parking_sources.source_id,5481,0,Principal independent evidence link in parking_sources.,src_de88d2aaf1871f85
+parking_rates.csv,last_verified_date,date,,FALSE,,5481,1767,Audit date only for the verified scope. Blank where broader evidence is incomplete.,2026-12-21
+parking_rates.csv,requires_review,boolean,,FALSE,,5481,0,FALSE only on estimate candidates. Physical sign checks still apply.,TRUE
+parking_rates.csv,unit_limit_status,text,,FALSE,,5481,0,"Distinguishes numeric limits, an explicit uncapped period and unknown limits.",see_terms
+parking_rates.csv,public_quote_allowed,boolean,,FALSE,,5481,0,Always FALSE. Published prices cannot certify parking permission or a final charge.,FALSE
+parking_rates.csv,window_type,text,,FALSE,,5481,0,Local boundary interpretation. Same-clock tariffs need explicit reset confirmation.,unspecified
+parking_rates.csv,original_row,integer,,FALSE,,5481,0,One-based source CSV line with header on line 1.,2
+parking_restrictions.csv,restriction_id,text,,TRUE,,415,0,Unique key for parking restrictions,rest_00afc72459b5ea5a
+parking_restrictions.csv,location_id,text,,FALSE,parking_locations.location_id,415,0,Master parking reference. One ID can represent several stalls or an entire system.,cov-040028
+parking_restrictions.csv,restriction,text,,FALSE,,415,0,Reported restriction for parking restrictions,PM rush
+parking_restrictions.csv,days,text,,FALSE,,415,0,Calendar applicability or explicit uncertainty. Preserve holiday qualifiers.,verify posted days
+parking_restrictions.csv,start_local,time,America/Vancouver,FALSE,,415,0,Start of applicable local window. Blank means unavailable or conditional.,15:00
+parking_restrictions.csv,end_local,time,America/Vancouver,FALSE,,415,0,Local cutoff. Refer to window_type for overnight handling.,19:00
+parking_restrictions.csv,source_time,text,,FALSE,,415,0,Verbatim posted-time field. Normalized local clocks appear separately.,3:00pm to 7:00pm
+parking_restrictions.csv,source_url,text,,FALSE,,415,0,Link to source,https://opendata.vancouver.ca/explore/assets/parking-meters/
+parking_restrictions.csv,source_id,text,,FALSE,parking_sources.source_id,415,0,Key for the original cited page or export in parking_sources.,src_b14ab75ba672bd32
+parking_restrictions.csv,requires_day_check,boolean,,FALSE,,415,0,Reported requires day check for parking restrictions,TRUE
+parking_restrictions.csv,all_day,boolean,,FALSE,,415,0,TRUE only when the original prohibition explicitly says Anytime.,FALSE
+parking_restrictions.csv,window_type,text,,FALSE,,415,0,Local boundary interpretation. Same-clock tariffs need explicit reset confirmation.,within_day
+parking_restrictions.csv,original_row,integer,,FALSE,,415,0,One-based source CSV line with header on line 1.,2
+parking_sources.csv,source_id,text,,TRUE,,393,0,Key for the original cited page or export in parking_sources.,src_de88d2aaf1871f85
+parking_sources.csv,source_url,text,,FALSE,,393,0,Link to source,https://advancedlots.myparkingworld.com/ADV/en/details/52/169?csr=0
+parking_sources.csv,publisher,text,,FALSE,,393,0,Reported publisher for parking sources,Advanced Parking
+parking_sources.csv,source_type,text,,FALSE,,393,0,Reported source type for parking sources,operator or venue
+parking_sources.csv,source_key,text,,FALSE,,393,330,Reported source key for parking sources,meter-bylaw
+parking_sources.csv,usage,text,,FALSE,,393,330,Reported usage for parking sources,"Meter rules, off hours and exemptions, especially section 6"
+parking_sources.csv,source_modified_utc,timestamp,UTC,FALSE,,393,375,Reported source modified utc for parking sources,2026-12-21T14:52:36+00:00
+parking_sources.csv,checked_on,date,,FALSE,,393,0,Reported checked on for parking sources,2026-12-21
+parking_sources.csv,http_status,integer,,FALSE,,393,1,Direct HTTP response if attempted. A separate web check may have succeeded.,200
+parking_sources.csv,access_evidence,text,,FALSE,,393,0,"Retrieval level, independent of accuracy. A response alone does not verify a claim.",retrieved text
+parking_sources.csv,access_note,text,,FALSE,,393,355,Reported access note for parking sources,Recovered on retry
+parking_sources.csv,raw_sha256,text,,FALSE,,393,32,Reported raw sha256 for parking sources,d3217e8f2730c0728d574387f20c964afe604607eca18e9ffabb352bb422e8b5
+parking_sources.csv,licence_review,text,,FALSE,,393,0,Reported licence review for parking sources,Confirm reuse terms independently
+parking_verifications.csv,location_id,text,,TRUE,parking_locations.location_id,1170,0,Master parking reference. One ID can represent several stalls or an entire system.,a9118
+parking_verifications.csv,assessed_on,date,,FALSE,,1170,0,Reported assessed on for parking verifications,2026-12-21
+parking_verifications.csv,source_id,text,,FALSE,parking_sources.source_id,1170,0,Key for the original cited page or export in parking_sources.,src_c3b846c5983ac4dd
+parking_verifications.csv,source_url,text,,FALSE,,1170,0,Link to source,https://advancedlots.myparkingworld.com/ADV/en/details/52/9118?csr=0
+parking_verifications.csv,verification_status,text,,FALSE,,1170,0,Independent status for the stated scope only.,Partially verified
+parking_verifications.csv,scope,text,,FALSE,,1170,0,Reported scope for parking verifications,See individual tariff evidence. Access and position require confirmation.
+parking_verifications.csv,rate_count,integer,,FALSE,,1170,0,Reported rate count for parking verifications,6
+parking_verifications.csv,positive_rates,integer,,FALSE,,1170,0,Reported positive rates for parking verifications,6
+parking_verifications.csv,verified_positive_rates,integer,,FALSE,,1170,0,Reported verified positive rates for parking verifications,0
+parking_verifications.csv,partial_rules,integer,,FALSE,,1170,0,Reported partial rules for parking verifications,6
+parking_verifications.csv,unresolved_rules,integer,,FALSE,,1170,0,Reported unresolved rules for parking verifications,0
+parking_verifications.csv,conflicting_rules,integer,,FALSE,,1170,0,Reported conflicting rules for parking verifications,0
+parking_verifications.csv,authority_points,integer,,FALSE,,1170,0,Evidence component for authority,20
+parking_verifications.csv,freshness_points,integer,,FALSE,,1170,0,Evidence component for freshness,0
+parking_verifications.csv,completeness_points,integer,,FALSE,,1170,0,Evidence component for completeness,0
+parking_verifications.csv,consistency_points,integer,,FALSE,,1170,0,Evidence component for consistency,15
+parking_verifications.csv,geographic_points,integer,,FALSE,,1170,0,Evidence component for geographic,10
+parking_verifications.csv,contradiction_points,integer,,FALSE,,1170,0,Evidence component for contradiction,0
+parking_verifications.csv,score_cap,integer,,FALSE,,1170,0,Ceiling applied after adding the six components.,74
+parking_verifications.csv,confidence_score,integer,,FALSE,,1170,0,"Heuristic evidence score for a location, capped by eligibility and review needs.",45
+parking_verifications.csv,confidence_band,text,,FALSE,,1170,0,Category assigned to the location evidence score.,Very low
+parking_verifications.csv,use_policy,text,,FALSE,,1170,0,Most restrictive of location and tariff policies governs use.,manual_comparison
+parking_verifications.csv,notes,text,,FALSE,,1170,0,Reported notes for parking verifications,Rate times extend beyond gate hours. | Confirm hours
+parking_zones.csv,zone_id,text,,TRUE,,832,0,Operator-scoped payment-code key. A zone can serve multiple vehicle types.,zone_92397155c56135a9
+parking_zones.csv,operator_id,text,,FALSE,parking_operators.operator_id,832,0,Link to parking_operators.operator_id,op_easypark
+parking_zones.csv,payment_code,text,,FALSE,,832,0,Reported payment code for parking zones,2509
+parking_zones.csv,location_count,integer,,FALSE,,832,0,Reported location count for parking zones,1
+parking_zones.csv,vehicle_classes,text,,FALSE,,832,0,Reported vehicle classes for parking zones,Any Vehicle
+parking_zones.csv,mixed_eligibility,boolean,,FALSE,,832,0,Reported mixed eligibility for parking zones,FALSE
+property_evidence.csv,location_id,text,,TRUE,parking_locations.location_id,59,0,Master parking reference. One ID can represent several stalls or an entire system.,a337
+property_evidence.csv,name,text,,FALSE,,59,0,Reported name for property evidence,Deloitte Summit Building
+property_evidence.csv,address_label,text,,FALSE,,59,0,"Original address, site descriptor or block. No guarantee of vehicle entrance.",410 W Georgia St.
+property_evidence.csv,area,text,,FALSE,parking_areas.area,59,0,Link to parking_areas.area,Downtown
+property_evidence.csv,operator,text,,FALSE,,59,0,Reported operator for property evidence,Advanced Parking
+property_evidence.csv,operator_ref,text,,FALSE,,59,4,"Source lot or venue reference, scoped to the operator.",337
+property_evidence.csv,rate_status,text,,FALSE,,59,0,Source pricing category retained independently of audit policy.,public_short_stay_listed
+property_evidence.csv,access,text,,FALSE,,59,0,Source eligibility classification. Public still requires sign and schedule checks.,public
+property_evidence.csv,ownership_evidence,text,,FALSE,,59,0,Reported ownership evidence for property evidence,private complex
+property_evidence.csv,property_note,text,,FALSE,,59,0,Reported property note for property evidence,Deloitte Summit. Commercial ownership interest reported at 400 / 410 W Georgia. Curre
+property_evidence.csv,ownership_url,text,,FALSE,,59,0,Link to ownership,https://storeys.com/westbank-allied-deloitte-summit-19-duncan-sale/
+property_evidence.csv,city_property_reference,text,,FALSE,,59,46,Reported city property reference for property evidence,500 GEORGIA W
+property_evidence.csv,source_url,text,,FALSE,,59,0,Link to source,https://advancedlots.myparkingworld.com/ADV/en/details/52/337?csr=0
+property_evidence.csv,operator_id,text,,FALSE,parking_operators.operator_id,59,0,Link to parking_operators.operator_id,op_advanced_parking
+property_evidence.csv,address_key,text,,FALSE,,59,0,Uppercase matching key with standard street and direction abbreviations.,410 W GEORGIA ST
+property_evidence.csv,source_id,text,,FALSE,parking_sources.source_id,59,0,Key for the original cited page or export in parking_sources.,src_24bb7025b4ebefb3
+property_evidence.csv,original_row,integer,,FALSE,,59,0,One-based source CSV line with header on line 1.,2
+quick_picks.csv,example_id,text,,TRUE,,27,0,Unique key for quick picks,quic_35de50d64f39e35d
+quick_picks.csv,location_id,text,,FALSE,parking_locations.location_id,27,0,Master parking reference. One ID can represent several stalls or an entire system.,cov-510114
+quick_picks.csv,example_area,text,,FALSE,,27,0,Reported example area for quick picks,Main St east
+quick_picks.csv,address_label,text,,FALSE,,27,0,"Original address, site descriptor or block. No guarantee of vehicle entrance.",100 MAIN ST
+quick_picks.csv,operator,text,,FALSE,,27,0,Reported operator for quick picks,City of Vancouver
+quick_picks.csv,zone,text,,FALSE,,27,11,Reported zone for quick picks,67847
+quick_picks.csv,when_local,text,,FALSE,,27,0,Reported when local for quick picks,09:00–18:00 / 18:00–22:00
+quick_picks.csv,example_price_text,text,,FALSE,,27,0,Reported example price text for quick picks,$1.50/h then $1.50/h
+quick_picks.csv,caution,text,,FALSE,,27,0,Reported caution for quick picks,Weekday limits 2 Hr / 4 Hr. Confirm signed zone and restrictions.
+quick_picks.csv,map_url,text,,FALSE,,27,0,Link to map,"https://www.google.com/maps/search/?api=1&query=49.2835642,-123.0994228"
+quick_picks.csv,source_url,text,,FALSE,,27,0,Link to source,https://opendata.vancouver.ca/explore/assets/parking-meters/
+quick_picks.csv,operator_id,text,,FALSE,parking_operators.operator_id,27,0,Link to parking_operators.operator_id,op_city_of_vancouver
+quick_picks.csv,address_key,text,,FALSE,,27,0,Uppercase matching key with standard street and direction abbreviations.,100 MAIN ST
+quick_picks.csv,source_id,text,,FALSE,parking_sources.source_id,27,0,Key for the original cited page or export in parking_sources.,src_b14ab75ba672bd32
+quick_picks.csv,example_period,text,,FALSE,,27,0,Reported example period for quick picks,snapshot
+quick_picks.csv,public_quote_allowed,boolean,,FALSE,,27,0,Always FALSE. Published prices cannot certify parking permission or a final charge.,FALSE
+quick_picks.csv,original_row,integer,,FALSE,,27,0,One-based source CSV line with header on line 1.,2
+research_leads.csv,lead_id,text,,TRUE,,46,0,Unique key for research leads,rese_340f610af9196ce0
+research_leads.csv,topic,text,,FALSE,,46,0,Reported topic for research leads,possible_free_curb
+research_leads.csv,reference_id,text,,FALSE,,46,16,Mixed location or licence identifier. Separate typed keys are provided.,indigo-v101-bentall-centre-pender-parkade
+research_leads.csv,place,text,,FALSE,,46,0,Reported place for research leads,Howe St between Beach Ave and Pacific St
+research_leads.csv,latitude,decimal,WGS 84 degrees,FALSE,,46,6,Reported latitude for research leads,49.2752033
+research_leads.csv,longitude,decimal,WGS 84 degrees,FALSE,,46,6,Reported longitude for research leads,-123.1311017
+research_leads.csv,anchor,text,,FALSE,,46,0,Reported anchor for research leads,approximate_block_midpoint
+research_leads.csv,reported_terms,text,,FALSE,,46,0,Reported reported terms for research leads,Sections 11 and 16. 2 hours Mon–Sat 09:00–18:00.
+research_leads.csv,verified,boolean,,FALSE,,46,0,Original flag for a research lead. All are excluded.,FALSE
+research_leads.csv,use_for_ranking,boolean,,FALSE,,46,0,Reported use for ranking for research leads,FALSE
+research_leads.csv,issue,text,,FALSE,,46,0,Reported issue for research leads,Third-party record. Mixed restrictions and fees. Recheck on site. Intersection is a s
+research_leads.csv,source_url,text,,FALSE,,46,0,Link to source,https://www.parkme.com/meter/47509785
+research_leads.csv,source_checked_on,date,,FALSE,,46,0,Review date claimed by the input.,2026-12-21
+research_leads.csv,cross_check,text,,FALSE,,46,27,Reported cross check for research leads,https://www.vancouver-chiropractor.com/directions/
+research_leads.csv,nearest_meter_reference,text,,FALSE,,46,36,Reported nearest meter reference for research leads,"Nearest general City pin cov-621426, 25 m from search point. It can serve another sid"
+research_leads.csv,map_url,text,,FALSE,,46,6,Link to map,"https://www.google.com/maps/search/?api=1&query=49.2752033,-123.1311017"
+research_leads.csv,source_id,text,,FALSE,parking_sources.source_id,46,0,Key for the original cited page or export in parking_sources.,src_273af725c613d3a5
+research_leads.csv,location_id,text,,FALSE,parking_locations.location_id,46,22,Master parking reference. One ID can represent several stalls or an entire system.,indigo-v101-bentall-centre-pender-parkade
+research_leads.csv,licence_id,text,,FALSE,parking_licences.licence_id,46,40,Link to parking_licences.licence_id,26-159053
+research_leads.csv,original_row,integer,,FALSE,,46,0,One-based source CSV line with header on line 1.,2
+source_catalogue.csv,source_key,text,,TRUE,,50,0,Unique key for source catalogue,business-licences
+source_catalogue.csv,publisher,text,,FALSE,,50,0,Reported publisher for source catalogue,City of Vancouver
+source_catalogue.csv,usage,text,,FALSE,,50,0,Reported usage for source catalogue,Business licences
+source_catalogue.csv,page_url,text,,FALSE,,50,0,Link to page,https://opendata.vancouver.ca/explore/assets/business-licences/
+source_catalogue.csv,export_url,text,,FALSE,,50,37,Link to export,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/business-licences/exp
+source_catalogue.csv,source_modified_utc,timestamp,UTC,FALSE,,50,41,Reported source modified utc for source catalogue,2026-12-21T14:52:36+00:00
+source_catalogue.csv,source_checked_on,date,,FALSE,,50,0,Review date claimed by the input.,2026-12-21
+source_catalogue.csv,source_id,text,,FALSE,parking_sources.source_id,50,0,Key for the original cited page or export in parking_sources.,src_c2fbbdf6e03fbae2
+source_catalogue.csv,original_row,integer,,FALSE,,50,0,One-based source CSV line with header on line 1.,2
+special_curb.csv,curb_id,text,,TRUE,,24,0,Unique key for special curb,spec_1a9050897c1a8948
+special_curb.csv,kind,text,,FALSE,,24,0,Reported kind for special curb,motorcycle
+special_curb.csv,area,text,,FALSE,parking_areas.area,24,0,Link to parking_areas.area,West End
+special_curb.csv,address_label,text,,FALSE,,24,0,"Original address, site descriptor or block. No guarantee of vehicle entrance.",800 Bidwell St
+special_curb.csv,latitude,decimal,WGS 84 degrees,FALSE,,24,0,Reported latitude for special curb,49.290384
+special_curb.csv,longitude,decimal,WGS 84 degrees,FALSE,,24,0,Reported longitude for special curb,-123.134039
+special_curb.csv,eligibility,text,,FALSE,,24,0,Reported eligibility for special curb,Motorcycles/scooters only
+special_curb.csv,source_limit_or_type,text,,FALSE,,24,0,Reported source limit or type for special curb,no
+special_curb.csv,fee_status,text,,FALSE,,24,0,Reported fee status for special curb,No meter linked in this inventory. Check signs before treating as free.
+special_curb.csv,source_url,text,,FALSE,,24,0,Link to source,https://opendata.vancouver.ca/explore/assets/motorcycle-parking/
+special_curb.csv,address_key,text,,FALSE,,24,0,Uppercase matching key with standard street and direction abbreviations.,800 BIDWELL ST
+special_curb.csv,source_id,text,,FALSE,parking_sources.source_id,24,0,Key for the original cited page or export in parking_sources.,src_02fbb695936841fa
+special_curb.csv,original_row,integer,,FALSE,,24,0,One-based source CSV line with header on line 1.,2
+stanley_park_stations.csv,station_id,text,,TRUE,,51,0,Unique key for stanley park stations,PP01
+stanley_park_stations.csv,location_id,text,,FALSE,parking_locations.location_id,51,0,Master parking reference. One ID can represent several stalls or an entire system.,easy-62
+stanley_park_stations.csv,name,text,,FALSE,,51,0,Reported name for stanley park stations,Rowing Club
+stanley_park_stations.csv,latitude,decimal,WGS 84 degrees,FALSE,,51,0,Reported latitude for stanley park stations,49.29705802
+stanley_park_stations.csv,longitude,decimal,WGS 84 degrees,FALSE,,51,0,Reported longitude for stanley park stations,-123.1337749
+stanley_park_stations.csv,city_marker,text,,FALSE,,51,0,Reported city marker for stanley park stations,hourly_and_daily
+stanley_park_stations.csv,easypark_day_exclusion,text,,FALSE,,51,0,Reported easypark day exclusion for stanley park stations,not_excluded
+stanley_park_stations.csv,purchase_check,text,,FALSE,,51,0,Reported purchase check for stanley park stations,day_candidate
+stanley_park_stations.csv,regular_car_check,text,,FALSE,,51,0,Reported regular car check for stanley park stations,check_sign
+stanley_park_stations.csv,notes,text,,FALSE,,51,0,Reported notes for stanley park stations,City shows day and hourly ticket sales. Check the machine for the day option.
+stanley_park_stations.csv,source_url,text,,FALSE,,51,0,Link to source,https://vanmapp1.vancouver.ca/gmaps/citymapCluster.htm?map=parks_pay_parking_stanley_
+stanley_park_stations.csv,operator_url,text,,FALSE,,51,0,Link to operator,https://findparking.easypark.ca/lots/stanley-park
+stanley_park_stations.csv,map_data,text,,FALSE,,51,0,Reported map data for stanley park stations,https://vanmapp1.vancouver.ca/googleKml/parks_pay_parking_stanley_park/
+stanley_park_stations.csv,map_url,text,,FALSE,,51,0,Link to map,"https://www.google.com/maps/search/?api=1&query=49.29705802,-123.1337749"
+stanley_park_stations.csv,source_id,text,,FALSE,parking_sources.source_id,51,0,Key for the original cited page or export in parking_sources.,src_3ae74d2831e50cd9
+stanley_park_stations.csv,day_pass_screen,text,,FALSE,,51,0,Reported day pass screen for stanley park stations,candidate_only
+stanley_park_stations.csv,original_row,integer,,FALSE,,51,0,One-based source CSV line with header on line 1.,2
+superseded_offer.csv,location_id,text,,TRUE,parking_locations.location_id,1,0,Master parking reference. One ID can represent several stalls or an entire system.,hotel-van
+superseded_offer.csv,product,text,,FALSE,,1,0,"Billing or benefit category. Caps, waivers and flat fees have distinct semantics.",customer_free
+superseded_offer.csv,amount_cad,decimal,CAD,FALSE,,1,0,Lower or single reported price. Blank means unavailable or outside the scope of this rule.,0
+superseded_offer.csv,upper_amount_cad,decimal,CAD,FALSE,,1,1,Upper endpoint when a published range is known.,
+superseded_offer.csv,minutes,integer,min,FALSE,,1,1,Billing interval or product length in minutes.,
+superseded_offer.csv,days,text,,FALSE,,1,0,Calendar applicability or explicit uncertainty. Preserve holiday qualifiers.,unspecified
+superseded_offer.csv,start_local,time,America/Vancouver,FALSE,,1,1,Start of applicable local window. Blank means unavailable or conditional.,
+superseded_offer.csv,end_local,time,America/Vancouver,FALSE,,1,1,Local cutoff. Refer to window_type for overnight handling.,
+superseded_offer.csv,limit_minutes,integer,min,FALSE,,1,1,Maximum duration. See the limit status and the raw City fields when blank.,
+superseded_offer.csv,eligibility,text,,FALSE,,1,0,Reported eligibility for superseded offer,Qualifying full hotel package
+superseded_offer.csv,tax,text,,FALSE,,1,0,Treatment as reported. Check and extra require review of the payable total.,n/a
+superseded_offer.csv,terms,text,,FALSE,,1,0,Conditions that may override a simple calculation.,Pacific Northwest + Alberta package includes self-parking for one car. Book and stay 
+superseded_offer.csv,source_url,text,,FALSE,,1,0,Link to source,https://www.fairmont.com/en/hotels/vancouver/fairmont-hotel-vancouver/offers/pacific-
+superseded_offer.csv,currency,text,,FALSE,,1,0,Reported currency for superseded offer,CAD
+superseded_offer.csv,source_checked_on,date,,FALSE,,1,0,Review date claimed by the input.,2026-12-21
+superseded_offer.csv,fee_scope,text,,FALSE,,1,0,"Input distinction between charge, waiver, conflict and quote.",conditional_waiver
+superseded_offer.csv,effective_date,date,,FALSE,,1,1,First documented date for this version or schedule.,
+superseded_offer.csv,expiration_date,date,,FALSE,,1,0,"Last stated day, subject to further conditions.",2026-12-31
+superseded_offer.csv,season,text,,FALSE,,1,1,Reported season for superseded offer,
+superseded_offer.csv,amount_check,text,,FALSE,,1,0,Original publisher check label. Separate from the independent verification.,offer_terms
+superseded_offer.csv,rate_id,text,,FALSE,parking_rates.rate_id,1,0,Stable hash of the original tariff row. Reused in derived subsets.,rate_ee8eaca06590e584
+superseded_offer.csv,snapshot_status,text,,FALSE,,1,0,Reported snapshot status for superseded offer,superseded_source_claim
+weekly_and_multiday.csv,rate_id,text,,TRUE,parking_rates.rate_id,17,0,Stable hash of the original tariff row. Reused in derived subsets.,rate_d5f9b8f471c3ee6e
+weekly_and_multiday.csv,location_id,text,,FALSE,parking_locations.location_id,17,0,Master parking reference. One ID can represent several stalls or an entire system.,i1260
+weekly_and_multiday.csv,area,text,,FALSE,parking_areas.area,17,0,Link to parking_areas.area,Downtown
+weekly_and_multiday.csv,name,text,,FALSE,,17,0,Reported name for weekly and multiday,136 Davie - Peninsula Parkade
+weekly_and_multiday.csv,address_label,text,,FALSE,,17,0,"Original address, site descriptor or block. No guarantee of vehicle entrance.",110 / 136 Davie Street
+weekly_and_multiday.csv,gate,text,,FALSE,,17,5,Reported gate for weekly and multiday,07:00–23:00 daily. Height 6 ft 8 in.
+weekly_and_multiday.csv,conditions,text,,FALSE,,17,8,Reported conditions for weekly and multiday,Confirm 7-day vs 170-hour cruise product at payment.
+weekly_and_multiday.csv,product,text,,FALSE,,17,0,"Billing or benefit category. Caps, waivers and flat fees have distinct semantics.",duration
+weekly_and_multiday.csv,amount_cad,decimal,CAD,FALSE,,17,0,Lower or single reported price. Blank means unavailable or outside the scope of this rule.,40.00
+weekly_and_multiday.csv,upper_amount_cad,decimal,CAD,FALSE,,17,17,Upper endpoint when a published range is known.,
+weekly_and_multiday.csv,minutes,integer,min,FALSE,,17,11,Billing interval or product length in minutes.,2880
+weekly_and_multiday.csv,days,text,,FALSE,,17,0,Calendar applicability or explicit uncertainty. Preserve holiday qualifiers.,unspecified
+weekly_and_multiday.csv,start_local,time,America/Vancouver,FALSE,,17,17,Start of applicable local window. Blank means unavailable or conditional.,
+weekly_and_multiday.csv,end_local,time,America/Vancouver,FALSE,,17,17,Local cutoff. Refer to window_type for overnight handling.,
+weekly_and_multiday.csv,limit_minutes,integer,min,FALSE,,17,17,Maximum duration. See the limit status and the raw City fields when blank.,
+weekly_and_multiday.csv,eligibility,text,,FALSE,,17,0,Reported eligibility for weekly and multiday,public
+weekly_and_multiday.csv,tax,text,,FALSE,,17,0,Treatment as reported. Check and extra require review of the payable total.,check
+weekly_and_multiday.csv,terms,text,,FALSE,,17,6,Conditions that may override a simple calculation.,Confirm whether 7 calendar days or the separate 170-hour cruise offer.
+weekly_and_multiday.csv,source_url,text,,FALSE,,17,0,Link to source,https://lots.impark.com/IMP/en/details/1/1260?csr=0
+weekly_and_multiday.csv,currency,text,,FALSE,,17,0,Reported currency for weekly and multiday,CAD
+weekly_and_multiday.csv,source_checked_on,date,,FALSE,,17,0,Review date claimed by the input.,2026-12-21
+weekly_and_multiday.csv,fee_scope,text,,FALSE,,17,0,"Input distinction between charge, waiver, conflict and quote.",listed_price
+weekly_and_multiday.csv,effective_date,date,,FALSE,,17,17,First documented date for this version or schedule.,
+weekly_and_multiday.csv,expiration_date,date,,FALSE,,17,17,"Last stated day, subject to further conditions.",
+weekly_and_multiday.csv,season,text,,FALSE,,17,17,Reported season for weekly and multiday,
+weekly_and_multiday.csv,amount_check,text,,FALSE,,17,0,Original publisher check label. Separate from the independent verification.,amount_matched
+weekly_and_multiday.csv,address_key,text,,FALSE,,17,0,Uppercase matching key with standard street and direction abbreviations.,110 / 136 DAVIE ST
+weekly_and_multiday.csv,source_id,text,,FALSE,parking_sources.source_id,17,0,Key for the original cited page or export in parking_sources.,src_c08ef922f6cb4f5e
+weekly_and_multiday.csv,verification_status,text,,FALSE,,17,0,Independent status for the stated scope only.,Partially verified
+weekly_and_multiday.csv,verification_scope,text,,FALSE,,17,0,Reported verification scope for weekly and multiday,amount_token_only
+weekly_and_multiday.csv,use_policy,text,,FALSE,,17,0,Most restrictive of location and tariff policies governs use.,manual_comparison
+weekly_and_multiday.csv,window_type,text,,FALSE,,17,0,Local boundary interpretation. Same-clock tariffs need explicit reset confirmation.,unspecified
+weekly_and_multiday.csv,original_row,integer,,FALSE,,17,0,One-based source CSV line with header on line 1.,2
