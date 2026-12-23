@@ -1,0 +1,416 @@
+restriction_id,location_id,restriction,days,start_local,end_local,source_time,source_url,source_id,requires_day_check,all_day,window_type,original_row
+rest_00afc72459b5ea5a,cov-040028,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,2
+rest_38ab39c513847bbd,cov-040030,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,3
+rest_9a2b7d8f177eddbc,cov-040032,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,4
+rest_16e48746d49aabcf,cov-040106,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,5
+rest_935bf739b9281aa4,cov-040106,TOUR BUS ZONE,7 Days a Week,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,6
+rest_c0639e27c67f1086,cov-040128,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,7
+rest_37263dae5591a2ee,cov-040134,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,8
+rest_643951e76d2e3082,cov-0401SCV,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,9
+rest_c7dc866485351ea1,cov-040302,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,10
+rest_bfc13c60cedf2941,cov-040302,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,11
+rest_d4abe65cd364572d,cov-040304,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,12
+rest_15779badf26543a0,cov-040304,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,13
+rest_a368d2e95a19f1f4,cov-040306,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,14
+rest_7cbf65c236156128,cov-040306,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,15
+rest_8d772a627c14af11,cov-0403NCV,CVLZ,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,16
+rest_f25ddfd7473ee2ce,cov-040403,CVLZ,7 Days a Week,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,17
+rest_34c7fbf7ea2f28eb,cov-040405,CVLZ,7 Days a Week,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,18
+rest_1e28703359095dc7,cov-040410,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,19
+rest_ed69b96eae44617f,cov-040410,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,20
+rest_fd4a6648873e3fae,cov-040811,TOUR BUS ZONE,7 Days a Week,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,21
+rest_6023316903bd75c7,cov-0411SCV,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,22
+rest_86bbcc34d72d0ebd,cov-050008,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,23
+rest_3b31d4edaecf99c3,cov-050012,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,24
+rest_7dbdf3f4821e3031,cov-050012,PASSENGER ZONE,7 Days a Week,18:00,03:00,6:00pm to 3:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,25
+rest_97b5f9668aa08875,cov-050014,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,26
+rest_0e58f31375a97136,cov-050014,PASSENGER ZONE,7 Days a Week,18:00,03:00,6:00pm to 3:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,27
+rest_d89a4e941bdb62d7,cov-050026,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,28
+rest_2b478e6df6b8d5ac,cov-050110,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,29
+rest_b2af605aace67375,cov-050122,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,30
+rest_63c1301625d69adb,cov-060024,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,31
+rest_6c5b4b0cec6fdf7b,cov-060024,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,32
+rest_990c794f3a7c994f,cov-060118,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,33
+rest_97108ca9927ee1f0,cov-060118,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,34
+rest_6d97c8e6ce55f4b0,cov-060306,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,35
+rest_f35cf9d99ec1ff10,cov-060306,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,36
+rest_41103a35fdef8d26,cov-060406,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,37
+rest_03d52a7ecd48936d,cov-060406,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,38
+rest_6ec6b5a717868cf4,cov-060408,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,39
+rest_caee4794da89a797,cov-060408,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,40
+rest_4ab5122854b35070,cov-060608,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,41
+rest_280e7ebd3bef6c0c,cov-060608,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,42
+rest_7394e247a1992d14,cov-060612,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,43
+rest_72050d7d583b5452,cov-060612,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,44
+rest_bf00c29e5d3f9df3,cov-060612,PASSENGER ZONE,7 Days a Week,19:00,02:00,7:00pm to 2:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,45
+rest_4556101ea2eaa971,cov-060614,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,46
+rest_977e4911bac06bc0,cov-060614,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,47
+rest_2e57f4e6fd23bfe1,cov-060614,PASSENGER ZONE,7 Days a Week,19:00,02:00,7:00pm to 2:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,48
+rest_409a9b1bc39db222,cov-060696,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,49
+rest_0b8ff9212b8add76,cov-060696,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,50
+rest_91e05de0c4bcc567,cov-060721,PASSENGER ZONE,7 Days a Week,12:00,18:00,Noon to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,51
+rest_8b32d1aaaac74aa2,cov-060804,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,52
+rest_9a5b2ea3e1be6795,cov-060804,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,53
+rest_2973e4f1978ff65f,cov-060804,PASSENGER ZONE,Mon-Fri,09:30,18:00,9:30am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,54
+rest_4c33c53fc8c81faa,cov-060806,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,55
+rest_105c25ea6486c36f,cov-060806,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,56
+rest_29ccacad1a66fecb,cov-060806,PASSENGER ZONE,Mon-Fri,09:30,18:00,9:30am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,57
+rest_f80d6bbb41f04dab,cov-060808,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,58
+rest_1de40f4499f85ee4,cov-060808,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,59
+rest_e734abfb65b2e5d2,cov-060810,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,60
+rest_c1b6dec8f4b91b33,cov-060810,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,61
+rest_3ee7a9e06f2d060c,cov-060812,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,62
+rest_8398196ff4104bc7,cov-060812,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,63
+rest_8f139c13a558f3a9,cov-060814,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,64
+rest_5dff320779dcbe1f,cov-060814,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,65
+rest_1ef215b3d14a41ca,cov-061036,LOADING ZONE,7 Days a Week,07:00,12:00,7:00am to Noon,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,66
+rest_e9a6128bb94d7281,cov-061037,LOADING ZONE,7 Days a Week,07:00,12:00,7:00am to Noon,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,67
+rest_e091f2cd48ab4bed,cov-061038,LOADING ZONE,7 Days a Week,07:00,12:00,7:00am to Noon,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,68
+rest_30e8bbdbfaa541e8,cov-061039,LOADING ZONE,7 Days a Week,07:00,12:00,7:00am to Noon,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,69
+rest_bea88c0718c21cb1,cov-061105,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,70
+rest_3a98f9c703ec722e,cov-061107,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,71
+rest_4e619136fc5cec59,cov-061151,CVLZ,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,72
+rest_a32532f6d553ed23,cov-061153,CVLZ,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,73
+rest_e21aae2b5d1a2f59,cov-070102,NO STOPPING,7 Days a Week,10:00,15:00,10:00am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,74
+rest_19a5697d874635d7,cov-0701NPB,NO STOPPING,7 Days a Week,15:00,09:30,3:00pm to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,75
+rest_d71121ab50201720,cov-0701SPB,NO STOPPING,7 Days a Week,15:00,09:30,3:00pm to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,76
+rest_816ae64ff0fbf8d9,cov-080025,PASSENGER ZONE,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,77
+rest_c7520dd7e318f754,cov-080027,PASSENGER ZONE,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,78
+rest_9562e61871fcbc44,cov-080029,PASSENGER ZONE,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,79
+rest_10a8ab4653049703,cov-080031,PASSENGER ZONE,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,80
+rest_214e5dc17c2e6608,cov-081015,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,81
+rest_1c808468ea8b6f1e,cov-081015,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,82
+rest_6b2d1e79304fef66,cov-081034,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,83
+rest_7b170f064eaff8a6,cov-081034,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,84
+rest_21f292a581ae0fac,cov-0810NPZ,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,85
+rest_3926bcb850ac3ea7,cov-0810NPZ,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,86
+rest_39d02cbe65a28d39,cov-0810NPZ,LOADING ZONE,7 Days a Week,09:30,15:00,9:30am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,87
+rest_718fa402e11afdf0,cov-081118,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,88
+rest_f049b6317d0d3b08,cov-081118,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,89
+rest_79ed4607308401f0,cov-081125,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,90
+rest_29834909af1597a0,cov-081144,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,91
+rest_efbba81b70ba5d63,cov-081144,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,92
+rest_6e6342d44d78a421,cov-081212,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,93
+rest_64790397420fb7e6,cov-081219,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,94
+rest_d6d87f054a246430,cov-081230,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,95
+rest_6934f8beaac192c4,cov-081233,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,96
+rest_139c3703af95e92c,cov-081320,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,97
+rest_c80909a656976d3f,cov-081321,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,98
+rest_a2348a25a461fbfc,cov-081417,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,99
+rest_199eff603ef1366b,cov-0814SLZ,LOADING ZONE,Mon-Sat,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,100
+rest_338b4880256ba10f,cov-0814SPB,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,101
+rest_e529605e76e76b63,cov-090034,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,102
+rest_e3226d3f74401cef,cov-090036,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,103
+rest_c5583ee443a03f9d,cov-100404,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,104
+rest_31b14c8bfda90691,cov-101027,PASSENGER ZONE,7 Days a Week,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,105
+rest_5abde8eae9076bbb,cov-110114,PASSENGER ZONE,7 Days a Week,18:00,02:00,6:00pm to 2:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,106
+rest_3bef91e800b3e6e3,cov-110116,PASSENGER ZONE,7 Days a Week,18:00,02:00,6:00pm to 2:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,107
+rest_cca4347d56f7ca15,cov-1110NNS,NO STOPPING,7 Days a Week,07:00,19:00,7:00am to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,108
+rest_6352e6eca374fd61,cov-1111NNS,NO STOPPING,7 Days a Week,07:00,19:00,7:00am to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,109
+rest_fd2a77b9cbaf17cd,cov-1112NNS,NO STOPPING,7 Days a Week,07:00,19:00,7:00am to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,110
+rest_76fcbafba235353e,cov-1113NNS,NO STOPPING,7 Days a Week,07:00,19:00,7:00am to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,111
+rest_df26fa2d705b4a21,cov-1201SLZ,LOADING ZONE,7 Days a Week,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,112
+rest_905a6df87c5d8b78,cov-1203SLZ,LOADING ZONE,7 Days a Week,20:00,08:00,8:00pm to 8:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,113
+rest_7c94a47dd57941bb,cov-1210SLZ,LOADING ZONE,7 Days a Week,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,114
+rest_c32799de59b79432,cov-1211SLZ,LOADING ZONE,7 Days a Week,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,115
+rest_57c0e5620e2d77b2,cov-1212SLZ,LOADING ZONE,7 Days a Week,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,116
+rest_d871c8fa116cda26,cov-130701,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,117
+rest_1a216ba836505863,cov-130701,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,118
+rest_7920201f1f73ccc7,cov-130701,NO STOPPING,Sat-Sun,22:00,05:00,10:00pm to 5:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,119
+rest_e1f1db53ba0fd59d,cov-130703,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,120
+rest_bad19d9096790bc5,cov-130703,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,121
+rest_2d22e512de2a5a92,cov-130705,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,122
+rest_e20b43a170c4a7dd,cov-130705,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,123
+rest_8636794fc25ef096,cov-130707,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,124
+rest_2ed1bcc898b656d2,cov-130707,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,125
+rest_a81240f33958c4aa,cov-1310SCV,CVLZ,Mon-Sat,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,126
+rest_a10ea7945c0d5c89,cov-140407,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,127
+rest_a831e1de946e4281,cov-140407,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,128
+rest_fcec0addf309f70b,cov-140509,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,129
+rest_2783e2ee4c3ef083,cov-140509,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,130
+rest_a3aa21a0b8d201ff,cov-140611,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,131
+rest_5d73be2118d615a2,cov-140611,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,132
+rest_0c30d76908d84d65,cov-140611,TAXI ZONE,7 Days a Week,22:00,05:00,10:00pm to 5:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,133
+rest_6a480fd4d60008f2,cov-1406STZ,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,134
+rest_55ad5a8af7a5f82e,cov-1406STZ,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,135
+rest_e2afe54e1739000c,cov-140711,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,136
+rest_33cf4ccfe3e2f29a,cov-140711,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,137
+rest_89dd780050a9e964,cov-140711,TAXI ZONE,7 Days a Week,21:00,05:00,9:00pm to 5:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,138
+rest_dd32967adc488760,cov-1407SP1,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,139
+rest_e19aecf76d60ec2a,cov-1407SP1,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,140
+rest_cd8516ed99d2a911,cov-1407SP2,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,141
+rest_6b3153346c0cd12b,cov-1407SP2,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,142
+rest_9dd206d09e73ed90,cov-140809,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,143
+rest_acdb9ffc2d3ead9d,cov-140809,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,144
+rest_ae8bbdf99ff5a2b0,cov-1408NPZ,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,145
+rest_e70bfabbd1ba056e,cov-1408NPZ,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,146
+rest_05980af0be6b100e,cov-1408NPZ,PASSENGER ZONE,Mon-Fri,09:00,15:00,9:00am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,147
+rest_8657c1c6f011ba3e,cov-140907,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,148
+rest_eabdb9faab119c2e,cov-140907,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,149
+rest_3f0068adbff65c26,cov-1417SCV,CVLZ,Mon-Sat,07:00,20:00,7:00am to 8:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,150
+rest_986a63e369021c16,cov-1503NPZ,PASSENGER ZONE,7 Days a Week,18:00,02:00,6:00pm to 2:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,151
+rest_473a938934b0525d,cov-1506NPB,PASSENGER ZONE,7 Days a Week,21:00,04:00,9:00pm to 4:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,152
+rest_9e17a040ba11bbed,cov-150711,PASSENGER ZONE,7 Days a Week,22:00,06:00,10:00pm to 6:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,153
+rest_cf7b07a59118cbff,cov-1507SPB,PASSENGER ZONE,7 Days a Week,21:00,04:00,9:00pm to 4:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,154
+rest_779be982c5a050bb,cov-1605SPB,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,155
+rest_0740117c2f9cb513,cov-1605SPB,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,156
+rest_86d9fd12dcef42ef,cov-1606SPB,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,157
+rest_50bcdb9776a3f810,cov-1606SPB,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,158
+rest_983a3eb3871f6d48,cov-1607SPB,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,159
+rest_87995e3046a3fb8a,cov-1607SPB,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,160
+rest_fb8393801b8b6cc6,cov-161022,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,161
+rest_6342a03bc32bb3e9,cov-161022,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,162
+rest_0712c171f849e04f,cov-161038,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,163
+rest_cfb09b085db821a2,cov-161038,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,164
+rest_5ae1272881338334,cov-180319,PASSENGER ZONE,7 Days a Week,00:00,00:00,Anytime,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,TRUE,all_day,165
+rest_de8c6908560d93bd,cov-201006,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,166
+rest_817444915b26d21e,cov-201006,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,167
+rest_0e59165ba6fb75eb,cov-201047,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,168
+rest_6d3b55d8c407b4d6,cov-201047,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,169
+rest_9c04aded14699e85,cov-2010NCV,CVLZ,7 Days a Week,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,170
+rest_6fe77809b02533ab,cov-2013SLZ,LOADING ZONE,7 Days a Week,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,171
+rest_5b0e8f95ad338558,cov-2016SLZ,LOADING ZONE,7 Days a Week,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,172
+rest_d048800af5f1202b,cov-2310NSZ,AUTHORIZED VEHICLES ONLY,7 Days a Week,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,173
+rest_5b68894179952848,cov-2616NPB,NO STOPPING,Tuesdays,09:00,12:00,9:00am to Noon,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,174
+rest_5c8b57e0904e3e8e,cov-2616NPB,NO STOPPING,Thursdays,09:00,12:00,9:00am to Noon,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,175
+rest_00e4b859cd3b38f5,cov-291001,CVLZ,7 Days a Week,07:00,11:00,7:00am to 11:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,176
+rest_a70f0edb12b1e401,cov-291003,CVLZ,7 Days a Week,07:00,11:00,7:00am to 11:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,177
+rest_526e308072c30dd3,cov-291005,CVLZ,7 Days a Week,07:00,11:00,7:00am to 11:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,178
+rest_400571db7c68236f,cov-291007,CVLZ,7 Days a Week,07:00,11:00,7:00am to 11:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,179
+rest_5992240f0cd91ae5,cov-291101,CVLZ,7 Days a Week,07:00,11:00,7:00am to 11:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,180
+rest_910bcd8010df3435,cov-291103,CVLZ,verify posted days,07:00,11:00,7:00am to 11:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,181
+rest_e667b56a2695b794,cov-291105,CVLZ,7 Days a Week,07:00,11:00,7:00am to 11:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,182
+rest_8bef007f20ff3edb,cov-291107,CVLZ,7 Days a Week,07:00,11:00,7:00am to 11:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,183
+rest_907f100827efaf3b,cov-291109,CVLZ,7 Days a Week,07:00,11:00,7:00am to 11:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,184
+rest_d0dfef7b8ab3f947,cov-2911WPZ,PASSENGER ZONE,7 Days a Week,18:00,02:00,6:00pm to 2:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,185
+rest_813ec56d6d669982,cov-3410SPZ,PASSENGER ZONE,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,186
+rest_50613387136fefda,cov-400051,PASSENGER ZONE,7 Days a Week,18:00,02:00,6:00pm to 2:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,187
+rest_1b0d82efba9a7702,cov-400053,PASSENGER ZONE,7 Days a Week,18:00,02:00,6:00pm to 2:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,188
+rest_f42519382ab93b69,cov-510501,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,189
+rest_441098cf74bc4d2a,cov-510501,PASSENGER ZONE,Mon-Fri,09:00,15:00,9:00am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,190
+rest_3ed624e128911ad1,cov-510511,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,191
+rest_371fd35bd6530264,cov-510617,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,192
+rest_9117d411a82d5ffa,cov-510619,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,193
+rest_bcdca5b252c0ca22,cov-510709,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,194
+rest_deae1fa9d772ede8,cov-540409,LOADING ZONE,Mon-Fri,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,195
+rest_05530b1832240079,cov-540409,TAXI ZONE,7 Days a Week,18:00,02:00,6:00pm to 2:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,196
+rest_02fc9dc9b7a93b09,cov-540411,LOADING ZONE,Mon-Fri,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,197
+rest_0b5e3f0e773d1e4e,cov-540411,TAXI ZONE,7 Days a Week,18:00,02:00,6:00pm to 2:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,198
+rest_f8a2a597ea985bb3,cov-550636,MILITARY ZONE,Wednesdays,17:00,00:00,5:00pm to Midnight,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,199
+rest_66696269878284fe,cov-5509WPZ,PASSENGER ZONE,7 Days a Week,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,200
+rest_b27c1bfb61f58caa,cov-560201,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,201
+rest_319fd27099022076,cov-560203,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,202
+rest_f9a584f1666477a5,cov-560208,CVLZ,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,203
+rest_1d6be110bc4900e9,cov-560210,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,204
+rest_ea12f3388a3ac908,cov-5603WCV,CVLZ,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,205
+rest_d201320d933898c5,cov-560412,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,206
+rest_3ca6a65939599ff7,cov-560414,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,207
+rest_0ff7363d0ba16e56,cov-5608ECV,CVLZ,7 Days a Week,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,208
+rest_4ddada8adba3e87d,cov-5608ELZ,LOADING ZONE,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,209
+rest_79a94997da1d399a,cov-5609ECV,CVLZ,Mon-Sat,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,210
+rest_b0ac4d6781731291,cov-5609WMC,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,211
+rest_3655c9d22c685eb3,cov-5705WCV,CVLZ,7 Days a Week,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,212
+rest_9dec5d8080c515d5,cov-5707WCV,CVLZ,7 Days a Week,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,213
+rest_8b30bd6f5a2d5c9d,cov-571005,CVLZ,7 Days a Week,07:00,13:00,7:00am to 1:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,214
+rest_a1841594e34ae677,cov-571007,CVLZ,7 Days a Week,07:00,13:00,7:00am to 1:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,215
+rest_43f937b77b99befb,cov-571009,CVLZ,7 Days a Week,07:00,13:00,7:00am to 1:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,216
+rest_02ad073e26ee7f99,cov-571057,CVLZ,7 Days a Week,07:00,13:00,7:00am to 1:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,217
+rest_fd733cf7590ee711,cov-571059,CVLZ,7 Days a Week,07:00,13:00,7:00am to 1:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,218
+rest_38260454589d09cb,cov-571061,CVLZ,7 Days a Week,07:00,13:00,7:00am to 1:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,219
+rest_aaed583b7e3cd3ad,cov-571161,CVLZ,7 Days a Week,07:00,13:00,7:00am to 1:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,220
+rest_4add8b53b9b32e49,cov-571163,CVLZ,7 Days a Week,07:00,13:00,7:00am to 1:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,221
+rest_65ca33a91915010c,cov-571165,CVLZ,7 Days a Week,07:00,13:00,7:00am to 1:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,222
+rest_cef1289e3e35a5ef,cov-571167,CVLZ,7 Days a Week,07:00,13:00,7:00am to 1:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,223
+rest_5c2d30fe71eaa9ee,cov-571201,CVLZ,7 Days a Week,07:00,13:00,7:00am to 1:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,224
+rest_49421054a3fee7cd,cov-571203,CVLZ,7 Days a Week,07:00,13:00,7:00am to 1:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,225
+rest_db72823f9f40c388,cov-571205,CVLZ,7 Days a Week,07:00,13:00,7:00am to 1:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,226
+rest_24e4a4809d3b1a81,cov-5803ECV,LOADING ZONE,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,227
+rest_1bda2eace9407173,cov-5804ECV,CVLZ,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,228
+rest_ecb1a88ee922da84,cov-5805WLZ,LOADING ZONE,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,229
+rest_90b3c3ca5f02e315,cov-5809ECV,CVLZ,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,230
+rest_bfa041726a4f3043,cov-5809WLZ,LOADING ZONE,7 Days a Week,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,231
+rest_dc1f45125a4ef811,cov-5810ECV,CVLZ,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,232
+rest_cb12219cdd485d99,cov-5810ELZ,LOADING ZONE,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,233
+rest_6a46b37bd0ddaa41,cov-5810EPZ,PASSENGER ZONE,7 Days a Week,07:00,19:00,7:00am to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,234
+rest_7c1d555481ca8959,cov-5812ECV,CVLZ,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,235
+rest_f2c2d239719cb290,cov-5814WPZ,PASSENGER ZONE,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,236
+rest_89453cde6329fa9a,cov-5905WCV,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,237
+rest_6f6ef4419d10c6d4,cov-590709,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,238
+rest_5aab7b53bfd75f3c,cov-5907WPB,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,239
+rest_c9538183f3d647d7,cov-5910WPB,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,240
+rest_8def0afc44b687c9,cov-591214,LOADING ZONE,7 Days a Week,07:00,12:00,7:00am to Noon,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,241
+rest_feafd324f4fef388,cov-600420,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,242
+rest_555960134a067a45,cov-600420,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,243
+rest_407a8a2f0e2b1087,cov-600422,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,244
+rest_52b2e4fe39b53ab6,cov-600422,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,245
+rest_c3965008ec96cf6e,cov-600424,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,246
+rest_4a1d5dd97f6038f9,cov-600424,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,247
+rest_c6d7436161fa22fc,cov-600498,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,248
+rest_ba0b470f4c170179,cov-600498,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,249
+rest_02dfcfe0159e191d,cov-600515,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,250
+rest_5b876352b7c51f4b,cov-600524,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,251
+rest_3f95198b468db01b,cov-600524,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,252
+rest_d345d47736172de6,cov-600526,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,253
+rest_47420cfccb7c65c4,cov-600526,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,254
+rest_a2ab316cd127a0ea,cov-600526,TAXI ZONE,7 Days a Week,21:00,04:00,9:00pm to 4:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,255
+rest_f6d7f79360578e51,cov-600528,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,256
+rest_469e8d4b4a32389f,cov-600528,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,257
+rest_121fb29f854f4894,cov-600528,TAXI ZONE,7 Days a Week,21:00,04:00,9:00pm to 4:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,258
+rest_fddc6b8c3ab0e2b3,cov-600530,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,259
+rest_137a4ce059a26bd0,cov-600530,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,260
+rest_6264e472ddea0525,cov-600530,PASSENGER ZONE,7 Days a Week,21:00,04:00,9:00pm to 4:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,261
+rest_568505f70d1c7cf7,cov-600532,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,262
+rest_3e07586b82f1376a,cov-600532,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,263
+rest_214afc040e959a12,cov-600532,PASSENGER ZONE,7 Days a Week,21:00,04:00,9:00pm to 4:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,264
+rest_fc4deb1e7a6530e9,cov-600534,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,265
+rest_22c9ca9a0539d4f0,cov-600534,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,266
+rest_f92ba7db1068b053,cov-600536,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,267
+rest_be4e1b192a2c6d5a,cov-600536,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,268
+rest_7f9d59d1b3b654b8,cov-600538,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,269
+rest_15b0a8474d120080,cov-600538,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,270
+rest_b4ad7b42446bb853,cov-600538,CVLZ,Mon-Sat,09:30,15:00,9:30am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,271
+rest_f3f7bcd3d5d12185,cov-600540,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,272
+rest_90b90e8edbacf4df,cov-600540,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,273
+rest_b720e889f52bc817,cov-600540,CVLZ,Mon-Sat,09:30,15:00,9:30am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,274
+rest_f972b5ec705c0ac1,cov-600625,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,275
+rest_9f9f68d9df2f3315,cov-600628,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,276
+rest_eda9dfbce9674c57,cov-600628,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,277
+rest_d49cd0a280088fe7,cov-600698,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,278
+rest_07c35b615618a5d5,cov-600698,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,279
+rest_245ac0d6e0feaf31,cov-600808,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,280
+rest_fbce6b00ff04bb46,cov-600808,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,281
+rest_4edce9d5a1fc4a5d,cov-600813,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,282
+rest_08c8662434a9fdea,cov-600828,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,283
+rest_7503bb659b52d7ed,cov-600828,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,284
+rest_39e678a380e56ec9,cov-600829,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,285
+rest_2a08296c370952bf,cov-600846,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,286
+rest_4345aa52906803f2,cov-600846,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,287
+rest_edb68247d3413ef9,cov-6008EMC,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,288
+rest_246e3806a6e381e7,cov-6008EMC,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,289
+rest_9599af4ba331db44,cov-600911,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,290
+rest_5309239376c1cded,cov-600918,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,291
+rest_ae144bec99f2b7de,cov-600918,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,292
+rest_6d85b08332115cb2,cov-600931,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,293
+rest_58a9b4e6607f77b3,cov-6009WMC,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,294
+rest_a0661eb32f44c531,cov-601005,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,295
+rest_e733e0a5ea8c215b,cov-601010,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,296
+rest_8f5853929f7a62d0,cov-601010,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,297
+rest_62749fc834a232fd,cov-601027,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,298
+rest_f6ff17862c2af995,cov-601034,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,299
+rest_979ddff88972033f,cov-601034,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,300
+rest_edc7b3ab8daa5e57,cov-6010EMC,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,301
+rest_9eb6ae931a7952ba,cov-6010EMC,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,302
+rest_cefbeee57818aff0,cov-601109,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,303
+rest_836474c11685c720,cov-601114,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,304
+rest_1ac5debbb74033ae,cov-601114,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,305
+rest_33475614823577c6,cov-601133,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,306
+rest_a21c9441b1bf4afb,cov-6011WMC,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,307
+rest_d63595db8ae6b1c5,cov-601222,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,308
+rest_56daa73c189edea9,cov-601222,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,309
+rest_06fe01200dc947c0,cov-601227,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,310
+rest_6e1c515d717764da,cov-601227,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,311
+rest_ed59cf2b7ddc2d57,cov-620302,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,312
+rest_1707f28eb6240fd8,cov-620304,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,313
+rest_8ab1305f19a75ab4,cov-620306,PASSENGER ZONE,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,314
+rest_923a38a28d19a4c2,cov-620308,PASSENGER ZONE,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,315
+rest_769cb450ea298a7b,cov-620635,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,316
+rest_7ab92671b3d73f06,cov-620641,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,317
+rest_b42ac976012c30b8,cov-620641,LOADING ZONE,7 Days a Week,09:00,15:00,9:00am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,318
+rest_8256237fbe7fe79e,cov-620643,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,319
+rest_47543ae636aaaa2c,cov-620643,LOADING ZONE,7 Days a Week,09:00,15:00,9:00am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,320
+rest_5c2779d2c449221f,cov-620725,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,321
+rest_90200cf6744eaf1c,cov-620814,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,322
+rest_91ec7ca996ac66c8,cov-620826,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,323
+rest_c4e77307e7428129,cov-620901,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,324
+rest_0aa13ef594e0e0d5,cov-620901,LOADING ZONE,Mon-Sat,07:00,15:00,7:00am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,325
+rest_ef68a707e4192826,cov-620903,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,326
+rest_458f01e45edf78d5,cov-620903,LOADING ZONE,Mon-Sat,07:00,15:00,7:00am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,327
+rest_ba332148fe2a1693,cov-620905,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,328
+rest_981afcb048e3f7b1,cov-620905,LOADING ZONE,Mon-Sat,07:00,15:00,7:00am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,329
+rest_0ea751a16f7233b2,cov-620907,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,330
+rest_807639d840312bbe,cov-620907,LOADING ZONE,Mon-Sat,07:00,15:00,7:00am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,331
+rest_1db2642ed33f44bb,cov-620916,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,332
+rest_71ccae01abf4fb9b,cov-620928,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,333
+rest_929fe1992ea78cdc,cov-620996,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,334
+rest_7f6db39c1455968e,cov-621025,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,335
+rest_88b89f31ee2b1ada,cov-621111,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,336
+rest_5fe35b342da01d85,cov-621207,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,337
+rest_d3ef9af564ea5320,cov-621231,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,338
+rest_3fee3cfc084aa51a,cov-6212WCV,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,339
+rest_5a110f5969ce4361,cov-6212WCV,CVLZ,Mon-Fri,07:00,15:00,7:00am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,340
+rest_bad1c5c4e4402566,cov-6215ECV,CVLZ,Mon-Sat,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,341
+rest_9e6e86f1c4ac4a23,cov-630515,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,342
+rest_36d3868d162fc7f2,cov-630515,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,343
+rest_57ea78e773f94b6e,cov-6313ECV,CVLZ,Mon-Sat,07:00,20:00,7:00am to 8:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,344
+rest_7ed36159c65b3b8d,cov-640509,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,345
+rest_9fb315aa5dbb704c,cov-640509,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,346
+rest_d6cfcde9fca8d8fe,cov-640610,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,347
+rest_af341e68f999b483,cov-640615,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,348
+rest_d300d5e19439dc6e,cov-640615,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,349
+rest_5a99bc0e5bd58a65,cov-640615,CVLZ,Mon-Fri,10:00,15:00,10:00am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,350
+rest_025035dcdf66a2ff,cov-640715,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,351
+rest_fa2d287907e67a28,cov-640715,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,352
+rest_8646faaba35fc020,cov-640814,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,353
+rest_c685346c32c42d0a,cov-640814,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,354
+rest_73117ec5d137ed3e,cov-6408EPB,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,355
+rest_119b6c7252b21899,cov-6408EPB,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,356
+rest_d8fff41fff2b64ac,cov-6408EPZ,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,357
+rest_406ac2b09d7b95c3,cov-6408EPZ,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,358
+rest_0d44c801e0d008ae,cov-6408EPZ,PASSENGER ZONE,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,359
+rest_2189414f78db0103,cov-6408WPB,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,360
+rest_1a870270ccde1857,cov-6408WPB,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,361
+rest_841fac10988f9630,cov-640906,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,362
+rest_1634a170c2effbcd,cov-640906,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,363
+rest_6999ac4d55c00cc4,cov-640911,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,364
+rest_fa7986843108bfb4,cov-640911,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,365
+rest_d9a008aee2cac510,cov-640928,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,366
+rest_da9fd19a8bdc8618,cov-640928,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,367
+rest_42d886fd7c0610d2,cov-641008,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,368
+rest_4abaddc6ca08d60c,cov-641008,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,369
+rest_5cc936b2bcf96408,cov-641103,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,370
+rest_c0865f09f66b24a7,cov-641103,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,371
+rest_7ec80699c9fe32a2,cov-641127,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,372
+rest_53ab227ef21297b3,cov-641127,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,373
+rest_ec0b3f199dd2adf6,cov-641138,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,374
+rest_e593e3a5797278f7,cov-641138,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,375
+rest_da91d78a2f8cac80,cov-641140,AM rush,verify posted days,07:00,10:00,7:00am to 10:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,376
+rest_80b92c8e4cf78e85,cov-641140,PM rush,verify posted days,15:00,19:00,3:00pm to 7:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,377
+rest_7e5a2b899aa5c560,cov-6412EPZ,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,378
+rest_f9b96a68c5e0b26a,cov-6412EPZ,PASSENGER ZONE,7 Days a Week,10:00,15:00,10:00am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,379
+rest_fb6ec2559fdc02b0,cov-6413ECV,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,380
+rest_4c212e278d936897,cov-6413ELZ,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,381
+rest_29fc8e59492c660f,cov-6413ELZ,LOADING ZONE,7 Days a Week,09:30,18:00,9:30am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,382
+rest_aa481291b7bfceb7,cov-650517,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,383
+rest_12de4b04f794cec1,cov-650517,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,384
+rest_dccc7ae41b7bf602,cov-650535,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,385
+rest_a6fa1ce8635ef9ac,cov-650535,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,386
+rest_fcaf2757aef80af0,cov-650606,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,387
+rest_9b6c3ebffcec6ec5,cov-650607,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,388
+rest_a65dbbb0082363e1,cov-650621,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,389
+rest_08c6ca63404ffef5,cov-650621,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,390
+rest_104d73441f55f1d5,cov-650704,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,391
+rest_ff4b53ccfd631825,cov-650705,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,392
+rest_e328c221a4dd34fc,cov-650705,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,393
+rest_c574fb91e54138ab,cov-650717,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,394
+rest_d5a0d98cdca87fd3,cov-650717,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,395
+rest_717a47c7f0c30dfc,cov-650720,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,396
+rest_a8402abb616fcd42,cov-6507EMC,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,397
+rest_bfafffbf55e4fcca,cov-6507EPZ,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,398
+rest_d1244043486b622a,cov-6507EPZ,PASSENGER ZONE,7 Days a Week,18:00,02:00,6:00pm to 2:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,399
+rest_ee71f59f437703af,cov-6507WTZ,AM rush,verify posted days,07:00,09:30,7:00am to 9:30am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,400
+rest_8d87f2114ef26b1c,cov-6507WTZ,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,401
+rest_529b59ea7710022a,cov-6507WTZ,TAXI ZONE,7 Days a Week,18:00,02:00,6:00pm to 2:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,402
+rest_7820d990dd5a5830,cov-650816,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,403
+rest_960cdf5654a588a2,cov-6508WPZ,POLICE ZONE,7 Days a Week,18:00,07:00,6:00pm to 7:00am,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,overnight,404
+rest_c9a93507ed7cf1b4,cov-650906,PM rush,verify posted days,15:00,18:00,3:00pm to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,TRUE,FALSE,within_day,405
+rest_2b618204d4c2a79e,cov-651134,LOADING ZONE,Mon-Sat,09:30,18:00,9:30am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,406
+rest_cb3203816b585287,cov-651136,LOADING ZONE,Mon-Sat,09:30,18:00,9:30am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,407
+rest_e8c518cbea1d0da7,cov-651205,LOADING ZONE,7 Days a Week,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,408
+rest_6f45950f3338c366,cov-7005WLZ,LOADING ZONE,Mon-Fri,07:00,15:00,7:00am to 3:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,409
+rest_4341f7ead34a702a,cov-JY17NCV,CVLZ,7 Days a Week,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,410
+rest_d6ae971c0ba68321,cov-JY18NCV,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,411
+rest_e73e87769c7c8648,cov-JY18SCV,CVLZ,Mon-Sat,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,412
+rest_c321fd852630fbc1,cov-SM11NCV,CVLZ,Mon-Fri,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,413
+rest_9f1eaacce5dbaee9,cov-SM17SCV,CVLZ,7 Days a Week,07:00,18:00,7:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,414
+rest_50fb7f5066782f7b,cov-TN17SCV,CVLZ,Mon-Sat,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,415
+rest_1449692c9b3b267a,cov-TN18SCV,CVLZ,Mon-Fri,09:00,18:00,9:00am to 6:00pm,https://opendata.vancouver.ca/explore/assets/parking-meters/,src_b14ab75ba672bd32,FALSE,FALSE,within_day,416

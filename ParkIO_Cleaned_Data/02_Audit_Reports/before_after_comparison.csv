@@ -1,0 +1,20 @@
+metric,original,cleaned,change,explanation
+Source CSV records,10585.0,10585.0,0.0,One-to-one source mapping only. Derived tables excluded.
+Distinct location IDs,1170.0,1170.0,0.0,Inventory reference IDs. No assertion of unique physical stalls.
+Distinct master points,1099.0,1099.0,0.0,Identical pins retained.
+Exact duplicate rows,0.0,0.0,0.0,Within each original table.
+Missing location coordinates,0.0,0.0,0.0,Master only.
+Missing licence coordinates,6.0,6.0,0.0,Left blank.
+Missing research points,6.0,6.0,0.0,No location invented.
+Broken declared foreign keys,0.0,0.0,0.0,Source SQLite vs declared export relationships.
+Open price conflicts,16.0,16.0,0.0,Published fee or eligibility conflicts.
+Missing event quotes,5.0,5.0,0.0,Other 295 blank amounts are review-only overnight rules.
+Positive rate rows verified,3701.0,3701.0,0.0,3668 City and 33 facility prices.
+Positive prices needing further verification,931.0,931.0,0.0,Includes token matches and conflicts.
+Unknown live availability,1170.0,1170.0,0.0,No feed.
+Missing facility hours,42.0,42.0,0.0,No gate note provided.
+Unspecified restriction days,262.0,262.0,0.0,"Rows, not sites."
+Confirmed offer terms,12.0,13.0,1.0,"One package term corrected, one sponsored offer remains partial."
+Superseded package terms,1.0,0.0,-1.0,Fairmont deadline and conditions revised across four source representations.
+Principal tables with explicit keys,7.0,22.0,15.0,Source SQLite declaration vs exported key contract.
+Weighted evidence score,76.09,78.06,1.97,Percentage points. Unverified items reduce support.

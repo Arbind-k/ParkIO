@@ -1,0 +1,21 @@
+operator_id,operator,location_count,inventory_kind
+op_city_of_vancouver,City of Vancouver,920,street_meter
+op_impark,Impark,87,facility
+op_indigo,Indigo,51,facility
+op_easypark,EasyPark,42,facility
+op_advanced_parking,Advanced Parking,29,facility
+op_precise_parklink,Precise ParkLink,19,facility
+op_diamond_parking,Diamond Parking,6,facility
+op_pinnacle_parking,Pinnacle Parking,3,facility
+op_fairmont,Fairmont,2,facility
+op_concord_parking,Concord Parking,1,facility
+op_marriott,Marriott,1,facility
+op_hilton,Hilton,1,facility
+op_parkchamp_clicknpark,ParkChamp / clicknpark,1,facility
+op_parq_casino,Parq Casino,1,facility
+op_quality_inn,Quality Inn,1,facility
+op_rogers_arena,Rogers Arena,1,facility
+op_viti,Viti,1,facility
+op_tutto,Tutto,1,facility
+op_howe_dental,Howe Dental,1,facility
+op_everyday_athletes,Everyday Athletes,1,facility

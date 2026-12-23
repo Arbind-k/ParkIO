@@ -1,0 +1,122 @@
+left_id,right_id,left_row,right_row,signals,approximate_metres,address_similarity,name_similarity,decision,rationale
+a9023,indigo-v101-bentall-centre-pender-parkade,3,128,similar_address,94.0,93.8,45.6,retain_separate,"No proof of identical facility, contract and entrance"
+a9023,indigo-v335-b6,3,133,similar_address,44.76,93.8,20.0,retain_separate,"No proof of identical facility, contract and entrance"
+a283,a304,7,8,similar_address|similar_name,110.84,94.1,96.2,retain_separate,"No proof of identical facility, contract and entrance"
+a337,a9160,10,13,similar_address,84.71,93.8,27.3,retain_separate,"No proof of identical facility, contract and entrance"
+a337,indigo-v356-401-west-georgia,10,142,similar_address,91.21,93.8,21.3,retain_separate,"No proof of identical facility, contract and entrance"
+a9168,a9051,14,15,source_overlap,5.11,86.7,72.7,retain_separate,"No proof of identical facility, contract and entrance"
+a9172,metropolitan,17,159,similar_address,54.96,90.9,22.2,retain_separate,"No proof of identical facility, contract and entrance"
+a9174,i2263,18,110,similar_address,46.28,93.3,26.7,retain_separate,"No proof of identical facility, contract and entrance"
+a9166,i696,21,958,similar_address,122.04,92.9,31.8,retain_separate,"No proof of identical facility, contract and entrance"
+a9008,a9167,22,25,similar_address,113.8,90.9,76.9,retain_separate,"No proof of identical facility, contract and entrance"
+a9059,easy-55,23,57,similar_address,106.78,93.3,53.7,retain_separate,"No proof of identical facility, contract and entrance"
+a9105,i1747,24,121,similar_address,82.58,92.9,27.0,retain_separate,"No proof of identical facility, contract and entrance"
+a9105,viti,24,180,similar_address,61.17,92.9,37.5,retain_separate,"No proof of identical facility, contract and entrance"
+easy-22,indigo-lot-255-1080-mainland-street,33,130,similar_address,116.37,93.8,54.8,retain_separate,"No proof of identical facility, contract and entrance"
+easy-2,i1150,38,83,similar_address,102.92,93.3,26.9,retain_separate,"No proof of identical facility, contract and entrance"
+easy-126,easy-31,39,40,source_overlap,94.56,50.0,70.2,retain_separate,"No proof of identical facility, contract and entrance"
+easy-126,easy-8,39,52,similar_address,124.6,90.3,83.9,retain_separate,"No proof of identical facility, contract and entrance"
+easy-152,indigo-v098-concord-pacific-place-north,46,151,similar_address,99.3,93.3,40.6,retain_separate,"No proof of identical facility, contract and entrance"
+i280,i1777,63,64,source_overlap|same_address|similar_address,10.17,100.0,73.2,retain_separate,"No proof of identical facility, contract and entrance"
+i280,indigo-v341-arthur-erickson-place,63,129,similar_address,102.2,94.1,26.7,retain_separate,"No proof of identical facility, contract and entrance"
+i1777,indigo-v341-arthur-erickson-place,64,129,similar_address,112.16,94.1,30.8,retain_separate,"No proof of identical facility, contract and entrance"
+i695,hotel-waterfront,79,1171,source_overlap,104.64,44.4,55.6,retain_separate,"No proof of identical facility, contract and entrance"
+i118,precise-commerce-place,86,169,similar_address,86.18,92.9,16.0,retain_separate,"No proof of identical facility, contract and entrance"
+i1282,i527,94,95,source_overlap|same_address|similar_address,10.82,100.0,53.7,retain_separate,"No proof of identical facility, contract and entrance"
+i499,i563,103,106,similar_address,107.54,93.8,79.2,retain_separate,"No proof of identical facility, contract and entrance"
+i1188,i563,105,106,source_overlap|same_address|similar_address,62.37,100.0,78.0,retain_separate,"No proof of identical facility, contract and entrance"
+i563,indigo-v457-bc-place-stadium-eastwest-lots,106,148,similar_address,109.35,93.8,31.7,retain_separate,"No proof of identical facility, contract and entrance"
+i1920,i1945,111,112,source_overlap|same_address|similar_address,16.59,100.0,56.5,retain_separate,"No proof of identical facility, contract and entrance"
+i2212,indigo-lot-080-the-beasley,113,154,similar_address,44.36,91.7,25.5,retain_separate,"No proof of identical facility, contract and entrance"
+i1747,viti,121,180,similar_address,59.89,92.9,19.4,retain_separate,"No proof of identical facility, contract and entrance"
+indigo-v101-bentall-centre-pender-parkade,indigo-v335-b6,128,133,similar_address,106.9,93.8,22.2,retain_separate,"No proof of identical facility, contract and entrance"
+indigo-lot-208-courtyard-wall-centre,indigo-lot-208-sheraton-wall-centre,131,132,source_overlap|same_address|similar_address,39.17,100.0,76.2,retain_separate,"No proof of identical facility, contract and entrance"
+indigo-v077-1130-west-pender-street,indigo-lot-056-sun-life-financial-tower,135,136,similar_address,107.53,93.8,34.4,retain_separate,"No proof of identical facility, contract and entrance"
+precise-the-beresford-apartments,everyday-athletes,166,1169,similar_address,82.11,92.3,48.8,retain_separate,"No proof of identical facility, contract and entrance"
+precise-the-post-l5-l6,precise-the-post-p1-p2,170,171,source_overlap|same_address|similar_address,69.18,100.0,75.0,retain_separate,"No proof of identical facility, contract and entrance"
+cov-050012,cov-050014,185,186,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-090034,cov-090036,194,195,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-400051,cov-400053,205,206,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-040028,cov-040030,223,224,shared_point,0.0,100.0,81.8,retain_separate,Distinct meter IDs
+cov-080004,cov-080006,230,231,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-080025,cov-080027,233,234,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-080029,cov-080031,235,236,shared_point,0.0,100.0,81.8,retain_separate,Distinct meter IDs
+cov-110114,cov-110116,286,287,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-571007,cov-571009,302,303,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-571057,cov-571059,307,308,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-291001,cov-291003,322,323,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-291005,cov-291007,324,325,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-061036,cov-061038,358,360,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-061037,cov-061039,359,361,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-061041,cov-061043,362,363,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-061045,cov-061047,364,365,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-571161,cov-571163,374,375,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-571165,cov-571167,376,377,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-291101,cov-291103,390,391,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-291105,cov-291107,392,393,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-061105,cov-061107,421,422,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-061109,cov-061111,423,424,shared_point,0.0,100.0,81.8,retain_separate,Distinct meter IDs
+cov-061117,cov-061119,426,427,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-061151,cov-061153,430,431,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-571203,cov-571205,440,441,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-540216,cov-540218,547,548,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-560201,cov-560203,549,550,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-560204,cov-560206,551,552,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-560207,cov-560209,553,555,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-560208,cov-560210,554,556,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-170301,cov-170303,579,580,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-170305,cov-170307,581,582,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-170309,cov-1703NPB,583,584,shared_point,0.0,100.0,46.7,retain_separate,Distinct meter IDs
+cov-620302,cov-620304,595,596,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-620306,cov-620308,597,598,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-600309,cov-600311,604,605,shared_point,0.0,100.0,81.8,retain_separate,Distinct meter IDs
+cov-040304,cov-040306,610,612,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-540409,cov-540411,618,620,shared_point,0.0,100.0,81.8,retain_separate,Distinct meter IDs
+cov-560406,cov-560408,624,625,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-560412,cov-560414,627,629,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-620402,cov-620404,647,648,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-620406,cov-620408,649,650,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-600422,cov-600424,659,660,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-040403,cov-040405,663,664,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-040407,cov-040409,665,666,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-060406,cov-060408,668,669,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-620502,cov-620504,702,703,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-600526,cov-600528,718,719,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-600530,cov-600532,720,721,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-600534,cov-600536,722,723,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-600538,cov-600540,724,725,shared_point,0.0,100.0,81.8,retain_separate,Distinct meter IDs
+cov-620641,cov-620643,760,761,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-510617,cov-510619,764,765,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-060612,cov-060614,780,781,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-550729,cov-550731,787,788,shared_point,0.0,100.0,81.8,retain_separate,Distinct meter IDs
+cov-130701,cov-130703,814,815,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-130705,cov-130707,816,817,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-060804,cov-060806,856,857,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-060808,cov-060810,858,859,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-060812,cov-060814,860,862,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-170914,cov-170916,876,877,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-570913,cov-570915,880,881,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-570917,cov-570919,882,883,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-570921,cov-570923,884,885,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-570925,cov-570927,886,887,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-570929,cov-570931,888,889,shared_point,0.0,100.0,81.8,retain_separate,Distinct meter IDs
+cov-620901,cov-620903,898,899,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-620905,cov-620907,900,901,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+a9036,indigo-v266-the-burrard-building,918,959,similar_address,59.34,94.1,24.5,retain_separate,"No proof of identical facility, contract and entrance"
+diamond-4746,i374,923,949,similar_address,2.68,92.9,50.0,retain_separate,"No proof of identical facility, contract and entrance"
+diamond-4683,easy-40,925,1166,similar_address,114.08,92.3,34.5,retain_separate,"No proof of identical facility, contract and entrance"
+easy-91,i2376,929,953,source_overlap|same_address|similar_address,15.22,100.0,59.1,retain_separate,"No proof of identical facility, contract and entrance"
+easy-63-3,easy-63-1,932,933,source_overlap|operator_ref,29.05,48.5,73.0,retain_separate,"No proof of identical facility, contract and entrance"
+easy-63-3,easy-63-4,932,934,source_overlap|operator_ref,296.49,57.1,79.3,retain_separate,"No proof of identical facility, contract and entrance"
+easy-63-3,easy-63-2,932,935,source_overlap|operator_ref,603.75,53.3,76.7,retain_separate,"No proof of identical facility, contract and entrance"
+easy-63-1,easy-63-4,933,934,source_overlap|operator_ref,300.37,62.2,77.3,retain_separate,"No proof of identical facility, contract and entrance"
+easy-63-1,easy-63-2,933,935,source_overlap|operator_ref,606.21,55.3,72.7,retain_separate,"No proof of identical facility, contract and entrance"
+easy-63-4,easy-63-2,934,935,source_overlap|operator_ref,307.45,81.0,88.9,retain_separate,"No proof of identical facility, contract and entrance"
+i515,i150,937,938,similar_address|similar_name,12.93,92.9,94.4,retain_separate,"No proof of identical facility, contract and entrance"
+i199,i201,942,943,same_address,183.61,100.0,52.8,retain_separate,"No proof of identical facility, contract and entrance"
+i2376,i2379,953,954,shared_point,0.0,84.6,84.6,retain_separate,"No proof of identical facility, contract and entrance"
+indigo-v266-the-burrard-building,hotel-van,959,1170,similar_address,107.94,90.9,23.5,retain_separate,"No proof of identical facility, contract and entrance"
+indigo-lot-007-the-carlyle,indigo-lot-127-the-carlyle-gated-portion,960,961,source_overlap|same_address|similar_address,10.13,100.0,65.5,retain_separate,"No proof of identical facility, contract and entrance"
+indigo-lot-281-villa-cardello,precise-1501-haro-street,967,979,similar_address,92.09,91.7,27.8,retain_separate,"No proof of identical facility, contract and entrance"
+cov-651134,cov-651136,1049,1050,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs
+cov-510606,cov-510604,1161,1164,shared_point,0.0,100.0,90.9,retain_separate,Distinct meter IDs

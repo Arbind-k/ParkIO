@@ -1,0 +1,276 @@
+json_path,source_value_json
+/metadata/as_of_local,"""2026-12-21"""
+/metadata/currency,"""CAD"""
+/metadata/timezone,"""America/Vancouver"""
+/metadata/scope/0,"""Downtown"""
+/metadata/scope/1,"""West End"""
+/metadata/scope/2,"""Main St east curb"""
+/metadata/scope/3,"""Stanley Park"""
+/metadata/boundary,"""City Downtown and West End local areas on the north shore of False Creek, plus Stanley Park and both Main Street curbs. East curb pins are separately labelled. No south bank or other Strathcona side streets."""
+/metadata/live_availability,false
+/metadata/city_attribution,"""Contains information licensed under the Open Government Licence – Vancouver."""
+/metadata/city_licence_url,"""https://opendata.vancouver.ca/pages/licence/"""
+/metadata/notice,"""Do not add capacities or assume availability. Follow the exact sign, vehicle eligibility, closure, gate and event rules. Prices and payment zones are snapshots. Unpriced does not mean free."""
+/metadata/version,"""2.0"""
+/tables/locations,1170
+/tables/meter_price_changes,830
+/tables/property_evidence,59
+/tables/off_street,250
+/tables/street_meters,920
+/tables/rates,5481
+/tables/free_parking,549
+/tables/conditional_offers,14
+/tables/restrictions,415
+/tables/stanley_park_stations,51
+/tables/park_board_2027,19
+/tables/city_facilities,28
+/tables/parking_licences,207
+/tables/city_rules,16
+/tables/quick_picks,27
+/tables/caps_and_discounts,375
+/tables/weekly_and_multiday,17
+/tables/special_curb,24
+/tables/research_leads,46
+/tables/sources,50
+/tables/changes,18
+/tables/operators,19
+/counts/all/meter_records,920
+/counts/all/meter_coordinates,850
+/counts/all/in_service_by_vehicle/Any Vehicle,831
+/counts/all/in_service_by_vehicle/Accessibility,33
+/counts/all/in_service_by_vehicle/Motorcycle,52
+/counts/all/in_service_by_vehicle/Electric Vehicle,2
+/counts/all/ordinary_records,831
+/counts/all/ordinary_search_records,830
+/counts/all/ordinary_points,762
+/counts/all/ordinary_zones,701
+/counts/all/day_rates/4.0,53
+/counts/all/day_rates/1.5,89
+/counts/all/day_rates/6.5,91
+/counts/all/day_rates/5.0,156
+/counts/all/day_rates/2.0,206
+/counts/all/day_rates/2.5,90
+/counts/all/day_rates/3.0,24
+/counts/all/day_rates/3.5,122
+/counts/all/evening_rates/4.0,199
+/counts/all/evening_rates/1.5,152
+/counts/all/evening_rates/3.0,30
+/counts/all/evening_rates/3.5,227
+/counts/all/evening_rates/2.0,202
+/counts/all/evening_rates/2.5,21
+/counts/all/changes/same,345
+/counts/all/changes/lower,431
+/counts/all/changes/higher,55
+/counts/all/night_records,535
+/counts/all/night_coordinates,511
+/counts/all/night_zones,431
+/counts/all/off_street_records,250
+/counts/all/off_street_rate_status/public_short_stay_listed,134
+/counts/all/off_street_rate_status/conditional_or_verify,33
+/counts/all/off_street_rate_status/monthly_rates_only,24
+/counts/all/off_street_rate_status/price_missing,50
+/counts/all/off_street_rate_status/cruise_only,4
+/counts/all/off_street_rate_status/customer_offer_only,5
+/counts/all/off_street_ownership_basis/unresolved,191
+/counts/all/off_street_ownership_basis/private complex,18
+/counts/all/off_street_ownership_basis/public campus,2
+/counts/all/off_street_ownership_basis/City schedule,23
+/counts/all/off_street_ownership_basis/Park Board schedule,8
+/counts/all/off_street_ownership_basis/provincial venue,4
+/counts/all/off_street_ownership_basis/private parkade,1
+/counts/all/off_street_ownership_basis/port venue,1
+/counts/all/off_street_ownership_basis/school site,2
+/counts/all/by_operator/Advanced Parking,29
+/counts/all/by_operator/Concord Parking,1
+/counts/all/by_operator/Diamond Parking,6
+/counts/all/by_operator/EasyPark,42
+/counts/all/by_operator/Hilton,1
+/counts/all/by_operator/Impark,87
+/counts/all/by_operator/Indigo,51
+/counts/all/by_operator/Marriott,1
+/counts/all/by_operator/ParkChamp / clicknpark,1
+/counts/all/by_operator/Parq Casino,1
+/counts/all/by_operator/Pinnacle Parking,3
+/counts/all/by_operator/Precise ParkLink,19
+/counts/all/by_operator/Quality Inn,1
+/counts/all/by_operator/Rogers Arena,1
+/counts/all/by_operator/Tutto,1
+/counts/all/by_operator/Viti,1
+/counts/all/by_operator/Howe Dental,1
+/counts/all/by_operator/Everyday Athletes,1
+/counts/all/by_operator/Fairmont,2
+/counts/all/geocoded_off_street_points,249
+/counts/all/with_any_paid_price,195
+/counts/all/conditional_offers,14
+/counts/all/offer_locations,13
+/counts/Downtown/meter_records,737
+/counts/Downtown/meter_coordinates,669
+/counts/Downtown/in_service_by_vehicle/Any Vehicle,661
+/counts/Downtown/in_service_by_vehicle/Accessibility,25
+/counts/Downtown/in_service_by_vehicle/Motorcycle,47
+/counts/Downtown/in_service_by_vehicle/Electric Vehicle,2
+/counts/Downtown/ordinary_records,661
+/counts/Downtown/ordinary_search_records,660
+/counts/Downtown/ordinary_points,594
+/counts/Downtown/ordinary_zones,555
+/counts/Downtown/day_rates/4.0,53
+/counts/Downtown/day_rates/1.5,55
+/counts/Downtown/day_rates/6.5,91
+/counts/Downtown/day_rates/5.0,130
+/counts/Downtown/day_rates/2.0,120
+/counts/Downtown/day_rates/2.5,90
+/counts/Downtown/day_rates/3.5,122
+/counts/Downtown/evening_rates/4.0,144
+/counts/Downtown/evening_rates/1.5,144
+/counts/Downtown/evening_rates/3.0,30
+/counts/Downtown/evening_rates/3.5,201
+/counts/Downtown/evening_rates/2.0,121
+/counts/Downtown/evening_rates/2.5,21
+/counts/Downtown/changes/same,261
+/counts/Downtown/changes/lower,400
+/counts/Downtown/night_records,403
+/counts/Downtown/night_coordinates,380
+/counts/Downtown/night_zones,322
+/counts/Downtown/off_street_records,183
+/counts/Downtown/off_street_rate_status/public_short_stay_listed,97
+/counts/Downtown/off_street_rate_status/conditional_or_verify,27
+/counts/Downtown/off_street_rate_status/monthly_rates_only,19
+/counts/Downtown/off_street_rate_status/price_missing,31
+/counts/Downtown/off_street_rate_status/cruise_only,4
+/counts/Downtown/off_street_rate_status/customer_offer_only,5
+/counts/Downtown/off_street_ownership_basis/unresolved,132
+/counts/Downtown/off_street_ownership_basis/private complex,18
+/counts/Downtown/off_street_ownership_basis/public campus,2
+/counts/Downtown/off_street_ownership_basis/City schedule,22
+/counts/Downtown/off_street_ownership_basis/Park Board schedule,3
+/counts/Downtown/off_street_ownership_basis/provincial venue,4
+/counts/Downtown/off_street_ownership_basis/private parkade,1
+/counts/Downtown/off_street_ownership_basis/port venue,1
+/counts/Downtown/by_operator/Advanced Parking,24
+/counts/Downtown/by_operator/Concord Parking,1
+/counts/Downtown/by_operator/Diamond Parking,3
+/counts/Downtown/by_operator/EasyPark,30
+/counts/Downtown/by_operator/Hilton,1
+/counts/Downtown/by_operator/Impark,64
+/counts/Downtown/by_operator/Indigo,34
+/counts/Downtown/by_operator/Marriott,1
+/counts/Downtown/by_operator/ParkChamp / clicknpark,1
+/counts/Downtown/by_operator/Parq Casino,1
+/counts/Downtown/by_operator/Pinnacle Parking,3
+/counts/Downtown/by_operator/Precise ParkLink,12
+/counts/Downtown/by_operator/Quality Inn,1
+/counts/Downtown/by_operator/Rogers Arena,1
+/counts/Downtown/by_operator/Tutto,1
+/counts/Downtown/by_operator/Viti,1
+/counts/Downtown/by_operator/Howe Dental,1
+/counts/Downtown/by_operator/Everyday Athletes,1
+/counts/Downtown/by_operator/Fairmont,2
+/counts/Downtown/geocoded_off_street_points,183
+/counts/Downtown/with_any_paid_price,147
+/counts/Downtown/conditional_offers,13
+/counts/Downtown/offer_locations,12
+/counts/West End/meter_records,175
+/counts/West End/meter_coordinates,174
+/counts/West End/in_service_by_vehicle/Any Vehicle,162
+/counts/West End/in_service_by_vehicle/Accessibility,8
+/counts/West End/in_service_by_vehicle/Motorcycle,5
+/counts/West End/ordinary_records,162
+/counts/West End/ordinary_search_records,162
+/counts/West End/ordinary_points,161
+/counts/West End/ordinary_zones,138
+/counts/West End/day_rates/2.0,81
+/counts/West End/day_rates/1.5,31
+/counts/West End/day_rates/3.0,24
+/counts/West End/day_rates/5.0,26
+/counts/West End/evening_rates/2.0,81
+/counts/West End/evening_rates/4.0,55
+/counts/West End/evening_rates/3.5,26
+/counts/West End/changes/same,81
+/counts/West End/changes/higher,55
+/counts/West End/changes/lower,26
+/counts/West End/night_records,124
+/counts/West End/night_coordinates,124
+/counts/West End/night_zones,101
+/counts/West End/off_street_records,66
+/counts/West End/off_street_rate_status/public_short_stay_listed,36
+/counts/West End/off_street_rate_status/monthly_rates_only,5
+/counts/West End/off_street_rate_status/conditional_or_verify,6
+/counts/West End/off_street_rate_status/price_missing,19
+/counts/West End/off_street_ownership_basis/unresolved,59
+/counts/West End/off_street_ownership_basis/Park Board schedule,4
+/counts/West End/off_street_ownership_basis/school site,2
+/counts/West End/off_street_ownership_basis/City schedule,1
+/counts/West End/by_operator/Advanced Parking,5
+/counts/West End/by_operator/Diamond Parking,3
+/counts/West End/by_operator/EasyPark,11
+/counts/West End/by_operator/Impark,23
+/counts/West End/by_operator/Indigo,17
+/counts/West End/by_operator/Precise ParkLink,7
+/counts/West End/geocoded_off_street_points,65
+/counts/West End/with_any_paid_price,47
+/counts/West End/conditional_offers,1
+/counts/West End/offer_locations,1
+/counts/Main St east curb/meter_records,8
+/counts/Main St east curb/meter_coordinates,7
+/counts/Main St east curb/in_service_by_vehicle/Any Vehicle,8
+/counts/Main St east curb/ordinary_records,8
+/counts/Main St east curb/ordinary_search_records,8
+/counts/Main St east curb/ordinary_points,7
+/counts/Main St east curb/ordinary_zones,8
+/counts/Main St east curb/day_rates/1.5,3
+/counts/Main St east curb/day_rates/2.0,5
+/counts/Main St east curb/evening_rates/1.5,8
+/counts/Main St east curb/changes/same,3
+/counts/Main St east curb/changes/lower,5
+/counts/Main St east curb/night_records,8
+/counts/Main St east curb/night_coordinates,7
+/counts/Main St east curb/night_zones,8
+/counts/Main St east curb/off_street_records,0
+/counts/Main St east curb/geocoded_off_street_points,0
+/counts/Main St east curb/with_any_paid_price,0
+/counts/Main St east curb/conditional_offers,0
+/counts/Main St east curb/offer_locations,0
+/counts/Stanley Park/meter_records,0
+/counts/Stanley Park/meter_coordinates,0
+/counts/Stanley Park/ordinary_records,0
+/counts/Stanley Park/ordinary_search_records,0
+/counts/Stanley Park/ordinary_points,0
+/counts/Stanley Park/ordinary_zones,0
+/counts/Stanley Park/night_records,0
+/counts/Stanley Park/night_coordinates,0
+/counts/Stanley Park/night_zones,0
+/counts/Stanley Park/off_street_records,1
+/counts/Stanley Park/off_street_rate_status/public_short_stay_listed,1
+/counts/Stanley Park/off_street_ownership_basis/Park Board schedule,1
+/counts/Stanley Park/by_operator/EasyPark,1
+/counts/Stanley Park/geocoded_off_street_points,1
+/counts/Stanley Park/with_any_paid_price,1
+/counts/Stanley Park/conditional_offers,0
+/counts/Stanley Park/offer_locations,0
+/municipal_lot_numbers,28
+/lot_numbers_with_public_or_limited_prices,23
+/station_flags/day_candidate,40
+/station_flags/closure,2
+/station_flags/hourly_only,5
+/station_flags/disputed,4
+/licence_links/same_address,124
+/licence_links/possible_site_or_entrance,10
+/licence_links/operator_and_number,31
+/licence_links/unmatched,40
+/licence_links/schedule_and_licence,2
+/numeric_check/amount_matched,925
+/numeric_check/conflict,16
+/numeric_check/quote_needed,5
+/numeric_check/city_export,3668
+/numeric_check/bylaw,830
+/numeric_check/offer_terms,13
+/numeric_check/published_rate_read,23
+/numeric_check/sponsored_terms,1
+/checks/0,"""Original meter IDs matched current City export, including numeric rates, rounded locations, schedules and flags."""
+/checks/1,"""Original licence IDs matched issued City records for the two areas."""
+/checks/2,"""Unique location keys and link integrity verified."""
+/checks/3,"""Restricted passenger zone 180319 and two inactive records excluded from price suggestions."""
+/checks/4,"""Off-hours shortlist validated against vehicle, status, restriction and location flags."""
+/checks/5,"""All application tables exported with the same row counts as their CSV counterparts."""
+/original_zip_sha256,"""542da213a6f1b985e87a8474b8b04cc5a8f095c4ced3e164042c4d3dbfecac0f"""
+/city_meter_export_sha256,"""85e1834504ed63aeb920c5a5087a9e45246f057f71eecad82956619dc5e603a8"""

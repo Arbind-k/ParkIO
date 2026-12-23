@@ -1,0 +1,51 @@
+source_key,publisher,usage,page_url,export_url,source_modified_utc,source_checked_on,source_id,original_row
+business-licences,City of Vancouver,Business licences,https://opendata.vancouver.ca/explore/assets/business-licences/,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/business-licences/exports/json?where=folderyear%3D%2226%22+AND+businesstype%3D%22Parking+Area+%2F+Garage%22,2026-12-21T14:52:36+00:00,2026-12-21,src_c2fbbdf6e03fbae2,2
+local-area-boundary,City of Vancouver,Local area boundary,https://opendata.vancouver.ca/explore/assets/local-area-boundary/,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/local-area-boundary/exports/geojson,2023-06-24T12:22:11+00:00,2026-12-21,src_f2b10bec50c90055,3
+street-intersections,City of Vancouver,Street intersections,https://opendata.vancouver.ca/explore/assets/street-intersections/,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/street-intersections/exports/json,2026-07-27T13:35:47+00:00,2026-12-21,src_d691e876284ac17d,4
+motorcycle-parking,City of Vancouver,Motorcycle parking,https://opendata.vancouver.ca/explore/assets/motorcycle-parking/,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/motorcycle-parking/exports/json,2026-12-21T13:31:49+00:00,2026-12-21,src_02fbb695936841fa,5
+disability-parking,City of Vancouver,Accessible parking,https://opendata.vancouver.ca/explore/assets/disability-parking/,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/disability-parking/exports/json,2026-10-26T13:30:43+00:00,2026-12-21,src_b7c109d5fc95bcf1,6
+parking-meters,City of Vancouver,Parking meters,https://opendata.vancouver.ca/explore/assets/parking-meters/,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/parking-meters/exports/json,2026-12-21T13:33:20+00:00,2026-12-21,src_b14ab75ba672bd32,7
+property-addresses,City of Vancouver,Property addresses,https://opendata.vancouver.ca/explore/assets/property-addresses/,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/property-addresses/exports/geojson,2026-12-21T13:34:54+00:00,2026-12-21,src_637ff9162b2cde84,8
+public-streets,City of Vancouver,Public streets,https://opendata.vancouver.ca/explore/assets/public-streets/,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/public-streets/exports/geojson,2026-11-02T13:32:11+00:00,2026-12-21,src_839b66fcdd5866f5,9
+licence,City of Vancouver,Attribution and reuse terms for City data,https://opendata.vancouver.ca/pages/licence/,,,2026-12-21,src_a89baeaa4d6868f8,10
+meter-bylaw,City of Vancouver,"Meter rules, off hours and exemptions, especially section 6",https://bylaws.vancouver.ca/2952c.pdf,,,2026-12-21,src_c80de4fd4e1aa9ba,11
+meter-tips,City of Vancouver,Schedule and restrictions,https://vancouver.ca/streets-transportation/time-limited-metered-parking.aspx,,,2026-12-21,src_a9e0cb44c88b3ee0,12
+easypark,EasyPark,Rate details and coordinates. See individual listings.,https://findparking.easypark.ca/,,,2026-12-21,src_3f41cf962ff8dd9e,13
+impark,Impark,Public lot directory and lot pages,https://impark.com/cities/vancouver/,,,2026-12-21,src_7d5251c4f3c6915b,14
+advanced,Advanced Parking,Rate pages and directory,https://www.advancedparking.com/vancouver/,,,2026-12-21,src_1760475e9eca0d43,15
+precise,Precise ParkLink,Operator lot rates and map references,https://www.vancouverparking.preciseparklink.com/,,,2026-12-21,src_833ddf276fbcb60d,16
+indigo,Indigo,Operator locations. Most require a quote.,https://indigoneo.ca/en/,,,2026-12-21,src_df7d24e9c5b61db2,17
+diamond,Diamond Parking,Permit pricing,https://diamondca.permitpoint.com/Location,,,2026-12-21,src_b1d08a4d296cdd60,18
+pinnacle,Pinnacle Parking,Monthly and visitor products,https://pinnacleparking.ca/,,,2026-12-21,src_ff1f02c41f832340,19
+pinnacle-faq,Pinnacle Parking,Calendar pass timing,https://pinnacleparking.ca/faqs/,,,2026-12-21,src_1ca51dfa5674bbca,20
+the-post,The Post,Confirm Hamilton vehicle access and gate schedule,https://thepostvancouver.com/visit/,,,2026-12-21,src_ff44a74e67f65dbf,21
+arena,Rogers Arena,Event access,https://rogersarena.com/parking-and-directions/,,,2026-12-21,src_d95bc3d63ec1b53e,22
+convention,Vancouver Convention Centre,East/West building entrances,https://www.vancouverconventioncentre.com/parking,,,2026-12-21,src_78425b44bc235e05,23
+lead-check,ParkMe,Secondary leads only. Individual links in research_leads.,https://www.parkme.com/vancouver-bc-parking,,,2026-12-21,src_c1dfb3ecad63ddac,24
+municipal-schedule,City of Vancouver,"Signed 2024 agreement, Schedule A, printed pages 25–26. City and Park Board portfolio, including restricted facilities.",https://vancouver.ca/files/cov/2024-248-release.pdf#page=27,,,2026-12-21,src_fc5aef0141d7428f,25
+stanley,City of Vancouver,Park fee rules and location legend,https://vancouver.ca/parks-recreation-culture/stanley-park-parking.aspx,,,2026-12-21,src_637b1cd2d3c172ef,26
+park-directions,City of Vancouver,Use a day pass to move between lots. Treat hourly purchases as local.,https://vancouver.ca/parks-recreation-culture/directions-to-stanley-park.aspx,,,2026-12-21,src_03903cde5c207148,27
+park-official,EasyPark,"Lot 62 tariff, no overnight, restricted machines and capacity",https://findparking.easypark.ca/lots/stanley-park,,,2026-12-21,src_67a9faffba206e16,28
+park-traffic,City of Vancouver,"Check for forest work, including Pipeline Road",https://vancouver.ca/parks-recreation-culture/stanley-park-forest-management.aspx,,,2026-12-21,src_7e55865e754e2584,29
+fees-2027,Vancouver Park Board,Appendix B. Current column and separately approved 2027 prices. Check booth before use.,https://parkboardmeetings.vancouver.ca/2026/20261214/REPORT-2027FeesCharges-ParksRecreation-20261214.pdf#page=22,,,2026-12-21,src_09ae4b402b91f078,30
+decision-2027,Vancouver Park Board,Dec 14 decision approving fee schedule with amendments,https://parkboardmeetings.vancouver.ca/2026/20261214/DECISION-2027FeesCharges-ParksRecreation-20261214.pdf,,,2026-12-21,src_9aed6febb09a5d42,31
+cruise,Indigo,Cruise parking products only,https://indigoneo.ca/long-term-and-cruise-ship-parking,,,2026-12-21,src_0f3688ee84c5c6c0,32
+lift,LIFT,Bayshore guest parking,https://www.liftbarandgrill.com/parking/,,,2026-12-21,src_3bfabc202c1d9276,33
+offer-cf,Daily Hive / sponsor,Temporary shopping offer. Confirm with Guest Services.,https://dailyhive.com/vancouver/downtown-vancouver-free-parking-pacific-centre,,,2026-12-21,src_9c72de56f252c89c,34
+pavco,PavCo,Provincial venue portfolio,https://www.bcpavco.com/index.php?cID=65,,,2026-12-21,src_d828f04721982741,35
+bentall,Hudson Pacific,Commercial ownership evidence at complex level only,https://investors.hudsonpacificproperties.com/investor-resources/press-releases/press-release-details/2023/Hudson-Pacific-Completes-455-Million-Bentall-Centre-Loan-Refinancing/default.aspx,,,2026-12-21,src_83cdd3a040775b97,36
+bentall-access,Bentall Centre,Parkade association and access,https://www.bentallcentre.com/visitor-information/,,,2026-12-21,src_ce14d684c5d5c560,37
+post-ownership,QuadReal,"Commercial sale, complex level only",https://quadreal.com/quadreal-announces-the-sale-of-the-post/,,,2026-12-21,src_c7b9091d4b9e6629,38
+veterans,City of Vancouver,Qualifying plates at meters and City facilities,https://vancouver.ca/streets-transportation/veterans-parking.aspx,,,2026-12-21,src_67c67f3eedc81f86,39
+unsigned,City of Vancouver,Unsigned curb restrictions,https://vancouver.ca/streets-transportation/unsigned-streets-and-lanes.aspx,,,2026-12-21,src_d89eb641f80be930,40
+time-limits,City of Vancouver,Street time limits,https://vancouver.ca/streets-transportation/time-limit-zones.aspx,,,2026-12-21,src_1ceaab8b4d6e2ad6,41
+aquarium,Vancouver Aquarium,No parking benefit with membership,https://www.vanaqua.org/visit/membership/,,,2026-12-21,src_655bff1e557e810d,42
+park-map,City of Vancouver,Source of 51 station points and their labels. Some purchasing modes conflict with the operator.,https://vanmapp1.vancouver.ca/gmaps/citymapCluster.htm?map=parks_pay_parking_stanley_park&zoom=14,https://vanmapp1.vancouver.ca/googleKml/parks_pay_parking_stanley_park/,,2026-12-21,src_3ae74d2831e50cd9,43
+city-owned-properties,City of Vancouver,City property address matches only. No inference about legal ownership of a particular stall.,https://opendata.vancouver.ca/explore/assets/city-owned-properties/,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/city-owned-properties/exports/geojson,2026-12-21T13:30:47+00:00,2026-12-21,src_bc3ad26bbe114f75,44
+parks-polygon-representation,City of Vancouver,Park footprint including Stanley Park,https://opendata.vancouver.ca/explore/assets/parks-polygon-representation/,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/parks-polygon-representation/exports/geojson,,2026-12-21,src_ba4626aee8ea9792,45
+non-city-streets,City of Vancouver,Map background including park roads,https://opendata.vancouver.ca/explore/assets/non-city-streets/,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/non-city-streets/exports/geojson,,2026-12-21,src_99987c5a7525cd6c,46
+block-outlines,City of Vancouver,City block footprint map background,https://opendata.vancouver.ca/explore/assets/block-outlines/,https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/block-outlines/exports/geojson,,2026-12-21,src_9da953a70a47655f,47
+wecc,West End Community Association,West End Community Centre parking instructions and off-peak reference,https://westendcc.ca/west-end/parking/,,,2026-12-21,src_5c5021144bf5ec16,48
+vsb-hours,Vancouver School Board,After-hours Impark arrangements on some school properties,https://www.vsb.bc.ca/camps,,,2026-12-21,src_9409a384725c445f,49
+vsb-annex,Vancouver School Board,Lord Roberts Annex closure and planned site works,https://vsb.bc.ca/thank-you-facilities-team.91220,,,2026-12-21,src_91f9e3d5346207e9,50
+vcc-access,Vancouver Community College,"No public parking at the Downtown campus, despite operator price listing",https://www.vcc.ca/about/downtown-campus/,,,2026-12-21,src_fb78a8e069383480,51

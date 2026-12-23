@@ -1,0 +1,833 @@
+zone_id,operator_id,payment_code,location_count,vehicle_classes,mixed_eligibility
+zone_92397155c56135a9,op_easypark,2509,1,Any Vehicle,FALSE
+zone_f7be9175300c9377,op_easypark,2502,1,Any Vehicle,FALSE
+zone_07b4347c19484cdc,op_easypark,1851,1,Any Vehicle,FALSE
+zone_0c59342d8512e047,op_easypark,2535,1,Any Vehicle,FALSE
+zone_e8081f521eab549f,op_easypark,2512,1,Any Vehicle,FALSE
+zone_96d9de4949e38404,op_easypark,18600,1,Any Vehicle,FALSE
+zone_4f0d3e08f66bb2d3,op_easypark,2518,1,Any Vehicle,FALSE
+zone_a9509a0a0a88f3e9,op_easypark,11307,1,Any Vehicle,FALSE
+zone_8cd36538ab0a99f5,op_easypark,0202,1,Any Vehicle,FALSE
+zone_34de087bca76badc,op_easypark,1847,1,Any Vehicle,FALSE
+zone_7600c67486f951d5,op_easypark,10997,1,Any Vehicle,FALSE
+zone_106d329e009dbc77,op_easypark,11083,1,Any Vehicle,FALSE
+zone_ee8405730957413b,op_easypark,9926,1,Any Vehicle,FALSE
+zone_dd5509a439f4f86e,op_easypark,3685,1,Any Vehicle,FALSE
+zone_578fce4e0b1f1d44,op_easypark,2202,1,Any Vehicle,FALSE
+zone_bb0b4856f749bb11,op_easypark,7689,1,Any Vehicle,FALSE
+zone_f8a2c37676d678a8,op_easypark,17900,1,Any Vehicle,FALSE
+zone_6a686622e519b4a3,op_easypark,2503,1,Any Vehicle,FALSE
+zone_8ad953ed281922cf,op_easypark,0152,1,Any Vehicle,FALSE
+zone_389834f493a39f35,op_easypark,1520,1,Any Vehicle,FALSE
+zone_e154a1522032c144,op_easypark,2548,1,Any Vehicle,FALSE
+zone_b01ecdf3161e6f98,op_easypark,1001,1,Any Vehicle,FALSE
+zone_6176ded339a7ab25,op_easypark,1860,1,Any Vehicle,FALSE
+zone_a97c658c93e967aa,op_easypark,2501,1,Any Vehicle,FALSE
+zone_5e3ebf2f558ce329,op_easypark,1848,1,Any Vehicle,FALSE
+zone_330b19f9dccb5244,op_easypark,2121,1,Any Vehicle,FALSE
+zone_213987ba6b537dd5,op_easypark,2511,1,Any Vehicle,FALSE
+zone_f5ad85ab89dcaeda,op_easypark,11088,1,Any Vehicle,FALSE
+zone_76d20913b0dd04d8,op_easypark,3098,1,Any Vehicle,FALSE
+zone_705cbaee55ee4f85,op_easypark,27000,1,Any Vehicle,FALSE
+zone_276adfdd9f494072,op_easypark,2513,1,Any Vehicle,FALSE
+zone_4d2d4cf8beeb2347,op_easypark,16100,1,Any Vehicle,FALSE
+zone_35bd042335fb863d,op_easypark,2537,1,Any Vehicle,FALSE
+zone_9ed6a0b5636f1250,op_easypark,3684,1,Any Vehicle,FALSE
+zone_5d1e548717df8991,op_city_of_vancouver,66624,3,Any Vehicle,FALSE
+zone_c4954b122797d361,op_city_of_vancouver,67201,2,Any Vehicle,FALSE
+zone_9a47237a917f423c,op_city_of_vancouver,62771,1,Any Vehicle,FALSE
+zone_fcc0f80d65574d3a,op_city_of_vancouver,61144,1,Any Vehicle,FALSE
+zone_f3680a5ef8b78d86,op_city_of_vancouver,67202,2,Any Vehicle,FALSE
+zone_a9f7dc71e2f9b4b8,op_city_of_vancouver,66437,1,Motorcycle,FALSE
+zone_0b55256ecb8a8abf,op_city_of_vancouver,67239,2,Any Vehicle,FALSE
+zone_07b0a4ac4319da1c,op_city_of_vancouver,67240,1,Any Vehicle,FALSE
+zone_6ad99997984f87ad,op_city_of_vancouver,63340,1,Any Vehicle,FALSE
+zone_5f3a6d4aa873d616,op_city_of_vancouver,61905,1,Any Vehicle,FALSE
+zone_ab56a505ecf8b84c,op_city_of_vancouver,69930,1,Any Vehicle,FALSE
+zone_0b34fa91f0a7ea27,op_city_of_vancouver,69931,2,Any Vehicle,FALSE
+zone_e7a0d39878b71266,op_city_of_vancouver,69932,1,Any Vehicle,FALSE
+zone_8973dc11a4e427a9,op_city_of_vancouver,67212,3,Any Vehicle,FALSE
+zone_ea7fbf82d94d26dd,op_city_of_vancouver,67247,2,Any Vehicle,FALSE
+zone_78c5a33de608d2c9,op_city_of_vancouver,61196,1,Any Vehicle,FALSE
+zone_b209a99671968c4e,op_city_of_vancouver,61252,1,Any Vehicle,FALSE
+zone_df3ad1221d1129e3,op_city_of_vancouver,66400,1,Motorcycle,FALSE
+zone_cb73a4edd09538a8,op_city_of_vancouver,65068,1,Motorcycle,FALSE
+zone_eb9a4fbb691bf1ce,op_city_of_vancouver,66904,2,Any Vehicle,FALSE
+zone_8deb79e7b6bf6ca3,op_city_of_vancouver,66227,1,Motorcycle,FALSE
+zone_6d7413bbdf5d58a2,op_city_of_vancouver,69935,2,Any Vehicle,FALSE
+zone_048026e083e19039,op_city_of_vancouver,69936,1,Any Vehicle,FALSE
+zone_3dd10b3655974542,op_city_of_vancouver,69933,1,Any Vehicle,FALSE
+zone_c47407c0f935a640,op_city_of_vancouver,69934,1,Any Vehicle,FALSE
+zone_92518ebade5fdf49,op_city_of_vancouver,69937,1,Any Vehicle,FALSE
+zone_f4478d2f0b0e8636,op_city_of_vancouver,61602,1,Accessibility,FALSE
+zone_7139cb907e446f12,op_city_of_vancouver,67813,1,Any Vehicle,FALSE
+zone_a38fd352f01663ee,op_city_of_vancouver,67843,1,Any Vehicle,FALSE
+zone_d82c8f3750ee4e67,op_city_of_vancouver,69913,1,Any Vehicle,FALSE
+zone_5a8ab138b311cc7d,op_city_of_vancouver,67200,2,Any Vehicle,FALSE
+zone_d3fbc651df07d6b3,op_city_of_vancouver,63046,1,Any Vehicle,FALSE
+zone_c9e99142e8082a24,op_city_of_vancouver,63157,1,Any Vehicle,FALSE
+zone_7c79e5b7b85f9792,op_city_of_vancouver,67804,1,Any Vehicle,FALSE
+zone_4ff6364c2d988bef,op_city_of_vancouver,66438,1,Motorcycle,FALSE
+zone_567165900293036c,op_city_of_vancouver,61169,1,Any Vehicle,FALSE
+zone_e6baf4fc5437c9f7,op_city_of_vancouver,63604,1,Any Vehicle,FALSE
+zone_07ecaa89fd3ce60d,op_city_of_vancouver,63073,1,Any Vehicle,FALSE
+zone_a0af15c6eb3e22de,op_city_of_vancouver,63265,1,Any Vehicle,FALSE
+zone_6597ffabec4f602f,op_city_of_vancouver,67248,2,Any Vehicle,FALSE
+zone_6c6e7c4bf389a36c,op_city_of_vancouver,63098,1,Any Vehicle,FALSE
+zone_e26cbbf2f26ab40f,op_city_of_vancouver,63156,1,Any Vehicle,FALSE
+zone_6456f3b6d54340bc,op_city_of_vancouver,64088,1,Any Vehicle,FALSE
+zone_806ed6d0fd2fb365,op_city_of_vancouver,64230,1,Any Vehicle,FALSE
+zone_d05a2f06372a8749,op_city_of_vancouver,67249,1,Any Vehicle,FALSE
+zone_3c6d4cce3a0e95b1,op_city_of_vancouver,67620,1,Any Vehicle,FALSE
+zone_93725e4e77372fa4,op_city_of_vancouver,66622,1,Any Vehicle,FALSE
+zone_a959642ec8b49108,op_city_of_vancouver,67851,2,Any Vehicle,FALSE
+zone_7a743830ae0f1ef2,op_city_of_vancouver,67849,1,Any Vehicle,FALSE
+zone_996fbf57cd415faa,op_city_of_vancouver,67252,1,Any Vehicle,FALSE
+zone_06873c56d1e1cbaa,op_city_of_vancouver,66177,1,Motorcycle,FALSE
+zone_786a6e08072046eb,op_city_of_vancouver,61742,1,Any Vehicle,FALSE
+zone_09d9a9a2045c3ad6,op_city_of_vancouver,66843,1,Any Vehicle,FALSE
+zone_8360fbb633a51850,op_city_of_vancouver,61736,1,Any Vehicle,FALSE
+zone_c41262e109318785,op_city_of_vancouver,60132,1,Accessibility,FALSE
+zone_5568c06a9b22dfdf,op_city_of_vancouver,66401,1,Motorcycle,FALSE
+zone_da832d7a16238f68,op_city_of_vancouver,67711,1,Any Vehicle,FALSE
+zone_c09b50d9b33b79ad,op_city_of_vancouver,67712,1,Any Vehicle,FALSE
+zone_336dc9b354676c1a,op_city_of_vancouver,60234,1,Any Vehicle,FALSE
+zone_c10e9a311f82d541,op_city_of_vancouver,67203,2,Any Vehicle,FALSE
+zone_f770fc58c253297e,op_city_of_vancouver,67204,2,Any Vehicle,FALSE
+zone_b783dc49bb55a5c9,op_city_of_vancouver,67102,1,Accessibility,FALSE
+zone_d33e458abc487796,op_city_of_vancouver,67213,1,Any Vehicle,FALSE
+zone_064d1855252bf162,op_city_of_vancouver,67215,1,Any Vehicle,FALSE
+zone_a34c5656dbdcc0ec,op_city_of_vancouver,67242,2,Any Vehicle,FALSE
+zone_12c35955450364dd,op_city_of_vancouver,67241,1,Any Vehicle,FALSE
+zone_a606393a824c3f57,op_city_of_vancouver,63424,1,Accessibility,FALSE
+zone_24ae691223ecdd70,op_city_of_vancouver,61225,1,Motorcycle,FALSE
+zone_074215a23ec8c323,op_city_of_vancouver,67235,1,Any Vehicle,FALSE
+zone_529591b4bf9fd722,op_city_of_vancouver,67236,1,Any Vehicle,FALSE
+zone_f0704621cadceb92,op_city_of_vancouver,67823,1,Any Vehicle,FALSE
+zone_0947ed8a0f9ac215,op_city_of_vancouver,66178,1,Motorcycle,FALSE
+zone_ac3057efaa137fa5,op_city_of_vancouver,67815,3,Any Vehicle,FALSE
+zone_eb54c3dd70b34b28,op_city_of_vancouver,67821,2,Any Vehicle,FALSE
+zone_13ec47ccbe66ea71,op_city_of_vancouver,62129,1,Any Vehicle,FALSE
+zone_eb13d300322d22b4,op_city_of_vancouver,63691,1,Any Vehicle,FALSE
+zone_686122d0909a89d6,op_city_of_vancouver,66302,1,Motorcycle,FALSE
+zone_d21858ae6d3ee664,op_city_of_vancouver,62100,1,Any Vehicle,FALSE
+zone_72d892620b02f679,op_city_of_vancouver,67635,2,Any Vehicle,FALSE
+zone_38b9e3d98c7c1eb3,op_city_of_vancouver,67636,1,Any Vehicle,FALSE
+zone_a9bd8ae4202fd11e,op_city_of_vancouver,67777,1,Accessibility,FALSE
+zone_62b79060d1f3df78,op_city_of_vancouver,67556,1,Any Vehicle,FALSE
+zone_149e35676539ad02,op_city_of_vancouver,67832,1,Any Vehicle,FALSE
+zone_ba354e08cc2f91a0,op_city_of_vancouver,67810,1,Any Vehicle,FALSE
+zone_3635de774f335ca3,op_city_of_vancouver,62552,1,Any Vehicle,FALSE
+zone_b541f23528fe6a28,op_city_of_vancouver,61030,1,Any Vehicle,FALSE
+zone_cd1ddea79a325486,op_city_of_vancouver,67657,1,Any Vehicle,FALSE
+zone_bce92c2c836a3c1c,op_city_of_vancouver,67624,1,Any Vehicle,FALSE
+zone_2a113d11031e9534,op_city_of_vancouver,67623,1,Any Vehicle,FALSE
+zone_0cc0019f77c5c091,op_city_of_vancouver,60875,1,Any Vehicle,FALSE
+zone_876a8bb08652fb37,op_city_of_vancouver,60400,2,Any Vehicle,FALSE
+zone_5205ce15d74c894f,op_city_of_vancouver,60850,1,Any Vehicle,FALSE
+zone_4e326fea3fd144a2,op_city_of_vancouver,61764,1,Accessibility,FALSE
+zone_041daace4cbccf18,op_city_of_vancouver,66858,1,Any Vehicle,FALSE
+zone_2a65b665d8169089,op_city_of_vancouver,66602,2,Any Vehicle,FALSE
+zone_cad3e474e5fb6daa,op_city_of_vancouver,67691,1,Any Vehicle,FALSE
+zone_af5f9c88de03df42,op_city_of_vancouver,61992,1,Motorcycle,FALSE
+zone_13de5579d8a56255,op_city_of_vancouver,60424,1,Any Vehicle,FALSE
+zone_4b92c69eb0942fca,op_city_of_vancouver,60261,1,Any Vehicle,FALSE
+zone_3d59ba137c2aafe5,op_city_of_vancouver,60384,1,Any Vehicle,FALSE
+zone_6af43ad6dea21f16,op_city_of_vancouver,60471,3,Any Vehicle,FALSE
+zone_24ec4445958c098d,op_city_of_vancouver,60845,1,Any Vehicle,FALSE
+zone_1daf3cb075334d55,op_city_of_vancouver,60411,1,Any Vehicle,FALSE
+zone_894b7b0ef08caac3,op_city_of_vancouver,60074,1,Any Vehicle,FALSE
+zone_5546c5bb282d0635,op_city_of_vancouver,67693,1,Motorcycle,FALSE
+zone_659ca2fb2554858d,op_city_of_vancouver,66918,2,Any Vehicle,FALSE
+zone_76169eee5e8f4f90,op_city_of_vancouver,66919,1,Any Vehicle,FALSE
+zone_fb197ff0de3eda79,op_city_of_vancouver,66920,1,Any Vehicle,FALSE
+zone_328645c6a8966ea2,op_city_of_vancouver,66921,1,Any Vehicle,FALSE
+zone_f61a0c8d5373f52d,op_city_of_vancouver,66922,1,Any Vehicle,FALSE
+zone_9ca8f6f473af4136,op_city_of_vancouver,66163,1,Motorcycle,FALSE
+zone_903a9cd6612d9d48,op_city_of_vancouver,62582,1,Any Vehicle,FALSE
+zone_730fd6ebd275c484,op_city_of_vancouver,63800,2,Any Vehicle,FALSE
+zone_fa1a5d028f701905,op_city_of_vancouver,65939,1,Any Vehicle,FALSE
+zone_b831dcaeb4005c20,op_city_of_vancouver,61728,1,Any Vehicle,FALSE
+zone_7d51f670eed4b178,op_city_of_vancouver,64484,1,Any Vehicle,FALSE
+zone_30b32f035bdd32da,op_city_of_vancouver,62761,1,Any Vehicle,FALSE
+zone_d34438ef6fac931b,op_city_of_vancouver,64716,1,Any Vehicle,FALSE
+zone_4146e72751b52ccc,op_city_of_vancouver,62634,4,Any Vehicle,FALSE
+zone_c4be3996ce0250ce,op_city_of_vancouver,67700,1,Any Vehicle,FALSE
+zone_9f7b4784de60645c,op_city_of_vancouver,67702,1,Any Vehicle,FALSE
+zone_b6b2fc59a2a5a32d,op_city_of_vancouver,67701,1,Motorcycle,FALSE
+zone_efa8adfdd84d9364,op_city_of_vancouver,67699,1,Any Vehicle,FALSE
+zone_a36cbda39d94430d,op_city_of_vancouver,67704,1,Any Vehicle,FALSE
+zone_834edfab352abc92,op_city_of_vancouver,62371,1,Any Vehicle,FALSE
+zone_bc10b14c619857d1,op_city_of_vancouver,60826,1,Any Vehicle,FALSE
+zone_97516ef90ede2f15,op_city_of_vancouver,66069,1,Accessibility,FALSE
+zone_4b87295f72bdc679,op_city_of_vancouver,67824,2,Any Vehicle,FALSE
+zone_5657dbf0b448579f,op_city_of_vancouver,62361,1,Any Vehicle,FALSE
+zone_b95f632d448b1d0c,op_city_of_vancouver,61847,1,Any Vehicle,FALSE
+zone_94cc958d4b42d251,op_city_of_vancouver,64923,2,Any Vehicle,FALSE
+zone_8e8811557dbdd77e,op_city_of_vancouver,65952,2,Any Vehicle,FALSE
+zone_0d66cf7278029750,op_city_of_vancouver,65204,1,Motorcycle,FALSE
+zone_3cc23799f38d3e7f,op_city_of_vancouver,67617,2,Any Vehicle,FALSE
+zone_084f8c542a24c5d8,op_city_of_vancouver,67618,2,Any Vehicle,FALSE
+zone_8a2b21c58fe34987,op_city_of_vancouver,67708,1,Motorcycle,FALSE
+zone_777df02325d4d264,op_city_of_vancouver,62422,1,Any Vehicle,FALSE
+zone_8d4579dd0e184807,op_city_of_vancouver,63938,1,Any Vehicle,FALSE
+zone_8dc774be7e5af351,op_city_of_vancouver,67801,2,Any Vehicle,FALSE
+zone_5fd59db0143e0ad5,op_city_of_vancouver,67808,1,Any Vehicle,FALSE
+zone_5cc2870e7aaa622b,op_city_of_vancouver,65274,1,Any Vehicle,FALSE
+zone_286a3d5338be37bc,op_city_of_vancouver,62005,1,Any Vehicle,FALSE
+zone_888dd02d835b6f05,op_city_of_vancouver,60728,1,Any Vehicle,FALSE
+zone_2f73b1baa138b9ac,op_city_of_vancouver,62477,1,Any Vehicle,FALSE
+zone_33d012cc648e9e46,op_city_of_vancouver,64654,1,Any Vehicle,FALSE
+zone_872789a5ddb43fc9,op_city_of_vancouver,64683,1,Any Vehicle,FALSE
+zone_66250db377e80031,op_city_of_vancouver,60207,1,Any Vehicle,FALSE
+zone_e6e61dc4be0be519,op_city_of_vancouver,60754,1,Any Vehicle,FALSE
+zone_1c6aad05925c56c8,op_city_of_vancouver,64626,1,Any Vehicle,FALSE
+zone_d33d7d970a329923,op_city_of_vancouver,67600,1,Any Vehicle,FALSE
+zone_ccbdcfed03072812,op_city_of_vancouver,67601,1,Any Vehicle,FALSE
+zone_bf9f34d3a3eec4c7,op_city_of_vancouver,67696,1,Any Vehicle,FALSE
+zone_d88453ab0d3c5010,op_city_of_vancouver,63475,2,Accessibility | Any Vehicle,TRUE
+zone_b7caee4c57bfef31,op_city_of_vancouver,66208,3,Any Vehicle,FALSE
+zone_bdd2af00945de527,op_city_of_vancouver,60880,1,Any Vehicle,FALSE
+zone_2c9c81c901aa984a,op_city_of_vancouver,60827,1,Any Vehicle,FALSE
+zone_26d3be40af3ee3f8,op_city_of_vancouver,65382,1,Any Vehicle,FALSE
+zone_32f43845c8861b8a,op_city_of_vancouver,65584,1,Any Vehicle,FALSE
+zone_080cbc8960c3e979,op_city_of_vancouver,62691,1,Accessibility,FALSE
+zone_c5c9ab794a0ccff3,op_city_of_vancouver,66923,2,Any Vehicle,FALSE
+zone_d5cf1764ecff937f,op_city_of_vancouver,66924,2,Any Vehicle,FALSE
+zone_344bb67f93be7e34,op_city_of_vancouver,64539,1,Accessibility,FALSE
+zone_4495edc2b06b0480,op_city_of_vancouver,61121,2,Any Vehicle,FALSE
+zone_114197cc55b71b40,op_city_of_vancouver,64679,1,Accessibility,FALSE
+zone_fd478af10c82fd28,op_city_of_vancouver,65876,1,Any Vehicle,FALSE
+zone_7261213ae2359e68,op_city_of_vancouver,61860,2,Any Vehicle,FALSE
+zone_0a9687e91e690cd1,op_city_of_vancouver,60250,1,Any Vehicle,FALSE
+zone_5c82e62af015d0de,op_city_of_vancouver,60081,1,Any Vehicle,FALSE
+zone_9a39b041ad2ef69b,op_city_of_vancouver,60329,1,Any Vehicle,FALSE
+zone_db5dd88aea82f659,op_city_of_vancouver,60133,1,Any Vehicle,FALSE
+zone_37393a7422e5171d,op_city_of_vancouver,60364,1,Any Vehicle,FALSE
+zone_2c1e3514c96488bf,op_city_of_vancouver,60221,3,Any Vehicle,FALSE
+zone_e229907cf6f5d3a8,op_city_of_vancouver,63465,1,Any Vehicle,FALSE
+zone_a59d59817f357088,op_city_of_vancouver,66606,3,Any Vehicle,FALSE
+zone_5e43d18fa6ebd0b5,op_city_of_vancouver,66607,3,Any Vehicle,FALSE
+zone_4542d6dd21db5984,op_city_of_vancouver,67956,1,Motorcycle,FALSE
+zone_f80b1d665b4ab3aa,op_city_of_vancouver,65238,1,Any Vehicle,FALSE
+zone_07854cfdf1a6deef,op_city_of_vancouver,62661,1,Any Vehicle,FALSE
+zone_23ecf0698313ac0f,op_city_of_vancouver,67208,2,Any Vehicle,FALSE
+zone_5335b5519aa7cf3c,op_city_of_vancouver,66243,1,Any Vehicle,FALSE
+zone_6bb6879367f5b27f,op_city_of_vancouver,65006,2,Any Vehicle,FALSE
+zone_b5797f18bd00b65b,op_city_of_vancouver,65518,1,Any Vehicle,FALSE
+zone_ee65d9a93895487c,op_city_of_vancouver,65155,1,Motorcycle,FALSE
+zone_cc20963617fa7787,op_city_of_vancouver,65258,2,Any Vehicle,FALSE
+zone_f7d4d595322a17f4,op_city_of_vancouver,64740,2,Any Vehicle,FALSE
+zone_f6379056ab7ed2f0,op_city_of_vancouver,64440,1,Any Vehicle,FALSE
+zone_7c9dbcb5e17ed7ef,op_city_of_vancouver,62394,1,Any Vehicle,FALSE
+zone_ba6a2a0018849b60,op_city_of_vancouver,67817,1,Any Vehicle,FALSE
+zone_b083442d461eceaa,op_city_of_vancouver,67835,1,Any Vehicle,FALSE
+zone_5b1c3bf11ba41223,op_city_of_vancouver,64017,1,Any Vehicle,FALSE
+zone_1c9dbab7c7ad3821,op_city_of_vancouver,64946,1,Any Vehicle,FALSE
+zone_bbea8fe2cd27e300,op_city_of_vancouver,67800,2,Any Vehicle,FALSE
+zone_4674fa083c86bb21,op_city_of_vancouver,63910,1,Any Vehicle,FALSE
+zone_eb8c0a675b9e5c97,op_city_of_vancouver,62462,1,Any Vehicle,FALSE
+zone_056f2120c3e7fa35,op_city_of_vancouver,67803,1,Any Vehicle,FALSE
+zone_302df916a170d548,op_city_of_vancouver,62283,1,Any Vehicle,FALSE
+zone_7f72bb3e5e1c5e60,op_city_of_vancouver,61826,1,Any Vehicle,FALSE
+zone_4935e4c8bd3dd8eb,op_city_of_vancouver,65218,1,Motorcycle,FALSE
+zone_94133ffc9dfb659a,op_city_of_vancouver,65758,1,Motorcycle,FALSE
+zone_2f4356da06fcdf14,op_city_of_vancouver,67605,2,Any Vehicle,FALSE
+zone_974722dd4547b4a0,op_city_of_vancouver,67604,1,Any Vehicle,FALSE
+zone_5245c557351446be,op_city_of_vancouver,67705,1,Any Vehicle,FALSE
+zone_531ce3a73251c25b,op_city_of_vancouver,67727,1,Any Vehicle,FALSE
+zone_7571018b2feaac98,op_city_of_vancouver,65388,1,Any Vehicle,FALSE
+zone_0eccbb7c7d48615a,op_city_of_vancouver,65677,1,Any Vehicle,FALSE
+zone_393a403ec89fd351,op_city_of_vancouver,65983,1,Any Vehicle,FALSE
+zone_d808a44f231d0430,op_city_of_vancouver,60882,2,Any Vehicle,FALSE
+zone_b927f3f6e44f6628,op_city_of_vancouver,66927,2,Any Vehicle,FALSE
+zone_c71412b809f1f993,op_city_of_vancouver,66928,2,Any Vehicle,FALSE
+zone_a7c8e66cb7846148,op_city_of_vancouver,66930,1,Any Vehicle,FALSE
+zone_75b9251ca6e6d6e9,op_city_of_vancouver,67736,1,Any Vehicle,FALSE
+zone_fb7caf56dd0b447e,op_city_of_vancouver,65319,2,Any Vehicle,FALSE
+zone_bded31db474a04a6,op_city_of_vancouver,63828,1,Any Vehicle,FALSE
+zone_1f3aa2dd4c68755b,op_city_of_vancouver,66855,1,Motorcycle,FALSE
+zone_cb7d6e26b4488263,op_city_of_vancouver,65974,1,Any Vehicle,FALSE
+zone_59433cce12f23f47,op_city_of_vancouver,67703,1,Any Vehicle,FALSE
+zone_0d2ec63c4f704daf,op_city_of_vancouver,64965,2,Any Vehicle,FALSE
+zone_8727fe6c875cc648,op_city_of_vancouver,60641,1,Any Vehicle,FALSE
+zone_5dbaace06603a9ff,op_city_of_vancouver,61042,1,Motorcycle,FALSE
+zone_ad484c01658dd3ae,op_city_of_vancouver,62154,2,Any Vehicle,FALSE
+zone_284151b237080193,op_city_of_vancouver,65499,2,Any Vehicle,FALSE
+zone_d8f0ffd277a10761,op_city_of_vancouver,65920,1,Accessibility,FALSE
+zone_a335d27e46658299,op_city_of_vancouver,65643,2,Any Vehicle,FALSE
+zone_19d98754972eea5e,op_city_of_vancouver,67209,1,Any Vehicle,FALSE
+zone_725affe7088ed0d8,op_city_of_vancouver,67210,1,Any Vehicle,FALSE
+zone_afcde524b6a3b089,op_city_of_vancouver,67681,1,Any Vehicle,FALSE
+zone_b8139834d82e557b,op_city_of_vancouver,67673,1,Any Vehicle,FALSE
+zone_78bdfde8d8573eb2,op_city_of_vancouver,65630,1,Any Vehicle,FALSE
+zone_c6b9f06135866a52,op_city_of_vancouver,62363,1,Any Vehicle,FALSE
+zone_c516b43a815735ca,op_city_of_vancouver,65706,2,Any Vehicle,FALSE
+zone_1418edf174ace30f,op_city_of_vancouver,65276,2,Any Vehicle,FALSE
+zone_9bb5de4d5b0e85ee,op_city_of_vancouver,66399,1,Motorcycle,FALSE
+zone_b4ea162f7a84725c,op_city_of_vancouver,65179,2,Any Vehicle,FALSE
+zone_2dc6677c23602f73,op_city_of_vancouver,60412,2,Any Vehicle,FALSE
+zone_8369ba652e4f5b1e,op_city_of_vancouver,67724,2,Any Vehicle,FALSE
+zone_706d1b48db38ed5a,op_city_of_vancouver,67726,1,Any Vehicle,FALSE
+zone_e468d95bcd6acfe0,op_city_of_vancouver,66929,2,Any Vehicle,FALSE
+zone_35869c2af0a6a22d,op_city_of_vancouver,66931,1,Any Vehicle,FALSE
+zone_9176e4a42c7e659b,op_city_of_vancouver,67903,1,Motorcycle,FALSE
+zone_89740b09756fe518,op_city_of_vancouver,67729,1,Any Vehicle,FALSE
+zone_ab6a13c77ebcd68e,op_city_of_vancouver,61935,1,Accessibility,FALSE
+zone_c25b27b9e3164970,op_city_of_vancouver,67732,1,Any Vehicle,FALSE
+zone_d747913891c69e0b,op_city_of_vancouver,67734,1,Motorcycle,FALSE
+zone_58554b282a594a61,op_city_of_vancouver,62984,1,Any Vehicle,FALSE
+zone_540fc8491ccab7fe,op_city_of_vancouver,66192,2,Any Vehicle,FALSE
+zone_faef15646ed9a117,op_city_of_vancouver,66059,1,Any Vehicle,FALSE
+zone_d16c27df80caf610,op_city_of_vancouver,67211,2,Any Vehicle,FALSE
+zone_359edc95fece17d1,op_city_of_vancouver,64851,1,Any Vehicle,FALSE
+zone_4b900dbdca310c59,op_city_of_vancouver,62009,1,Any Vehicle,FALSE
+zone_7faf5d718befe6a6,op_city_of_vancouver,65381,1,Any Vehicle,FALSE
+zone_ea15edf6040117da,op_city_of_vancouver,65598,1,Any Vehicle,FALSE
+zone_45f0dda60a8859f8,op_city_of_vancouver,65838,1,Any Vehicle,FALSE
+zone_bd4e0c7b515afcfb,op_city_of_vancouver,62499,1,Any Vehicle,FALSE
+zone_ce3196b3165199aa,op_city_of_vancouver,62303,1,Any Vehicle,FALSE
+zone_8e75349d6e1f2ffa,op_city_of_vancouver,66228,1,Accessibility,FALSE
+zone_59d2b0296cb331af,op_city_of_vancouver,66621,2,Any Vehicle,FALSE
+zone_5f8d5e14f2d11d10,op_city_of_vancouver,66618,2,Any Vehicle,FALSE
+zone_04331dde44a48c99,op_city_of_vancouver,66617,2,Any Vehicle,FALSE
+zone_88b87df5128885cf,op_city_of_vancouver,66225,1,Accessibility,FALSE
+zone_bf77082c9aa6493d,op_city_of_vancouver,66214,1,Accessibility,FALSE
+zone_da4968cee390c4a5,op_city_of_vancouver,66932,2,Any Vehicle,FALSE
+zone_4f2e3bcce13e7763,op_city_of_vancouver,66933,2,Any Vehicle,FALSE
+zone_7318ee6f7ec766eb,op_city_of_vancouver,65977,1,Accessibility,FALSE
+zone_a08e5042204c3559,op_city_of_vancouver,66934,1,Any Vehicle,FALSE
+zone_374bcd681b32ecbd,op_city_of_vancouver,66620,2,Any Vehicle,FALSE
+zone_0343bf223e811857,op_city_of_vancouver,66616,3,Any Vehicle,FALSE
+zone_eeb6a8ced45a8189,op_city_of_vancouver,66328,1,Accessibility,FALSE
+zone_885aff84e4080100,op_city_of_vancouver,65557,1,Any Vehicle,FALSE
+zone_5375db488b32333a,op_city_of_vancouver,65921,1,Any Vehicle,FALSE
+zone_484b59dcbb22f7ad,op_city_of_vancouver,65836,1,Accessibility,FALSE
+zone_48d2d3a7f25ba1c6,op_city_of_vancouver,61955,1,Any Vehicle,FALSE
+zone_3880c202e0dbd88c,op_city_of_vancouver,60008,1,Any Vehicle,FALSE
+zone_dc43e86dcaab1407,op_city_of_vancouver,63830,1,Any Vehicle,FALSE
+zone_647047d2a0f1e678,op_city_of_vancouver,64100,1,Any Vehicle,FALSE
+zone_99da5053537dac41,op_city_of_vancouver,63652,1,Any Vehicle,FALSE
+zone_e1657ae0a9cd683e,op_city_of_vancouver,64575,1,Any Vehicle,FALSE
+zone_cf4a21d77e5e2eb8,op_city_of_vancouver,61095,1,Any Vehicle,FALSE
+zone_f067ecdaec153fa8,op_city_of_vancouver,64659,1,Any Vehicle,FALSE
+zone_9c48de205ac8efa1,op_city_of_vancouver,62066,1,Any Vehicle,FALSE
+zone_5b691c8edeb6edce,op_city_of_vancouver,62041,1,Any Vehicle,FALSE
+zone_bb4ca6ce8310cff8,op_city_of_vancouver,67054,1,Any Vehicle,FALSE
+zone_528ac35d2a4bf875,op_city_of_vancouver,67053,1,Any Vehicle,FALSE
+zone_9489522b6c894f0c,op_city_of_vancouver,67709,1,Any Vehicle,FALSE
+zone_a315142a238d1974,op_city_of_vancouver,67063,1,Any Vehicle,FALSE
+zone_162723d082a1e499,op_city_of_vancouver,67062,1,Any Vehicle,FALSE
+zone_210ff5c0326b454d,op_city_of_vancouver,63773,1,Any Vehicle,FALSE
+zone_01ea78116d2ebf1c,op_city_of_vancouver,66609,1,Any Vehicle,FALSE
+zone_22fcea21deb7ac63,op_city_of_vancouver,63579,1,Any Vehicle,FALSE
+zone_0755b2a7b7734a58,op_city_of_vancouver,63745,1,Any Vehicle,FALSE
+zone_d63c65218ef08f87,op_city_of_vancouver,64197,1,Any Vehicle,FALSE
+zone_3e0f2fd4a6d5175e,op_city_of_vancouver,64283,1,Any Vehicle,FALSE
+zone_e8963c01496f69d6,op_city_of_vancouver,67643,1,Any Vehicle,FALSE
+zone_4abb59848e6ab089,op_city_of_vancouver,64281,1,Any Vehicle,FALSE
+zone_8b535b8ed6ace089,op_city_of_vancouver,66455,1,Any Vehicle,FALSE
+zone_2ff8068708753c74,op_city_of_vancouver,63071,1,Any Vehicle,FALSE
+zone_eea1a5bd333e4bd7,op_city_of_vancouver,66864,1,Any Vehicle,FALSE
+zone_062339953567e350,op_city_of_vancouver,63182,1,Any Vehicle,FALSE
+zone_da95f8afdf8c9d1c,op_city_of_vancouver,66467,1,Any Vehicle,FALSE
+zone_6134a52a7099ba78,op_city_of_vancouver,60729,1,Any Vehicle,FALSE
+zone_ac22778a46cc9373,op_city_of_vancouver,67245,1,Any Vehicle,FALSE
+zone_3b0b9aeafa1ce1ac,op_city_of_vancouver,67721,1,Any Vehicle,FALSE
+zone_4b89f85929209921,op_city_of_vancouver,67820,1,Any Vehicle,FALSE
+zone_38551e9c4e02d6c3,op_city_of_vancouver,67214,1,Any Vehicle,FALSE
+zone_c8864eef6c94bd3f,op_city_of_vancouver,66942,1,Motorcycle,FALSE
+zone_263f0bf3e552fe12,op_city_of_vancouver,63573,1,Any Vehicle,FALSE
+zone_ec4cce8a5debfd3d,op_city_of_vancouver,63719,1,Any Vehicle,FALSE
+zone_7eb922e79fcd94cd,op_city_of_vancouver,65691,1,Any Vehicle,FALSE
+zone_9c63fe192af8517e,op_city_of_vancouver,67830,1,Any Vehicle,FALSE
+zone_0e873f288ff338ca,op_city_of_vancouver,67625,1,Any Vehicle,FALSE
+zone_2af0e869ca2e79bc,op_city_of_vancouver,67655,1,Any Vehicle,FALSE
+zone_14fac96514e763b8,op_city_of_vancouver,60249,1,Any Vehicle,FALSE
+zone_979df5326d90d55f,op_city_of_vancouver,66610,1,Any Vehicle,FALSE
+zone_9ca07a4d2eeb9f09,op_city_of_vancouver,65212,1,Any Vehicle,FALSE
+zone_b8cc1abfd0470b52,op_city_of_vancouver,67630,1,Any Vehicle,FALSE
+zone_dee7a79b57ff31d6,op_city_of_vancouver,67631,1,Any Vehicle,FALSE
+zone_14fe68676ca4fe40,op_city_of_vancouver,66912,1,Any Vehicle,FALSE
+zone_805f6496331d14c2,op_city_of_vancouver,67246,1,Any Vehicle,FALSE
+zone_189ab9d11cb33291,op_city_of_vancouver,64043,1,Any Vehicle,FALSE
+zone_e21030efb730228a,op_city_of_vancouver,63339,1,Any Vehicle,FALSE
+zone_7edc2f7ff0fa3b49,op_city_of_vancouver,60798,1,Any Vehicle,FALSE
+zone_511706473ef76a72,op_city_of_vancouver,63310,1,Any Vehicle,FALSE
+zone_c92429bc088e9d24,op_city_of_vancouver,63428,1,Any Vehicle,FALSE
+zone_bb3a2e05fe53f838,op_city_of_vancouver,63460,1,Any Vehicle,FALSE
+zone_c77a107fde68a84b,op_city_of_vancouver,61430,1,Any Vehicle,FALSE
+zone_960e1d8ae9860fe1,op_city_of_vancouver,67722,1,Any Vehicle,FALSE
+zone_1a1e2a4435aeb1e1,op_city_of_vancouver,67720,1,Any Vehicle,FALSE
+zone_9163bf8135088230,op_city_of_vancouver,67837,1,Any Vehicle,FALSE
+zone_461a5f72d8c08785,op_city_of_vancouver,67819,1,Any Vehicle,FALSE
+zone_6acb5772e45704b6,op_city_of_vancouver,63349,1,Any Vehicle,FALSE
+zone_b87983449798d5aa,op_city_of_vancouver,62486,1,Any Vehicle,FALSE
+zone_4b286a940c15f625,op_city_of_vancouver,63373,1,Any Vehicle,FALSE
+zone_89826305ae518ac4,op_city_of_vancouver,60002,1,Any Vehicle,FALSE
+zone_d4470c8355cc476b,op_city_of_vancouver,67954,1,Motorcycle,FALSE
+zone_eec9fbef1500d927,op_city_of_vancouver,63668,1,Any Vehicle,FALSE
+zone_f9a8b59e26a44a62,op_city_of_vancouver,63585,1,Any Vehicle,FALSE
+zone_0d3c1a1e8733938c,op_city_of_vancouver,62261,1,Any Vehicle,FALSE
+zone_2073f917df22eaec,op_city_of_vancouver,63476,1,Any Vehicle,FALSE
+zone_68e2d5b6a8d6b33e,op_city_of_vancouver,62315,1,Any Vehicle,FALSE
+zone_0addf312014175a6,op_city_of_vancouver,63478,1,Any Vehicle,FALSE
+zone_4a88798461cb7747,op_city_of_vancouver,60910,1,Any Vehicle,FALSE
+zone_9a95c702cdc2afb1,op_city_of_vancouver,67216,1,Any Vehicle,FALSE
+zone_31adf9b44767896b,op_city_of_vancouver,60717,1,Any Vehicle,FALSE
+zone_70e421e8dc587809,op_city_of_vancouver,60365,1,Any Vehicle,FALSE
+zone_6d01ae4a50a07730,op_city_of_vancouver,60070,1,Any Vehicle,FALSE
+zone_223daf6ae635eb71,op_city_of_vancouver,65563,1,Any Vehicle,FALSE
+zone_d36d8f634028c0a1,op_city_of_vancouver,65806,1,Any Vehicle,FALSE
+zone_1f00cfcda8b7e1ee,op_city_of_vancouver,66191,1,Motorcycle,FALSE
+zone_103fc063cdadd83b,op_city_of_vancouver,63323,1,Any Vehicle,FALSE
+zone_40530bc55fd1b800,op_city_of_vancouver,62946,1,Any Vehicle,FALSE
+zone_67bc16319405d215,op_city_of_vancouver,63267,1,Any Vehicle,FALSE
+zone_9de9ea5987a1a05b,op_city_of_vancouver,63239,1,Any Vehicle,FALSE
+zone_eb010d896f53569a,op_city_of_vancouver,67633,1,Any Vehicle,FALSE
+zone_d7f54633ad6f405f,op_city_of_vancouver,64228,1,Any Vehicle,FALSE
+zone_28bb4f8a2a60ad65,op_city_of_vancouver,67079,1,Any Vehicle,FALSE
+zone_c6e2414ece92c21a,op_city_of_vancouver,66115,1,Motorcycle,FALSE
+zone_1a6ebfcb0984a015,op_city_of_vancouver,67828,1,Any Vehicle,FALSE
+zone_b7977148b21ab379,op_city_of_vancouver,67638,1,Any Vehicle,FALSE
+zone_d8224bd0411b1582,op_city_of_vancouver,66612,1,Any Vehicle,FALSE
+zone_a687e0fc56b0a598,op_city_of_vancouver,62163,1,Any Vehicle,FALSE
+zone_194bf8316ef1275b,op_city_of_vancouver,66611,1,Any Vehicle,FALSE
+zone_3f920277b601559c,op_city_of_vancouver,63040,1,Any Vehicle,FALSE
+zone_55826b230892595f,op_city_of_vancouver,67674,1,Any Vehicle,FALSE
+zone_d7cd9de8de608cf4,op_city_of_vancouver,67955,1,Motorcycle,FALSE
+zone_2af03d5e84a860e2,op_city_of_vancouver,62365,1,Any Vehicle,FALSE
+zone_1dedf0fc28c707d4,op_city_of_vancouver,62564,1,Any Vehicle,FALSE
+zone_b32919e5e447404b,op_city_of_vancouver,61559,1,Any Vehicle,FALSE
+zone_cdf7354bf6ca1290,op_city_of_vancouver,60684,1,Any Vehicle,FALSE
+zone_31ec7136b9f21da1,op_city_of_vancouver,60573,1,Any Vehicle,FALSE
+zone_1675f6e2ad3ae065,op_city_of_vancouver,67632,1,Any Vehicle,FALSE
+zone_67ace63ccdce193e,op_city_of_vancouver,66892,1,Any Vehicle,FALSE
+zone_88cfe1b4ef2824b2,op_city_of_vancouver,65195,1,Any Vehicle,FALSE
+zone_6474389219fa2281,op_city_of_vancouver,65454,1,Any Vehicle,FALSE
+zone_7bf4a057b09ddb6c,op_city_of_vancouver,67232,1,Any Vehicle,FALSE
+zone_6cc0ac65d10ad56c,op_city_of_vancouver,66440,1,Motorcycle,FALSE
+zone_978d80e7e37f718e,op_city_of_vancouver,67233,1,Any Vehicle,FALSE
+zone_215bc2310bd72f54,op_city_of_vancouver,60116,1,Any Vehicle,FALSE
+zone_0ba056412c89514e,op_city_of_vancouver,60120,1,Any Vehicle,FALSE
+zone_176c3d5e79f7168f,op_city_of_vancouver,67719,1,Any Vehicle,FALSE
+zone_a75fc67945337e81,op_city_of_vancouver,67676,1,Any Vehicle,FALSE
+zone_7ef7f3a8e18b55cb,op_city_of_vancouver,67637,1,Any Vehicle,FALSE
+zone_e5c5583b668852bf,op_city_of_vancouver,66113,1,Any Vehicle,FALSE
+zone_bfea38a6529e4689,op_city_of_vancouver,60562,1,Any Vehicle,FALSE
+zone_adfd61b9df420c34,op_city_of_vancouver,64875,1,Any Vehicle,FALSE
+zone_d96eb4e939324548,op_city_of_vancouver,60007,1,Motorcycle,FALSE
+zone_9e03afccea361401,op_city_of_vancouver,60001,1,Any Vehicle,FALSE
+zone_b2c33e9922131d8c,op_city_of_vancouver,63696,1,Any Vehicle,FALSE
+zone_6e2199d30f42b595,op_city_of_vancouver,67698,1,Any Vehicle,FALSE
+zone_17c423577c9ae5af,op_city_of_vancouver,60830,1,Any Vehicle,FALSE
+zone_788140df7f2abba5,op_city_of_vancouver,60301,1,Any Vehicle,FALSE
+zone_9a1dffcd781094c9,op_city_of_vancouver,60441,1,Any Vehicle,FALSE
+zone_54767930adf95076,op_city_of_vancouver,60930,1,Any Vehicle,FALSE
+zone_a4c2866c15343c89,op_city_of_vancouver,61293,1,Motorcycle,FALSE
+zone_44c4ef475f9e1fab,op_city_of_vancouver,60449,1,Any Vehicle,FALSE
+zone_e48b4b698bf55423,op_city_of_vancouver,66906,1,Any Vehicle,FALSE
+zone_d8678ac859b0ca6c,op_city_of_vancouver,67626,1,Any Vehicle,FALSE
+zone_0ac06d81f35f20da,op_city_of_vancouver,67839,1,Any Vehicle,FALSE
+zone_f2072670a84bcd43,op_city_of_vancouver,67841,1,Any Vehicle,FALSE
+zone_c4ded898480ea072,op_city_of_vancouver,63537,1,Motorcycle,FALSE
+zone_5384df050619608e,op_city_of_vancouver,65565,1,Any Vehicle,FALSE
+zone_4c97ede592e94099,op_city_of_vancouver,65719,1,Any Vehicle,FALSE
+zone_d12d9b2de87d2051,op_city_of_vancouver,65664,1,Any Vehicle,FALSE
+zone_35d1301793751bde,op_city_of_vancouver,65784,1,Motorcycle,FALSE
+zone_fbe63b1ead0b0b4a,op_city_of_vancouver,64425,1,Any Vehicle,FALSE
+zone_ab0d0b0c965450e8,op_city_of_vancouver,64258,1,Any Vehicle,FALSE
+zone_89cdfe2e415c2f7e,op_city_of_vancouver,64146,1,Any Vehicle,FALSE
+zone_a232f0ddb65f04b9,op_city_of_vancouver,64118,1,Any Vehicle,FALSE
+zone_c5420e5fcc4a0416,op_city_of_vancouver,63238,1,Any Vehicle,FALSE
+zone_40ed8af0a35cc39b,op_city_of_vancouver,67634,1,Any Vehicle,FALSE
+zone_4c35e114105aa253,op_city_of_vancouver,64788,1,Any Vehicle,FALSE
+zone_65c6dab3c6dee64c,op_city_of_vancouver,64791,1,Any Vehicle,FALSE
+zone_c28ae71c0d0d752e,op_city_of_vancouver,66613,2,Any Vehicle,FALSE
+zone_f79e53fb148d0261,op_city_of_vancouver,66614,1,Any Vehicle,FALSE
+zone_b8c41be2d3206aae,op_city_of_vancouver,66316,2,Any Vehicle,FALSE
+zone_1cc5c4046e74133f,op_city_of_vancouver,61983,1,Any Vehicle,FALSE
+zone_0c95e0543ac2a8a7,op_city_of_vancouver,66016,1,Any Vehicle,FALSE
+zone_07b0823ac60317a1,op_city_of_vancouver,67806,1,Any Vehicle,FALSE
+zone_b88b9f843960a091,op_city_of_vancouver,60958,1,Any Vehicle,FALSE
+zone_3e8ef304438106d2,op_city_of_vancouver,65452,1,Any Vehicle,FALSE
+zone_96406b3b9c6dc9c1,op_city_of_vancouver,67088,1,Any Vehicle,FALSE
+zone_326789950e848f8b,op_city_of_vancouver,67087,1,Motorcycle,FALSE
+zone_07b2386f60afbba5,op_city_of_vancouver,67052,1,Any Vehicle,FALSE
+zone_994aedb5be93625e,op_city_of_vancouver,67051,1,Any Vehicle,FALSE
+zone_71fbb61e2a7d7c77,op_city_of_vancouver,63494,1,Any Vehicle,FALSE
+zone_c0bd87f24282904d,op_city_of_vancouver,63466,1,Any Vehicle,FALSE
+zone_89fb0e7beceedf4b,op_city_of_vancouver,67234,1,Any Vehicle,FALSE
+zone_66e604fcddff462c,op_city_of_vancouver,61828,1,Any Vehicle,FALSE
+zone_9a9b6901a21c5ce4,op_city_of_vancouver,67061,1,Any Vehicle,FALSE
+zone_22126d0e2c39a716,op_city_of_vancouver,62524,1,Any Vehicle,FALSE
+zone_251ead63f510a613,op_city_of_vancouver,60603,1,Any Vehicle,FALSE
+zone_762e371bfc5d6ec3,op_city_of_vancouver,67683,1,Any Vehicle,FALSE
+zone_63dcd22a8dc74c94,op_city_of_vancouver,61874,1,Any Vehicle,FALSE
+zone_4e9dc712af418d86,op_city_of_vancouver,62890,1,Any Vehicle,FALSE
+zone_8056c8449c34e6a9,op_city_of_vancouver,60733,1,Any Vehicle,FALSE
+zone_0a167d02cbcd4964,op_city_of_vancouver,63529,2,Any Vehicle,FALSE
+zone_2bdf08fb085b5d87,op_city_of_vancouver,69990,1,Electric Vehicle,FALSE
+zone_645b56579a0c547e,op_city_of_vancouver,63670,1,Any Vehicle,FALSE
+zone_e51dd76b4eb125e2,op_city_of_vancouver,60000,1,Any Vehicle,FALSE
+zone_b9555c34b1d42b77,op_city_of_vancouver,66160,1,Motorcycle,FALSE
+zone_8da10eb5e1c796ec,op_city_of_vancouver,64288,1,Any Vehicle,FALSE
+zone_5c0de969ed4070c2,op_city_of_vancouver,60294,1,Any Vehicle,FALSE
+zone_53ab0012d1e07542,op_city_of_vancouver,60075,1,Any Vehicle,FALSE
+zone_4dcd58badc8fc44b,op_city_of_vancouver,60800,1,Any Vehicle,FALSE
+zone_3c0d33164eb8dcbd,op_city_of_vancouver,66436,1,Motorcycle,FALSE
+zone_6c21c172a09ace5d,op_city_of_vancouver,64325,1,Any Vehicle,FALSE
+zone_0edbc923840805f1,op_city_of_vancouver,67082,1,Any Vehicle,FALSE
+zone_df370826c70ddd02,op_city_of_vancouver,60625,1,Any Vehicle,FALSE
+zone_5a61a08d0827597f,op_city_of_vancouver,62245,1,Any Vehicle,FALSE
+zone_4063eadc6518cb97,op_city_of_vancouver,63708,1,Any Vehicle,FALSE
+zone_379f1846cdc7653a,op_city_of_vancouver,65241,1,Accessibility,FALSE
+zone_6828f5ae15d60fef,op_city_of_vancouver,67629,1,Any Vehicle,FALSE
+zone_89bd0fe46599590f,op_city_of_vancouver,66623,1,Any Vehicle,FALSE
+zone_45e6ba89146be326,op_city_of_vancouver,66911,1,Any Vehicle,FALSE
+zone_e856eec54cf0015a,op_city_of_vancouver,67689,1,Any Vehicle,FALSE
+zone_1a2868f0274bce5e,op_city_of_vancouver,63329,1,Any Vehicle,FALSE
+zone_5d1f182417ea623a,op_city_of_vancouver,65622,1,Any Vehicle,FALSE
+zone_1aba5065b73d7c97,op_city_of_vancouver,60333,1,Any Vehicle,FALSE
+zone_95dcf4ab9aec98c6,op_city_of_vancouver,60772,1,Any Vehicle,FALSE
+zone_918a4d3193e7200b,op_city_of_vancouver,65297,1,Any Vehicle,FALSE
+zone_64773dd5d107525b,op_city_of_vancouver,65883,1,Any Vehicle,FALSE
+zone_1da2781b04d8e62d,op_city_of_vancouver,65724,1,Any Vehicle,FALSE
+zone_b8f1e5db36feb007,op_city_of_vancouver,65183,1,Any Vehicle,FALSE
+zone_c88894a1af95e823,op_city_of_vancouver,65566,1,Any Vehicle,FALSE
+zone_568f790a039754b2,op_city_of_vancouver,65139,1,Any Vehicle,FALSE
+zone_69cf81148fe6e3fc,op_city_of_vancouver,67230,2,Any Vehicle,FALSE
+zone_fa3f665cb08a8587,op_city_of_vancouver,67231,2,Any Vehicle,FALSE
+zone_31b66cac0e9eb334,op_city_of_vancouver,66603,2,Any Vehicle,FALSE
+zone_0d8cb0c6a5f6156c,op_city_of_vancouver,67080,1,Any Vehicle,FALSE
+zone_5032601e99cb7fff,op_city_of_vancouver,66615,1,Any Vehicle,FALSE
+zone_712a63af60aea3ed,op_city_of_vancouver,65929,1,Any Vehicle,FALSE
+zone_1106379aec980617,op_city_of_vancouver,61815,1,Any Vehicle,FALSE
+zone_b0350636a078dbfd,op_city_of_vancouver,67090,1,Any Vehicle,FALSE
+zone_8048e67fcbaea148,op_city_of_vancouver,67692,1,Any Vehicle,FALSE
+zone_3171487e9c87c2b1,op_city_of_vancouver,62124,1,Any Vehicle,FALSE
+zone_b69335c3d26bcf1e,op_city_of_vancouver,60323,1,Any Vehicle,FALSE
+zone_ba989bee47ee1068,op_city_of_vancouver,67207,2,Any Vehicle,FALSE
+zone_7ab227453422a620,op_city_of_vancouver,64019,1,Any Vehicle,FALSE
+zone_76841512ddd97088,op_city_of_vancouver,67050,1,Any Vehicle,FALSE
+zone_6f7312fe28490f1e,op_city_of_vancouver,67060,1,Any Vehicle,FALSE
+zone_6563d1b4c4bbc9a6,op_city_of_vancouver,67716,1,Any Vehicle,FALSE
+zone_adced6bc902a0259,op_city_of_vancouver,67826,1,Any Vehicle,FALSE
+zone_1cf130affb07df81,op_city_of_vancouver,62329,2,Any Vehicle,FALSE
+zone_63e94b30420bdc92,op_city_of_vancouver,62701,1,Any Vehicle,FALSE
+zone_c781cac33e79ae7a,op_city_of_vancouver,66802,1,Accessibility,FALSE
+zone_15b4c7187c879ac8,op_city_of_vancouver,63699,1,Any Vehicle,FALSE
+zone_d03761f91baf2ea2,op_city_of_vancouver,61047,1,Any Vehicle,FALSE
+zone_2f61d150db652576,op_city_of_vancouver,67619,2,Any Vehicle,FALSE
+zone_8933ce5d12cfb6c8,op_city_of_vancouver,66331,1,Any Vehicle,FALSE
+zone_70be7ebcd0c78ad3,op_city_of_vancouver,66159,1,Motorcycle,FALSE
+zone_7cd975547843970e,op_city_of_vancouver,63356,1,Any Vehicle,FALSE
+zone_b409b5596db3dbf7,op_city_of_vancouver,61526,1,Any Vehicle,FALSE
+zone_006f70096aed225e,op_city_of_vancouver,66442,1,Any Vehicle,FALSE
+zone_eee35994324ea0f2,op_city_of_vancouver,66499,1,Any Vehicle,FALSE
+zone_d81532a962339c73,op_city_of_vancouver,67143,1,Any Vehicle,FALSE
+zone_41282c6495e4c9a2,op_city_of_vancouver,61862,1,Any Vehicle,FALSE
+zone_8901516bcca51c0e,op_city_of_vancouver,62969,1,Any Vehicle,FALSE
+zone_745e8df491774cbd,op_city_of_vancouver,66519,1,Any Vehicle,FALSE
+zone_e0932fd874088b20,op_city_of_vancouver,67146,1,Any Vehicle,FALSE
+zone_f74a2399653824ce,op_city_of_vancouver,66403,1,Any Vehicle,FALSE
+zone_9940015b53867709,op_city_of_vancouver,60005,1,Any Vehicle,FALSE
+zone_0c1aad5df1ffbfac,op_city_of_vancouver,62416,1,Any Vehicle,FALSE
+zone_58483b51b6a60eca,op_city_of_vancouver,61781,1,Any Vehicle,FALSE
+zone_8d0a0a1bc7056238,op_city_of_vancouver,69938,1,Any Vehicle,FALSE
+zone_76df9e63df4e575c,op_city_of_vancouver,60860,1,Any Vehicle,FALSE
+zone_688480e88c9f560c,op_city_of_vancouver,67688,1,Any Vehicle,FALSE
+zone_81174c27bd8cfdde,op_city_of_vancouver,61766,1,Any Vehicle,FALSE
+zone_ddc3462f490423ea,op_city_of_vancouver,65325,1,Any Vehicle,FALSE
+zone_a9c79a598f68aa8d,op_city_of_vancouver,65619,1,Motorcycle,FALSE
+zone_bb629991e671b1e2,op_city_of_vancouver,66604,1,Any Vehicle,FALSE
+zone_1ba3a7ceed09fe68,op_city_of_vancouver,66605,2,Any Vehicle,FALSE
+zone_00408df9e6991c93,op_city_of_vancouver,67814,1,Any Vehicle,FALSE
+zone_aa6918a5653acd44,op_city_of_vancouver,67108,1,Any Vehicle,FALSE
+zone_dfe494f42f66dc65,op_city_of_vancouver,67311,1,Any Vehicle,FALSE
+zone_03a3cabbf8012b34,op_city_of_vancouver,66454,1,Motorcycle,FALSE
+zone_485fe92713a3e397,op_city_of_vancouver,67229,2,Any Vehicle,FALSE
+zone_c7c3d4c3b5e3d0fa,op_city_of_vancouver,65226,1,Any Vehicle,FALSE
+zone_5e425082cf161cde,op_city_of_vancouver,66619,1,Any Vehicle,FALSE
+zone_79b1ab549c3e2548,op_city_of_vancouver,63776,1,Any Vehicle,FALSE
+zone_8c8fcf039b878cb3,op_city_of_vancouver,63751,1,Any Vehicle,FALSE
+zone_766b5d234a407eda,op_city_of_vancouver,61022,1,Any Vehicle,FALSE
+zone_020eef20665ba1d7,op_city_of_vancouver,63824,1,Any Vehicle,FALSE
+zone_417f1a348f6756d1,op_city_of_vancouver,61443,2,Any Vehicle,FALSE
+zone_8b1f12c18719bd5b,op_city_of_vancouver,61273,1,Any Vehicle,FALSE
+zone_078418600466b963,op_city_of_vancouver,67684,1,Any Vehicle,FALSE
+zone_324fdccba3accfee,op_city_of_vancouver,64261,1,Any Vehicle,FALSE
+zone_aaadbf3525d57c13,op_city_of_vancouver,66301,1,Any Vehicle,FALSE
+zone_21045c6ffb7002ae,op_city_of_vancouver,66333,2,Any Vehicle,FALSE
+zone_78ba199b5ebb6003,op_city_of_vancouver,60997,1,Accessibility,FALSE
+zone_4b6ba5728b512029,op_city_of_vancouver,60223,1,Any Vehicle,FALSE
+zone_3e5a265c9e02dc64,op_city_of_vancouver,60245,1,Accessibility,FALSE
+zone_865157905e8830b7,op_city_of_vancouver,65804,1,Any Vehicle,FALSE
+zone_a760d927137af84f,op_city_of_vancouver,67081,1,Any Vehicle,FALSE
+zone_69b8d1a51a946792,op_city_of_vancouver,60789,1,Any Vehicle,FALSE
+zone_d1211bcb184839d6,op_city_of_vancouver,63617,1,Any Vehicle,FALSE
+zone_6a11cebf0174b280,op_city_of_vancouver,63705,1,Any Vehicle,FALSE
+zone_ed47680eab41ab30,op_city_of_vancouver,67850,1,Any Vehicle,FALSE
+zone_4d6cff319a5b4acf,op_city_of_vancouver,67825,1,Any Vehicle,FALSE
+zone_2c9fd972aa3a2758,op_city_of_vancouver,66322,1,Accessibility,FALSE
+zone_6ac7ccd906633de6,op_city_of_vancouver,60623,2,Any Vehicle,FALSE
+zone_96a8027b4310ad76,op_city_of_vancouver,66798,1,Any Vehicle,FALSE
+zone_bfa236e4c6ba5d12,op_city_of_vancouver,60539,1,Any Vehicle,FALSE
+zone_3a0d87396f5c8d64,op_city_of_vancouver,65415,1,Any Vehicle,FALSE
+zone_c04ed091ebb26909,op_city_of_vancouver,65383,1,Any Vehicle,FALSE
+zone_f76b1e56d16b4c5f,op_city_of_vancouver,63468,1,Any Vehicle,FALSE
+zone_f250607ad828475b,op_city_of_vancouver,63301,1,Any Vehicle,FALSE
+zone_dad5953366eee759,op_city_of_vancouver,67690,1,Any Vehicle,FALSE
+zone_f54347616ac440d8,op_city_of_vancouver,67834,1,Any Vehicle,FALSE
+zone_3badd0ab8fb95ee5,op_city_of_vancouver,66359,1,Any Vehicle,FALSE
+zone_bf6c6c4507a18a71,op_city_of_vancouver,69939,1,Any Vehicle,FALSE
+zone_654e5e7d62d15fa3,op_city_of_vancouver,65716,1,Any Vehicle,FALSE
+zone_ac173a6a45d68c02,op_city_of_vancouver,62241,1,Any Vehicle,FALSE
+zone_6d699e38ad093aca,op_city_of_vancouver,63563,1,Any Vehicle,FALSE
+zone_251a6039fed30b16,op_city_of_vancouver,63761,1,Any Vehicle,FALSE
+zone_932ff37fb370be19,op_city_of_vancouver,65127,1,Any Vehicle,FALSE
+zone_295af65b8f9756e9,op_city_of_vancouver,60843,1,Any Vehicle,FALSE
+zone_9efaa2f577498f0d,op_city_of_vancouver,66004,1,Any Vehicle,FALSE
+zone_5f770e30ee3610ab,op_city_of_vancouver,63411,1,Any Vehicle,FALSE
+zone_e4a4c831d98a8989,op_city_of_vancouver,62907,1,Any Vehicle,FALSE
+zone_773dc23270f1efbf,op_city_of_vancouver,63629,1,Any Vehicle,FALSE
+zone_0bb9bba9368220c3,op_city_of_vancouver,64044,1,Any Vehicle,FALSE
+zone_45ddb9b22e7e0aa3,op_city_of_vancouver,67675,1,Any Vehicle,FALSE
+zone_2bdd83b33ff71d52,op_city_of_vancouver,60586,1,Any Vehicle,FALSE
+zone_0c2d156a458c7cc6,op_city_of_vancouver,66900,2,Any Vehicle,FALSE
+zone_2bb9f78b104adeea,op_city_of_vancouver,66901,2,Any Vehicle,FALSE
+zone_69c25988b6ca5ceb,op_city_of_vancouver,67901,1,Motorcycle,FALSE
+zone_8d38a70e17ac6f0f,op_city_of_vancouver,67707,1,Any Vehicle,FALSE
+zone_b27a55fd0891e294,op_city_of_vancouver,60406,2,Any Vehicle,FALSE
+zone_3c853e618abe184d,op_city_of_vancouver,62151,1,Any Vehicle,FALSE
+zone_ae2fb016733f794a,op_city_of_vancouver,60006,1,Any Vehicle,FALSE
+zone_74d8da2b3091ab97,op_city_of_vancouver,60563,2,Any Vehicle,FALSE
+zone_3fb66eca67eeeaec,op_city_of_vancouver,60554,1,Any Vehicle,FALSE
+zone_52397e1e2a9087b3,op_city_of_vancouver,67710,1,Electric Vehicle,FALSE
+zone_6c7b0082e04876ae,op_city_of_vancouver,60545,1,Motorcycle,FALSE
+zone_593343f1843c2f99,op_city_of_vancouver,65823,2,Any Vehicle,FALSE
+zone_b150b916c1d4b144,op_city_of_vancouver,61445,2,Any Vehicle,FALSE
+zone_209f78a5ffd53889,op_city_of_vancouver,67667,1,Accessibility,FALSE
+zone_827bf6fb00f1ac98,op_city_of_vancouver,67656,1,Motorcycle,FALSE
+zone_b7139c06c53d3105,op_city_of_vancouver,66257,1,Any Vehicle,FALSE
+zone_e81ed1960a2c112e,op_city_of_vancouver,66299,1,Any Vehicle,FALSE
+zone_9e7a52701b6a1b0f,op_city_of_vancouver,66255,1,Any Vehicle,FALSE
+zone_5b3a79b75f3468e1,op_city_of_vancouver,66298,1,Any Vehicle,FALSE
+zone_3d35e2fb112cba65,op_city_of_vancouver,66256,1,Any Vehicle,FALSE
+zone_4de98bf2a0cf283c,op_city_of_vancouver,67812,1,Any Vehicle,FALSE
+zone_b8acb46e3ec49832,op_city_of_vancouver,66297,1,Any Vehicle,FALSE
+zone_a0ae9a87189d5577,op_city_of_vancouver,67613,1,Any Vehicle,FALSE
+zone_9c8bdc501fc0f818,op_city_of_vancouver,67614,1,Any Vehicle,FALSE
+zone_269aa03eacb145f1,op_city_of_vancouver,67615,1,Any Vehicle,FALSE
+zone_166dc09436ebe0f4,op_city_of_vancouver,67616,1,Any Vehicle,FALSE
+zone_0bf5c251ed439afc,op_city_of_vancouver,65586,1,Any Vehicle,FALSE
+zone_d9f74f54af991c19,op_city_of_vancouver,65105,1,Any Vehicle,FALSE
+zone_36301c9ef0a3a9de,op_city_of_vancouver,64452,1,Any Vehicle,FALSE
+zone_e6f4084fef6e6dac,op_city_of_vancouver,63335,2,Any Vehicle,FALSE
+zone_a64a64a6f9393bba,op_city_of_vancouver,62320,1,Any Vehicle,FALSE
+zone_6f91f92edaa26a8a,op_city_of_vancouver,62427,1,Any Vehicle,FALSE
+zone_62d926e03dcdfb51,op_city_of_vancouver,61377,1,Motorcycle,FALSE
+zone_c597a631f3b326f2,op_city_of_vancouver,66421,1,Any Vehicle,FALSE
+zone_1b2c115f42c9fb3d,op_city_of_vancouver,66405,1,Any Vehicle,FALSE
+zone_e7f361924cfbb501,op_city_of_vancouver,66448,1,Any Vehicle,FALSE
+zone_cbcb7673e482e0fc,op_city_of_vancouver,64323,1,Any Vehicle,FALSE
+zone_e9b286797d722a08,op_city_of_vancouver,66051,1,Any Vehicle,FALSE
+zone_7300cf2d868672c1,op_city_of_vancouver,65047,1,Any Vehicle,FALSE
+zone_8cf2c07e8dfee0c5,op_city_of_vancouver,65089,1,Any Vehicle,FALSE
+zone_8c899b241119cbf8,op_city_of_vancouver,65109,1,Any Vehicle,FALSE
+zone_dcfcd09ef3c1f5bf,op_city_of_vancouver,65129,1,Any Vehicle,FALSE
+zone_6ae80aca2cbcc49f,op_city_of_vancouver,65149,1,Any Vehicle,FALSE
+zone_077117c512f62a71,op_city_of_vancouver,65171,1,Any Vehicle,FALSE
+zone_d72df160f4999fa6,op_city_of_vancouver,65191,1,Any Vehicle,FALSE
+zone_736d5ae43c98c0df,op_city_of_vancouver,65211,1,Any Vehicle,FALSE
+zone_177c8e1e9d5c6ba0,op_city_of_vancouver,65231,1,Any Vehicle,FALSE
+zone_ef485e176bf025ce,op_city_of_vancouver,65048,1,Any Vehicle,FALSE
+zone_1c2d39f5ef058fa3,op_city_of_vancouver,66903,2,Any Vehicle,FALSE
+zone_e27bf727596b476f,op_city_of_vancouver,66909,2,Any Vehicle,FALSE
+zone_8a0cc82b3b2a3093,op_city_of_vancouver,66908,1,Any Vehicle,FALSE
+zone_d11adb5dd72978ee,op_city_of_vancouver,67902,1,Motorcycle,FALSE
+zone_7e0a409e038f8f38,op_city_of_vancouver,66910,1,Any Vehicle,FALSE
+zone_d31a0fd83cf314b2,op_city_of_vancouver,60196,1,Any Vehicle,FALSE
+zone_1162976037ec54d2,op_city_of_vancouver,66229,1,Any Vehicle,FALSE
+zone_01560113141b6d6b,op_city_of_vancouver,66215,1,Any Vehicle,FALSE
+zone_33b462f3f4a85385,op_city_of_vancouver,66348,1,Any Vehicle,FALSE
+zone_abbd446de3571816,op_city_of_vancouver,66335,1,Any Vehicle,FALSE
+zone_90b4b58181dd494b,op_city_of_vancouver,60243,2,Any Vehicle,FALSE
+zone_6ac6a343b36e3991,op_city_of_vancouver,65637,1,Motorcycle,FALSE
+zone_96090caf7be2f84c,op_city_of_vancouver,63684,2,Any Vehicle,FALSE
+zone_ad98dc950d9918ef,op_city_of_vancouver,60828,1,Any Vehicle,FALSE
+zone_ed68fe0eb542b308,op_city_of_vancouver,62123,1,Any Vehicle,FALSE
+zone_eec12957f27450a8,op_city_of_vancouver,66907,1,Any Vehicle,FALSE
+zone_b894e753b2451daa,op_city_of_vancouver,60622,2,Any Vehicle,FALSE
+zone_63eac9afdd3ca86e,op_city_of_vancouver,60551,2,Any Vehicle,FALSE
+zone_5fccc8b1e602d251,op_city_of_vancouver,61701,2,Any Vehicle,FALSE
+zone_967ba58d7e00ab12,op_city_of_vancouver,65562,1,Any Vehicle,FALSE
+zone_3fef0ee4572cb1c6,op_city_of_vancouver,65941,1,Motorcycle,FALSE
+zone_9dfc9c5c4b353ed4,op_easypark,22301,1,Any Vehicle,FALSE
+zone_2354394a83754f68,op_easypark,1565,1,Any Vehicle,FALSE
+zone_cc5c09c755a14201,op_easypark,19300,1,Any Vehicle,FALSE
+zone_996ab210f0dff62f,op_easypark,2521,1,Any Vehicle,FALSE
+zone_1d4ff1a60b46b3f4,op_easypark,2533,1,Any Vehicle,FALSE
+zone_91d5c434e7fe59ab,op_easypark,22001,1,Any Vehicle,FALSE
+zone_f08a40260a4e07eb,op_easypark,3697,2,Any Vehicle,FALSE
+zone_80b88f7ab048124a,op_easypark,35684,1,Any Vehicle,FALSE
+zone_5a4ce344bae503df,op_easypark,11364,1,Any Vehicle,FALSE
+zone_20570230b72937c9,op_city_of_vancouver,64127,1,Accessibility,FALSE
+zone_fe9a34d6829065d6,op_city_of_vancouver,64210,1,Any Vehicle,FALSE
+zone_14d3b0f01601d172,op_city_of_vancouver,61697,2,Any Vehicle,FALSE
+zone_32321270af3d9b60,op_city_of_vancouver,65462,2,Any Vehicle,FALSE
+zone_5156fbfe2dc559ff,op_city_of_vancouver,64099,1,Any Vehicle,FALSE
+zone_e0461266309774d0,op_city_of_vancouver,67694,1,Any Vehicle,FALSE
+zone_ac549a3b44b4930c,op_city_of_vancouver,65201,1,Any Vehicle,FALSE
+zone_1ae5568f73104582,op_city_of_vancouver,64175,1,Any Vehicle,FALSE
+zone_93705227e4af1da7,op_city_of_vancouver,60009,1,Any Vehicle,FALSE
+zone_328ef7848d559c1b,op_city_of_vancouver,63062,1,Any Vehicle,FALSE
+zone_d2e668566e50fc5d,op_city_of_vancouver,68902,1,Any Vehicle,FALSE
+zone_3404c4e5ddb9b11e,op_city_of_vancouver,63446,2,Any Vehicle,FALSE
+zone_7b831b68e6848a19,op_city_of_vancouver,64151,2,Any Vehicle,FALSE
+zone_8aed525e555cda1f,op_city_of_vancouver,68907,1,Any Vehicle,FALSE
+zone_7b2d109744793371,op_city_of_vancouver,67078,2,Any Vehicle,FALSE
+zone_efc03e6b5264f4b7,op_city_of_vancouver,68901,1,Any Vehicle,FALSE
+zone_80da37e822f1dde7,op_city_of_vancouver,68904,1,Any Vehicle,FALSE
+zone_3da73bb6be1c8005,op_city_of_vancouver,64478,1,Any Vehicle,FALSE
+zone_297e069c1b248dd8,op_city_of_vancouver,64068,1,Any Vehicle,FALSE
+zone_c876c72306056c95,op_city_of_vancouver,69944,1,Any Vehicle,FALSE
+zone_7a42e3091cdf1f5e,op_city_of_vancouver,67682,2,Any Vehicle,FALSE
+zone_0bff7516428fd2eb,op_city_of_vancouver,67679,1,Any Vehicle,FALSE
+zone_34dda2684e7f477b,op_city_of_vancouver,67666,1,Any Vehicle,FALSE
+zone_cb7ea8e0ea0572f7,op_city_of_vancouver,61521,1,Any Vehicle,FALSE
+zone_8ed618e147b6916f,op_city_of_vancouver,63644,1,Any Vehicle,FALSE
+zone_e688c5a780af59b8,op_city_of_vancouver,63616,1,Any Vehicle,FALSE
+zone_738f49e0e6448bb8,op_city_of_vancouver,67609,2,Any Vehicle,FALSE
+zone_43dc10eb2014a0e3,op_city_of_vancouver,66157,1,Motorcycle,FALSE
+zone_eb87eee225d333f9,op_city_of_vancouver,69962,1,Any Vehicle,FALSE
+zone_c1433902b0a27f34,op_city_of_vancouver,68903,1,Any Vehicle,FALSE
+zone_468508671ea4c44d,op_city_of_vancouver,67610,1,Any Vehicle,FALSE
+zone_f428ecd0b1aac639,op_city_of_vancouver,67611,2,Any Vehicle,FALSE
+zone_5fcbba9d437ae44f,op_city_of_vancouver,61478,3,Any Vehicle,FALSE
+zone_4e81ded3dc5307bd,op_city_of_vancouver,64845,3,Any Vehicle,FALSE
+zone_092b44251a1aa5fc,op_city_of_vancouver,67802,1,Motorcycle,FALSE
+zone_f4a85d2b3a8fb0ca,op_city_of_vancouver,64049,1,Any Vehicle,FALSE
+zone_4a9025bbc02ec7f8,op_city_of_vancouver,69947,2,Any Vehicle,FALSE
+zone_f071c8897b9abffe,op_city_of_vancouver,61071,2,Accessibility | Any Vehicle,TRUE
+zone_ded71cfa5f773696,op_city_of_vancouver,61692,1,Any Vehicle,FALSE
+zone_bda715d1f5516900,op_city_of_vancouver,67686,1,Accessibility,FALSE
+zone_a50d64f6ddf750a7,op_city_of_vancouver,63701,1,Any Vehicle,FALSE
+zone_4da7c255350fd632,op_city_of_vancouver,64232,1,Any Vehicle,FALSE
+zone_9b45d932dc9945c2,op_city_of_vancouver,68909,1,Any Vehicle,FALSE
+zone_4110ee6ac3bfd787,op_city_of_vancouver,69945,1,Any Vehicle,FALSE
+zone_1e2987582d4c9a66,op_city_of_vancouver,66608,1,Any Vehicle,FALSE
+zone_4776d212d2d34b50,op_city_of_vancouver,69943,2,Any Vehicle,FALSE
+zone_250210243363275b,op_city_of_vancouver,67723,1,Any Vehicle,FALSE
+zone_afc32b17b4c10371,op_city_of_vancouver,67714,2,Any Vehicle,FALSE
+zone_416f961259983e5a,op_city_of_vancouver,62780,1,Any Vehicle,FALSE
+zone_38850826ffac138a,op_city_of_vancouver,67612,1,Any Vehicle,FALSE
+zone_c6001739ec803153,op_city_of_vancouver,61675,1,Any Vehicle,FALSE
+zone_5894c932a8d9965e,op_city_of_vancouver,63473,1,Any Vehicle,FALSE
+zone_827aaee577786b14,op_city_of_vancouver,68912,1,Any Vehicle,FALSE
+zone_dcb9f8a2112a7f65,op_city_of_vancouver,64870,1,Any Vehicle,FALSE
+zone_d226b2d1ec42b6a5,op_city_of_vancouver,61325,1,Any Vehicle,FALSE
+zone_beb6eba30886cc49,op_city_of_vancouver,61379,1,Any Vehicle,FALSE
+zone_0502e0ddf422bcbb,op_city_of_vancouver,69965,2,Any Vehicle,FALSE
+zone_bf8bb8305aebe43b,op_city_of_vancouver,63255,1,Any Vehicle,FALSE
+zone_a8c502a6f462fc22,op_city_of_vancouver,68905,1,Any Vehicle,FALSE
+zone_0434ce8c7ae308ee,op_city_of_vancouver,61637,1,Any Vehicle,FALSE
+zone_af6cdf9da3daedaf,op_city_of_vancouver,69949,1,Any Vehicle,FALSE
+zone_e30193d4105ff3f0,op_city_of_vancouver,67713,1,Any Vehicle,FALSE
+zone_b329f9bfd1bf49dc,op_city_of_vancouver,67685,1,Any Vehicle,FALSE
+zone_0fd1112bc80f9c75,op_city_of_vancouver,67728,1,Any Vehicle,FALSE
+zone_c104aa34fb684004,op_city_of_vancouver,64119,1,Any Vehicle,FALSE
+zone_2dfc114f4377a18c,op_city_of_vancouver,61719,1,Any Vehicle,FALSE
+zone_d070312bf7e50dd9,op_city_of_vancouver,63651,1,Any Vehicle,FALSE
+zone_3e73da728fc3ab6c,op_city_of_vancouver,69948,1,Any Vehicle,FALSE
+zone_bf7a427f93306436,op_city_of_vancouver,62941,2,Any Vehicle,FALSE
+zone_b4ccc93f95e58a05,op_city_of_vancouver,64982,1,Any Vehicle,FALSE
+zone_dd7f318644cf60da,op_city_of_vancouver,64954,1,Any Vehicle,FALSE
+zone_025bee40805db477,op_city_of_vancouver,69968,1,Any Vehicle,FALSE
+zone_9c17434b248f8d47,op_city_of_vancouver,69963,1,Any Vehicle,FALSE
+zone_565208e601a57af5,op_city_of_vancouver,65523,1,Any Vehicle,FALSE
+zone_5019823b42c3fc65,op_city_of_vancouver,67822,1,Any Vehicle,FALSE
+zone_d0abe4be840f37a1,op_city_of_vancouver,69946,1,Any Vehicle,FALSE
+zone_8e06932e7af66de4,op_city_of_vancouver,63950,1,Any Vehicle,FALSE
+zone_f6e114e3e6b776cc,op_city_of_vancouver,62012,1,Any Vehicle,FALSE
+zone_234580596c3e9612,op_city_of_vancouver,65039,1,Any Vehicle,FALSE
+zone_93ee2666936bdb17,op_city_of_vancouver,62914,1,Any Vehicle,FALSE
+zone_82eb0e6fc2233724,op_city_of_vancouver,60911,2,Any Vehicle,FALSE
+zone_368ff8d7568a3bf7,op_city_of_vancouver,64972,1,Any Vehicle,FALSE
+zone_2773153f151c2cfb,op_city_of_vancouver,62332,1,Any Vehicle,FALSE
+zone_49d334b57060a9f7,op_city_of_vancouver,62007,1,Any Vehicle,FALSE
+zone_f55c1fa46b51f8a1,op_city_of_vancouver,62271,1,Any Vehicle,FALSE
+zone_7dd267a293a128a1,op_city_of_vancouver,62075,1,Any Vehicle,FALSE
+zone_9c0cf7331621628d,op_city_of_vancouver,64277,1,Any Vehicle,FALSE
+zone_6a60096c26899e43,op_city_of_vancouver,69967,1,Any Vehicle,FALSE
+zone_8b7a78182cc11a3e,op_city_of_vancouver,69964,1,Any Vehicle,FALSE
+zone_17135ad96845d3f0,op_city_of_vancouver,67310,2,Any Vehicle,FALSE
+zone_2f30daeddf8fe681,op_city_of_vancouver,61750,2,Any Vehicle,FALSE
+zone_a411d4ceb8437bc4,op_city_of_vancouver,67408,1,Accessibility,FALSE
+zone_338f035b6141de91,op_city_of_vancouver,69961,1,Any Vehicle,FALSE
+zone_7992708428eb1c6d,op_city_of_vancouver,64221,1,Any Vehicle,FALSE
+zone_bb63fbe852a2c338,op_city_of_vancouver,61677,1,Any Vehicle,FALSE
+zone_2fb1b7c6634b3858,op_city_of_vancouver,62188,1,Any Vehicle,FALSE
+zone_d525ed89ecffee9a,op_city_of_vancouver,66939,1,Any Vehicle,FALSE
+zone_4d33a707fc5da820,op_city_of_vancouver,64190,1,Any Vehicle,FALSE
+zone_24a8e11faa40d070,op_city_of_vancouver,63256,1,Any Vehicle,FALSE
+zone_a2c5b37a993ec9fd,op_city_of_vancouver,64131,1,Any Vehicle,FALSE
+zone_a4f444f4389a30f2,op_city_of_vancouver,65409,1,Accessibility,FALSE
+zone_03871bd6d4f752b8,op_city_of_vancouver,65751,1,Any Vehicle,FALSE
+zone_927f6bf7ea3061bf,op_city_of_vancouver,64083,2,Any Vehicle,FALSE
+zone_aa4a00a3fd449b29,op_city_of_vancouver,64053,1,Any Vehicle,FALSE
+zone_0c8b18d5f8d1207e,op_city_of_vancouver,69988,1,Any Vehicle,FALSE
+zone_5aa6485ba6a870a0,op_city_of_vancouver,65909,1,Any Vehicle,FALSE
+zone_2657a6fe48a24504,op_city_of_vancouver,69989,2,Any Vehicle,FALSE
+zone_ac80fd85a36aa8e8,op_city_of_vancouver,69987,2,Any Vehicle,FALSE
+zone_0632909163be672c,op_city_of_vancouver,69985,1,Any Vehicle,FALSE
+zone_1bbbbf132170a58a,op_city_of_vancouver,69991,1,Any Vehicle,FALSE
+zone_6181a816a95c4124,op_city_of_vancouver,69986,1,Any Vehicle,FALSE
+zone_6c926fa8f37ba551,op_city_of_vancouver,64139,1,Any Vehicle,FALSE
+zone_877ac910752be070,op_city_of_vancouver,65011,1,Accessibility,FALSE
+zone_741db143108baa45,op_city_of_vancouver,62885,1,Any Vehicle,FALSE
+zone_ebf8526e282342ce,op_city_of_vancouver,61795,1,Any Vehicle,FALSE
+zone_e9995454d8f9c79c,op_city_of_vancouver,60330,2,Any Vehicle,FALSE
+zone_8221ffdc0bf6386c,op_city_of_vancouver,60956,1,Any Vehicle,FALSE
+zone_65ba62f43113c476,op_city_of_vancouver,60321,1,Accessibility,FALSE
+zone_8f5fa724c5162bd5,op_city_of_vancouver,67544,1,Motorcycle,FALSE
+zone_342ee0592154bf07,op_city_of_vancouver,64927,1,Any Vehicle,FALSE
+zone_68222ed3b570f9c9,op_city_of_vancouver,64813,1,Any Vehicle,FALSE
+zone_86d003bb488ffefc,op_city_of_vancouver,63997,1,Any Vehicle,FALSE
+zone_9642fab4516d3ffa,op_city_of_vancouver,62500,1,Any Vehicle,FALSE
+zone_b743bfc720ac5cda,op_city_of_vancouver,63998,1,Any Vehicle,FALSE
+zone_89c2919502217a69,op_city_of_vancouver,67672,1,Any Vehicle,FALSE
+zone_f75790d9f59f674c,op_city_of_vancouver,67669,1,Any Vehicle,FALSE
+zone_ca99e644b1a97068,op_city_of_vancouver,63520,1,Any Vehicle,FALSE
+zone_a5e45d5a1e6e6399,op_city_of_vancouver,63510,1,Any Vehicle,FALSE
+zone_c90a51c64e086754,op_city_of_vancouver,67957,1,Motorcycle,FALSE
+zone_c8ce4485c0cd4ff0,op_city_of_vancouver,67671,1,Any Vehicle,FALSE
+zone_a22a6fdbd17941b1,op_city_of_vancouver,67668,1,Any Vehicle,FALSE
+zone_94c037c966703174,op_city_of_vancouver,65731,1,Any Vehicle,FALSE
+zone_fd63887ded95ebe7,op_city_of_vancouver,61131,1,Any Vehicle,FALSE
+zone_990870f4adae01b8,op_city_of_vancouver,66304,1,Accessibility,FALSE
+zone_12dc14ae58c79ce0,op_city_of_vancouver,64272,1,Any Vehicle,FALSE
+zone_d021f852af6e3d19,op_city_of_vancouver,67043,1,Any Vehicle,FALSE
+zone_7fda64bb6d237358,op_city_of_vancouver,67606,1,Any Vehicle,FALSE
+zone_a215a62ca9ae6f00,op_city_of_vancouver,67670,1,Any Vehicle,FALSE
+zone_8cf939529dd09568,op_city_of_vancouver,67664,1,Any Vehicle,FALSE
+zone_3540207e8046ce39,op_city_of_vancouver,69966,1,Any Vehicle,FALSE
+zone_1ba4fa547b4d7ae5,op_city_of_vancouver,64162,1,Any Vehicle,FALSE
+zone_b95723047ba2502b,op_city_of_vancouver,64215,1,Any Vehicle,FALSE
+zone_57b99c212b63f40e,op_city_of_vancouver,67607,1,Any Vehicle,FALSE
+zone_0a169ad3855d67d9,op_city_of_vancouver,67663,1,Any Vehicle,FALSE
+zone_2ce0c0e663a35992,op_city_of_vancouver,66090,1,Any Vehicle,FALSE
+zone_49063612bdd72c0b,op_city_of_vancouver,64136,1,Any Vehicle,FALSE
+zone_d000de7f89df148d,op_city_of_vancouver,68910,1,Any Vehicle,FALSE
+zone_652758fc20923567,op_city_of_vancouver,68911,1,Any Vehicle,FALSE
+zone_a3fc4677abaf2db2,op_city_of_vancouver,67608,1,Any Vehicle,FALSE
+zone_a82468da74c6df47,op_city_of_vancouver,67290,1,Motorcycle,FALSE
+zone_43f270dd083cd419,op_city_of_vancouver,67847,1,Any Vehicle,FALSE
+zone_5c25b139ae7a5a49,op_city_of_vancouver,67091,1,Any Vehicle,FALSE
+zone_e608b552e226cf13,op_city_of_vancouver,67094,1,Any Vehicle,FALSE
+zone_04598373d036d3b5,op_city_of_vancouver,66088,1,Any Vehicle,FALSE
+zone_66859f0293e70c22,op_city_of_vancouver,67092,1,Any Vehicle,FALSE
+zone_7221132057842671,op_city_of_vancouver,67217,1,Any Vehicle,FALSE
+zone_75cebcb173420fb1,op_city_of_vancouver,66070,1,Any Vehicle,FALSE
+zone_20639a16ec9d4cc9,op_city_of_vancouver,66087,1,Any Vehicle,FALSE
+zone_74d0d916b698cc3d,op_easypark,11019,1,Any Vehicle,FALSE
