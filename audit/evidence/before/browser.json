@@ -1,0 +1,174 @@
+{
+  "chromium": "158.0.8127.0",
+  "checks": {
+    "first_tariff": true,
+    "endpoint_disclosure": false,
+    "roundtrip": true,
+    "markers": true,
+    "polyline": true,
+    "marker_to_card": true,
+    "card_to_path": true,
+    "filters": true,
+    "canvas_click": true,
+    "drag": true,
+    "suggestion": true,
+    "edit_invalidates_pending": false,
+    "latest_pin_wins": true,
+    "ambiguous": true,
+    "exact_choice": true,
+    "mobile_width": true,
+    "no_js_errors": true
+  },
+  "errors": [],
+  "payloads": [
+    {
+      "address": "Rogers Arena",
+      "arrival": "2026-12-22T19:24",
+      "duration_minutes": 120,
+      "radius_km": 1.5,
+      "event": "unknown",
+      "sort": "cheapest",
+      "limit": 8
+    },
+    {
+      "address": "Rogers Arena",
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 120,
+      "radius_km": 1.5,
+      "event": "unknown",
+      "sort": "cheapest",
+      "limit": 8
+    },
+    {
+      "address": "Rogers Arena",
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 60,
+      "radius_km": 1.5,
+      "event": "unknown",
+      "sort": "cheapest",
+      "limit": 8
+    },
+    {
+      "address": "Rogers Arena",
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 60,
+      "radius_km": 1,
+      "event": "unknown",
+      "sort": "cheapest",
+      "limit": 8
+    },
+    {
+      "address": "Rogers Arena",
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 60,
+      "radius_km": 1,
+      "event": "unknown",
+      "sort": "nearest",
+      "limit": 8
+    },
+    {
+      "address": "Rogers Arena",
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 60,
+      "radius_km": 1,
+      "event": "event",
+      "sort": "nearest",
+      "limit": 8
+    },
+    {
+      "address": "Rogers Arena",
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 60,
+      "radius_km": 1,
+      "event": "unknown",
+      "sort": "nearest",
+      "limit": 8
+    },
+    {
+      "latitude": 49.27740872932836,
+      "longitude": -123.11481655,
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 60,
+      "radius_km": 1,
+      "event": "unknown",
+      "sort": "nearest",
+      "limit": 8
+    },
+    {
+      "latitude": 49.27728111245741,
+      "longitude": -123.11445290396064,
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 60,
+      "radius_km": 1,
+      "event": "unknown",
+      "sort": "nearest",
+      "limit": 8
+    },
+    {
+      "address": "605 Expo Boulevard",
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 60,
+      "radius_km": 1,
+      "event": "unknown",
+      "sort": "nearest",
+      "limit": 8
+    },
+    {
+      "address": "605 Expo Boulevard",
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 90,
+      "radius_km": 1,
+      "event": "unknown",
+      "sort": "nearest",
+      "limit": 8
+    },
+    {
+      "address": "Gastown",
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 90,
+      "radius_km": 1,
+      "event": "unknown",
+      "sort": "nearest",
+      "limit": 8
+    },
+    {
+      "latitude": 49.28383197012909,
+      "longitude": -123.10773975678472,
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 90,
+      "radius_km": 1,
+      "event": "unknown",
+      "sort": "nearest",
+      "limit": 8
+    },
+    {
+      "latitude": 49.28347748517414,
+      "longitude": -123.10603682899064,
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 90,
+      "radius_km": 1,
+      "event": "unknown",
+      "sort": "nearest",
+      "limit": 8
+    },
+    {
+      "address": "Science World",
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 90,
+      "radius_km": 1,
+      "event": "unknown",
+      "sort": "nearest",
+      "limit": 8
+    },
+    {
+      "latitude": 49.273672,
+      "longitude": -123.102254,
+      "arrival": "2026-12-22T10:00",
+      "duration_minutes": 90,
+      "radius_km": 1,
+      "event": "unknown",
+      "sort": "nearest",
+      "limit": 8
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+pin_id,query,resolved_as,latitude,longitude,status,message,road,origin_gap_m,paid_returned,all_checked
+P01,Rogers Arena,Rogers Arena,49.277919,-123.109019,200,,Expo Boulevard,55.76795659524054,20,53
+P02,BC Place,BC Place,49.276703,-123.112129,200,,Expo Boulevard,105.62805364451036,20,53
+P03,Canada Place,Canada Place · 999 Canada Place,49.2878273,-123.1124309,200,,Canada Place,67.10805479098639,20,53
+P04,Waterfront Station,Waterfront Station · 601 W Cordova St,49.285394,-123.111402,200,,West Cordova Street,29.064456077162298,20,53
+P05,Pacific Centre,Pacific Centre · 701 W Georgia St,49.282727,-123.118183,200,,West Georgia Street,123.32322384503146,20,53
+P06,Vancouver Art Gallery,Vancouver Art Gallery,49.282849,-123.120625,200,,Hornby Street,46.161327565128836,20,53
+P07,Burrard & Robson,Burrard St & Robson St,49.2832957,-123.1228089,200,,Robson Street,0.013289938359500143,20,53
+P08,Robson St & Granville St,Robson St & Granville St,49.2813646,-123.1198282,200,,Robson Street,1.0102868370721971,20,53
+P09,Gastown,Gastown,49.283657,-123.106236,200,,Abbott Street,18.330352978563653,20,53
+P10,Yaletown,Yaletown,49.276322,-123.120956,200,,Hamilton Street,22.681889030007152,20,53
+P11,Coal Harbour,Coal Harbour,49.289441,-123.12492,200,,West Hastings Street,0.07325273929228432,20,53
+P12,Vancouver Convention Centre,Vancouver Convention Centre East,49.288332,-123.112568,200,,Unnamed access road,64.89997714018696,20,53
+P13,Vancouver Convention Centre,Vancouver Convention Centre West,49.28894,-123.115826,200,,Canada Place,73.68245920639217,20,53
+P14,Science World,Science World,49.273419,-123.103637,200,,Quebec Street,130.1807586607333,20,53
+P15,Science World,Science World,49.273672,-123.102254,200,,Quebec Street,30.499086888803085,20,53
+P16,English Bay,English Bay · English Bay Beach,49.286651,-123.144013,200,,Beach Avenue,115.69463380068485,20,53
+P17,Vancouver Aquarium,Vancouver Aquarium,49.300478,-123.130941,200,,Avison Way,41.33296716188931,20,46
+P18,Stanley Park,Stanley Park,49.301399,-123.140544,200,,Unnamed access road,231.7390411115347,20,53
+P19,605 Expo Blvd,605 Expo Boulevard,49.2785357,-123.1102053,200,,Expo Boulevard,51.26121041234484,20,53
+P20,657 Hornby Street,657 Hornby St,49.2850692,-123.1192419,200,,Hornby Street,55.33940791413155,20,53
+P21,junction,Burrard St & Beach Av,49.2760178,-123.1338095,200,,Beach Avenue,1.0377203479109733,20,53
+P22,junction,W Pender St & Walkway,49.2807503,-123.1057699,200,,West Pender Street,0.6568001930212207,20,53
+P23,junction,Granville St & W Cordova St,49.2859566,-123.1128845,200,,Granville Street,0.6906929935602601,20,53
+P24,junction,Duranleau St & Johnston St,49.2727475,-123.1360122,200,,Duranleau Street,10.936968064255957,20,53
+P25,junction,Morton Av & Denman St,49.2875731,-123.1413266,200,,Denman Street,1.3892653632196628,20,53
+P26,junction,Nelson St & Pacific Boulevard,49.2741237,-123.1150015,200,,Marinaside Crescent,0.5853153212620195,20,53
+P27,junction,Seymour St & Nelson St,49.2786161,-123.1220219,200,,Nelson Street,0.5820325249100817,20,53
+P28,junction,Howe St & Davie St,49.2777921,-123.1271902,200,,Davie Street,0.5428478438749739,20,53
+P29,junction,Burrard St & Walkway,49.2881432,-123.1154791,200,,Canada Place,1.396268404088053,20,53
+P30,junction,Burnaby St & Bidwell St,49.2855329,-123.1413011,200,,Burnaby Street,0.2754184388114298,20,53
+P31,junction,Jervis St & W Georgia St,49.2881423,-123.1268592,200,,Jervis Street,1.5632020970129505,20,53
+P32,junction,Howe St & W Cordova St,49.2866168,-123.1138666,200,,West Cordova Street,1.0216486198139068,20,53
+P33,junction,Abbott St & W Cordova St,49.2829302,-123.106788,200,,West Cordova Street,0.49583313456007716,20,53
+P34,junction,Robson St & Seymour St,49.2807227,-123.1188364,200,,Robson Street,1.6825707058224997,20,53
+P35,junction,Chilco St & Alberni St,49.2940892,-123.1373209,200,,Alberni Street,2.006969478033174,20,53
+P36,junction,Cardero St & Beach Av,49.2831071,-123.1418542,200,,Beach Avenue,4.480561930834429,20,53
+P37,building,1444 Burrard St,49.2762236,-123.132859,200,,Burrard Street,28.90304829300296,20,53
+P38,building,1461 Harwood St,49.2828727,-123.1388732,200,,Harwood Street,24.012091625738304,20,53
+P39,building,71 E Hastings St,49.2816832,-123.1025901,200,,Columbia Street,24.27878740753714,20,53
+P40,building,1125 Granville St,49.2781132,-123.125332,200,,Unnamed access road,22.63220109102546,20,53
+P41,building,2040 Barclay St,49.292273,-123.1415908,200,,Barclay Street,31.831536853231896,20,53
+P42,building,590 Beatty St,49.2798863,-123.1099655,200,,Beatty Street,27.965165582911144,20,53
+P43,building,1090 W Georgia St,49.2852353,-123.1230881,200,,Alberni Street,28.435520128229587,20,53
+P44,building,850 W Hastings St,49.2862836,-123.1159909,200,,Hornby Street,17.425817762270345,20,53
+P45,building,500 Dunsmuir St,49.2823396,-123.1150427,200,,Richards Street,24.592937181715875,20,53
+P46,building,1128 Robson St,49.2849432,-123.1259241,200,,Robson Street,29.226402445158428,20,53
+P47,building,850 Bidwell St,49.2898083,-123.1344585,200,,Bidwell Street,21.07716021895765,20,53
+P48,building,1108 Nicola St,49.285209,-123.1360342,200,,Nicola Street,18.24613489815883,20,53
+P49,building,825 Homer St,49.2793402,-123.1176399,200,,Homer Street,27.4477216465774,20,53
+P50,building,1649 Comox St,49.2874428,-123.1373294,200,,Comox Street,24.924094303724672,20,53
+P51,building,945 Denman St,49.2899925,-123.1380571,200,,Denman Street,18.3144257013943,20,53
+P52,building,961 Nicola St,49.2871745,-123.1337316,200,,Nicola Street,17.536145409587714,20,53
+P53,service,service midpoint,49.289053249999995,-123.14137715,200,,Jepson-Young Lane,0.006644740952628094,20,53
+P54,service,service midpoint,49.2781435,-123.12764720000001,200,,Davie Street,3.963059755051804,20,53
+P55,service,service midpoint,49.2778866,-123.11916529999999,200,,Homer Street,8.056082641810384,20,53
+P56,service,service midpoint,49.2879763,-123.13754795,200,,Bidwell Street,3.1806608296725516,20,53
+P57,service,service midpoint,49.27771835,-123.1188975,200,,Unnamed access road,0.005560755447452992,20,53
+P58,service,service midpoint,49.281689099999994,-123.10817285,200,,Unnamed access road,0.0036379129979814038,20,53
+P59,service,service midpoint,49.2815823,-123.12553595,200,,Burrard Street,7.049878555056809,20,53
+P60,service,service midpoint,49.2869455,-123.12637774999999,200,,Alberni Street,5.221974313426844,20,53
+P61,arena pin,arena pin,49.277919,-123.109019,200,,Expo Boulevard,55.76795659524054,20,53
+P62,Hornby,Hornby,49.281063,-123.1242888,200,,Hornby Street,4.242782238144967,20,53
+P63,waterfront,waterfront,49.2893,-123.114,200,,Canada Place,161.748202391805,20,53
+P64,west park,west park,49.304,-123.155,200,,Stanley Park Drive,111.88009638822723,20,52
+P65,False Creek,False Creek,49.272,-123.118,200,,Unnamed access road,160.38350358099333,20,53
+P66,east of Main,east of Main,49.28,-123.09,422,"Outside coverage. Place the pin between Stanley Park, False Creek and Main Street.",,,0,0
+P67,Burnaby,Burnaby,49.278,-122.918,422,"Outside coverage. Place the pin between Stanley Park, False Creek and Main Street.",,,0,0
+P68,south shore,south shore,49.264,-123.12,422,"Outside coverage. Place the pin between Stanley Park, False Creek and Main Street.",,,0,0
+P69,far park,far park,49.308,-123.139,200,,Pipeline Road,117.2823818480605,20,53
+P70,park interior,park interior,49.301399,-123.140544,200,,Unnamed access road,231.7390411115347,20,53
+P71,boundary,boundary vertex,49.30032601424939,-123.16140194910025,200,,Stanley Park Drive,254.50027290334836,20,53
+P72,boundary,boundary vertex,49.315074035195074,-123.14731530667245,200,,Stanley Park Drive,350.66174098440865,20,34
+P73,boundary,boundary vertex,49.30563610539518,-123.13034550454357,422,"Outside coverage. Place the pin between Stanley Park, False Creek and Main Street.",,,0,0
+P74,boundary,boundary vertex,49.296308328856334,-123.11741033908089,422,"Outside coverage. Place the pin between Stanley Park, False Creek and Main Street.",,,0,0
+P75,boundary,boundary vertex,49.29549666020738,-123.15669514839242,422,"Outside coverage. Place the pin between Stanley Park, False Creek and Main Street.",,,0,0

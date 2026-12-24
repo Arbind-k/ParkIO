@@ -1,0 +1,9 @@
+# Optional reproduction tools, tested on CPython 3.12. No runtime dependency.
+coverage==7.18.0
+numpy==2.3.5
+playwright==1.62.0
+psutil==7.2.2
+pypdf==6.21.4
+pyproj==3.8.0
+scipy==1.17.0
+shapely==2.2.0

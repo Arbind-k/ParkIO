@@ -1,0 +1,109 @@
+address,radius_km,arrival,duration_minutes,event,include_tips,sort,limit,scanned,in_radius,paid,waiver,returned_paid_count,returned_waiver_count,reference_best,app_best,status
+Rogers Arena,0.4,2026-12-22T10:00,60,unknown,False,cheapest,1,698,2,2,0,2,0,i1888|i1888|,i1888|i1888|,PASS
+Rogers Arena,0.4,2026-12-22T10:00,60,unknown,False,nearest,20,698,2,2,0,2,0,i1888|i1888|,i1888|i1888|,PASS
+Rogers Arena,0.4,2026-12-22T10:00,180,regular,False,cheapest,1,698,2,2,0,2,0,i1888|i1888|,i1888|i1888|,PASS
+Rogers Arena,0.4,2026-12-22T10:00,180,regular,False,nearest,20,698,2,2,0,2,0,i1888|i1888|,i1888|i1888|,PASS
+Rogers Arena,0.4,2026-12-19T17:30,60,regular,False,cheapest,1,698,2,2,0,2,0,i1888|i1888|,i1888|i1888|,PASS
+Rogers Arena,0.4,2026-12-19T17:30,60,regular,False,nearest,20,698,2,2,0,2,0,i1888|i1888|,i1888|i1888|,PASS
+Rogers Arena,0.4,2026-12-25T12:00,120,unknown,False,cheapest,1,698,2,2,0,2,0,i1888|i1888|,i1888|i1888|,PASS
+Rogers Arena,0.4,2026-12-25T12:00,120,unknown,False,nearest,20,698,2,2,0,2,0,i1888|i1888|,i1888|i1888|,PASS
+Rogers Arena,0.4,2026-12-22T18:00,60,event,False,cheapest,1,698,2,0,0,0,0,||,||,PASS
+Rogers Arena,0.4,2026-12-22T18:00,60,event,False,nearest,20,698,2,0,0,0,0,||,||,PASS
+Rogers Arena,0.4,2026-12-22T22:00,60,unknown,False,cheapest,1,698,2,2,0,2,0,i1888|i1888|,i1888|i1888|,PASS
+Rogers Arena,0.4,2026-12-22T22:00,60,unknown,False,nearest,20,698,2,2,0,2,0,i1888|i1888|,i1888|i1888|,PASS
+BC Place,0.3,2026-12-22T10:00,60,unknown,False,cheapest,1,698,2,2,0,2,0,cov-280915|easy-161|,cov-280915|easy-161|,PASS
+BC Place,0.3,2026-12-22T10:00,60,unknown,False,nearest,20,698,2,2,0,2,0,cov-280915|easy-161|,cov-280915|easy-161|,PASS
+BC Place,0.3,2026-12-22T10:00,180,regular,False,cheapest,1,698,2,1,0,1,0,easy-161|easy-161|,easy-161|easy-161|,PASS
+BC Place,0.3,2026-12-22T10:00,180,regular,False,nearest,20,698,2,1,0,1,0,easy-161|easy-161|,easy-161|easy-161|,PASS
+BC Place,0.3,2026-12-19T17:30,60,regular,False,cheapest,1,698,2,2,0,2,0,cov-280915|easy-161|,cov-280915|easy-161|,PASS
+BC Place,0.3,2026-12-19T17:30,60,regular,False,nearest,20,698,2,2,0,2,0,cov-280915|easy-161|,cov-280915|easy-161|,PASS
+BC Place,0.3,2026-12-25T12:00,120,unknown,False,cheapest,1,698,2,2,0,2,0,cov-280915|easy-161|,cov-280915|easy-161|,PASS
+BC Place,0.3,2026-12-25T12:00,120,unknown,False,nearest,20,698,2,2,0,2,0,cov-280915|easy-161|,cov-280915|easy-161|,PASS
+BC Place,0.3,2026-12-22T18:00,60,event,False,cheapest,1,698,2,1,0,1,0,cov-280915|cov-280915|,cov-280915|cov-280915|,PASS
+BC Place,0.3,2026-12-22T18:00,60,event,False,nearest,20,698,2,1,0,1,0,cov-280915|cov-280915|,cov-280915|cov-280915|,PASS
+BC Place,0.3,2026-12-22T22:00,60,unknown,False,cheapest,1,698,2,1,1,1,1,easy-161|easy-161|cov-280915,easy-161|easy-161|cov-280915,PASS
+BC Place,0.3,2026-12-22T22:00,60,unknown,False,nearest,20,698,2,1,1,1,1,easy-161|easy-161|cov-280915,easy-161|easy-161|cov-280915,PASS
+Gastown,0.26,2026-12-22T10:00,60,unknown,False,cheapest,1,698,23,23,0,23,0,cov-540108|cov-540108|,cov-540108|cov-540108|,PASS
+Gastown,0.26,2026-12-22T10:00,60,unknown,False,nearest,20,698,23,23,0,23,0,cov-540108|cov-540108|,cov-540108|cov-540108|,PASS
+Gastown,0.26,2026-12-22T10:00,180,regular,False,cheapest,1,698,23,2,0,2,0,easy-8|easy-31|,easy-8|easy-31|,PASS
+Gastown,0.26,2026-12-22T10:00,180,regular,False,nearest,20,698,23,2,0,2,0,easy-8|easy-31|,easy-8|easy-31|,PASS
+Gastown,0.26,2026-12-19T17:30,60,regular,False,cheapest,1,698,23,23,0,23,0,cov-540108|cov-540108|,cov-540108|cov-540108|,PASS
+Gastown,0.26,2026-12-19T17:30,60,regular,False,nearest,20,698,23,23,0,23,0,cov-540108|cov-540108|,cov-540108|cov-540108|,PASS
+Gastown,0.26,2026-12-25T12:00,120,unknown,False,cheapest,1,698,23,23,0,23,0,cov-540108|cov-540108|,cov-540108|cov-540108|,PASS
+Gastown,0.26,2026-12-25T12:00,120,unknown,False,nearest,20,698,23,23,0,23,0,cov-540108|cov-540108|,cov-540108|cov-540108|,PASS
+Gastown,0.26,2026-12-22T18:00,60,event,False,cheapest,1,698,23,23,0,23,0,cov-540307|cov-540108|,cov-540307|cov-540108|,PASS
+Gastown,0.26,2026-12-22T18:00,60,event,False,nearest,20,698,23,23,0,23,0,cov-540307|cov-540108|,cov-540307|cov-540108|,PASS
+Gastown,0.26,2026-12-22T22:00,60,unknown,False,cheapest,1,698,23,2,21,2,21,easy-31|easy-31|cov-540108,easy-31|easy-31|cov-540108,PASS
+Gastown,0.26,2026-12-22T22:00,60,unknown,False,nearest,20,698,23,2,21,2,21,easy-31|easy-31|cov-540108,easy-31|easy-31|cov-540108,PASS
+Yaletown,0.4,2026-12-22T10:00,60,unknown,False,cheapest,1,698,29,29,0,29,0,cov-580833|cov-571053|,cov-580833|cov-571053|,PASS
+Yaletown,0.4,2026-12-22T10:00,60,unknown,False,nearest,20,698,29,29,0,29,0,cov-580833|cov-571053|,cov-580833|cov-571053|,PASS
+Yaletown,0.4,2026-12-22T10:00,180,regular,False,cheapest,1,698,29,9,0,9,0,cov-571053|cov-571053|,cov-571053|cov-571053|,PASS
+Yaletown,0.4,2026-12-22T10:00,180,regular,False,nearest,20,698,29,9,0,9,0,cov-571053|cov-571053|,cov-571053|cov-571053|,PASS
+Yaletown,0.4,2026-12-19T17:30,60,regular,False,cheapest,1,698,29,29,0,29,0,cov-580833|cov-571053|,cov-580833|cov-571053|,PASS
+Yaletown,0.4,2026-12-19T17:30,60,regular,False,nearest,20,698,29,29,0,29,0,cov-580833|cov-571053|,cov-580833|cov-571053|,PASS
+Yaletown,0.4,2026-12-25T12:00,120,unknown,False,cheapest,1,698,29,29,0,29,0,cov-580833|cov-571053|,cov-580833|cov-571053|,PASS
+Yaletown,0.4,2026-12-25T12:00,120,unknown,False,nearest,20,698,29,29,0,29,0,cov-580833|cov-571053|,cov-580833|cov-571053|,PASS
+Yaletown,0.4,2026-12-22T18:00,60,event,False,cheapest,1,698,29,28,0,28,0,cov-580833|cov-571053|,cov-580833|cov-571053|,PASS
+Yaletown,0.4,2026-12-22T18:00,60,event,False,nearest,20,698,29,28,0,28,0,cov-580833|cov-571053|,cov-580833|cov-571053|,PASS
+Yaletown,0.4,2026-12-22T22:00,60,unknown,False,cheapest,1,698,29,1,28,1,28,easy-55|easy-55|cov-571053,easy-55|easy-55|cov-571053,PASS
+Yaletown,0.4,2026-12-22T22:00,60,unknown,False,nearest,20,698,29,1,28,1,28,easy-55|easy-55|cov-571053,easy-55|easy-55|cov-571053,PASS
+English Bay,0.27,2026-12-22T10:00,60,unknown,False,cheapest,1,698,1,1,0,1,0,cov-7112WAC|cov-7112WAC|,cov-7112WAC|cov-7112WAC|,PASS
+English Bay,0.27,2026-12-22T10:00,60,unknown,False,nearest,20,698,1,1,0,1,0,cov-7112WAC|cov-7112WAC|,cov-7112WAC|cov-7112WAC|,PASS
+English Bay,0.27,2026-12-22T10:00,180,regular,False,cheapest,1,698,1,0,0,0,0,||,||,PASS
+English Bay,0.27,2026-12-22T10:00,180,regular,False,nearest,20,698,1,0,0,0,0,||,||,PASS
+English Bay,0.27,2026-12-19T17:30,60,regular,False,cheapest,1,698,1,1,0,1,0,cov-7112WAC|cov-7112WAC|,cov-7112WAC|cov-7112WAC|,PASS
+English Bay,0.27,2026-12-19T17:30,60,regular,False,nearest,20,698,1,1,0,1,0,cov-7112WAC|cov-7112WAC|,cov-7112WAC|cov-7112WAC|,PASS
+English Bay,0.27,2026-12-25T12:00,120,unknown,False,cheapest,1,698,1,1,0,1,0,cov-7112WAC|cov-7112WAC|,cov-7112WAC|cov-7112WAC|,PASS
+English Bay,0.27,2026-12-25T12:00,120,unknown,False,nearest,20,698,1,1,0,1,0,cov-7112WAC|cov-7112WAC|,cov-7112WAC|cov-7112WAC|,PASS
+English Bay,0.27,2026-12-22T18:00,60,event,False,cheapest,1,698,1,1,0,1,0,cov-7112WAC|cov-7112WAC|,cov-7112WAC|cov-7112WAC|,PASS
+English Bay,0.27,2026-12-22T18:00,60,event,False,nearest,20,698,1,1,0,1,0,cov-7112WAC|cov-7112WAC|,cov-7112WAC|cov-7112WAC|,PASS
+English Bay,0.27,2026-12-22T22:00,60,unknown,False,cheapest,1,698,1,0,1,0,1,||cov-7112WAC,||cov-7112WAC,PASS
+English Bay,0.27,2026-12-22T22:00,60,unknown,False,nearest,20,698,1,0,1,0,1,||cov-7112WAC,||cov-7112WAC,PASS
+Coal Harbour,0.3,2026-12-22T10:00,60,unknown,False,cheapest,1,698,12,12,0,12,0,cov-061311|cov-061311|,cov-061311|cov-061311|,PASS
+Coal Harbour,0.3,2026-12-22T10:00,60,unknown,False,nearest,20,698,12,12,0,12,0,cov-061311|cov-061311|,cov-061311|cov-061311|,PASS
+Coal Harbour,0.3,2026-12-22T10:00,180,regular,False,cheapest,1,698,12,0,0,0,0,||,||,PASS
+Coal Harbour,0.3,2026-12-22T10:00,180,regular,False,nearest,20,698,12,0,0,0,0,||,||,PASS
+Coal Harbour,0.3,2026-12-19T17:30,60,regular,False,cheapest,1,698,12,12,0,12,0,cov-061311|cov-061311|,cov-061311|cov-061311|,PASS
+Coal Harbour,0.3,2026-12-19T17:30,60,regular,False,nearest,20,698,12,12,0,12,0,cov-061311|cov-061311|,cov-061311|cov-061311|,PASS
+Coal Harbour,0.3,2026-12-25T12:00,120,unknown,False,cheapest,1,698,12,12,0,12,0,cov-061311|cov-061311|,cov-061311|cov-061311|,PASS
+Coal Harbour,0.3,2026-12-25T12:00,120,unknown,False,nearest,20,698,12,12,0,12,0,cov-061311|cov-061311|,cov-061311|cov-061311|,PASS
+Coal Harbour,0.3,2026-12-22T18:00,60,event,False,cheapest,1,698,12,12,0,12,0,cov-061311|cov-061311|,cov-061311|cov-061311|,PASS
+Coal Harbour,0.3,2026-12-22T18:00,60,event,False,nearest,20,698,12,12,0,12,0,cov-061311|cov-061311|,cov-061311|cov-061311|,PASS
+Coal Harbour,0.3,2026-12-22T22:00,60,unknown,False,cheapest,1,698,12,0,12,0,12,||cov-061311,||cov-061311,PASS
+Coal Harbour,0.3,2026-12-22T22:00,60,unknown,False,nearest,20,698,12,0,12,0,12,||cov-061311,||cov-061311,PASS
+Vancouver Aquarium,1.2,2026-12-22T10:00,60,unknown,False,cheapest,1,698,6,6,0,6,0,PP15|PP15|,PP15|PP15|,PASS
+Vancouver Aquarium,1.2,2026-12-22T10:00,60,unknown,False,nearest,20,698,6,6,0,6,0,PP15|PP15|,PP15|PP15|,PASS
+Vancouver Aquarium,1.2,2026-12-22T10:00,180,regular,False,cheapest,1,698,6,6,0,6,0,PP15|PP15|,PP15|PP15|,PASS
+Vancouver Aquarium,1.2,2026-12-22T10:00,180,regular,False,nearest,20,698,6,6,0,6,0,PP15|PP15|,PP15|PP15|,PASS
+Vancouver Aquarium,1.2,2026-12-19T17:30,60,regular,False,cheapest,1,698,6,6,0,6,0,PP15|PP15|,PP15|PP15|,PASS
+Vancouver Aquarium,1.2,2026-12-19T17:30,60,regular,False,nearest,20,698,6,6,0,6,0,PP15|PP15|,PP15|PP15|,PASS
+Vancouver Aquarium,1.2,2026-12-25T12:00,120,unknown,False,cheapest,1,698,6,6,0,6,0,PP15|PP15|,PP15|PP15|,PASS
+Vancouver Aquarium,1.2,2026-12-25T12:00,120,unknown,False,nearest,20,698,6,6,0,6,0,PP15|PP15|,PP15|PP15|,PASS
+Vancouver Aquarium,1.2,2026-12-22T18:00,60,event,False,cheapest,1,698,6,6,0,6,0,PP15|PP15|,PP15|PP15|,PASS
+Vancouver Aquarium,1.2,2026-12-22T18:00,60,event,False,nearest,20,698,6,6,0,6,0,PP15|PP15|,PP15|PP15|,PASS
+Vancouver Aquarium,1.2,2026-12-22T22:00,60,unknown,False,cheapest,1,698,6,6,0,6,0,PP15|PP15|,PP15|PP15|,PASS
+Vancouver Aquarium,1.2,2026-12-22T22:00,60,unknown,False,nearest,20,698,6,6,0,6,0,PP15|PP15|,PP15|PP15|,PASS
+657 Hornby Street,0.2,2026-12-22T10:00,60,unknown,False,cheapest,1,698,5,4,0,4,0,cov-101014|precise-park-place|,cov-101014|precise-park-place|,PASS
+657 Hornby Street,0.2,2026-12-22T10:00,60,unknown,False,nearest,20,698,5,4,0,4,0,cov-101014|precise-park-place|,cov-101014|precise-park-place|,PASS
+657 Hornby Street,0.2,2026-12-22T10:00,180,regular,False,cheapest,1,698,5,2,0,2,0,precise-park-place|precise-park-place|,precise-park-place|precise-park-place|,PASS
+657 Hornby Street,0.2,2026-12-22T10:00,180,regular,False,nearest,20,698,5,2,0,2,0,precise-park-place|precise-park-place|,precise-park-place|precise-park-place|,PASS
+657 Hornby Street,0.2,2026-12-19T17:30,60,regular,False,cheapest,1,698,5,4,0,4,0,cov-101014|precise-park-place|,cov-101014|precise-park-place|,PASS
+657 Hornby Street,0.2,2026-12-19T17:30,60,regular,False,nearest,20,698,5,4,0,4,0,cov-101014|precise-park-place|,cov-101014|precise-park-place|,PASS
+657 Hornby Street,0.2,2026-12-25T12:00,120,unknown,False,cheapest,1,698,5,4,0,4,0,precise-park-place|precise-park-place|,precise-park-place|precise-park-place|,PASS
+657 Hornby Street,0.2,2026-12-25T12:00,120,unknown,False,nearest,20,698,5,4,0,4,0,precise-park-place|precise-park-place|,precise-park-place|precise-park-place|,PASS
+657 Hornby Street,0.2,2026-12-22T18:00,60,event,False,cheapest,1,698,5,4,0,4,0,cov-101014|precise-park-place|,cov-101014|precise-park-place|,PASS
+657 Hornby Street,0.2,2026-12-22T18:00,60,event,False,nearest,20,698,5,4,0,4,0,cov-101014|precise-park-place|,cov-101014|precise-park-place|,PASS
+657 Hornby Street,0.2,2026-12-22T22:00,60,unknown,False,cheapest,1,698,5,2,2,2,2,precise-park-place|precise-park-place|cov-6306WPB,precise-park-place|precise-park-place|cov-6306WPB,PASS
+657 Hornby Street,0.2,2026-12-22T22:00,60,unknown,False,nearest,20,698,5,2,2,2,2,precise-park-place|precise-park-place|cov-6306WPB,precise-park-place|precise-park-place|cov-6306WPB,PASS
+Rogers Arena,0.01,2026-12-22T10:00,60,unknown,False,cheapest,1,698,0,0,0,0,0,||,||,PASS
+Rogers Arena,0.01,2026-12-22T10:00,60,unknown,False,nearest,20,698,0,0,0,0,0,||,||,PASS
+Rogers Arena,0.01,2026-12-22T10:00,180,regular,False,cheapest,1,698,0,0,0,0,0,||,||,PASS
+Rogers Arena,0.01,2026-12-22T10:00,180,regular,False,nearest,20,698,0,0,0,0,0,||,||,PASS
+Rogers Arena,0.01,2026-12-19T17:30,60,regular,False,cheapest,1,698,0,0,0,0,0,||,||,PASS
+Rogers Arena,0.01,2026-12-19T17:30,60,regular,False,nearest,20,698,0,0,0,0,0,||,||,PASS
+Rogers Arena,0.01,2026-12-25T12:00,120,unknown,False,cheapest,1,698,0,0,0,0,0,||,||,PASS
+Rogers Arena,0.01,2026-12-25T12:00,120,unknown,False,nearest,20,698,0,0,0,0,0,||,||,PASS
+Rogers Arena,0.01,2026-12-22T18:00,60,event,False,cheapest,1,698,0,0,0,0,0,||,||,PASS
+Rogers Arena,0.01,2026-12-22T18:00,60,event,False,nearest,20,698,0,0,0,0,0,||,||,PASS
+Rogers Arena,0.01,2026-12-22T22:00,60,unknown,False,cheapest,1,698,0,0,0,0,0,||,||,PASS
+Rogers Arena,0.01,2026-12-22T22:00,60,unknown,False,nearest,20,698,0,0,0,0,0,||,||,PASS

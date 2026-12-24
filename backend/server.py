@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import BoundedSemaphore
 from urllib.parse import parse_qs, urlsplit
 
 from .search import HERE, Engine, SearchError
@@ -21,6 +22,43 @@ def encode(value):
     return json.dumps(
         value, ensure_ascii=False, allow_nan=False, separators=(",", ":")
     ).encode("utf-8")
+
+
+class LocalServer(ThreadingHTTPServer):
+    """Bound simultaneous workers while absorbing short local connection bursts."""
+
+    request_queue_size = 128
+
+    def __init__(self, *args, **kwargs):
+        self.slots = BoundedSemaphore(12)
+        super().__init__(*args, **kwargs)
+
+    def process_request(self, request, client_address):
+        self.slots.acquire()
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.slots.release()
+
+
+def _pairs(items):
+    obj = {}
+    for key, value in items:
+        if key in obj:
+            raise ValueError("Duplicate field")
+        obj[key] = value
+    return obj
+
+
+def _invalid_number(_token):
+    raise ValueError("Non-finite number")
 
 
 def make_server(engine: Engine, host="127.0.0.1", port=8000):
@@ -45,6 +83,11 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000):
             self.send_response(status)
             self.send_header("Content-Type", kind + "; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
+            if status == 405:
+                self.send_header(
+                    "Allow",
+                    "POST" if self.path.partition("?")[0] == "/api/search" else "GET",
+                )
             self.send_header("Cache-Control", "no-store")
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("X-Content-Type-Options", "nosniff")
@@ -53,7 +96,14 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000):
                 "default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
             )
             self.end_headers()
-            self.wfile.write(body)
+            if self.command != "HEAD":
+                self.wfile.write(body)
+
+        def unsupported(self):
+            path = self.path.partition("?")[0]
+            if path in assets or path in ("/api/health", "/api/suggest", "/api/search"):
+                raise SearchError("Unsupported method for this endpoint.", 405)
+            raise SearchError("Endpoint not found.", 404)
 
         def get(self):
             try:
@@ -83,8 +133,10 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000):
             self.send(200, encode(data))
 
         def post(self):
-            if self.path != "/api/search":
-                raise SearchError("Endpoint not found.", 404)
+            if self.path.partition("?")[0] != "/api/search":
+                self.unsupported()
+            if "?" in self.path:
+                raise SearchError("Use a JSON body without query parameters.")
             if self.headers.get_content_type() != "application/json":
                 raise SearchError("Send application/json.", 415)
             if (
@@ -101,7 +153,18 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000):
             if n <= 0:
                 raise SearchError("Send a JSON object.")
             try:
-                query = json.loads(self.rfile.read(n).decode("utf-8"))
+                raw = self.rfile.read(n)
+                if len(raw) != n:
+                    raise ValueError("Incomplete body")
+                query = json.loads(
+                    raw.decode("utf-8"),
+                    object_pairs_hook=_pairs,
+                    parse_constant=_invalid_number,
+                )
+                if isinstance(query, dict):
+                    for value in (*query.keys(), *query.values()):
+                        if isinstance(value, str):
+                            value.encode("utf-8")
             except (ValueError, RecursionError):
                 raise SearchError("Malformed JSON.") from None
             self.send(200, encode(engine.search(query)))
@@ -121,7 +184,10 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000):
                 self.send(
                     500,
                     encode(
-                        {"error": "Search failed. Check the local data and server."}
+                        {
+                            "error": "Search failed. Check the local data and server.",
+                            "suggestions": [],
+                        }
                     ),
                 )
 
@@ -131,4 +197,9 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000):
         def do_POST(self):
             self.handle_request(self.post)
 
-    return ThreadingHTTPServer((host, port), Handler)
+        def do_PUT(self):
+            self.handle_request(self.unsupported)
+
+        do_PATCH = do_DELETE = do_HEAD = do_OPTIONS = do_PUT
+
+    return LocalServer((host, port), Handler)

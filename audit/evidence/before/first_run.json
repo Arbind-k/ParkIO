@@ -1,0 +1,618 @@
+{
+  "start_seconds": 2.597183581999957,
+  "rss_bytes": 80216064,
+  "health": {
+    "currency": "CAD",
+    "timezone": "America/Vancouver",
+    "data_date": "2026-12-21",
+    "roads_as_of": "2026-12-19T00:00:00Z",
+    "default_arrival": "2026-12-22T19:10",
+    "defaults": {
+      "duration_minutes": 120,
+      "radius_km": 1.5,
+      "limit": 5,
+      "event": "unknown",
+      "sort": "cheapest",
+      "include_tips": true
+    },
+    "live_availability": false,
+    "location_count": 1170,
+    "screened_meters": 535,
+    "named_places": 12568,
+    "network": "\u00a9 OpenStreetMap contributors \u00b7 ODbL 1.0",
+    "city_credit": "Contains information licensed under the Open Government Licence \u2013 Vancouver."
+  },
+  "search": {
+    "origin": {
+      "label": "Rogers Arena",
+      "latitude": 49.277919,
+      "longitude": -123.109019,
+      "source": "landmark",
+      "nearby_address": "89 W Georgia St, Vancouver, BC",
+      "road": "Expo Boulevard",
+      "road_point": [
+        49.2783159,
+        -123.1094874
+      ]
+    },
+    "arrival": "2026-12-22T10:00",
+    "departure": "2026-12-22T12:00",
+    "currency": "CAD",
+    "timezone": "America/Vancouver",
+    "holiday": false,
+    "event": "unknown",
+    "sort": "cheapest",
+    "radius_km": 1.5,
+    "duration_minutes": 120,
+    "live_availability": false,
+    "as_of": "2026-12-21",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 194,
+      "conditional_free": 3,
+      "community_tips": 5,
+      "event_rates": 0
+    },
+    "best": {
+      "nearest_no_meter_fee": null,
+      "nearest_paid": {
+        "location_id": "i1888",
+        "station_id": null,
+        "name": "Costco - Downtown",
+        "address": "605 Expo Boulevard, Vancouver, BC",
+        "nearby_address": null,
+        "side": null,
+        "latitude": 49.277983,
+        "longitude": -123.110572,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.277983%2C-123.110572",
+        "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0",
+        "driving_km": 0.092,
+        "estimated_total_cad": 2.0,
+        "price_basis": "manual_comparison",
+        "entrance": "north off expo blvd and south off beatty st",
+        "kind": "off_street",
+        "operator": "Impark",
+        "hours": "07:00\u201323:00. Lower clearance in some parts.",
+        "discount": null,
+        "savings_cad": 0.0,
+        "conditions": "Event parking on P2 only.",
+        "payment_zone": null,
+        "warnings": [
+          "Compare the posted price and gate hours before entering. This is a planning estimate.",
+          "Regular rates only. Event pricing can replace them. Check the posted tariff for your visit.",
+          "Check taxes and fees.",
+          "Some eligible days are unspecified. Confirm the rate applies today."
+        ]
+      },
+      "cheapest_paid": {
+        "location_id": "i1888",
+        "station_id": null,
+        "name": "Costco - Downtown",
+        "address": "605 Expo Boulevard, Vancouver, BC",
+        "nearby_address": null,
+        "side": null,
+        "latitude": 49.277983,
+        "longitude": -123.110572,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.277983%2C-123.110572",
+        "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0",
+        "driving_km": 0.092,
+        "estimated_total_cad": 2.0,
+        "price_basis": "manual_comparison",
+        "entrance": "north off expo blvd and south off beatty st",
+        "kind": "off_street",
+        "operator": "Impark",
+        "hours": "07:00\u201323:00. Lower clearance in some parts.",
+        "discount": null,
+        "savings_cad": 0.0,
+        "conditions": "Event parking on P2 only.",
+        "payment_zone": null,
+        "warnings": [
+          "Compare the posted price and gate hours before entering. This is a planning estimate.",
+          "Regular rates only. Event pricing can replace them. Check the posted tariff for your visit.",
+          "Check taxes and fees.",
+          "Some eligible days are unspecified. Confirm the rate applies today."
+        ]
+      }
+    },
+    "notices": [
+      "Driving distance runs from the nearest mapped road at the pin to the parking access point. No live vacancy, traffic or temporary closures.",
+      "Prices are estimates in CAD. Check the signs, vehicle eligibility and any gate or event conditions."
+    ],
+    "no_meter_fee": [],
+    "paid": [
+      {
+        "location_id": "i1888",
+        "station_id": null,
+        "name": "Costco - Downtown",
+        "address": "605 Expo Boulevard, Vancouver, BC",
+        "address_type": "listing",
+        "nearby_address": null,
+        "area": "Downtown",
+        "latitude": 49.277983,
+        "longitude": -123.110572,
+        "kind": "off_street",
+        "operator": "Impark",
+        "ownership_evidence": "unresolved",
+        "entrance": "north off expo blvd and south off beatty st",
+        "side": null,
+        "payment_zone": null,
+        "lot_number": "1888",
+        "hours": "07:00\u201323:00. Lower clearance in some parts.",
+        "conditions": "Event parking on P2 only.",
+        "review": null,
+        "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.277983%2C-123.110572",
+        "verification": "Partially verified",
+        "public_quote_allowed": false,
+        "use_policy": "manual_comparison",
+        "availability": "unknown",
+        "estimated_total_cad": 2.0,
+        "price_basis": "manual_comparison",
+        "breakdown": [
+          {
+            "from": "10:00",
+            "until": "12:00",
+            "amount_cad": 2.0,
+            "description": "1 \u00d7 120 min at $2.00",
+            "rate_id": "rate_3800da56901e917f",
+            "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0"
+          }
+        ],
+        "warnings": [
+          "Compare the posted price and gate hours before entering. This is a planning estimate.",
+          "Regular rates only. Event pricing can replace them. Check the posted tariff for your visit.",
+          "Check taxes and fees.",
+          "Some eligible days are unspecified. Confirm the rate applies today."
+        ],
+        "savings_cad": 0.0,
+        "discount": null,
+        "event_rates": [
+          {
+            "product": "event",
+            "days": "event",
+            "start_local": "",
+            "end_local": "",
+            "terms": "P2 only",
+            "eligibility": "public",
+            "tax": "check",
+            "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0",
+            "rate_id": "rate_137f088c322c83fc",
+            "amount_cad": 25.0,
+            "upper_amount_cad": 55.0,
+            "minutes": null
+          }
+        ],
+        "event_sensitive": true,
+        "tariffs": [
+          {
+            "product": "per_interval",
+            "days": "unspecified",
+            "start_local": "",
+            "end_local": "",
+            "terms": "Use the correct stall, level and tariff. Event charges can replace the regular rate.",
+            "eligibility": "public",
+            "tax": "check",
+            "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0",
+            "rate_id": "rate_3800da56901e917f",
+            "amount_cad": 2.0,
+            "upper_amount_cad": null,
+            "minutes": 120
+          },
+          {
+            "product": "day_cap",
+            "days": "unspecified",
+            "start_local": "",
+            "end_local": "",
+            "terms": "",
+            "eligibility": "public",
+            "tax": "check",
+            "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0",
+            "rate_id": "rate_2e0f076a9a718d1f",
+            "amount_cad": 15.0,
+            "upper_amount_cad": null,
+            "minutes": null
+          }
+        ],
+        "driving_km": 0.092,
+        "approach_street": "Expo Boulevard",
+        "cheaper_starts_today": [],
+        "road_path": [
+          [
+            49.2783159,
+            -123.1094874
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778713,
+            -123.1105441
+          ]
+        ]
+      }
+    ],
+    "conditional_free": [
+      {
+        "location_id": "parq",
+        "station_id": null,
+        "name": "Parq Vancouver",
+        "address": "39 Smithe St, Vancouver, BC",
+        "address_type": "listing",
+        "nearby_address": null,
+        "area": "Downtown",
+        "latitude": 49.2751791,
+        "longitude": -123.1130878,
+        "kind": "off_street",
+        "operator": "Parq Casino",
+        "ownership_evidence": "unresolved",
+        "entrance": null,
+        "side": null,
+        "payment_zone": null,
+        "lot_number": "",
+        "hours": "24/7",
+        "conditions": "Conditional on qualifying play and at least 15 points. Register plate at Level 2 Guest Services. Management approval applies.",
+        "review": null,
+        "source_url": "https://www.parqcasino.com/parking-transport",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2751791%2C-123.1130878",
+        "verification": "Verified",
+        "public_quote_allowed": false,
+        "use_policy": "manual_comparison",
+        "availability": "unknown",
+        "offer_id": "offer_c882aadd2fd9005d",
+        "eligibility": "eligible Encore Rewards members",
+        "limit_minutes": null,
+        "from": null,
+        "until": null,
+        "days": "unspecified",
+        "valid_through": null,
+        "estimated_total_cad": null,
+        "if_qualified_cad": 0,
+        "price_basis": "conditions_only",
+        "warnings": [
+          "Only for eligible visitors. Confirm hours, purchase and validation requirements."
+        ],
+        "driving_km": 0.947,
+        "approach_street": "Smithe Street",
+        "road_path": [
+          [
+            49.2783159,
+            -123.1094874
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778389,
+            -123.110847
+          ],
+          [
+            49.2778436,
+            -123.1111813
+          ],
+          [
+            49.2778709,
+            -123.1115192
+          ],
+          [
+            49.2778668,
+            -123.1117569
+          ],
+          [
+            49.2778245,
+            -123.1120859
+          ],
+          [
+            49.2777564,
+            -123.1123171
+          ],
+          [
+            49.2776454,
+            -123.1126335
+          ],
+          [
+            49.2774957,
+            -123.1129402
+          ],
+          [
+            49.2773214,
+            -123.1132671
+          ],
+          [
+            49.2771413,
+            -123.113549
+          ],
+          [
+            49.2769564,
+            -123.1137343
+          ],
+          [
+            49.2766261,
+            -123.1138728
+          ],
+          [
+            49.2764994,
+            -123.113926
+          ],
+          [
+            49.2764328,
+            -123.1139672
+          ],
+          [
+            49.2763687,
+            -123.1140116
+          ],
+          [
+            49.2762907,
+            -123.11408
+          ],
+          [
+            49.2761827,
+            -123.1142129
+          ],
+          [
+            49.2760519,
+            -123.1143883
+          ],
+          [
+            49.275898,
+            -123.114608
+          ],
+          [
+            49.2758779,
+            -123.114634
+          ],
+          [
+            49.2758342,
+            -123.114688
+          ],
+          [
+            49.2757787,
+            -123.1147565
+          ],
+          [
+            49.275685,
+            -123.114871
+          ],
+          [
+            49.2755298,
+            -123.1150757
+          ],
+          [
+            49.2754789,
+            -123.1151428
+          ],
+          [
+            49.2752896,
+            -123.1153841
+          ],
+          [
+            49.2749608,
+            -123.1158382
+          ],
+          [
+            49.2749354,
+            -123.115874
+          ],
+          [
+            49.2748745,
+            -123.115957
+          ],
+          [
+            49.2748172,
+            -123.115869
+          ],
+          [
+            49.2748037,
+            -123.115848
+          ],
+          [
+            49.2747197,
+            -123.1157202
+          ],
+          [
+            49.2746394,
+            -123.115598
+          ],
+          [
+            49.2745625,
+            -123.1154908
+          ],
+          [
+            49.2744944,
+            -123.1154007
+          ],
+          [
+            49.2743808,
+            -123.1152702
+          ],
+          [
+            49.274253,
+            -123.1151409
+          ],
+          [
+            49.2742051,
+            -123.1150837
+          ],
+          [
+            49.2741338,
+            -123.1150027
+          ],
+          [
+            49.2741647,
+            -123.1148612
+          ],
+          [
+            49.2742428,
+            -123.1146188
+          ],
+          [
+            49.2743546,
+            -123.1143293
+          ],
+          [
+            49.2748245,
+            -123.1131604
+          ],
+          [
+            49.2748424,
+            -123.1131116
+          ],
+          [
+            49.2748708,
+            -123.1130334
+          ],
+          [
+            49.2749121,
+            -123.1131083
+          ],
+          [
+            49.2749325,
+            -123.1131583
+          ],
+          [
+            49.2750008,
+            -123.1132592
+          ],
+          [
+            49.2750281,
+            -123.1133038
+          ]
+        ]
+      }
+    ],
+    "community_tips": [
+      {
+        "lead_id": "rese_27536bbf7afc1464",
+        "name": "Costco \u00b7 605 Expo Blvd",
+        "address": "605 Expo Boulevard, Vancouver, BC",
+        "latitude": 49.277983,
+        "longitude": -123.110572,
+        "topic": "reddit_checked",
+        "reported_terms": "Customers caution about different payment levels.",
+        "review": "Impark posts $2 per two hours regular rate, public parking and P2-only event parking $25\u201355. Use the correct stall and rate.",
+        "source_url": "https://www.reddit.com/r/CostcoCanada/comments/1m9kjto",
+        "cross_check": "https://lots.impark.com/IMP/en/details/1/1888?csr=0",
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.277983%2C-123.110572",
+        "estimated_total_cad": null,
+        "price_basis": "unranked_tip",
+        "use_for_ranking": false,
+        "warnings": [
+          "Unverified report or correction. Check signs and current terms. No parking entitlement."
+        ],
+        "driving_km": 0.092,
+        "approach_street": "Expo Boulevard",
+        "road_path": [
+          [
+            49.2783159,
+            -123.1094874
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778713,
+            -123.1105441
+          ]
+        ]
+      }
+    ],
+    "event_rates": []
+  },
+  "suggest?q=605%20Expo": {
+    "suggestions": [
+      {
+        "label": "605 Expo Boulevard",
+        "latitude": 49.2785357,
+        "longitude": -123.1102053,
+        "source": "City address"
+      }
+    ]
+  }
+}

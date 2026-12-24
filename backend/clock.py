@@ -101,6 +101,7 @@ class Stay:
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
+@lru_cache(maxsize=2048)
 def matches(days, stay, d=0):
     if days in ("daily", "unspecified", "7 Days a Week", ""):
         return True

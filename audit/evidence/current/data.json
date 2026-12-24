@@ -1,0 +1,180 @@
+{
+  "files": 129,
+  "all_export_checks": {
+    "PASS": 300
+  },
+  "sqlite_integrity": [
+    [
+      "ok"
+    ]
+  ],
+  "sqlite_fk_exceptions": 0,
+  "sqlite_csv_differences": 0,
+  "raw": {
+    "json_master_differences": 0,
+    "rates_child_count_disagreements": 0,
+    "rates_child_field_disagreements": 0,
+    "restrictions_child_count_disagreements": 0,
+    "restrictions_child_field_disagreements": 0,
+    "free_parking_child_count_disagreements": 0,
+    "free_parking_child_field_disagreements": 0,
+    "parking_coord_disagreements": 0,
+    "parking_attribute_disagreements": 0,
+    "stanley_park_stations_coord_disagreements": 0,
+    "stanley_park_stations_attribute_disagreements": 0,
+    "html_cards": 1306,
+    "missing_location_ids_in_cards": 0
+  },
+  "roads": {
+    "node_count": 22446,
+    "edge_count": 24780,
+    "arcs": 42759,
+    "directions": {
+      "3": 17979,
+      "1": 6801
+    },
+    "junctions": 389,
+    "city_addresses": 3232,
+    "osm_places": 5481,
+    "osm_addresses": 7864,
+    "map_labels": 1000,
+    "restrictions": {
+      "no_left_turn": 215,
+      "only_straight_on": 58,
+      "no_straight_on": 24,
+      "only_left_turn": 9,
+      "no_u_turn": 564,
+      "only_right_turn": 57,
+      "no_right_turn": 57,
+      "no_right_turn_on_red": 8,
+      "only_u_turn": 1
+    },
+    "out_of_box": 0,
+    "strong_components": 1,
+    "zero_edges": 0,
+    "duplicate_directed_edges": 0
+  },
+  "boundary": {
+    "coverage_hausdorff_degrees": 0.0,
+    "raw_hausdorff_degrees": 0.0,
+    "raw_vertex_rings": 3,
+    "city_components": 1
+  },
+  "point_in_polygon_mismatches": 0,
+  "civic_spread_over_150m": 9,
+  "policies": {
+    "manual_comparison": 128,
+    "restricted_or_special": 58,
+    "hold": 64,
+    "meter_estimate": 535,
+    "check_meter": 295,
+    "exclude_general": 90
+  },
+  "rates_by_product": {
+    "monthly": 208,
+    "per_interval": 70,
+    "day_cap": 128,
+    "flat": 25,
+    "early_bird": 30,
+    "day_price": 45,
+    "duration": 89,
+    "evening_flat": 35,
+    "event": 43,
+    "hourly": 3806,
+    "evening_cap": 80,
+    "day_with_pass": 2,
+    "daily_cap": 39,
+    "customer_free": 13,
+    "first_hour": 5,
+    "additional_interval": 5,
+    "evening_hourly": 1,
+    "weekly": 5,
+    "evening_weekend_hourly": 2,
+    "ten_day_pass": 1,
+    "event_hourly": 1,
+    "overnight": 7,
+    "loyalty_free": 1,
+    "two_week_pass": 1,
+    "overnight_cap": 2,
+    "meter_off_hours": 535,
+    "meter_off_hours_review": 295,
+    "cap_24h": 1,
+    "four_hour_cap": 1,
+    "day_pass": 2,
+    "season_pass": 2,
+    "annual": 1
+  },
+  "verification": {
+    "Partially verified": 1742,
+    "Conflicting": 16,
+    "Verified": 3714,
+    "Unverified": 5,
+    "Inaccessible": 4
+  },
+  "access": {
+    "access_notes": 162,
+    "listed_access": 88,
+    "fee_period": 920
+  },
+  "review": {
+    "Medium Open": 2380,
+    "High Open": 411,
+    "Low Open": 210,
+    "High Guarded": 19,
+    "Critical Guarded": 8
+  },
+  "repeated_location_points": 71,
+  "source_dates": {
+    "2026-12-21": 1170
+  },
+  "meter_mismatch": [
+    "cov-1110NPB",
+    "cov-621014",
+    "cov-621034",
+    "cov-621112",
+    "cov-621128",
+    "cov-621216"
+  ],
+  "unmatched_station_or_facility": [
+    "easy-54"
+  ],
+  "entrance_notes_absent": 115,
+  "unsupported_car_options": 508,
+  "active": 703,
+  "missing_prices": 300,
+  "date_windows": {
+    "undated": 5472,
+    "dated": 9
+  },
+  "candidate_facility_pairs": 16,
+  "manual_pairs": 3,
+  "holidays": {
+    "2026": [
+      "2026-01-01",
+      "2026-02-16",
+      "2026-04-03",
+      "2026-05-18",
+      "2026-07-01",
+      "2026-08-03",
+      "2026-09-07",
+      "2026-09-30",
+      "2026-10-12",
+      "2026-11-11",
+      "2026-12-25"
+    ],
+    "2027": [
+      "2027-01-01",
+      "2027-02-15",
+      "2027-03-26",
+      "2027-05-24",
+      "2027-07-01",
+      "2027-08-02",
+      "2027-09-06",
+      "2027-09-30",
+      "2027-10-11",
+      "2027-11-11",
+      "2027-12-25"
+    ]
+  },
+  "zone_mismatch": []
+}

@@ -1,0 +1,2988 @@
+[
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:59",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 1,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 1,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:58",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 2,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 2,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:57",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 3,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 3,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:56",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 4,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 4,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:55",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 5,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 5,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:54",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 6,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 6,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:53",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 7,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 7,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:52",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 8,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 8,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:51",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 9,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 9,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:50",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 10,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 10,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:49",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 11,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 11,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:48",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 12,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 12,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:47",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 13,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 13,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:46",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 34,
+      "check_price": 241,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 14,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 14,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:45",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 97,
+      "check_price": 178,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 15,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 15,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:44",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 97,
+      "check_price": 178,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 16,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 16,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:43",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 97,
+      "check_price": 178,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 17,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 17,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:42",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 144,
+      "check_price": 131,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 18,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 18,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:41",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 144,
+      "check_price": 131,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 19,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 19,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:40",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 159,
+      "check_price": 116,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 20,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 20,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:39",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 159,
+      "check_price": 116,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 21,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 21,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:38",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 159,
+      "check_price": 116,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 22,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 22,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:37",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 159,
+      "check_price": 116,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 23,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 23,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:36",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 159,
+      "check_price": 116,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 24,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 24,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:35",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 159,
+      "check_price": 116,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 25,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 25,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:34",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 159,
+      "check_price": 116,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 26,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 26,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:33",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 159,
+      "check_price": 116,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 27,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 27,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:32",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 159,
+      "check_price": 116,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 28,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 28,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:31",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 159,
+      "check_price": 116,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 29,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 29,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:30",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 225,
+      "check_price": 51,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 30,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 30,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 241,
+      "examples": [
+        {
+          "location_id": "cov-540613",
+          "address": "600 block of Abbott St, Vancouver, BC",
+          "payment_zone": "67080",
+          "driving_km": 0.131
+        },
+        {
+          "location_id": "cov-PQ0729",
+          "address": "700 block of Pat Quinn Way, Vancouver, BC",
+          "payment_zone": "67825",
+          "driving_km": 0.152
+        },
+        {
+          "location_id": "cov-280613",
+          "address": "600 block of Expo Boulevard, Vancouver, BC",
+          "payment_zone": "67826",
+          "driving_km": 0.213
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Expo",
+    "latitude": 49.2785261,
+    "longitude": -123.1066242,
+    "arrival": "2026-12-22T21:29",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 225,
+      "check_price": 51,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.331,
+      "paid_minutes": 31,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": null
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:59",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 1,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 1,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:58",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 2,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 2,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:57",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 3,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 3,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:56",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 4,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 4,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:55",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 5,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 5,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:54",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 6,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 6,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:53",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 7,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 7,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:52",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 8,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 8,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:51",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 9,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 9,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:50",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 10,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 10,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:49",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 11,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 11,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:48",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 12,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 12,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:47",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 13,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 13,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:46",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 32,
+      "check_price": 219,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 14,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 14,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:45",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 96,
+      "check_price": 155,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 15,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 15,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:44",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 96,
+      "check_price": 155,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 16,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 16,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:43",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 96,
+      "check_price": 155,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 17,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 17,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:42",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 124,
+      "check_price": 127,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 18,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 18,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:41",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 124,
+      "check_price": 127,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 19,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 19,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:40",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 139,
+      "check_price": 112,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 20,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 20,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:39",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 139,
+      "check_price": 112,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 21,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 21,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:38",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 139,
+      "check_price": 112,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 22,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 22,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:37",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 139,
+      "check_price": 112,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 23,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 23,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:36",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 139,
+      "check_price": 112,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 24,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 24,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:35",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 139,
+      "check_price": 112,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 25,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 25,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:34",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 139,
+      "check_price": 112,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 26,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 26,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:33",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 139,
+      "check_price": 112,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 27,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 27,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:32",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 139,
+      "check_price": 112,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 28,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 28,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:31",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 139,
+      "check_price": 112,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 29,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 29,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:30",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 204,
+      "check_price": 48,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 30,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": {
+      "wait_minutes": 30,
+      "arrival": "2026-12-22T22:00",
+      "departure": "2026-12-23T00:00",
+      "count": 219,
+      "examples": [
+        {
+          "location_id": "cov-440529",
+          "address": "500 block of Taylor St, Vancouver, BC",
+          "payment_zone": "67231",
+          "driving_km": 0.0
+        },
+        {
+          "location_id": "cov-400023",
+          "address": "0 block of Keefer Place, Vancouver, BC",
+          "payment_zone": "67212",
+          "driving_km": 0.072
+        },
+        {
+          "location_id": "cov-080036",
+          "address": "0 block of W Pender St, Vancouver, BC",
+          "payment_zone": "67249",
+          "driving_km": 0.167
+        }
+      ],
+      "warning": "Check signs and event restrictions. Pay on arrival if you park earlier."
+    }
+  },
+  {
+    "pin": "Taylor",
+    "latitude": 49.2797802,
+    "longitude": -123.1060926,
+    "arrival": "2026-12-22T21:29",
+    "counts": {
+      "no_meter_fee": 0,
+      "paid": 204,
+      "check_price": 48,
+      "conditional_free": 3,
+      "community_tips": 7,
+      "event_rates": 0
+    },
+    "taylor": {
+      "address": "500 block of Taylor St, Vancouver, BC",
+      "zone": "67231",
+      "drive_km": 0.0,
+      "paid_minutes": 31,
+      "price": null,
+      "price_at_2200": 0.0
+    },
+    "free_later": null
+  }
+]

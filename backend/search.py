@@ -7,13 +7,23 @@ import gzip
 import json
 import re
 from collections import defaultdict
+from copy import deepcopy
 from datetime import datetime, timedelta
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode
 
 from .clock import Stay, hours_ok, local, local_now, valid
-from .geo import Places, RoadNetwork, SearchError, inside
-from .pricing import benefit, brief_rate, facility_estimate, meter_estimate
+from .geo import Places, RoadNetwork, SearchError, metres, norm, street
+from .integrity import coordinates, reconcile, unique_by, validate_rows
+from .pricing import (
+    METER_END,
+    METER_START,
+    benefit,
+    brief_rate,
+    facility_estimate,
+    meter_quote,
+)
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -27,6 +37,10 @@ DEFAULTS = {
     "include_tips": True,
 }
 MAX_KM = 12
+WAIT_SUGGESTION_MINUTES = 30
+ORIGIN_LIMIT_M = 150
+PARK_LANDMARK_LIMIT_M = 250
+CAUTION_GAP_M = 40
 FIELDS = set(DEFAULTS) | {
     "address",
     "latitude",
@@ -42,6 +56,8 @@ FIELDS = set(DEFAULTS) | {
 def read_csv(path, columns):
     with path.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
+        if len(set(reader.fieldnames or [])) != len(reader.fieldnames or []):
+            raise ValueError(f"Duplicate header in {path.name}")
         missing = set(columns.split()) - set(reader.fieldnames or [])
         if missing:
             raise ValueError(f"{path.name} lacks {', '.join(sorted(missing))}")
@@ -72,17 +88,19 @@ def parse_stay(req):
             not isinstance(t, str)
             or len(t) > 38
             or not re.fullmatch(
-                r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d(?:\.\d{1,6})?)?(?:Z|[+-]\d\d:\d\d)?",
+                r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d(?:\.\d{1,6})?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)?",
                 t,
             )
         ):
             raise SearchError("Use ISO date and time, for example 2026-12-22T18:00.")
         try:
-            dt = local(datetime.fromisoformat(t.replace("Z", "+00:00"))).replace(
-                second=0, microsecond=0
-            )
+            dt = local(datetime.fromisoformat(t.replace("Z", "+00:00")))
         except (ValueError, OverflowError):
             raise SearchError("Invalid arrival date or time.") from None
+    if dt.second or dt.microsecond:
+        raise SearchError(
+            "Use whole minutes for arrival. Nonzero seconds would change billing boundaries."
+        )
     duration = check_number(req["duration_minutes"], 1, 1440, "duration_minutes", True)
     if (
         dt.year not in (2026, 2027)
@@ -94,7 +112,7 @@ def parse_stay(req):
     transition = datetime(2026, 3, 8, 2)
     if (
         dt < transition + timedelta(hours=1)
-        and dt + timedelta(minutes=duration) > transition
+        and dt + timedelta(minutes=duration) >= transition
     ):
         raise SearchError(
             "This stay includes the March 2026 clock change. Choose a time outside that transition."
@@ -106,15 +124,24 @@ def parse_stay(req):
     return Stay(dt, duration, req["event"], req.get("holiday"))
 
 
-def unique_by(rows, key):
-    out = {r[key]: r for r in rows}
-    if len(rows) != len(out):
-        raise ValueError("Duplicate " + key)
-    return out
-
-
-def coordinates(row):
-    return float(row["latitude"]), float(row["longitude"])
+def shifted_stay(s: Stay, at_minutes: int):
+    """Validate a proposed later arrival using the same rules as a new query."""
+    if not s.start < at_minutes < 1440:
+        return None
+    h, m = divmod(at_minutes, 60)
+    try:
+        return parse_stay(
+            dict(
+                arrival=s.arrival.replace(hour=h, minute=m).isoformat(
+                    timespec="minutes"
+                ),
+                duration_minutes=s.duration,
+                event=s.event,
+                holiday=s.holiday_override,
+            )
+        )
+    except SearchError:
+        return None
 
 
 def pretty_block(label):
@@ -122,8 +149,25 @@ def pretty_block(label):
     return re.sub(r"^(\d+(?:-\d+)?) ", r"\1 block of ", label)
 
 
+# A confirmed street takes priority over a closer but unrelated cross street.
+# The named match must still fit the same 80 m limit as every other access.
+REQUIRED_APPROACHES = frozenset(
+    {
+        "a9113",
+        "a9149",
+        "i116",
+        "i2377",
+        "precise-the-post-l5-l6",
+        "precise-the-post-p1-p2",
+    }
+)
+
 # Operator entrance notes that omit the street suffix or refer to a cross street.
 ACCESS_STREETS = {
+    "easy-161": "Expo Boulevard",
+    "i118": "West Hastings Street",
+    "i1790": "Pantages Lane",
+    "i808": "Helmcken Street",
     "i1338": "Abbott St",
     "i1875": "Abbott St",
     "i1880": "Hornby St",
@@ -164,6 +208,7 @@ def hint(site):
     return site["address_label"] if re.match(r"^\d+ ", site["address_label"]) else ""
 
 
+@lru_cache(maxsize=2048)
 def source_link(x, y):
     return "https://www.google.com/maps/search/?" + urlencode(
         {"api": 1, "query": f"{x},{y}"}
@@ -178,73 +223,149 @@ def row_address(site, station=None):
     return site["address_label"]
 
 
+def access_references(locations, osm):
+    """Keep source rows intact. Only replace these two known misplaced pins."""
+    sites = locations.copy()
+    plaza = locations.get("i2377")
+    if (
+        plaza
+        and coordinates(plaza) == (49.2862977, -123.1145522)
+        and norm(plaza["address_label"]) == "655 richards st"
+    ):
+        points = {
+            (y, x)
+            for label, y, x in osm["addresses"]
+            if norm(label) == "655 richards st"
+        }
+        if len(points) == 1:
+            y, x = points.pop()
+            sites["i2377"] = dict(
+                plaza,
+                latitude=y,
+                longitude=x,
+                access_note="Approximate address point for 655 Richards St. The listing pin conflicts with the address. Confirm the driveway and current access.",
+            )
+
+    upper = locations.get("precise-the-post-l5-l6")
+    lower = locations.get("precise-the-post-p1-p2")
+    if (
+        upper
+        and lower
+        and coordinates(upper) == (49.2808154, -123.1145079)
+        and coordinates(lower) == (49.2803051, -123.1139637)
+        and street(upper["entrance"]) == street(lower["entrance"]) == "hamilton st"
+    ):
+        sites["precise-the-post-l5-l6"] = dict(
+            upper,
+            latitude=lower["latitude"],
+            longitude=lower["longitude"],
+            access_note="Approximate Hamilton St approach shared with the lower levels. The operator lists conflicting street numbers. Confirm the upper ramp.",
+        )
+    return sites
+
+
 class Engine:
     def __init__(self, base=BASE):
         self.base = Path(base)
 
         def read(name, cols, group="01_Cleaned_Data"):
-            return read_csv(self.base / group / (name + ".csv"), cols)
+            rows = read_csv(self.base / group / (name + ".csv"), cols)
+            validate_rows(name, rows, getattr(self, "locations", None))
+            key = {
+                "parking_restrictions": "restriction_id",
+                "park_board_2027": "schedule_id",
+                "free_parking": "offer_id",
+                "conditional_offers": "offer_id",
+                "stanley_park_stations": "station_id",
+                "research_leads": "lead_id",
+            }.get(name)
+            if key:
+                unique_by(rows, key)
+            return rows
 
         self.locations = unique_by(
             read(
                 "parking_locations",
-                "location_id latitude longitude name kind address_label access use_policy",
+                "location_id latitude longitude name kind address_label access use_policy "
+                "source_checked_on vehicle rate_status entrance operator area operator_ref "
+                "payment_zone hours_or_gate conditions review source_url verification_status "
+                "ownership_evidence currency timezone rate_count restriction_count free_offer_count",
             ),
             "location_id",
         )
         self.meters = unique_by(
             read(
-                "parking_meters", "location_id direction use_policy overnight_shortlist"
+                "parking_meters",
+                "location_id direction use_policy overnight_shortlist latitude longitude service_status vehicle_type ordinary_search full_sign_check",
             ),
             "location_id",
         )
         self.hours = unique_by(
-            read("parking_hours", "location_id hours_basis start_local end_local"),
+            read(
+                "parking_hours",
+                "location_id hours_basis start_local end_local window_type days timezone",
+            ),
             "location_id",
         )
         self.rates = defaultdict(list)
-        for r in read(
+        rate_rows = read(
             "parking_rates",
-            "rate_id location_id use_policy eligibility amount_cad days start_local end_local product",
-        ):
-            if r["location_id"] not in self.locations:
-                raise ValueError("Orphan rate " + r["rate_id"])
+            "rate_id location_id use_policy eligibility amount_cad days start_local end_local product "
+            "upper_amount_cad minutes limit_minutes tax terms source_url currency season "
+            "verification_status unit_limit_status window_type effective_date expiration_date",
+        )
+        for r in rate_rows:
             self.rates[r["location_id"]].append(r)
+        free = read(
+            "free_parking", "offer_id location_id rate_id type amount_cad use_policy"
+        )
+        restrictions = read(
+            "parking_restrictions", "restriction_id location_id restriction"
+        )
         self.free_meters = {
             r["location_id"]
-            for r in read("free_parking", "location_id type amount_cad use_policy")
+            for r in free
             if r["type"] == "meter_off_hours"
             and r["use_policy"] == "conditions_only"
             and r["amount_cad"] == "0.00"
         }
-        self.restricted = {
-            r["location_id"]
-            for r in read("parking_restrictions", "location_id restriction")
-        }
+        self.restricted = {r["location_id"] for r in restrictions}
         self.offers = read(
             "conditional_offers",
-            "offer_id location_id eligibility conditions amount_cad",
+            "offer_id location_id eligibility conditions amount_cad days start_local end_local limit_minutes expiration_date source_url verification_status use_policy",
         )
         self.board = read(
             "park_board_2027",
-            "lot product approved_2027_cad effective_date",
+            "schedule_id lot product approved_2027_cad effective_date source_url",
             "07_Historical_Data",
         )
         self.stations = read(
             "stanley_park_stations",
-            "station_id location_id latitude longitude purchase_check day_pass_screen regular_car_check",
+            "station_id location_id latitude longitude purchase_check day_pass_screen regular_car_check name notes source_url",
         )
         self.leads = read(
             "research_leads",
-            "lead_id topic place issue reported_terms use_for_ranking",
+            "lead_id topic place issue reported_terms use_for_ranking source_url cross_check latitude longitude location_id",
             "05_Manual_Review",
         )
+        reconcile(
+            self.locations,
+            self.meters,
+            self.hours,
+            rate_rows,
+            restrictions,
+            free,
+            self.offers,
+        )
+        # No request-time insertion when a facility has no products.
+        self.rates = {k: self.rates.get(k, []) for k in self.locations}
         self.data_date = max(x["source_checked_on"] for x in self.locations.values())
         city = json.loads(gzip.decompress((HERE / "assets/city.json.gz").read_bytes()))
         osm = json.loads(gzip.decompress((HERE / "assets/roads.json.gz").read_bytes()))
         self.roads = RoadNetwork(osm)
         self.road_date = osm["as_of"]
-        self.places = Places(city, osm, self.locations.values())
+        self.route_sites = access_references(self.locations, osm)
+        self.places = Places(city, osm, self.route_sites.values())
         self.base_map = city["map"]
         self.options = []
         self.snaps = {}
@@ -254,6 +375,7 @@ class Engine:
                 m = self.meters[k]
                 if (
                     m["use_policy"] != "meter_estimate"
+                    or m["ordinary_search"] != "TRUE"
                     or m["service_status"] != "In Service"
                     or m["vehicle_type"] != "Any Vehicle"
                     or m["overnight_shortlist"] != "TRUE"
@@ -278,15 +400,31 @@ class Engine:
                     ] in ("closure", "disputed"):
                         continue
                     self.options.append(
-                        (k, stat, self.roads.snap(*coordinates(stat), max_gap=180))
+                        (
+                            k,
+                            stat,
+                            self.roads.snap(
+                                *coordinates(stat), max_gap=self.roads.SNAP_LIMIT_M
+                            ),
+                        )
                     )
             else:
                 self.options.append((k, None, self.site_snap(x)))
+        self.options = [item for item in self.options if item[2] is not None]
+        # Preserve screened inventory counts. Do not direct a driver to
+        # another street for a meter intended for a specific block.
+        self.unmatched_meters = frozenset(
+            k
+            for k, t, s in self.options
+            if k in self.meters
+            and street(hint(self.locations[k])) != self.roads.names[s.edge]
+        )
+        self._price = lru_cache(maxsize=4096)(self._compute_price)
         for o in self.offers:
             self.site_snap(self.locations[o["location_id"]])
         self.nearby = {}
         for k in self.snaps:
-            t = self.locations[k]
+            t = self.route_sites[k]
             if k in self.meters or not any(c.isdigit() for c in t["address_label"]):
                 nearby = self.places.nearby_address(
                     *coordinates(t),
@@ -315,12 +453,38 @@ class Engine:
                 y, x = coordinates(p)
             else:
                 continue
-            self.tip_points.append((t, y, x, self.roads.snap(y, x, max_gap=180)))
+            self.tip_points.append(
+                (t, y, x, self.roads.snap(y, x, max_gap=self.roads.SNAP_LIMIT_M))
+            )
+
+    def _compute_price(self, key, stay, station_id):
+        """Immutable snapshot per engine. Never hand cached nested lists to callers."""
+        if key in self.meters:
+            return meter_quote(self.rates[key], stay)
+        station = (
+            next((t for t in self.stations if t["station_id"] == station_id), None)
+            if station_id
+            else None
+        )
+        return facility_estimate(
+            self.locations[key],
+            self.rates[key],
+            self.hours[key],
+            stay,
+            station,
+            self.board,
+        )
 
     def site_snap(self, x):
         k = x["location_id"]
         if k not in self.snaps:
-            self.snaps[k] = self.roads.snap(*coordinates(x), hint(x), max_gap=180)
+            x = self.route_sites[k]
+            self.snaps[k] = self.roads.snap(
+                *coordinates(x),
+                hint(x),
+                max_gap=self.roads.SNAP_LIMIT_M,
+                require_street=k in REQUIRED_APPROACHES,
+            )
         return self.snaps[k]
 
     def origin(self, q):
@@ -346,7 +510,7 @@ class Engine:
                 "source": "pin",
             }
         y, x = coordinates(place)
-        if not inside(y, x, self.places.coverage):
+        if not self.places.boundary.contains(y, x):
             raise SearchError(
                 "Outside coverage. Place the pin between Stanley Park, False Creek and Main Street.",
                 422,
@@ -363,10 +527,17 @@ class Engine:
             )
             else ""
         )
-        snap = self.roads.snap(y, x, name.split(" · ")[-1], max_gap=550)
+        # The named park is an area reference. Arbitrary dropped pins never get this exception.
+        broad = (
+            has_address
+            and norm(text) == "stanley park"
+            and place["source"] == "landmark"
+        )
+        limit = PARK_LANDMARK_LIMIT_M if broad else ORIGIN_LIMIT_M
+        snap = self.roads.snap(y, x, name.split(" · ")[-1], max_gap=limit)
         if not snap:
             raise SearchError(
-                "No nearby public road could be matched. Move the pin closer to a street.",
+                f"No mapped car road within {limit} m. Move the pin closer to a street.",
                 422,
             )
         return place, snap
@@ -378,7 +549,11 @@ class Engine:
             data_date=self.data_date,
             roads_as_of=self.road_date,
             default_arrival=local_now().isoformat(timespec="minutes"),
-            defaults=DEFAULTS,
+            defaults=DEFAULTS.copy(),
+            max_pin_gap_m=ORIGIN_LIMIT_M,
+            max_access_gap_m=self.roads.SNAP_LIMIT_M,
+            unmatched_meters=len(self.unmatched_meters),
+            supported_years=[2026, 2027],
             live_availability=False,
             location_count=len(self.locations),
             screened_meters=sum(k in self.meters for k, _, _ in self.options),
@@ -388,7 +563,7 @@ class Engine:
         )
 
     def describe(self, k, station=None):
-        t = self.locations[k]
+        t = self.route_sites[k]
         ref = station or t
         y, x = coordinates(ref)
         return dict(
@@ -431,7 +606,6 @@ class Engine:
         current = row["estimated_total_cad"]
         if current is None or current <= 0 or k == "easy-62":
             return []
-        rates = self.rates[k]
         starts = (
             {"18:00", "22:00"}
             if k in self.meters
@@ -440,25 +614,15 @@ class Engine:
         suggestions = []
         for clock in sorted(starts):
             hour, m = map(int, clock.split(":"))
-            if hour >= 24 or hour * 60 + m <= s.start:
+            shifted = shifted_stay(s, hour * 60 + m)
+            if not shifted or (k in self.meters and k not in self.free_meters):
                 continue
-            shifted = Stay(
-                s.arrival.replace(hour=hour, minute=m),
-                s.duration,
-                s.event,
-                s.holiday_override,
-            )
-            if shifted.date_at((shifted.end - 1) // 1440).year > 2027:
-                continue
-            if k in self.meters:
-                if k not in self.free_meters:
-                    continue
-                estimate = meter_estimate(rates, shifted)
-            else:
-                estimate = facility_estimate(
-                    self.locations[k], rates, self.hours[k], shifted, board=self.board
-                )
-            if not estimate or estimate["estimated_total_cad"] >= current:
+            estimate = self._price(k, shifted, None)
+            if (
+                not estimate
+                or estimate["estimated_total_cad"] is None
+                or estimate["estimated_total_cad"] >= current
+            ):
                 continue
             new = estimate["estimated_total_cad"]
             suggestions.append(
@@ -468,18 +632,52 @@ class Engine:
                     estimated_total_cad=new,
                     savings_cad=round(current - new, 2),
                     price_basis=estimate["price_basis"],
-                    warnings=estimate["warnings"],
+                    warnings=list(estimate["warnings"]),
                 )
             )
         return suggestions
 
+    def delay_suggestion(self, s, shifted, future):
+        if not future:
+            return None
+        blocks = {}
+        for distance, key in sorted(future.values()):
+            site = self.locations[key]
+            address = row_address(site, None) + ", Vancouver, BC"
+            blocks.setdefault(
+                address,
+                dict(
+                    location_id=key,
+                    address=address,
+                    payment_zone=site["payment_zone"],
+                    driving_km=round(distance / 1000, 3),
+                ),
+            )
+            if len(blocks) == 3:
+                break
+        return dict(
+            wait_minutes=shifted.start - s.start,
+            arrival=shifted.arrival.isoformat(timespec="minutes"),
+            departure=(shifted.arrival + timedelta(minutes=s.duration)).isoformat(
+                timespec="minutes"
+            ),
+            count=len(future),
+            examples=list(blocks.values()),
+            warning="Check signs and event restrictions. Pay on arrival if you park earlier.",
+        )
+
     def search(self, query):
+        return self._search(query, uncapped=False)
+
+    def compare_all(self, query):
+        """Offline validation only. The HTTP endpoint always enforces the row cap."""
+        return self._search(query, uncapped=True)
+
+    def _search(self, query, *, uncapped):
         if not isinstance(query, dict):
             raise SearchError("Expected a JSON object.")
         if set(query) - FIELDS:
-            raise SearchError(
-                "Unsupported field " + str(next(iter(set(query) - FIELDS)))[:50]
-            )
+            raise SearchError("Unsupported search field.")
         q = {**DEFAULTS, **query}
         limit = check_number(q["limit"], 1, 20, "limit", True)
         radius = check_number(q["radius_km"], 0.01, MAX_KM, "radius_km")
@@ -495,6 +693,7 @@ class Engine:
             for k in (
                 "no_meter_fee",
                 "paid",
+                "check_price",
                 "conditional_free",
                 "community_tips",
                 "event_rates",
@@ -514,31 +713,52 @@ class Engine:
             bins[group].append(row)
 
         seen = set()
+        # Reuse the same drive and request filters. Reprice the whole visit, even
+        # when a particular meter is ineligible at the original time.
+        shifted = (
+            shifted_stay(s, METER_END)
+            if 0 < METER_END - s.start <= WAIT_SUGGESTION_MINUTES
+            and s.duration <= 1440 - METER_END + METER_START
+            else None
+        )
+        future = {}
         for k, station, snap in self.options:
+            if k in self.unmatched_meters:
+                continue
             route = drive.route(snap)
             if not route:
                 continue
             t = self.locations[k]
             rates = self.rates[k]
             if k in self.meters:
-                if k not in self.free_meters and (s.start < 540 or s.end > 1320):
-                    continue
-                price = meter_estimate(rates, s)
-                if not price:
-                    continue
-                dedup = (
+                identity = (
                     t["latitude"],
                     t["longitude"],
                     t["payment_zone"],
-                    price["estimated_total_cad"],
                     self.meters[k]["direction"],
                 )
+                if shifted and k in self.free_meters:
+                    alt = self._price(k, shifted, None)
+                    if (
+                        alt
+                        and alt["price_basis"] == "off_hours_only"
+                        and alt["estimated_total_cad"] == 0
+                    ):
+                        future.setdefault(identity, (route[0], k))
+                if k not in self.free_meters and (
+                    s.start < METER_START or s.end > METER_END
+                ):
+                    continue
+                price = self._price(k, s, None)
+                if not price:
+                    continue
+                dedup = (identity, price["estimated_total_cad"])
                 if dedup in seen:
                     continue
                 seen.add(dedup)
             else:
                 hour = self.hours[k]
-                price = facility_estimate(t, rates, hour, s, station, self.board)
+                price = self._price(k, s, station["station_id"] if station else None)
                 if not price:
                     if s.event == "event" and hours_ok(k, hour, s):
                         event = [
@@ -563,9 +783,11 @@ class Engine:
                                 route,
                             )
                     continue
-            group = (
-                "no_meter_fee" if price["price_basis"] == "off_hours_only" else "paid"
-            )
+            group = {
+                "off_hours_only": "no_meter_fee",
+                "meter_minimum_unconfirmed": "check_price",
+                "conflicting_rates": "check_price",
+            }.get(price["price_basis"], "paid")
             add(group, {**self.describe(k, station), **price}, snap, route)
         for o in self.offers:
             k = o["location_id"]
@@ -632,18 +854,69 @@ class Engine:
                     snap,
                     route,
                 )
-        for group, items in bins.items():
-            items.sort(key=lambda r: r["_distance"])
+
+        def by_distance(r):
+            return (
+                r["_distance"],
+                r.get("location_id", ""),
+                r.get("station_id") or "",
+                r.get("offer_id", ""),
+                r.get("lead_id", ""),
+            )
+
+        for items in bins.values():
+            items.sort(key=by_distance)
 
         def by_cost(r):
-            return (r["estimated_total_cad"], r["_distance"])
+            return (r["estimated_total_cad"], *by_distance(r))
 
         def first(lst):
             return lst[0] if lst else None
 
+        def annotate(r):
+            point = r["_snap"]
+            if "access_point" in r:
+                return
+            site = self.route_sites.get(r.get("location_id"))
+            expected = street(hint(site)) if site and not r.get("station_id") else ""
+            mismatch = bool(expected and expected != self.roads.names[point.edge])
+            edge = self.roads.edges[point.edge]
+            flagged = (
+                bool(site and site.get("access_note"))
+                or point.gap > CAUTION_GAP_M
+                or mismatch
+                or edge[-1] in ("service", "trunk")
+                or "viaduct" in edge[4].lower()
+            )
+            r["warnings"] = list(r["warnings"])
+            if "meter_payment" in r:
+                r["meter_payment"] = dict(r["meter_payment"])
+            if site and site.get("access_note"):
+                r["access_note"] = site["access_note"]
+                r["warnings"].append(r["access_note"])
+            elif flagged:
+                r["warnings"].append(
+                    "Approximate access. Check the entrance, street and level before driving."
+                )
+            if mismatch:
+                r["warnings"].append(
+                    "The approach differs from the listed street or entrance reference."
+                )
+            r.update(
+                access_point=point.point,
+                destination_snap_m=round(point.gap, 3),
+                drive_m=round(r["_distance"], 6),
+                straight_line_m=round(metres(coordinates(origin), coordinates(r)), 3),
+                access_confidence="review" if flagged else "approximate",
+                price_status="estimate"
+                if r.get("estimated_total_cad") is not None
+                else "unknown",
+            )
+
         def summary(r):
             if not r:
                 return None
+            annotate(r)
             return {
                 k: r.get(k)
                 for k in (
@@ -658,6 +931,15 @@ class Engine:
                     "map_url",
                     "source_url",
                     "driving_km",
+                    "drive_m",
+                    "straight_line_m",
+                    "access_point",
+                    "destination_snap_m",
+                    "access_confidence",
+                    "access_note",
+                    "approach_street",
+                    "availability",
+                    "price_status",
                     "estimated_total_cad",
                     "price_basis",
                     "entrance",
@@ -668,6 +950,7 @@ class Engine:
                     "savings_cad",
                     "conditions",
                     "payment_zone",
+                    "meter_payment",
                     "warnings",
                 )
             }
@@ -684,17 +967,20 @@ class Engine:
         )
         counts = {name: len(items) for name, items in bins.items()}
         for key, items in bins.items():
-            del items[limit:]
+            if not uncapped:
+                del items[limit:]
             for r in items:
+                annotate(r)
                 r.pop("_distance")
+                # Only the selected rows need detached mutable pricing details.
+                for field in ("breakdown", "tariffs", "event_rates", "schedule"):
+                    if field in r:
+                        r[field] = deepcopy(r[field])
                 if key == "paid":
                     r["cheaper_starts_today"] = self.later_prices(r, s)
                 point = r.pop("_snap")
                 r["road_path"] = drive.path(point, r.pop("_state"))
-                if point.gap > 60:
-                    r["warnings"].append(
-                        "Access point is approximate. Confirm the street and entrance."
-                    )
+
         road = self.roads.edges[start.edge][4] or "Unnamed access road"
         if origin["source"] in ("pin", "intersection", "landmark"):
             nearest_label = self.places.nearby_address(*coordinates(origin))
@@ -705,24 +991,47 @@ class Engine:
                 else None,
             }
         notices = [
-            "Driving distance runs from the nearest mapped road at the pin to the parking access point. No live vacancy, traffic or temporary closures.",
+            "Driving distance follows the mapped car roads between the matched points. Dotted gaps are excluded. No walking route, live vacancy, traffic or temporary closures.",
             "Prices are estimates in CAD. Check the signs, vehicle eligibility and any gate or event conditions.",
         ]
-        if start.gap > 60:
+        start_edge = self.roads.edges[start.edge]
+        caution = (
+            origin.get("address_spread_m", 0) > CAUTION_GAP_M
+            or start.gap > CAUTION_GAP_M
+            or start_edge[-1] in ("service", "trunk")
+            or "viaduct" in road.lower()
+        )
+        if caution:
             notices.insert(
-                0, "The pin is away from a mapped road. Routing begins on " + road + "."
+                0,
+                f"Drive starts on {road}, {start.gap:.0f} m from your pin. Verify the street and level or move the pin.",
             )
-        if s.day.year == 2027:
+        if origin.get("address_spread_m"):
+            spread = origin["address_spread_m"]
+            notices.insert(
+                0,
+                f"Multiple civic points span {spread:.0f} m. Verify the pin or drag it to the desired entrance.",
+            )
+        if s.date_at((s.end - 1) // 1440).year == 2027:
             notices.append(
                 "2027 search uses the approved Park Board changes where available. Other prices use the 2026 snapshot unless dated."
             )
         if not paid and not bins["no_meter_fee"]:
             notices.insert(
                 0,
-                "No eligible priced option in range for this stay. Try a larger driving radius or a shorter stay.",
+                "Prices need confirmation. Check the app or machine before parking."
+                if bins["check_price"]
+                else "No eligible priced option in range for this stay. Try a larger driving radius or a shorter stay.",
             )
         return dict(
-            origin={**origin, "road": road, "road_point": start.point},
+            origin={
+                **origin,
+                "road": road,
+                "road_point": start.point,
+                "snap_distance_m": round(start.gap, 3),
+                "snap_confidence": "review" if caution else "approximate",
+            },
+            distance_basis="shortest_mapped_drive_excluding_snap_gaps",
             arrival=s.arrival.isoformat(timespec="minutes"),
             departure=(s.arrival + timedelta(minutes=s.duration)).isoformat(
                 timespec="minutes"
@@ -738,6 +1047,7 @@ class Engine:
             as_of=self.data_date,
             counts=counts,
             best=best,
+            free_later=self.delay_suggestion(s, shifted, future),
             notices=notices,
             **bins,
         )

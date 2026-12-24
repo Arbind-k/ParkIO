@@ -1,0 +1,128 @@
+path,bytes,rows_features_pages_or_lines,fields_or_keys,use,sha256
+.DS_Store,8196,,,"macOS Finder metadata, excluded from delivery",d9c8aec2b5bbfb779234a99353bea2f3a4478558016c95c8db0b40301ffe80f8
+LICENSE,1065,21,,"Application, tests, configuration or project documentation",2b61bdb576cc0259f08a46893c5e5987d744b576f368c8d3145534d3f00398f0
+ParkIO_Cleaned_Data/01_Cleaned_Data/area_vertices.csv,301693,3536,7,offline city builder polygons,272b716b805743ebee130c62d2c79290002668cc7817eff2a8918d5dc9dd5593
+ParkIO_Cleaned_Data/01_Cleaned_Data/caps_and_discounts.csv,157814,375,34,Archived Cleaned Data / caps and discounts,bae043dfae709894030dc35d75a8ba75002d92c777db53a265704c38299de2e7
+ParkIO_Cleaned_Data/01_Cleaned_Data/city_facilities.csv,11090,28,14,Archived Cleaned Data / city facilities,67bedb48ec91dd2898ae3d580d29a0e5d88e354f4577baa99e352fb6b4018b23
+ParkIO_Cleaned_Data/01_Cleaned_Data/city_rules.csv,4939,16,9,Archived Cleaned Data / city rules,8952f60e6a42d68ffc38d84dd93d8e4a73d6e16ca2179ec249511d1a9dc4b218
+ParkIO_Cleaned_Data/01_Cleaned_Data/conditional_offers.csv,8321,14,34,separate benefits only,2d10cc30a2817f4137bf5e4ed0da3927a9c8e66f5db60c7557fa470e6eb2b8cb
+ParkIO_Cleaned_Data/01_Cleaned_Data/free_parking.csv,326055,549,34,explicit overnight shortlist,de2ea9b1d37e572d8706859a9f0bb1b3a44199c7f7c312bc6b3c70f26f8ebf37
+ParkIO_Cleaned_Data/01_Cleaned_Data/licence_links.csv,10650,187,4,Archived Cleaned Data / licence links,65aa9c7ad6617785b979ddc27012330dc9cb10d6ad681015eca64a7dcab9dc89
+ParkIO_Cleaned_Data/01_Cleaned_Data/location_zones.csv,54131,965,3,Archived Cleaned Data / location zones,120009cb6871a2fcf139e624d4eccae2e64108a38c805a8870a7844b8f650f46
+ParkIO_Cleaned_Data/01_Cleaned_Data/meter_price_changes.csv,278102,830,25,Archived Cleaned Data / meter price changes,8fd74ca5e835d680ef3132ca2266b932f0f857925e210d3a8a9831b84551b784
+ParkIO_Cleaned_Data/01_Cleaned_Data/municipal_lot_links.csv,1496,31,4,Archived Cleaned Data / municipal lot links,d1f00bd3d29e2ae33f57be58a71726f053b8f9dc03896be4564c6314c995fa46
+ParkIO_Cleaned_Data/01_Cleaned_Data/operator_summary.csv,1112,19,12,Archived Cleaned Data / operator summary,55c2fa47b262f6ab4122eef18d5d918b2b9e37894aa04b38bf7dd6a0c41c39a8
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_areas.csv,139047,4,7,Archived Cleaned Data / parking areas,39215fc0ae023c90501ed54bbdaf8c603f0a45efce7bd919bf3899bcf02171d3
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_discounts.csv,21144,46,33,Archived Cleaned Data / parking discounts,3f07f646d29f3e0b94c8678ffa1c05c9df14ed3a474701643666e45fbbb37cb2
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_facilities.csv,283786,250,58,Archived Cleaned Data / parking facilities,b9541a16c64dc812dfc5451ff0721419788738ca09eb1d5d2b12184904ec2855
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_hours.csv,173244,1170,9,fee vs access windows,88b77d7d7dc33c0609715deb19da0709e32984a34f9c9a4f558c8df5c90aab3b
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_licences.csv,96092,207,21,Archived Cleaned Data / parking licences,48a420e15e32764efdd6e810ffbe89294ee65e5bcf7e6856e8c477cb8f55c505
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_locations.csv,1109693,1170,57,"master, labels and eligibility",f278f925ab08a0f59fb7baef47a6f80385293c92de7d5fcc04de932e79945dd1
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_meters.csv,597002,920,58,"vehicle, service and overnight screening",dc1c47074042d842242598f97165fec7ae70b66409fe3bf8441d423393ebd267
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_operators.csv,840,20,4,Archived Cleaned Data / parking operators,c77b527ced4fcae0fa079025b76f65d4a8b85c3328a5cc72ae3f654cffe456a1
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_price_caps.csv,106901,251,33,Archived Cleaned Data / parking price caps,a5f8d24b78b98c93643267293309385eb2e6fdc188dd5c5b6df303fb40a9d079
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_rates.csv,2431151,5481,33,"base prices, caps, passes and event indicators",0337023f48cd4e451cb3ba6790673cbc180bd357399bd9e751c67c57e9df3815
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_restrictions.csv,81201,415,13,exclude restricted curb IDs,950bae343c741c60a7f1de242a9fcc8fffd18034d781a62d85d36a92c3ccc502
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_sources.csv,101560,393,13,Archived Cleaned Data / parking sources,1edb61b934dc4da0dbd3d45fbcb635a1e03b2ca9076ec07c09c731359ca9b1c2
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_verifications.csv,381283,1170,23,Archived Cleaned Data / parking verifications,f44b715f85f58a66f3406aa7c64a1ae563c3d0d7b7c44d70e6cda4e731fb1658
+ParkIO_Cleaned_Data/01_Cleaned_Data/parking_zones.csv,57113,832,6,Archived Cleaned Data / parking zones,f080ed1535334b58a765348c1a5e0cec56d8666a655f6d07b21e6f1f61f253dd
+ParkIO_Cleaned_Data/01_Cleaned_Data/property_evidence.csv,27558,59,17,Archived Cleaned Data / property evidence,6ac347231b9da8897edc65f8ba4ab8b58cdc1941f3d99d325382b9cde7a6fed6
+ParkIO_Cleaned_Data/01_Cleaned_Data/quick_picks.csv,11636,27,17,Archived Cleaned Data / quick picks,d8f6b0ec5479944d5e7c059a21e805c68a57095289fd5acd5e34da6b295e2e15
+ParkIO_Cleaned_Data/01_Cleaned_Data/source_catalogue.csv,10033,50,9,Archived Cleaned Data / source catalogue,598d1bc92010f7e0884aa572ec727c99d3e42141235c76b43f5508ae56ad8e14
+ParkIO_Cleaned_Data/01_Cleaned_Data/special_curb.csv,7472,24,13,Archived Cleaned Data / special curb,26237cfe96eed5454403a245f3b1a16e3146e9a86b399564035b3070b040aa85
+ParkIO_Cleaned_Data/01_Cleaned_Data/stanley_park_stations.csv,26940,51,17,lot 62 machine coordinates and exclusions,5d03fb77f75ba72f7d987365501a9f2e21864571f37cbade678387df9cb8284b
+ParkIO_Cleaned_Data/01_Cleaned_Data/weekly_and_multiday.csv,8646,17,33,Archived Cleaned Data / weekly and multiday,a4ffc032af152cd1c3f7d6dc964845cd17efb37e6c2474d7161bb21516b726a2
+ParkIO_Cleaned_Data/02_Audit_Reports/ParkIO_Data_Audit_Report.pdf,210626,12,26144 extracted characters,Archived Audit Reports / ParkIO Data Audit Report,3c0ad46887a9703f9d475f23b83b8c958901346aefdd7b7f29622bef460d8c4c
+ParkIO_Cleaned_Data/02_Audit_Reports/before_after_comparison.csv,1558,19,5,Archived Audit Reports / before after comparison,f85d9296a3e7e36ae74432ea71b00311b029930cdf5a8ed1a52fa75ffc0edcac
+ParkIO_Cleaned_Data/02_Audit_Reports/column_profiles.csv,20643,389,11,Archived Audit Reports / column profiles,7bbf01f8bf2068d90d95f098168f314b2c1c337918d9ba1ea3f1d0d3b65bf833
+ParkIO_Cleaned_Data/02_Audit_Reports/data_quality_report.csv,2455,22,17,Archived Audit Reports / data quality report,41cdeee0b41ae72ea100a82f56fcc4155cb5961fb569fbe20d56811b346ccef0
+ParkIO_Cleaned_Data/02_Audit_Reports/file_inventory.csv,12131,32,10,Archived Audit Reports / file inventory,12516b1294556862c324124221d32d17fd67079b11a5157a0d52e41370cad6c6
+ParkIO_Cleaned_Data/02_Audit_Reports/geospatial_issues.csv,11049,36,14,Archived Audit Reports / geospatial issues,5d0b47b41c0fe75988fd01f753756be7f5ba9ed312c942a7c28016b243cf9cc3
+ParkIO_Cleaned_Data/02_Audit_Reports/issues_log.csv,950488,3514,14,Archived Audit Reports / issues log,ff1d10e5611bf6b7d9280c205dc62c8f42f194ad03256967d902ea422008101d
+ParkIO_Cleaned_Data/02_Audit_Reports/missing_values_report.csv,37363,389,9,Archived Audit Reports / missing values report,e3c8052823f40b7b6283260f06d3c3ab3fc3e426f0cff743404ed084ce83afa3
+ParkIO_Cleaned_Data/02_Audit_Reports/overlapping_windows.csv,1158,15,9,Archived Audit Reports / overlapping windows,ba6cccd2189f2b84b7960cba95a8cd1e82b85425d385043dcb38b869343aa8e1
+ParkIO_Cleaned_Data/02_Audit_Reports/pricing_issues.csv,562162,2190,14,Archived Audit Reports / pricing issues,62a01c32e650ddb8b91d63e9d9d5695be63d45b7221c6d7d471ac9223530f592
+ParkIO_Cleaned_Data/02_Audit_Reports/representation_differences.csv,50,0,5,Archived Audit Reports / representation differences,31eadd71776eba95b56e72275ca21a2eb87b5ea239b9649c8c07891a3bbfc1d9
+ParkIO_Cleaned_Data/02_Audit_Reports/score_components.csv,2262,27,8,Archived Audit Reports / score components,14b7ff880999119f4c5b22ebad76c13d1e1dafa99c565c5c740a73fb87179350
+ParkIO_Cleaned_Data/02_Audit_Reports/scorecard.csv,314,9,4,Archived Audit Reports / scorecard,753d7a2e2026689aec70fa170f49be009ed56d0534e2ac0d81563243cde5e168
+ParkIO_Cleaned_Data/02_Audit_Reports/source_registry.csv,101560,393,13,Archived Audit Reports / source registry,1edb61b934dc4da0dbd3d45fbcb635a1e03b2ca9076ec07c09c731359ca9b1c2
+ParkIO_Cleaned_Data/03_Change_Logs/corrections_log.csv,1565374,17151,9,Archived Change Logs / corrections log,5fc7deef405d9d920eb2badf678c4787eba32c8ead87e282513dff5c6319e296
+ParkIO_Cleaned_Data/03_Change_Logs/duplicates_log.csv,13999,121,10,Archived Change Logs / duplicates log,41ac28ee8321767ad67ba0153ccdadde056edca9e2222ec42364fcc6426054f3
+ParkIO_Cleaned_Data/03_Change_Logs/record_mapping.csv,1599974,10585,8,Archived Change Logs / record mapping,48fb3b871d76c38764d6dc08d2fad6e3d08616ed0ddaa6ca5674daca13692be9
+ParkIO_Cleaned_Data/04_Validation/city_licence_comparison.csv,11926,207,7,Archived Validation / city licence comparison,61a300c950413147177d93a2555fdb8f54e89e9ce7e3cf801138ed83ccd380f2
+ParkIO_Cleaned_Data/04_Validation/city_meter_comparison.csv,44536,920,9,Archived Validation / city meter comparison,27d97a3fd295e494a6de87e90e1a6c9abe0ac5aa1d786c3919e331deab810100
+ParkIO_Cleaned_Data/04_Validation/external_evidence.csv,8598,41,5,Archived Validation / external evidence,40d24c3e5ed9ab248d2b7128272ae43e9a1017d311e2e35cdff8e96b7a87b2ab
+ParkIO_Cleaned_Data/04_Validation/point_checks.csv,160342,1498,16,Archived Validation / point checks,69af87bb66d71b0279270a68e43dc3ee75fd73a4ac72c923067dcabcd96db92f
+ParkIO_Cleaned_Data/04_Validation/pricing_test_results.csv,2658316,18416,12,imported test oracle,222b0f35185288e798e1e38f0c488a5f840e8fce430e468e3c0519af1643fc63
+ParkIO_Cleaned_Data/04_Validation/restriction_overlap_tests.csv,124355,1109,11,Archived Validation / restriction overlap tests,e3633b712d2fa32a6261f058c0a877e8c464761cef970600ec82923d553aaee1
+ParkIO_Cleaned_Data/04_Validation/source_checks.csv,9618,186,6,Archived Validation / source checks,ce8e45b2ec598e24da84566b2b544c2f6d39ed8193ea30d4ea2c527cd28c4497
+ParkIO_Cleaned_Data/04_Validation/validation_results.csv,18401,300,6,Archived Validation / validation results,41af8009cd7124df7f9091e7cfa338d9c80ca8eee347dc289e82a1be6c87317d
+ParkIO_Cleaned_Data/05_Manual_Review/conflicting_records.csv,7481,20,14,Archived Manual Review / conflicting records,b98e80ca9a9b2215af4b3d7075dcd305069e210253dd1f0c0d8d20b5f73dc241
+ParkIO_Cleaned_Data/05_Manual_Review/invalid_records.csv,4372,7,14,Archived Manual Review / invalid records,fdb83fb8130b057a61bf3c46a2b2ac577d5b2fed5eb894d9a5ecde89beec5610
+ParkIO_Cleaned_Data/05_Manual_Review/manual_review_required.csv,809605,3028,14,Archived Manual Review / manual review required,4cc263746a5a86b9d202022508cc775953f5420ebe0fe8276d3afe759a685466
+ParkIO_Cleaned_Data/05_Manual_Review/research_leads.csv,23035,46,20,unranked tips,b595970d080bf388628763d91f87c54d7be666ab454b8201ed59dca208757af6
+ParkIO_Cleaned_Data/05_Manual_Review/unverified_records.csv,458906,2063,8,Archived Manual Review / unverified records,e2be805d534548e67915d4664515a9563dd0e52de8cdbdcf389b2c67e17c8a0f
+ParkIO_Cleaned_Data/06_Documentation/LICENSE.txt,1065,21,,Archived Documentation / LICENSE,2b61bdb576cc0259f08a46893c5e5987d744b576f368c8d3145534d3f00398f0
+ParkIO_Cleaned_Data/06_Documentation/column_mapping.csv,38926,389,5,Archived Documentation / column mapping,5361438a441cde01be489e0f6ac2569415c6a6bd3599a78387ad19a293372940
+ParkIO_Cleaned_Data/06_Documentation/data_dictionary.csv,94318,734,10,Archived Documentation / data dictionary,e48d75282d2a99d882bffec907bfa8124084a3b5613e21af2e12e9237c85ae5c
+ParkIO_Cleaned_Data/06_Documentation/sqlite_schema.csv,13068,49,7,Archived Documentation / sqlite schema,a7624e7861de08429fb6503cae1f4bcf966a385f0a3001e803fc67e47f4f61da
+ParkIO_Cleaned_Data/06_Documentation/table_relationships.csv,5418,83,5,Archived Documentation / table relationships,45f686cae35f4669b62854270619637caed89e2424dcd964446788fc091a229d
+ParkIO_Cleaned_Data/06_Documentation/validate.py,7594,94,,Archived Documentation / validate,1582224117e79dc0e09ebc9026ad3aabb8dd5d739c9d98209bd8b8e11908ee89
+ParkIO_Cleaned_Data/07_Historical_Data/change_history.csv,4095,18,8,Archived Historical Data / change history,001ad14ce2c8daebd41d9ff1e287bf1779354a8f980c64410afd669e6dcda26c
+ParkIO_Cleaned_Data/07_Historical_Data/coverage_snapshot.csv,12176,275,2,Archived Historical Data / coverage snapshot,9b22b4ac3ae4f8e27a0f4bd92b4d7c134e738824b540e67df7de301fb2564f4c
+ParkIO_Cleaned_Data/07_Historical_Data/guide_snapshot.csv,1044381,1306,3,Archived Historical Data / guide snapshot,7fa96bf0363b84bdd83e6d1e126e11982bc7d26171c25f7a3f5c4d0cbbcb4ae1
+ParkIO_Cleaned_Data/07_Historical_Data/park_board_2027.csv,8800,19,15,approved 2027 schedules,a65e580b58efd98892737bfa51488d7f1b8dc4b2b1d8fc31c63c8aee80574545
+ParkIO_Cleaned_Data/07_Historical_Data/parking_price_history.csv,4759,38,10,Archived Historical Data / parking price history,e4382940c58fe15472ebecd430491687caa606349396f125289d0f431d651717
+ParkIO_Cleaned_Data/07_Historical_Data/superseded_offer.csv,725,1,22,Archived Historical Data / superseded offer,165b31fecda4b010ef4a5b1ce468177c06e825ac49a1fb7d814b80c93070b459
+ParkIO_Cleaned_Data/README.md,12203,68,,Archived README.md / README,649e9bd9256df4d40ae92241a3e353d19ae5c6c116a9a6f988479297b0d15d9d
+README.md,8,1,,"Application, tests, configuration or project documentation",03eda2868cb3525c0b39f8e9f54c9465ac450ceca4f33385d51af8a76d0816b2
+backend/.gitignore,49,5,,"Application, tests, configuration or project documentation",6a1b13eeb800bdc678e348ba9948f759719fd970485c6d4e122b76ef4c2204ab
+backend/LICENSE,1065,21,,"Application, tests, configuration or project documentation",2b61bdb576cc0259f08a46893c5e5987d744b576f368c8d3145534d3f00398f0
+backend/README.md,12810,124,,"Application, tests, configuration or project documentation",95bc5cde5efd9f2424a3cbf467e8e7301c25c8f3a9be8b4283b13a4f40aa96cd
+backend/__init__.py,39,1,,ParkIO local parking search API.,8e662cb1f9d78e0628832d62afab1dbc6d35d1cf174f0dce1c98f998eff09ec5
+backend/__main__.py,1261,40,,Run from the ParkIO repository root with python3 -m backend.,a289c6174c3be7d056e782769a094bdc3a9e865a2dd28e45ed0a8a2a7f22c8f7
+backend/assets/city.json.gz,109078,3232,addresses junctions coverage map,Runtime map and place data,9e37052c2419198e82d64b0dec2f3d19957b7e844516953286d84faa7284e501
+backend/assets/roads.json.gz,506970,22446,as_of credit nodes edges turns places addresses,Runtime car graph and supplemental local names,bf2275581eb6a281e1fddfba3a68eb004caff5ed689efbd273fee68a8e720350
+backend/clock.py,6949,216,,"Civil time, rate eligibility and closed-gate checks. Intervals are [start, end).",c71e69f5850f71d518711160c0af735f8f42679e9511cd11d97178bc96a43acd
+backend/geo.py,16687,463,,Local address lookup and point-to-many shortest driving distances.,fa4f754e55491dcfa1b026ee6b1d4df05f268a0a4a1c4a8f13a8bac7a118b079
+backend/pricing.py,20988,618,,"Price only the requested stay, using the most restrictive product policy.",cd6b2473d98eeb7848d5330a9a98a7fc778c720d0a60bf9077dbf82d963f70f4
+backend/search.py,27715,743,,"Read the audited ParkIO tables once, then compare eligible options on one local road search.",72644a998903e7218c13f0322ea3c7a1739f92446771c95d32494a35962ff4dc
+backend/server.py,4977,134,,Same-origin local HTTP API. No geocoding requests leave this process.,fd157054174fd092edd72aea76bd119d910e7366e8313356621e9f928a66788a
+backend/static/app.js,22397,778,,"Application, tests, configuration or project documentation",2aead9f1cfb337e5d30a24348c40bd6f1840ddd7b3cf09a9cd0d0b8403442841
+backend/static/index.html,5724,173,,"Application, tests, configuration or project documentation",c28acfc8227a19dd35b2858c750214f35b5d41b0a5076b9b8bdb431c34541213
+backend/static/style.css,9893,611,,"Application, tests, configuration or project documentation",51856264de5c77fd7bccf3fcc946d9f5a95c80046496a9bc65edc047b18b1f01
+backend/tests/__init__.py,0,0,,Package marker,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+backend/tests/test_backend.py,18799,476,,Local regression and HTTP tests against the December 2026 ParkIO export.,15385cb2b73e0b2d7d9d9b4a3f015821e4a61ade15f7ed683ff914c3d9d8183f
+backend/tools/build_city.py,4664,146,,Prepare City addresses and compact map outlines. Runtime needs only the resulting file.,5c2e9f0a615125f2772b95d3bfce762392df9178c63374f6fe6262ffc32771ff
+backend/tools/build_roads.py,8931,278,,Rebuild the local car network and searchable OSM names. Requires osmium for this step only.,21c19f4a9444c04a4b38c12f5e61ef9ffc0ea9e8f6e60d8940b3d635454dd8f8
+data/ParkIO.code-workspace,61,2,folders settings,Legacy export / ParkIO,a7472c8a6a846ca567ab02d5e6aa284c13d0ee2358dd9eef578eae0268eb4048
+data/README.md,12747,83,,"Legacy export / Scope, methodology and worked examples",97208c00bb2d9e409ea9ac297585f61c332d2f655170670f011e825c8b54deaf
+data/Vancouver_Parking.json,7527611,1170,metadata locations city_rules sources community_and_secondary_leads municipal_facilities,Legacy export / Location parents plus child data and references,59ab954a29e4645c48dc110632956ed2a6327783ba1f2bc1f1819780d1395659
+data/Vancouver_Parking_Guide.html,1041934,210,,"Legacy export / Guide, map, embedded cards and fee calculator",4e2b1941cf2084ad012cee7147093e532aec4d1c897f0d171dca45514d124d0d
+data/areas.geojson,149286,4,type features,Legacy export / Three polygons and east-curb points,5d53d0133990d83e88f5c27f0e6bf063073626144e1faf16e25a747821ea225c
+data/caps_and_discounts.csv,104691,375,25,Legacy export / Selected price rules from the rate table,866c6002917d2c522f5d1513595fd4f4b136f55527a01216338ff5bc166bd272
+data/changes.csv,3261,18,5,Legacy export / Archived revisions to an earlier release,0ab2514f4e087ba34eb0c6096c8b66ed459894ce4211b7949d207676c4260526
+data/city_facilities.csv,10432,28,12,Legacy export / Municipal schedule and lot crosswalk,7afa757cdb8ee7cf05736c01aff454159019a9ef50bb06bd5ac8999348c3e403
+data/city_rules.csv,4172,16,6,Legacy export / Municipal rules and exceptions,ffb3a6ffa9b167e225b1aff4b9ca57b8036ddc90e63bd6e0f337cd43238845c6
+data/conditional_offers.csv,6078,14,23,Legacy export / Customer-only subset of fee waivers,086767ec2162adb111b1efc751f53f28cf13a38d7de19bc630c8a7336524c247
+data/coverage.json,9969,11,metadata tables counts municipal_lot_numbers lot_numbers_with_public_or_limited_prices station_flags licence_links numeric_check checks original_zip_sha256 city_meter_export_sha256,"Legacy export / Scope, counts, flags and prior hashes",f1af7349db8ba1b34eaf7659fdb4b5f20f37ee6e79279001fe7981bba60e1f43
+data/free_parking.csv,238090,549,23,Legacy export / Screened hours and conditional offers,9dfb4eb6f2b2581c071f7dc24203c8db0cb328bde854a37b7112499880804027
+data/locations.csv,815413,1170,41,Legacy export / Location master for curb and facility records,c049046c712b96b6ac4bee92a37e11737574b5f6d379f86696ae7f0007d26add
+data/meter_price_changes.csv,206512,830,17,Legacy export / Evening deltas for ordinary search,0ac97dedef379e2cc00e529f4b198191080ca9397f00c081cbb41d50a11b1c6a
+data/off_street.csv,226734,250,42,"Legacy export / Garage, surface and customer facilities",fa8414bfb89e63ff542ecc2861ffd842a56946f6df3bf9973a4da51ba98f181d
+data/operators.csv,771,19,10,Legacy export / Off-street operator aggregates,57d6a8b25fd5b2e37a45fa55844a46a2a2574e6394ed3a235fe99d28ed7ea822
+data/park_board_2027.csv,6915,19,9,Legacy export / Current and approved future fee schedule,a7cb53b2ace9540ea625a6cafdcd218cceb84cdbdff6ca908a84077952438132
+data/parking.geojson,1681389,1170,type features,Legacy export / Location pins and properties,6dc6e1555176a9650575082079cdad503a560c302cb909460ed9c3492106bb43
+data/parking.sqlite,4132864,26,,"Legacy export / 22 application tables, 8 views and R-tree",43fb26b25a606a1c6a470f775f0ea95ee2e3f5acd0327a3aa3673af6dcf552a4
+data/parking_licences.csv,88019,207,18,Legacy export / Issued licence evidence and possible links,e7ce00ee9e87754cce08fdf95ca41764b0f1be2aaf3a843f1f66f846a4756a9b
+data/property_evidence.csv,24425,59,13,Legacy export / Ownership and property reference notes,04e41d6ede22062a33605c6ab4359ec2d3365bb53ae33b2c8bc99138b60a79ce
+data/quick_picks.csv,8992,27,10,Legacy export / Illustrative prices and conditions,7fc7d98013e697c04b3dd2286eda78c422f4e289795973de1bdfe32c93ac8123
+data/rates.csv,1169688,5481,20,"Legacy export / Unit prices, caps, passes, waivers and quotes",2fc1a334d0f43ed752c70d4ca9f9e9d980de658464991fee2806888efd4befd5
+data/research_leads.csv,19972,46,15,Legacy export / Unconfirmed reports excluded from ranking,ab16a05b12877f08ff836271563dc72c924db99c08f8991d4e4396f13549185f
+data/restrictions.csv,52882,415,7,Legacy export / Time-based curb restrictions,b4a80f472ecfe51f83714d7e95a4e8b450b8a5ffe6cfcf85aa9a4afc67015130
+data/sources.csv,8855,50,7,"Legacy export / Declared references, checks and exports",1d10f3f0c7d905761e9c732aab0f5a65a117fb1790ebc5b266d0ebdd49122927
+data/special_curb.csv,5905,24,9,Legacy export / Special vehicle curb references,d13b9c159975b1b8b3d6652706c4ce63915e3b81bf8cbd600a87a2a66871c8a8
+data/stanley_park_stations.csv,25077,51,14,Legacy export / Pay station markers and exceptions,257b7b67020fd82f7ae801bb6235d233576d8e9a5d9f9191548bf639aa0058e3
+data/stanley_park_stations.geojson,40670,51,type features,Legacy export / Park ticket machine markers,a40a25b865ebd7d8448d0ee34941960bbd6f29e8d58f461a7ffb4d200d555262
+data/street_meters.csv,331188,920,38,"Legacy export / City meter schedule, limits and flags",1353cbb7bfb7c23454c7d81aa8f0b870489db397de906b240cd4b92424bee452
+data/weekly_and_multiday.csv,6328,17,25,Legacy export / Longer products from the rate table,c36828af2ad493041b4eeacfca19c099ae1ec65060d15bde22f3aabf92e27129

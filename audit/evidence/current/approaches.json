@@ -1,0 +1,66 @@
+{
+  "counts": {
+    "facilities": 250,
+    "address_matched": 210,
+    "no_external_point_in_map": 40,
+    "address_over_150m": 4,
+    "manual_over_150m": 1,
+    "adjusted_pin": 2,
+    "street_review": 1
+  },
+  "approach_changes": [
+    {
+      "key": "a9113",
+      "before": "West Pender Street",
+      "current": "Hornby Street"
+    },
+    {
+      "key": "a9149",
+      "before": "Smithe Street",
+      "current": "Seymour Street"
+    },
+    {
+      "key": "a9105",
+      "before": "",
+      "current": "Seymour Street"
+    },
+    {
+      "key": "easy-18",
+      "before": "Helmcken Street",
+      "current": "Seymour Street"
+    },
+    {
+      "key": "i2377",
+      "before": "Howe Street",
+      "current": "Richards Street"
+    },
+    {
+      "key": "i116",
+      "before": "Robson Street",
+      "current": "Seymour Street"
+    },
+    {
+      "key": "precise-the-post-l5-l6",
+      "before": "Homer Street",
+      "current": "Hamilton Street"
+    },
+    {
+      "key": "viti",
+      "before": "Smithe Street",
+      "current": "Seymour Street"
+    },
+    {
+      "key": "i1790",
+      "before": "Davie Street",
+      "current": "Pantages Lane"
+    }
+  ],
+  "excluded_meter_streets": [
+    "cov-1110NPB",
+    "cov-621014",
+    "cov-621034",
+    "cov-621112",
+    "cov-621128",
+    "cov-621216"
+  ]
+}

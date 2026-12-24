@@ -1,0 +1,48 @@
+         1444900 function calls (1444774 primitive calls) in 0.928 seconds
+
+   Ordered by: cumulative time
+   List reduced from 137 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       15    0.035    0.002    0.928    0.062 search.py:476(search)
+     2598    0.089    0.000    0.346    0.000 pricing.py:47(meter_estimate)
+       15    0.000    0.000    0.198    0.013 geo.py:387(distances)
+       15    0.092    0.006    0.198    0.013 geo.py:394(__init__)
+    32178    0.060    0.000    0.152    0.000 clock.py:104(matches)
+     3156    0.022    0.000    0.141    0.000 search.py:390(describe)
+      744    0.027    0.000    0.128    0.000 pricing.py:426(facility_estimate)
+     3237    0.007    0.000    0.099    0.000 search.py:167(source_link)
+     3237    0.018    0.000    0.093    0.000 parse.py:978(urlencode)
+    12948    0.008    0.000    0.068    0.000 parse.py:929(quote_plus)
+    12948    0.012    0.000    0.058    0.000 parse.py:875(quote)
+    38253    0.029    0.000    0.048    0.000 clock.py:87(date_at)
+30783/30777    0.021    0.000    0.045    0.000 {built-in method builtins.any}
+    41538    0.031    0.000    0.044    0.000 geo.py:403(push)
+    58689    0.033    0.000    0.043    0.000 geo.py:369(turn_ok)
+    12948    0.023    0.000    0.042    0.000 parse.py:951(quote_from_bytes)
+   195204    0.038    0.000    0.038    0.000 {method 'get' of 'dict' objects}
+    21126    0.016    0.000    0.034    0.000 clock.py:124(valid)
+    13698    0.022    0.000    0.029    0.000 pricing.py:16(cents)
+    11049    0.022    0.000    0.028    0.000 geo.py:436(route)
+     3192    0.006    0.000    0.028    0.000 pricing.py:36(total)
+     3669    0.009    0.000    0.026    0.000 pricing.py:288(windows)
+    47406    0.014    0.000    0.023    0.000 clock.py:75(day)
+     4326    0.003    0.000    0.023    0.000 {built-in method builtins.sum}
+25677/25557    0.007    0.000    0.020    0.000 {built-in method builtins.min}
+     3927    0.007    0.000    0.019    0.000 pricing.py:24(charge)
+     7116    0.006    0.000    0.017    0.000 pricing.py:37(<genexpr>)
+     3156    0.002    0.000    0.017    0.000 search.py:173(row_address)
+      738    0.007    0.000    0.016    0.000 pricing.py:359(segment)
+    75432    0.015    0.000    0.015    0.000 clock.py:116(<genexpr>)
+     2520    0.002    0.000    0.015    0.000 search.py:120(pretty_block)
+    30366    0.008    0.000    0.014    0.000 clock.py:83(end)
+      954    0.004    0.000    0.013    0.000 clock.py:187(hours_ok)
+    40299    0.013    0.000    0.013    0.000 {built-in method _heapq.heappop}
+       72    0.001    0.000    0.012    0.000 search.py:428(later_prices)
+    50448    0.012    0.000    0.012    0.000 {method 'index' of 'list' objects}
+     2640    0.003    0.000    0.012    0.000 __init__.py:179(sub)
+       12    0.000    0.000    0.011    0.001 geo.py:206(nearby_address)
+      132    0.007    0.000    0.011    0.000 geo.py:209(<genexpr>)
+    51525    0.011    0.000    0.011    0.000 {method 'split' of 'str' objects}
+
+

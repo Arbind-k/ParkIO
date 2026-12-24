@@ -1,0 +1,32 @@
+{
+  "meter": {
+    "meters": 535,
+    "per_meter": 130,
+    "cases": 69550,
+    "counts": {
+      "meter_minimum_unconfirmed": 27664,
+      "failed": 0,
+      "meter_estimate": 39746,
+      "off_hours_only": 2140
+    }
+  },
+  "facility": {
+    "locations": 128,
+    "targets": 169,
+    "unlinked": [
+      "easy-54"
+    ],
+    "counts": {
+      "cases": 28469,
+      "withheld": 7672,
+      "failed": 0,
+      "estimated": 20718,
+      "check_price": 79
+    },
+    "comparison_cases": 2394,
+    "changed_cases": 74,
+    "changed_sites": 40,
+    "reduced_cases": 63,
+    "reduced_sites": 39
+  }
+}
