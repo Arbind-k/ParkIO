@@ -1,174 +1,116 @@
 <!doctype html>
 <html lang="en-CA">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>ParkIO · Downtown Vancouver</title>
-    <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="/style.css" />
-    <script src="/app.js" defer></script>
-  </head>
-  <body>
-    <header>
-      <a class="brand" href="/" aria-label="ParkIO home">
-        <svg viewBox="0 0 36 40" width="31" height="35" aria-hidden="true">
-          <path
-            d="M18 40C16 36 1 26 1 17A17 17 0 0 1 35 17C35 26 20 36 18 40Z"
-            fill="#087665"
-          />
-          <path
-            d="M14 24V10h5a5 5 0 0 1 0 10h-5"
-            stroke="#fff"
-            stroke-width="3.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            fill="none"
-          />
-        </svg>
-        <span>Park<span>IO</span></span>
-      </a>
-      <span class="region">Downtown Vancouver</span>
-      <span class="snapshot" id="snapshot">Local parking data</span>
-    </header>
-    <main>
-      <form id="filters" autocomplete="off">
-        <div class="searchbox">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2"
-            fill="none"
-            aria-hidden="true"
-          >
-            <circle cx="10" cy="10" r="7" />
-            <path d="m15 15 6 6" />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ParkIO · Downtown Vancouver</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" aria-label="ParkIO home">
+      <svg viewBox="0 0 36 40" width="29" height="32" aria-hidden="true">
+        <path d="M18 40C16 36 1 26 1 17A17 17 0 0 1 35 17C35 26 20 36 18 40Z" fill="#087665"/>
+        <path d="M14 24V10h5a5 5 0 0 1 0 10h-5" stroke="#fff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <span>Park<span>IO</span></span>
+    </a>
+    <span class="region">Downtown Vancouver</span>
+    <button id="info" type="button" aria-label="About rates and distances">
+      <span>Estimates in CAD</span><span class="info-icon" aria-hidden="true">i</span>
+    </button>
+  </header>
+  <main>
+    <form id="filters" autocomplete="off">
+      <h1><label for="address">Where are you going?</label></h1>
+      <div class="searchbox">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="address" type="search" placeholder="Venue, address or intersection" maxlength="180"
+               aria-controls="suggestions" aria-autocomplete="list" spellcheck="false">
+        <button id="go" type="submit">Search</button>
+        <div id="suggestions" hidden></div>
+      </div>
+      <div class="fields">
+        <label>Arrival · Vancouver<input type="datetime-local" id="arrival" min="2026-01-01T00:00" max="2027-12-31T23:59" required></label>
+        <label>Stay<select id="duration">
+          <option value="15">15 min</option><option value="30">30 min</option>
+          <option value="45">45 min</option><option value="60">1 hour</option>
+          <option value="90">1½ hours</option><option value="120" selected>2 hours</option>
+          <option value="180">3 hours</option><option value="240">4 hours</option>
+          <option value="300">5 hours</option><option value="360">6 hours</option>
+          <option value="420">7 hours</option><option value="480">8 hours</option>
+          <option value="540">9 hours</option><option value="600">10 hours</option>
+          <option value="720">12 hours</option><option value="1440">24 hours</option>
+        </select></label>
+        <label><span id="radius-label">Radius</span><select id="radius">
+          <option value="0.25">0.25 km</option><option value="0.5">0.50 km</option>
+          <option value="1">1.00 km</option><option value="1.5" selected>1.50 km</option>
+          <option value="3">3.00 km</option><option value="5">5.00 km</option>
+          <option value="8">8.00 km</option><option value="12">12.00 km</option>
+        </select></label>
+      </div>
+      <div class="preferences">
+        <label class="check"><input type="checkbox" id="event">Event parking</label>
+        <label class="sort"><span>Sort by</span>
+          <select id="sort">
+            <option value="nearest">Nearest to pin</option>
+            <option value="walk">Shortest walk</option>
+            <option value="cheapest">Lowest total</option>
+            <option value="drive">Shortest drive</option>
+          </select>
+        </label>
+      </div>
+    </form>
+    <section class="map" aria-label="Parking map">
+      <canvas id="map" aria-label="Tap the map or drag the coral pin to set your destination. You can also search by venue or address."></canvas>
+      <div id="mapnote">Tap the map or drag the pin</div>
+      <div class="zoom">
+        <button type="button" id="plus" aria-label="Zoom in">+</button>
+        <button type="button" id="minus" aria-label="Zoom out">−</button>
+        <button type="button" id="focus" title="Fit results" aria-label="Fit results">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/>
           </svg>
-          <input
-            id="address"
-            type="search"
-            placeholder="Address, place or intersection"
-            maxlength="180"
-            aria-label="Search address, place or intersection"
-            aria-controls="suggestions"
-            aria-autocomplete="list"
-          />
-          <button id="go" type="submit" aria-label="Find parking">
-            Search
-          </button>
-          <div id="suggestions" hidden></div>
-        </div>
-        <div class="fields">
-          <label
-            >Arrival · Vancouver<input
-              type="datetime-local"
-              id="arrival"
-              min="2026-01-01T00:00"
-              max="2027-12-31T23:59"
-              required
-          /></label>
-          <label
-            >Stay<select id="duration">
-              <option value="15">15 min</option>
-              <option value="30">30 min</option>
-              <option value="45">45 min</option>
-              <option value="60">1 hour</option>
-              <option value="90">1½ hours</option>
-              <option value="120" selected>2 hours</option>
-              <option value="180">3 hours</option>
-              <option value="240">4 hours</option>
-              <option value="360">6 hours</option>
-              <option value="480">8 hours</option>
-              <option value="540">9 hours</option>
-              <option value="720">12 hours</option>
-              <option value="1440">24 hours</option>
-            </select></label
-          >
-          <label
-            >Max drive<select id="radius">
-              <option>0.25 km</option>
-              <option>0.5 km</option>
-              <option>1 km</option>
-              <option selected>1.5 km</option>
-              <option>3 km</option>
-              <option>5 km</option>
-              <option>8 km</option>
-              <option>12 km</option>
-            </select></label
-          >
-        </div>
-        <div class="options">
-          <label class="check"
-            ><input type="checkbox" id="event" /> Event parking</label
-          >
-          <label class="sort"
-            >Sort paid by
-            <select id="sort">
-              <option value="cheapest">Lowest total</option>
-              <option value="nearest">Nearest</option>
-            </select></label
-          >
-        </div>
-      </form>
-      <section class="map" aria-label="Parking map">
-        <canvas
-          id="map"
-          aria-label="Tap the map or drag the coral pin to change your starting point. You can also use the search field."
-        ></canvas>
-        <div class="mapnote" id="mapnote">Tap the map or drag the pin</div>
-        <div class="zoom">
-          <button type="button" id="plus" aria-label="Zoom in">+</button>
-          <button type="button" id="minus" aria-label="Zoom out">−</button>
-          <button
-            type="button"
-            id="focus"
-            title="Fit results"
-            aria-label="Fit results"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="21"
-              height="21"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-            >
-              <circle cx="12" cy="12" r="7" />
-              <circle cx="12" cy="12" r="2" />
-              <path d="M12 1v5m0 12v5M1 12h5m12 0h5" />
-            </svg>
-          </button>
-        </div>
-        <div class="route" id="route" hidden></div>
-        <div class="credits">
-          <a
-            href="https://www.openstreetmap.org/copyright"
-            target="_blank"
-            rel="noopener"
-            >© OpenStreetMap contributors</a
-          >
-          ·
-          <a
-            href="https://opendata.vancouver.ca/pages/licence/"
-            target="_blank"
-            rel="noopener"
-            >City of Vancouver · OGL</a
-          >
-        </div>
-      </section>
-      <section id="results" aria-label="Parking options">
-        <aside id="timing" hidden aria-live="polite"></aside>
-        <div id="tabs" aria-label="Result categories"></div>
-        <div id="status" role="status" aria-live="polite">
-          Loading parking rates…
-        </div>
+        </button>
+      </div>
+      <div id="route" hidden aria-live="polite">
+        <div class="route-info"><strong id="map-address"></strong><p id="map-distance"></p></div>
+        <a id="directions" target="_blank" rel="noopener noreferrer" title="Walking directions in Google Maps" aria-label="Walking directions in Google Maps">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="m5 12 2-4 5-1 4 5 4 1M12 7l-2 7 5 3 1 5M10 14l-2 5-4 2" stroke-linejoin="round"/></svg>
+        </a>
+        <button id="route-toggle" type="button" aria-pressed="false"></button>
+      </div>
+      <div class="credits">
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+        · <a href="https://opendata.vancouver.ca/pages/licence/" target="_blank" rel="noopener">City of Vancouver · OGL</a>
+      </div>
+    </section>
+    <section id="results" aria-label="Parking options">
+      <div id="bar" hidden>
+        <div id="stats"></div>
+        <button id="tips" type="button" aria-expanded="false" aria-controls="notes" hidden>Tips &amp; offers</button>
+      </div>
+      <div id="list">
+        <div id="status" role="status" aria-live="polite">Loading parking rates…</div>
+        <div id="timing" hidden></div>
         <div id="cards"></div>
-        <div id="fine"></div>
-      </section>
-    </main>
-  </body>
+        <div id="notes" hidden></div>
+        <p id="fine" hidden></p>
+      </div>
+    </section>
+  </main>
+  <dialog id="about" aria-labelledby="about-title">
+    <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+    <h2 id="about-title">About these estimates</h2>
+    <p id="snapshot"></p>
+    <p>Totals cover your entire stay in Vancouver time. Confirm taxes, app fees, event prices and posted restrictions. There’s no live space or traffic data.</p>
+    <p><b>Walk estimates</b> follow nearby streets from parking to your pin at 80 metres a minute. Dotted ends include estimated access to the street. Sidewalks, crossings, stairs and gates can change the route. Drop the pin at your entrance for a closer estimate.</p>
+    <p><b>Shortest walk</b> limits results by estimated walk. <b>Nearest to pin</b> and <b>Lowest total</b> use a straight-line radius. The walking icon opens directions in Google Maps.</p>
+    <p><b>Reddit tips</b> are saved reports. Check the linked sources and signs. Price comparisons use ParkIO’s estimate for your stay, before any unconfirmed discounts.</p>
+    <p><b>Shortest drive</b> measures mapped roads from the destination pin to parking. Dotted gaps at each end are excluded. Check the entrance before driving.</p>
+    <p id="elapsed" hidden></p>
+  </dialog>
+</body>
 </html>

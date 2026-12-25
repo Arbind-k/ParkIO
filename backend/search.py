@@ -11,8 +11,11 @@ from copy import deepcopy
 from datetime import datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
+from time import perf_counter
 from urllib.parse import urlencode
 
+from . import community, shortlist
+from .walking import WalkNetwork
 from .clock import Stay, hours_ok, local, local_now, valid
 from .geo import Places, RoadNetwork, SearchError, metres, norm, street
 from .integrity import coordinates, reconcile, unique_by, validate_rows
@@ -363,6 +366,7 @@ class Engine:
         city = json.loads(gzip.decompress((HERE / "assets/city.json.gz").read_bytes()))
         osm = json.loads(gzip.decompress((HERE / "assets/roads.json.gz").read_bytes()))
         self.roads = RoadNetwork(osm)
+        self.walking = WalkNetwork(self.roads)
         self.road_date = osm["as_of"]
         self.route_sites = access_references(self.locations, osm)
         self.places = Places(city, osm, self.route_sites.values())
@@ -433,7 +437,8 @@ class Engine:
                 if nearby:
                     self.nearby[k] = nearby + ", Vancouver, BC"
         self.tip_points = []
-        for t in self.leads:
+        extras = community.extra_reports(self.locations, self.leads)
+        for t in (*self.leads, *extras):
             if t["topic"] not in {
                 "possible_free_curb",
                 "local_curb_report",
@@ -667,13 +672,21 @@ class Engine:
         )
 
     def search(self, query):
+        if isinstance(query, dict) and query.get("view") == "compact":
+            started = perf_counter()
+            request = dict(query)
+            del request["view"]
+            request.setdefault("sort", "nearest")
+            result = self._search(request, uncapped=False, compact=True)
+            result["calculation_ms"] = round((perf_counter() - started) * 1000, 2)
+            return result
         return self._search(query, uncapped=False)
 
     def compare_all(self, query):
         """Offline validation only. The HTTP endpoint always enforces the row cap."""
         return self._search(query, uncapped=True)
 
-    def _search(self, query, *, uncapped):
+    def _search(self, query, *, uncapped, compact=False):
         if not isinstance(query, dict):
             raise SearchError("Expected a JSON object.")
         if set(query) - FIELDS:
@@ -681,13 +694,33 @@ class Engine:
         q = {**DEFAULTS, **query}
         limit = check_number(q["limit"], 1, 20, "limit", True)
         radius = check_number(q["radius_km"], 0.01, MAX_KM, "radius_km")
-        if q["sort"] not in ("cheapest", "nearest"):
+        if compact and q["sort"] not in ("nearest", "cheapest", "walk", "drive"):
+            raise SearchError("Choose nearest, cheapest, walk or drive.")
+        if not compact and q["sort"] not in ("cheapest", "nearest"):
             raise SearchError("sort must be cheapest or nearest.")
         if not isinstance(q["include_tips"], bool):
             raise SearchError("include_tips must be true or false.")
         s = parse_stay(q)
         origin, start = self.origin(q)
-        drive = self.roads.distances(start, radius * 1000)
+        # Venue searches need nearby parking even when a one-way road makes the
+        # drive longer than the radius. The original API remains road-based.
+        direct = compact and q["sort"] != "drive"
+        drive = self.roads.distances(start, (MAX_KM if direct else radius) * 1000)
+        pin = coordinates(origin)
+        by_walk = compact and q["sort"] == "walk"
+        if compact:
+            walks = self.walking.to(
+                pin, radius * 1000 if by_walk else float("inf"), origin["label"]
+            )
+
+        def route_for(snap, point):
+            if direct and metres(pin, point) > radius * 1000:
+                return None
+            route = drive.route(snap)
+            if route and by_walk and walks.measure(point) is None:
+                return None
+            return route
+
         bins = {
             k: []
             for k in (
@@ -710,6 +743,11 @@ class Engine:
                 _state=state,
                 _snap=snap,
             )
+            if compact:
+                if by_walk:
+                    row["_range_m"] = walks.measure(coordinates(row))
+                else:
+                    row["_range_m"] = metres(pin, coordinates(row)) if direct else distance
             bins[group].append(row)
 
         seen = set()
@@ -725,7 +763,7 @@ class Engine:
         for k, station, snap in self.options:
             if k in self.unmatched_meters:
                 continue
-            route = drive.route(snap)
+            route = route_for(snap, coordinates(station or self.route_sites[k]))
             if not route:
                 continue
             t = self.locations[k]
@@ -794,7 +832,7 @@ class Engine:
             if not benefit(o, s, self.hours[k]):
                 continue
             snap = self.snaps[k]
-            route = drive.route(snap)
+            route = route_for(snap, coordinates(self.route_sites[k]))
             if not route:
                 continue
             offer = {
@@ -821,7 +859,9 @@ class Engine:
             add("conditional_free", offer, snap, route)
         if q["include_tips"]:
             for t, y, x, snap in self.tip_points:
-                route = drive.route(snap)
+                if t.get("compact_only") and not compact:
+                    continue
+                route = route_for(snap, (y, x))
                 if not route:
                     continue
                 related = self.locations.get(t["location_id"], {})
@@ -834,6 +874,7 @@ class Engine:
                     "community_tips",
                     dict(
                         lead_id=t["lead_id"],
+                        **({"_related": t["location_id"]} if compact else {}),
                         name=t["place"],
                         address=label + ", Vancouver, BC",
                         latitude=y,
@@ -863,9 +904,6 @@ class Engine:
                 r.get("offer_id", ""),
                 r.get("lead_id", ""),
             )
-
-        for items in bins.values():
-            items.sort(key=by_distance)
 
         def by_cost(r):
             return (r["estimated_total_cad"], *by_distance(r))
@@ -912,6 +950,25 @@ class Engine:
                 if r.get("estimated_total_cad") is not None
                 else "unknown",
             )
+
+        road = self.roads.edges[start.edge][4] or "Unnamed access road"
+        if origin["source"] in ("pin", "intersection", "landmark"):
+            nearest_label = self.places.nearby_address(*coordinates(origin))
+            origin = {
+                **origin,
+                "nearby_address": nearest_label + ", Vancouver, BC"
+                if nearest_label
+                else None,
+            }
+
+        if compact:
+            return shortlist.build(
+                bins, q, s, origin, road, drive, annotate, self.later_prices,
+                self.delay_suggestion(s, shifted, future), walks,
+            )
+
+        for items in bins.values():
+            items.sort(key=by_distance)
 
         def summary(r):
             if not r:
@@ -981,15 +1038,6 @@ class Engine:
                 point = r.pop("_snap")
                 r["road_path"] = drive.path(point, r.pop("_state"))
 
-        road = self.roads.edges[start.edge][4] or "Unnamed access road"
-        if origin["source"] in ("pin", "intersection", "landmark"):
-            nearest_label = self.places.nearby_address(*coordinates(origin))
-            origin = {
-                **origin,
-                "nearby_address": nearest_label + ", Vancouver, BC"
-                if nearest_label
-                else None,
-            }
         notices = [
             "Driving distance follows the mapped car roads between the matched points. Dotted gaps are excluded. No walking route, live vacancy, traffic or temporary closures.",
             "Prices are estimates in CAD. Check the signs, vehicle eligibility and any gate or event conditions.",

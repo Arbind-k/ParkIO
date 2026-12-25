@@ -242,6 +242,13 @@ class Places:
                 self.index[norm(alias)] = [
                     dict(matches[0], label=alias + " · " + target)
                 ]
+        # In this Vancouver-only index use the venue's actual name and point.
+        for alias, venue in (("Rogers Stadium", "Rogers Arena"),
+                             ("BC Place Stadium", "BC Place"),
+                             ("B.C. Place", "BC Place")):
+            matches = self.index.get(norm(venue))
+            if matches and not self.index.get(norm(alias)):
+                self.index[norm(alias)] = list(matches)
         for name in ("Granville", "Burrard", "Vancouver City Centre"):
             matches = self.index.get(norm(name))
             if matches:

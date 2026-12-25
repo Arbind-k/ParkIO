@@ -1,6 +1,6 @@
 # ParkIO parking search
 
-Find the cheapest eligible paid stay and the nearest option with no standard meter fee in downtown Vancouver. A local map and a JSON API use the same calculation. The pin or typed address is the **start** of each drive. Distances are in kilometres. Prices are estimates in Canadian dollars.
+Search by venue, address, intersection or map pin in downtown Vancouver. The map shows up to five paid options and two meters with no standard fee for the entire stay. Each price estimates the full stay in CAD. The local dataset has no live vacancies.
 
 ## Run on a Mac
 
@@ -15,11 +15,45 @@ python3 -m backend
 
 Use Python 3.12 with the standard time zone database to reproduce the audited environment. The server needs no third-party Python packages, map keys, network connection or database setup. For a busy port, run `python3 -m backend --port 8080` and open [port 8080](http://127.0.0.1:8080). To use an external copy of the export, pass `--data-root "/path/to/ParkIO_Cleaned_Data"`.
 
-**Trying it out.** Search for Rogers Arena, 999 Canada Place or Burrard & Robson. Tap an empty part of the map to drop the coral pin, drag that pin to move it or drag the background to pan. Select a numbered result for its route, parking address, entrance and payment details. Change the arrival, stay length and maximum drive. Choose **Event parking** if a special tariff might apply. Sort paid results by total or distance. The map shows up to eight markers per category, and tab counts reflect all matches in range.
+**Using the map.** Select the search field to try BC Place or Rogers Arena. Type another destination, tap the map or drag the coral pin. Changing the arrival, stay, radius or event setting recalculates the shortlist. Select a price marker or a result to highlight the same location on the map. Each row includes a walk estimate to your destination. The walking icon opens Google Maps with both endpoints filled in. Use the chevron for charges, distances, payment zone, entrance and applicable discounts. **Show drive** displays the blue road route from the destination pin. The information button in the header shows the rate date and calculation time.
 
 Keep the unauthenticated server on loopback. The audit uses Python 3.12. See the [repository guide](../README.md) for reproducible setup, troubleshooting and the evidence suite.
 
-## Audited distance and billing contract
+## Map view
+
+The page sends `"view": "compact"` to `POST /api/search`. Older integrations can omit `view` to keep the original detailed response.
+
+```json
+{
+  "view": "compact",
+  "address": "BC Place",
+  "arrival": "2026-12-25T21:45",
+  "duration_minutes": 120,
+  "radius_km": 1.5,
+  "sort": "nearest",
+  "event": "unknown"
+}
+```
+
+- **Nearest to pin** (`nearest`, the compact default) uses straight-line distance to the actual destination, with lower totals breaking distance ties. **Lowest total** (`cheapest`) compares the requested stay price, then proximity. Both apply the radius around the destination. Listings still need a mapped road connection within the network search limit of 12 km. The list also shows the estimated walk, which can be longer than this radius.
+- **Shortest walk** (`walk`) filters and sorts all eligible options by the estimated walk to the pin before selecting the top results. The distance control becomes **Max walk**. Ties use price. Unknown walks are excluded from this sort.
+- **Shortest drive** (`drive`) uses the original mapped driving distance from a road near the destination, including one-way rules. In this mode the distance filter becomes a maximum drive. Dotted gaps are excluded from road lengths. The destination is a reference point, not a separate driver GPS location.
+- `options` contains distinct parking addresses or blocks, up to five `paid` and two `waived`. The API sorts unrounded distances and returns kilometres to two decimal places. The UI formats money to cents. A rounded distance below 0.01 km is displayed as `<0.01 km` when it would otherwise display as zero. Smaller `limit` values reduce each group. Higher values never expand these caps.
+- If no stay total can be calculated, eligible unconfirmed listings may appear as `confirm` in distance order. The amount is null and the page says **Check price**. The tips panel groups up to five nearby Reddit reports separately from up to five other offers, reports or event rates. There are no empty category tabs.
+- An applied discount is included in the quoted total. A later start uses a separate calculation for the same duration. The **Try** control changes the arrival and reruns the whole search. During the half-hour before 10 PM, `free_later` appears only if at least one eligible meter has a waiver for the full shifted stay. Never assume a future waiver applies earlier. Confirm signs, payment terms and event restrictions on site.
+- `calculation_ms` measures backend search processing only. It does not represent travel time, queue time or loading time.
+
+## Walking and community tips
+
+- Each compact option has `walk.distance_km`, `walk.minutes` and a street `walk.path` from parking toward the destination. The walk includes the two dotted access gaps. Kilometres are rounded after ranking. Minutes round up using 80 metres per minute. On a missing route the response has `walk.basis = "unavailable"` and a directions link, without a guessed distance. The other sorts keep showing the space.
+- This is a planning estimate from the existing local street network. The model follows streets in either direction, ignores vehicle turn rules, and excludes major ramps, motorways, trunks and named viaducts or tunnels. It cannot verify sidewalks, pedestrian permission, crossings, stairs, closures or entrance locations. For the BC Place and Rogers Arena centre pins the calculation compares nearby street approaches. Drop the pin at your gate for a more specific estimate. Use pedestrian directions for navigation.
+- A `reddit` entry links to a saved discussion, with a correction or conditions where known. The app also checks for a local match to [a fan’s Keefer Street suggestion](https://www.reddit.com/r/CFL/comments/1grm2by/). There is no live Reddit feed. No post supplies a ranked price. The comparison button uses a full-stay estimate for the same facility, including only comparable tax labels. A reported waiver remains conditional. Check registration, purchase, expiry and event rules.
+- Nearby reports can appear even when no meter has a waiver. Empty sections are hidden. Use `include_tips: false` to omit both tip lists. A web link to search Reddit can appear when there are no saved Reddit reports.
+- The server computes estimates offline. Following a [walking directions link](https://developers.google.com/maps/documentation/urls/get-started) sends the two coordinates to Google Maps. Source links and Reddit search also open external sites only on request.
+
+## Detailed API and billing contract
+
+The remaining API examples describe the original response with `view` omitted.
 
 - `driving_km` retains the original road-only definition, rounded to the nearest metre. `drive_m` carries that same result to six decimals. The routing algorithm compares unrounded distances. `straight_line_m` measures the geographic pin to the listing coordinate.
 - Coordinates in `origin.road_point`, `access_point` and `road_path` are latitude first. The first and last vertices equal the two matching points. `origin.snap_distance_m` and `destination_snap_m` are excluded gaps. Confidence is either `approximate` or `review`. An entrance coordinate remains inferred even at zero gap.
@@ -128,7 +162,7 @@ Run from the ParkIO root with the full cleaned export.
 python3 -m unittest discover -s backend/tests -v
 ```
 
-The current suite has 77 tests. See [the December 23 review](../audit/PRICING_AND_ROUTES.md) for repeatable pricing, map and browser checks. The original tests compare 10,700 guide billing cases for screened meters after cent rounding and 16 facility scenarios from `04_Validation/pricing_test_results.csv`. The arithmetic comparison deliberately bypasses stay limits to match the guide's isolated calculation. API calls always apply limits. Other tests cover actual restrictions, timing alternatives, one-way detours, blocked turns, route lengths, address matching, overnight transitions, separate tip and offer groups, ranking and HTTP errors.
+Run just the compact map checks with `python3 -m unittest discover -s backend/tests -p test_shortlist.py -v` and `python3 -m unittest discover -s backend/tests -p test_walk.py -v`. See [the December 23 review](../audit/PRICING_AND_ROUTES.md) for repeatable pricing, map and browser checks. The original tests compare 10,700 guide billing cases for screened meters after cent rounding and 16 facility scenarios from `04_Validation/pricing_test_results.csv`. The arithmetic comparison deliberately bypasses stay limits to match the guide's isolated calculation. API calls always apply limits. Other tests cover actual restrictions, timing alternatives, one-way detours, blocked turns, route lengths, address matching, overnight transitions, separate tip and offer groups, ranking and HTTP errors.
 
 ## Map data and optional refresh
 

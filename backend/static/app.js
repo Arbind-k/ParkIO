@@ -1,28 +1,28 @@
 "use strict";
-const $ = (id) => document.getElementById(id);
-const money = (n) => "$" + n.toFixed(2);
-const km = (r) => r.drive_m < 1 ? "<1 m" : r.driving_km.toFixed(3) + " km";
-const short = (r) => r.address.replace(/, Vancouver, BC$/i, "");
-const groups = {
-  paid: "Paid",
-  check_price: "Check price",
-  no_meter_fee: "$0 meters",
-  conditional_free: "Offers",
-  community_tips: "Tips",
-  event_rates: "Events",
+const $ = id => document.getElementById(id);
+const address = $("address"), list = $("list"), cards = $("cards");
+const statusLine = $("status"), suggestions = $("suggestions");
+const notes = $("notes"), tips = $("tips"), timing = $("timing");
+let data = null, active = 0, expanded = -1, showDrive = false;
+let where = { address: "Rogers Arena" }, chosenLabel = where.address;
+let searchNumber = 0, suggestNumber = 0, debounce, controller;
+const options = () => data?.options || [];
+const selected = () => options()[active];
+const money = n => Number.isFinite(n) ? "$" + n.toFixed(2) : "Check price";
+const km = n => n === 0 ? "<0.01 km" : n.toFixed(2) + " km";
+const short = label => label.replace(/, Vancouver, BC$/i, "");
+const shortAddress = row => short(row.address).split(" · ").pop()
+  .replace(/\bBoulevard\b/gi, "Blvd").replace(/\bStreet\b/gi, "St")
+  .replace(/\bAvenue\b/gi, "Ave").replace(/\bCrescent\b/gi, "Cres");
+const clock = value => {
+  const [, h, m] = value.match(/(\d{2}):(\d{2})/);
+  return (Number(h) % 12 || 12) + ":" + m + (Number(h) < 12 ? " AM" : " PM");
 };
-const explanations = {
-  paid: "Estimated stay in CAD · shortest mapped drive",
-  check_price:
-    "The minimum payment or current rate needs confirmation. Check the machine or app before parking.",
-  no_meter_fee:
-    "No standard meter fee for this stay. Check overnight signs and limits.",
-  conditional_free:
-    "Free only if you satisfy each offer’s conditions. Check the details.",
-  community_tips:
-    "Local and Reddit reports. Some are outdated or disputed. Check the source before parking.",
-  event_rates:
-    "Event prices vary. Contact the operator for your specific event.",
+const timeRange = (a, b) => {
+  let start = clock(a), end = clock(b);
+  const next = b.includes("(+1 day)") || (a.includes("T") && b.slice(0, 10) > a.slice(0, 10));
+  if (!next && start.slice(-2) === end.slice(-2)) start = start.slice(0, -3);
+  return start + "–" + end + (next ? " (+1 day)" : "");
 };
 const make = (tag, text, cls) => {
   const node = document.createElement(tag);
@@ -30,488 +30,494 @@ const make = (tag, text, cls) => {
   if (cls) node.className = cls;
   return node;
 };
-function line(parent, label, value, cls) {
+function line(parent, label, value) {
   if (!value) return;
-  const p = make("p", undefined, cls);
+  const p = make("p");
   if (label) p.append(make("b", label + " "));
   p.append(document.createTextNode(value));
   parent.append(p);
 }
-function link(parent, label, url) {
-  if (!url || !/^https?:\/\//i.test(url)) return;
-  const a = make("a", label);
-  a.href = url;
-  a.rel = "noopener noreferrer";
-  a.target = "_blank";
-  parent.append(a);
-}
-async function request(path, query) {
-  const response = await fetch(
-    path,
-    query
-      ? {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(query),
-        }
-      : {},
-  );
-  const body = await response.json();
-  if (!response.ok)
-    throw Object.assign(new Error(body.error || "Search unavailable."), {
-      choices: body.suggestions,
-    });
-  return body;
-}
-const address = $("address"),
-  statusLine = $("status"),
-  cards = $("cards"),
-  tabs = $("tabs"),
-  suggestions = $("suggestions");
-let chosenLabel = "",
-  data = null,
-  group = "paid",
-  active = 0,
-  where = { address: "Rogers Arena" },
-  searchNumber = 0,
-  suggestNumber = 0,
-  debounce;
-const options = () => data?.[group] || [];
-const selected = () => options()[active];
-function durationLabel(n) {
-  return n % 60 ? n + " min" : n / 60 + (n === 60 ? " hour" : " hours");
-}
-function localTime(iso) {
-  // These are already Vancouver times. Do not convert to the device time zone.
-  const [hour, min] = iso.slice(11, 16).split(":").map(Number);
-  if (!hour && !min) return "midnight";
-  return (hour % 12 || 12) + ":" + String(min).padStart(2, "0") + (hour >= 12 ? " PM" : " AM");
-}
-function showTiming(previous) {
-  const box = $("timing"), later = data.free_later;
-  if (!later && !previous) return;
-  box.hidden = false;
-  const action = make("button");
-  action.type = "button";
-  if (later) {
-    box.append(make("strong", "Arrive " + later.wait_minutes + " min later for a $0 meter fee"));
-    line(box, "", localTime(later.arrival) + " to " + localTime(later.departure) +
-      " · " + durationLabel(data.duration_minutes), "window");
-    line(box, "Nearby", later.examples.map(short).join(" · "), "places");
-    action.textContent = "Show $0 meters at " + localTime(later.arrival);
-    box.append(action);
-    line(box, "", later.warning, "signs");
-    action.onclick = () => {
-      $("arrival").value = later.arrival;
-      search(data.arrival);
-    };
-  } else {
-    box.classList.add("applied");
-    line(box, "Updated stay", localTime(data.arrival) + " to " + localTime(data.departure));
-    action.textContent = "Back to " + localTime(previous);
-    box.append(action);
-    action.onclick = () => {
-      $("arrival").value = previous;
-      search();
-    };
+function links(parent, ...items) {
+  const group = make("div", undefined, "links");
+  for (const [label, url] of items) {
+    if (!url || !/^https?:\/\//i.test(url)) continue;
+    const a = make("a", label);
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    group.append(a);
   }
+  if (group.childElementCount) parent.append(group);
 }
-function purchaseLabel(part) {
-  if (!part || !(part.billed_minutes > part.stay_minutes)) return "";
-  return durationLabel(part.stay_minutes) + " stay · " + durationLabel(part.billed_minutes) + " billed";
+async function request(path, body, signal) {
+  const response = await fetch(path, body ? {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(body), signal,
+  } : {signal});
+  const result = await response.json();
+  if (!response.ok) throw Object.assign(new Error(result.error || "Search unavailable."), {
+    choices: result.suggestions,
+  });
+  return result;
 }
-function describeRate(rate) {
-  const value =
-    rate.amount_cad === null
-      ? "Quote required"
-      : money(rate.amount_cad) +
-        (rate.upper_amount_cad !== null
-          ? "–" + money(rate.upper_amount_cad)
-          : "");
-  const when =
-    rate.start_local || rate.end_local
-      ? (rate.start_local || "?") + "–" + (rate.end_local || "?")
-      : "";
-  const rateLabel = rate.product.replaceAll("_", " ");
-  return [
-    rateLabel.slice(0, 1).toUpperCase() + rateLabel.slice(1),
-    value,
-    rate.minutes ? rate.minutes + " min" : "",
-    rate.days === "unspecified" ? "days unconfirmed" : rate.days,
-    when,
-    rate.terms,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+function eventRate(rates) {
+  if (!rates?.length) return "";
+  const values = rates.map(r => {
+    if (r.amount_cad == null) return "Confirm with the operator";
+    return money(r.amount_cad) + (r.upper_amount_cad != null ? "–" + money(r.upper_amount_cad) : "")
+      + (r.minutes ? " per " + r.minutes + " min" : r.product === "event_hourly" ? "/h" : "")
+      + (r.terms ? " · " + r.terms : "");
+  });
+  return [...new Set(values)].join(" / ");
 }
-function details(r) {
+function rateButton(label, arrival) {
+  const btn = make("button", label, "try");
+  btn.type = "button";
+  btn.onclick = () => {
+    $("arrival").value = arrival;
+    search();
+  };
+  return btn;
+}
+function walkLabel(r) {
+  const w = r.walk;
+  if (w?.distance_km == null) return "Walk unavailable";
+  if (w.minutes === 0) return "At destination";
+  return (w.distance_km ? "≈" : "") + km(w.distance_km) + " walk · " + w.minutes + " min";
+}
+function details(r, index) {
   const d = make("div", undefined, "extra");
-  const start = data.origin;
-  const payment = r.meter_payment;
-  if (r.access_note) line(d, "Check entrance", r.access_note, "warn");
-  if (r.price_basis === "conflicting_rates") line(d, "Check rate", r.warnings[0], "warn");
-  if (payment?.needs_confirmation) {
-    line(d, "Payment", "Some older machines have a " +
-      money(payment.older_station_minimum_cad) + " minimum. Newer ones may sell " +
-      payment.newer_station_step_minutes + "-minute blocks. App rules vary.", "warn");
+  d.id = "detail-" + index;
+  const info = r.details;
+  const meter = r.kind === "street_meter";
+  if (!meter && r.name && short(r.address).toLowerCase() !== r.name.toLowerCase()) {
+    const name = r.name.split(" · ")[0];
+    if (!name.includes(short(r.address))) line(d, "", name);
   }
-  for (const part of r.breakdown || []) {
-    const label = r.breakdown.length > 1 ? purchaseLabel(part) : "";
-    line(d, part.from + "–" + part.until, [
-      part.description,
-      part.amount_cad === null ? "Check price" : money(part.amount_cad),
-      part.limit_minutes ? part.limit_minutes + " min max" : "",
-      label,
-    ].filter(Boolean).join(" · "));
+  if (r.operator && !meter && !r.name?.includes(r.operator)) line(d, "Operator", r.operator);
+  if (meter && info.nearby_address) line(d, "Near", short(info.nearby_address));
+  if (r.payment_zone || r.side || r.lot_number) {
+    const lot = r.lot_number && !r.station_id ? "Lot " + r.lot_number : "";
+    const zone = r.payment_zone ? "Zone " + r.payment_zone : "";
+    line(d, "", [lot, zone, r.side && r.side + " side"].filter(Boolean).join(" · "));
   }
-  line(d, "Mapped drive", start.road + " to " + (r.approach_street || "access road") + ".");
-  line(d, "Dotted gaps excluded", Math.round(start.snap_distance_m) + " m at the pin and " +
-    Math.round(r.destination_snap_m) + " m at parking. Check both access points.", 
-    start.snap_confidence === "review" || r.access_confidence === "review" ? "warn" : "");
-  line(d, "Straight line", Math.round(r.straight_line_m) + " m between pins. Walking distance unavailable.");
-  if (r.nearby_address)
-    line(d, "Nearby address", r.nearby_address + " (approximate)");
-  if (r.payment_zone && r.kind !== "street_meter")
-    line(d, "Payment zone", r.payment_zone);
-  if (r.eligibility) line(d, "For", r.eligibility);
-  if (r.reported_terms) line(d, "Reported", r.reported_terms);
-  if (r.conditions) line(d, "Conditions", r.conditions);
-  if (r.review) line(d, "Check", r.review, "warn");
-  if (r.entrance) line(d, r.station_id ? "Station" : "Entrance", r.entrance);
-  if (r.hours) line(d, "Access", r.hours);
-  if (r.limit_minutes || r.valid_through || r.from || r.until) {
-    line(
-      d,
-      "Offer",
-      [
-        r.days !== "unspecified" ? r.days : "",
-        r.limit_minutes ? r.limit_minutes + " min max" : "",
-        r.from ? "from " + r.from : "",
-        r.until ? "until " + r.until : "",
-        r.valid_through ? "ends " + r.valid_through : "",
-      ]
-        .filter(Boolean)
-        .join(" · "),
-    );
+  if (!meter) {
+    line(d, "Entrance", info.entrance);
+    line(d, "Access", info.hours);
   }
-  if (r.schedule?.length)
-    line(
-      d,
-      "Meter rates",
-      r.schedule
-        .map(
-          (b) =>
-            b.from +
-            "–" +
-            b.until +
-            " " +
-            money(b.hourly_cad) +
-            "/h" +
-            (b.limit_minutes ? " (" + b.limit_minutes + " min max)" : ""),
-        )
-        .join(" · ") + " · 22:00–09:00 no standard fee where permitted.",
-    );
-  if (r.cheaper_starts_today?.length) {
-    line(
-      d,
-      "Same stay, lower cost",
-      r.cheaper_starts_today
-        .map(
-          (t) =>
-            t.arrive_at +
-            "–" +
-            t.leave_at +
-            " · " +
-            money(t.estimated_total_cad) +
-            " (save " +
-            money(t.savings_cad) +
-            ")" +
-            (t.price_basis === "off_hours_only" ? " where signs allow" : ""),
-        )
-        .join(" / "),
-    );
+  if (info.charges?.length) {
+    for (const part of info.charges) {
+      const p = make("div", undefined, "charge");
+      let label = timeRange(part.from, part.until);
+      if (part.hourly_cad) label += " · " + money(part.hourly_cad) + "/h";
+      else if (part.amount_cad === 0 && part.hourly_cad === 0) label += " · No meter fee";
+      else if (part.description === "Flat fee") label += " · Flat fee";
+      p.append(make("span", label), make("b", money(part.amount_cad)));
+      d.append(p);
+    }
   }
-  if (r.event_rates?.length)
-    for (const t of r.event_rates) line(d, "", describeRate(t), "warn");
-  if (r.tariffs?.length) {
-    const more = make("details");
-    more.append(make("summary", "Rates & discounts for this day"));
-    for (const t of r.tariffs) line(more, "", describeRate(t));
-    d.append(more);
+  if (r.status === "waived") line(d, "", "No meter fee for this stay. Check the posted parking limits.");
+  if (r.status === "confirm") line(d, "", info.reason);
+  if (r.status === "paid" && info.rate_note) line(d, "", info.rate_note);
+  if (r.event_sensitive || info.event_rates)
+    line(d, "Event rates", eventRate(info.event_rates) || "May replace the regular price.");
+  line(d, "", info.access_note);
+  if (r.later) {
+    const when = clock(r.later.arrive_at);
+    const price = r.later.estimated_total_cad ? money(r.later.estimated_total_cad) + " total" : "no meter fee where permitted";
+    const delay = r.later.wait_minutes <= 60 ? " (wait " + r.later.wait_minutes + " min)" : "";
+    d.append(rateButton("Arrive at " + when + delay + " for " + price,
+      data.arrival.slice(0, 11) + r.later.arrive_at));
   }
-  const warnings = (r.warnings || []).filter((v, i) =>
-    v && v !== r.entrance && v !== r.access_note &&
-    !(i === 0 && (r.price_basis === "conflicting_rates" || payment?.needs_confirmation)));
-  if (warnings.length) line(d, "", warnings.join(" "), "warn");
-  const links = make("p", undefined, "links");
-  link(links, "Map pin ↗", r.map_url);
-  link(
-    links,
-    r.source_url?.includes("reddit.") ? "Reddit ↗" : "Source ↗",
-    r.source_url,
-  );
-  link(links, "Cross-check ↗", r.cross_check);
-  d.append(links);
+  const route = data.sort === "walk" || data.sort === "drive" ? ""
+    : " · " + km(r.distance_km) + " straight line";
+  line(d, "From pin", km(r.driving_km) + " drive" + route);
+  line(d, "To " + short(data.destination.label), walkLabel(r));
+  links(d, ["Walking directions", r.walk.directions_url], ["Parking pin", r.map_url], ["Rates", r.source_url]);
   return d;
 }
-function selectRow(index, focusCard = false) {
-  active = index;
-  const r = selected();
-  Array.from(cards.children).forEach((el, i) => {
-    const on = i === index;
-    el.classList.toggle("active", on);
-    el.firstChild.setAttribute("aria-pressed", String(on));
-    el.querySelector(".extra")?.remove();
-    if (on) {
-      el.append(details(r));
-      if (focusCard && window.innerWidth > 760)
-        $("results").scrollTo({
-          top: el.offsetTop - tabs.offsetHeight - 8,
-          behavior: "smooth",
-        });
-    }
-  });
-  $("route").hidden = !r;
-  if (r) {
-    $("route").replaceChildren(
-      make("b", km(r) + " drive"),
-      document.createTextNode(short(r)),
-    );
+function rowItem(r, i) {
+  const item = make("article", undefined, "spot " + r.status);
+  const btn = make("button", undefined, "select");
+  const title = shortAddress(r);
+  const location = make("span", undefined, "location");
+  const meta = make("span", undefined, "meta");
+  const kind = r.status === "waived" ? "No meter fee" : r.kind === "street_meter" ? "Meter"
+    : r.station_id ? "Park station" : "Lot";
+  meta.append(make("span", walkLabel(r), "walk"));
+  if (data.sort === "drive") meta.append(make("span", km(r.driving_km) + " drive"));
+  else if (!r.walk.path) meta.append(make("span", km(r.distance_km) + " away"));
+  meta.append(make("span", kind));
+  location.append(make("strong", title), meta);
+  if (r.discount) {
+    const saved = r.savings_cad > 0 ? " · Save " + money(r.savings_cad) : "";
+    const label = r.discount.includes(",") ? "Price caps applied" : r.discount;
+    location.append(make("span", label + saved, "saving"));
   }
-  draw();
+  const price = make("span", money(r.estimated_total_cad), "price");
+  if (r.tax_extra && r.status === "paid") price.append(make("small", "+ tax", "extra-charge"));
+  btn.append(make("span", String(i + 1), "rank"), location, price);
+  btn.onclick = () => selectRow(i);
+  const toggle = make("button", undefined, "expand");
+  toggle.type = "button";
+  toggle.setAttribute("aria-label", "Details for " + title);
+  toggle.setAttribute("aria-controls", "detail-" + i);
+  toggle.onclick = () => selectRow(i, true);
+  const more = details(r, i);
+  more.hidden = true;
+  item.append(btn, toggle, more);
+  return item;
 }
-function showGroup(key) {
-  group = key;
-  active = 0;
-  cards.replaceChildren();
-  tabs.replaceChildren();
-  for (const [id, name] of Object.entries(groups)) {
-    if (["event_rates", "check_price"].includes(id) && !data.counts[id]) continue;
-    if (id === "no_meter_fee" && data.counts.check_price && !data.counts[id]) continue;
-    const btn = make("button", name);
-    btn.setAttribute("aria-pressed", String(id === group));
-    btn.dataset.group = id;
-    btn.append(make("small", data.counts[id]));
-    btn.onclick = () => {
-      showGroup(id);
-      fit();
-    };
-    tabs.append(btn);
-  }
-  const rows = options();
-  const prefix = rows.length ? "" : "No matches for this stay in range. ";
-  statusLine.textContent = prefix + explanations[key];
-  if (data.origin.address_spread_m)
-    line(statusLine, "Multiple address points", "Spread " + Math.round(data.origin.address_spread_m) + " m. Confirm the pin.", "warn");
-  if (data.origin.snap_confidence === "review")
-    line(statusLine, "Check start", Math.round(data.origin.snap_distance_m) +
-      " m from pin on " + data.origin.road + ".", "warn");
-  if (
-    key === "paid" &&
-    data.sort === "cheapest" &&
-    data.best.nearest_paid &&
-    (rows[0]?.location_id !== data.best.nearest_paid.location_id ||
-      rows[0]?.station_id !== data.best.nearest_paid.station_id)
-  ) {
-    const n = data.best.nearest_paid;
-    line(
-      statusLine,
-      "Nearest paid",
-      short(n) + " · " + money(n.estimated_total_cad) + " · " + km(n),
-    );
-  }
-  rows.forEach((r, i) => {
-    const item = make("article"),
-      btn = make("button", undefined, "select");
-    btn.append(make("strong", i + 1 + ". " + short(r)));
-    const price =
-      r.estimated_total_cad !== null
-        ? money(r.estimated_total_cad)
-        : key === "conditional_free"
-          ? "$0 if eligible"
-          : key === "event_rates"
-            ? "Check rate"
-            : key === "check_price" ? "Check price" : "Unverified";
-    btn.append(
-      make(
-        "span",
-        price,
-        "price" + (r.estimated_total_cad === null ? " smallprice" : ""),
-      ),
-    );
-    const sub =
-      r.kind === "street_meter"
-        ? [r.side, r.payment_zone ? "Zone " + r.payment_zone : r.name]
-            .filter(Boolean)
-            .join(" · ")
-        : r.topic
-          ? r.topic.startsWith("reddit")
-            ? "Reddit report"
-            : "Local report"
-          : r.name +
-            (r.lot_number && !r.station_id ? " · Lot " + r.lot_number : "");
-    btn.append(make("span", sub, "name"), make("span", km(r) + " drive", "km"));
-    if (r.price_basis === "conflicting_rates") {
-      btn.append(make("span", "Conflicting published rates", "badge confirm"));
-    } else if (r.meter_payment?.needs_confirmation) {
-      btn.append(make("span", r.meter_payment.paid_minutes + " min in paid hours · Minimum may apply", "badge confirm"));
-    } else if (r.breakdown?.length === 1 && purchaseLabel(r.breakdown[0])) {
-      btn.append(make("span", purchaseLabel(r.breakdown[0]), "badge"));
-    } else if (r.breakdown?.length > 1 && r.kind !== "street_meter") {
-      btn.append(make("span", "Rate changes at " + r.breakdown[1].from, "badge"));
+function otherNotes() {
+  for (const t of data.tips || []) {
+    const article = make("article", undefined, t.type);
+    const tag = t.type === "offer" ? "Customer offer" : t.type === "event" ? "Event rate" : "Community tip · Verify";
+    const top = make("div", undefined, "quick");
+    top.append(make("span", tag), make("span", km(t.distance_km) + (data.sort === "drive" ? " drive" : data.sort === "walk" ? " walk" : " away")));
+    article.append(top, make("h3", shortAddress(t)));
+    if (t.type === "offer") {
+      const limit = t.limit_minutes ? " · " + t.limit_minutes + " min max" : "";
+      line(article, "No fee for", t.eligibility + limit);
+      line(article, "", t.conditions);
+      const times = [t.days && !["daily", "unspecified"].includes(t.days) ? t.days : "",
+        t.from && "from " + clock(t.from), t.until && "until " + clock(t.until),
+        t.valid_through && "through " + t.valid_through].filter(Boolean);
+      line(article, "", times.join(" · "));
+    } else if (t.type === "event") {
+      line(article, "", eventRate(t.rates));
+      line(article, "", "Confirm the price for your event.");
+    } else {
+      // Keep the correction prominent. Unverified reports never become quotes.
+      line(article, "", t.review);
+      if (t.reported_terms) {
+        const more = make("details");
+        more.append(make("summary", "Reported terms"), make("p", t.reported_terms));
+        article.append(more);
+      }
     }
-    if (r.discount)
-      btn.append(
-        make(
-          "span",
-          r.discount + (r.savings_cad ? " · Save " + money(r.savings_cad) : ""),
-          "badge",
-        ),
-      );
-    btn.onclick = () => {
-      selectRow(i);
-      fit();
-    };
-    item.append(btn);
-    cards.append(item);
+    links(article, ["Map", t.map_url], ["Source", t.source_url], ["Cross-check", t.cross_check]);
+    notes.append(article);
+  }
+}
+function cheaperBy(t) {
+  const current = selected(), q = t.quote;
+  if (!q || current?.status !== "paid" || current.location_id === q.location_id ||
+      Boolean(current.tax_extra) !== q.tax_extra) return 0;
+  return Math.max(0, Math.round((current.estimated_total_cad - q.total_cad) * 100) / 100);
+}
+function compareTip() {
+  if (!notes.hidden || tips.hidden) return;
+  const best = Math.max(0, ...(data.reddit || []).map(cheaperBy));
+  tips.textContent = data.reddit?.length ? (data.tips?.length ? "Reddit & offers" : "Reddit tips") : "Tips & offers";
+  if (best > 0) {
+    tips.textContent = "Reddit tips";
+    tips.append(make("span", "≈" + money(best) + " less", "difference"));
+    tips.title = "Estimated savings on regular rates compared with option " + (active+1);
+  } else tips.removeAttribute("title");
+}
+
+function redditNotes() {
+  notes.append(make("p", "Saved Reddit posts. Estimates use ParkIO’s rates for your stay. Check signs and event prices.", "report-intro"));
+  const rows = [...data.reddit].sort((a,b) => cheaperBy(b) - cheaperBy(a));
+  for (const t of rows) {
+    const article = make("article", undefined, "reddit");
+    const top = make("div", undefined, "quick");
+    const tag = t.topic === "reddit_offer_unconfirmed" ? "Shopper tip · Unverified"
+      : t.topic === "reddit_curb_report" ? "Street tip · Check signs"
+      : t.offers?.length ? "Free if eligible" : "Reddit tip";
+    top.append(make("span", tag, t.offers?.length ? "eligible" : ""), make("span", walkLabel(t)));
+    const address = shortAddress(t);
+    const title = t.name.includes("·") ? t.name.split("·")[0].trim() + " · " + address : address;
+    article.append(top, make("h3", title));
+    const q = t.quote;
+    if (q) {
+      const saving = cheaperBy(t);
+      const p = make("p", undefined, "tip-price");
+      p.append(make("b", money(q.total_cad) + (q.tax_extra ? " + tax" : "") + (q.event_sensitive ? " regular" : " total")));
+      if (saving) p.append(make("span", "Est. " + money(saving) + " less than #" + (active+1), "saving"));
+      else if (selected()?.location_id === q.location_id) p.append(make("span", "Selected · #" + (active+1)));
+      article.append(p);
+    }
+    if (t.offers?.length) {
+      const offer = t.offers[0];
+      const limit = offer.limit_minutes ? " · " + offer.limit_minutes + " min max" : "";
+      line(article, "No fee for", offer.eligibility + limit);
+      line(article, "", offer.conditions);
+      const more = make("details");
+      more.append(make("summary", "Reddit report & other terms"));
+      for (const item of t.offers.slice(1)) line(more, "For " + item.eligibility, item.conditions);
+      line(more, "Reported", t.reported_terms);
+      line(more, "Check", t.review);
+      article.append(more);
+    } else if (t.topic === "reddit_offer_unconfirmed" || t.topic === "reddit_curb_report") {
+      line(article, "Reported", t.reported_terms);
+      line(article, "", t.review);
+    } else {
+      // Corrections and eligibility take priority over old prices in a post.
+      if (data.event_parking && !q) {
+        line(article, "", "Check the event rate. Regular prices and offers may change.");
+      } else line(article, "", t.review);
+      if (t.reported_terms) {
+        const more = make("details");
+        more.append(make("summary", "What people reported"), make("p", t.reported_terms));
+        if (data.event_parking && !q) line(more, "Regular terms", t.review);
+        article.append(more);
+      }
+    }
+    links(article, ["Reddit post", t.source_url], ["Check terms", t.cross_check || q?.source_url],
+      ["Walking directions", t.walk.directions_url]);
+    const number = q ? options().findIndex(r => r.location_id === q.location_id) : -1;
+    if (number >= 0 && number !== active) {
+      const go = make("button", "View #" + (number + 1), "view-spot");
+      go.type = "button";
+      go.onclick = () => {
+        setPanel(false);
+        showDrive = false;
+        selectRow(number, false, true);
+        cards.children[number].querySelector(".select").focus({preventScroll: true});
+        if (window.innerWidth <= 760) canvas.scrollIntoView({block: "center"});
+      };
+      article.querySelector(".tip-price")?.append(go);
+    }
+    notes.append(article);
+  }
+}
+function showNotes(reddit = !!data.reddit?.length) {
+  notes.textContent = "";
+  if (data.reddit?.length && data.tips?.length) {
+    const tabs = make("div", undefined, "tip-switch");
+    for (const [label, first] of [["Reddit tips", true], ["Offers & more", false]]) {
+      const b = make("button", label);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(reddit === first));
+      b.onclick = () => {
+        showNotes(first);
+        notes.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+      };
+      tabs.append(b);
+    }
+    notes.append(tabs);
+  }
+  if (reddit) redditNotes();
+  else otherNotes();
+  list.scrollTop = 0;
+}
+function setPanel(open) {
+  tips.setAttribute("aria-expanded", String(open));
+  const label = data.reddit?.length ? (data.tips?.length ? "Reddit & offers" : "Reddit tips") : "Tips & offers";
+  tips.textContent = open ? "Back to parking" : label;
+  tips.removeAttribute("title");
+  cards.hidden = open;
+  notes.hidden = !open;
+  timing.hidden = open || !timing.childElementCount;
+  $("fine").hidden = open || !options().length;
+  statusLine.hidden = open;
+  $("stats").textContent = "";
+  const heading = open ? (selected() ? "Compare with #" + (active+1) : label)
+    : options().length + (options().length === 1 ? " option" : " options");
+  $("stats").append(make("b", heading));
+  if (!open) $("stats").append(document.createTextNode(timeRange(data.arrival, data.departure)));
+  if (open) showNotes();
+  compareTip();
+  list.scrollTop = 0;
+}
+tips.onclick = () => { if (data) setPanel(notes.hidden); };
+function showTiming() {
+  timing.hidden = true;
+  timing.textContent = "";
+  const wait = data.free_later;
+  if (wait) {
+    const timingAt = wait.arrival.slice(11, 16);
+    timing.append(make("span", "Arrive " + wait.wait_minutes + " min later for no meter fee."),
+      rateButton("Try " + clock(timingAt), wait.arrival));
+  } else {
+    // Show a shared price change once, not beneath every meter.
+    const changes = new Map();
+    for (const [index, r] of options().entries()) {
+      if (!r.later) continue;
+      const t = r.later.arrive_at;
+      if (!changes.has(t)) changes.set(t, []);
+      changes.get(t).push({...r.later, number: index + 1});
+    }
+    for (const t of [...changes.keys()].sort()) {
+      const group = changes.get(t);
+      if (group[0].wait_minutes > 360) continue;
+      const saving = Math.max(...group.map(v => v.savings_cad));
+      const text = group.length === 1
+        ? "Save " + money(saving) + " on option " + group[0].number + " by arriving later."
+        : "Save up to " + money(saving) + " on " + group.length + " options.";
+      timing.append(make("span", text), rateButton("Try " + clock(t), data.arrival.slice(0, 11) + t));
+      break;
+    }
+  }
+  timing.hidden = !timing.childElementCount;
+}
+function selectRow(index, toggle = false, fromMap = false) {
+  if (fromMap && !notes.hidden) setPanel(false);
+  active = index;
+  expanded = toggle && index !== expanded ? index : -1;
+  [...cards.children].forEach((el, i) => {
+    el.classList.toggle("active", i === active);
+    el.querySelector(".select").setAttribute("aria-pressed", String(i === active));
+    el.querySelector(".expand").setAttribute("aria-expanded", String(i === expanded));
+    el.querySelector(".extra").hidden = i !== expanded;
   });
-  $("fine").replaceChildren();
-  if (data.counts[key] > rows.length)
-    line(
-      $("fine"),
-      "",
-      "Showing " + rows.length + " of " + data.counts[key] + " matches.",
-    );
-  for (const n of data.notices) line($("fine"), "", n);
-  line(
-    $("fine"),
-    "",
-    "Parking data checked " +
-      data.as_of +
-      ". Contains information licensed under the Open Government Licence – Vancouver.",
-  );
-  $("results").scrollTop = 0;
+  const row = cards.children[index];
+  if ((toggle || fromMap) && row && window.innerWidth > 760) {
+    const box = list.getBoundingClientRect(), rect = row.getBoundingClientRect();
+    if (rect.top < box.top) list.scrollTop += rect.top - box.top;
+    else if (rect.bottom > box.bottom) list.scrollTop += Math.min(rect.bottom - box.bottom, rect.top - box.top);
+  }
+  updateRoute();
+  compareTip();
+  fit();
+}
+function updateRoute() {
+  const r = selected();
+  $("route").hidden = !r;
+  if (!r) return;
+  $("map-address").textContent = shortAddress(r);
+  const distance = showDrive ? km(r.driving_km) + " drive from pin" : walkLabel(r);
+  $("map-distance").textContent = distance + " · " + money(r.estimated_total_cad);
+  $("directions").href = r.walk.directions_url;
+  $("directions").setAttribute("aria-label", "Walking directions from " + shortAddress(r) + " to " + data.destination.label);
+  $("route-toggle").textContent = showDrive ? (r.walk.path ? "Show walk" : "Hide drive") : "Show drive";
+  $("route-toggle").setAttribute("aria-pressed", String(showDrive));
+}
+$("route-toggle").onclick = () => { showDrive = !showDrive; updateRoute(); fit(); };
+function render() {
+  active = 0;
+  expanded = -1;
+  showDrive = data.sort === "drive";
+  tips.hidden = !data.tips?.length && !data.reddit?.length;
+  $("bar").hidden = !options().length && tips.hidden;
+  statusLine.textContent = options().length ? "" : "No parking found for this stay. Try a larger search area or a shorter stay.";
+  showTiming();
+  cards.textContent = "";
+  cards.append(...options().map(rowItem));
+  const waived = options().some(r => r.status === "waived");
+  const uncertain = options().some(r => r.status === "confirm");
+  $("fine").textContent = "Walks are approximate. " + (waived ? "No meter fee only where parking is permitted. Check the signs."
+    : uncertain ? "Prices need confirmation. These locations are ordered by distance."
+    : "Estimated totals in CAD. Check signs and event rates. No live availability.");
+  if (!data.reddit?.length) {
+    const place = data.destination.source === "landmark" ? data.destination.label : "downtown Vancouver";
+    const a = make("a", "Search Reddit for parking tips");
+    a.href = "https://www.reddit.com/r/askvan/search/?" + new URLSearchParams({
+      q: "cheap free parking " + place, restrict_sr: "on", sort: "relevance",
+    });
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    $("fine").append(" ", a);
+  }
+  $("elapsed").textContent = "Calculated in " + data.calculation_ms.toFixed(2) + " ms.";
+  $("elapsed").hidden = false;
+  setPanel(false);
   selectRow(0);
 }
+
 function closeSuggestions() {
   ++suggestNumber;
   clearTimeout(debounce);
   suggestions.hidden = true;
 }
 function choices(items) {
-  suggestions.replaceChildren();
+  suggestions.textContent = "";
   for (const item of items || []) {
+    const duplicate = items.some(o => o !== item && o.label === item.label);
     const btn = make("button", item.label);
     btn.type = "button";
-    const duplicate = items.filter((o) => o.label === item.label).length > 1;
-    btn.append(
-      make(
-        "small",
-        item.source +
-          (duplicate
-            ? " · " +
-              item.latitude.toFixed(5) +
-              ", " +
-              item.longitude.toFixed(5)
-            : ""),
-      ),
-    );
+    if (duplicate) btn.append(make("small", item.source + " · " +
+      item.latitude.toFixed(5) + ", " + item.longitude.toFixed(5)));
     btn.onclick = () => {
-      address.value = item.label;
-      chosenLabel = item.label;
-      where = duplicate || item.label.includes(" · ") || item.source === "intersection"
-        ? {latitude: item.latitude, longitude: item.longitude}
-        : {address: item.label};
+      const asPin = duplicate || item.label.includes(" · ");
+      where = asPin ? {latitude: item.latitude, longitude: item.longitude} : {address: item.label};
+      address.value = chosenLabel = item.label;
       search();
     };
     suggestions.append(btn);
   }
   suggestions.hidden = !suggestions.childElementCount;
 }
+function quickPicks() {
+  choices(["Rogers Arena", "BC Place", "Canada Place"].map(label => ({label})));
+}
 function clearResults() {
   data = null;
-  $("timing").hidden = true;
-  $("timing").replaceChildren();
-  $("timing").classList.remove("applied");
-  markers = [];
-  cards.replaceChildren();
-  tabs.replaceChildren();
-  $("fine").replaceChildren();
-  $("route").hidden = true;
+  cards.textContent = "";
+  notes.textContent = "";
+  $("bar").hidden = timing.hidden = $("route").hidden = true;
+  $("elapsed").hidden = $("fine").hidden = true;
+  statusLine.hidden = false;
+  statusLine.className = "";
+  list.scrollTop = 0;
   redraw();
 }
-function invalidate(message) {
-  ++searchNumber;
-  clearResults();
-  statusLine.className = "";
-  statusLine.textContent = message;
-}
-async function search(previous = null) {
+async function search() {
+  if (!$("filters").reportValidity()) return;
   const current = ++searchNumber;
-  if (!$("filters").reportValidity()) {
-    invalidate("Check the arrival time and search settings.");
+  controller?.abort();
+  controller = new AbortController();
+  closeSuggestions();
+  const inputText = address.value.trim();
+  if (inputText && inputText !== chosenLabel) {
+    where = {address: inputText};
+    chosenLabel = "";
+  } else if (!inputText && pin) {
+    where = ll(...pin);
+    chosenLabel = "";
+  } else if (!inputText && !pin) {
+    address.focus();
+    quickPicks();
     return;
   }
-  closeSuggestions();
   const input = {
-    ...where,
-    arrival: $("arrival").value,
-    duration_minutes: Number($("duration").value),
-    radius_km: parseFloat($("radius").value),
-    event: $("event").checked ? "event" : "unknown",
-    sort: $("sort").value,
-    limit: 8,
+    view: "compact", ...where, arrival: $("arrival").value,
+    duration_minutes: Number($("duration").value), radius_km: Number($("radius").value),
+    event: $("event").checked ? "event" : "unknown", sort: $("sort").value,
   };
-  statusLine.className = "";
-  statusLine.textContent = "Comparing parking options…";
+  $("radius-label").textContent = input.sort === "drive" ? "Max drive" : input.sort === "walk" ? "Max walk" : "Radius";
   clearResults();
+  statusLine.textContent = "Finding parking…";
   try {
-    const result = await request("/api/search", input);
+    const result = await request("/api/search", input, controller.signal);
     if (current !== searchNumber) return;
     data = result;
-    pin = xy(data.origin.latitude, data.origin.longitude);
-    const isPin = data.origin.source === "pin";
-    const label =
-      isPin && !address.value
-        ? data.origin.nearby_address
-          ? "Near " + data.origin.nearby_address.replace(", Vancouver, BC", "")
-          : data.origin.road
-        : address.value;
-    $("mapnote").textContent = label + " · Drag pin or tap map";
-    showTiming(previous);
-    const first = ["no_meter_fee", "paid", "check_price", "event_rates",
-      "conditional_free", "community_tips"].find((key) => data.counts[key]) || "paid";
-    showGroup(first);
-    fit();
-  } catch (error) {
-    if (current !== searchNumber) return;
+    const dest = data.destination;
+    pin = xy(dest.latitude, dest.longitude);
+    if (inputText === address.value.trim()) {
+      if (where.address) address.value = chosenLabel = dest.label;
+      address.placeholder = dest.source === "pin" ? dest.label : "Venue, address or intersection";
+    }
+    $("mapnote").textContent = "Tap the map or drag the pin";
+    render();
+  } catch (err) {
+    if (current !== searchNumber || err.name === "AbortError") return;
+    clearResults();
     statusLine.className = "error";
-    statusLine.textContent = error.message;
-    $("mapnote").textContent = "Tap the map or enter a different address";
-    if (error.choices?.length) choices(error.choices);
+    statusLine.textContent = err.message;
+    $("mapnote").textContent = "Tap the map to set your destination";
+    if (err.choices?.length && inputText === address.value.trim()) choices(err.choices);
   }
 }
-$("filters").onsubmit = (ev) => {
-  ev.preventDefault();
-  const text = address.value.trim();
-  if (text && text !== chosenLabel) where = { address: text };
-  else if (!text && pin) where = ll(...pin);
-  search();
+$("filters").onsubmit = e => {e.preventDefault(); search();};
+for (const id of ["arrival", "duration", "radius", "event", "sort"]) $(id).onchange = search;
+$("info").onclick = () => $("about").showModal();
+$("about").onclick = e => {
+  if (e.target !== $("about")) return;
+  const r = e.target.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close();
 };
-for (const id of ["arrival", "duration", "radius", "event", "sort"])
-  $(id).onchange = () => {
-    if (address.value.trim() && address.value.trim() !== chosenLabel)
-      where = { address: address.value.trim() };
-    else if (!address.value.trim() && pin) where = ll(...pin);
-    search();
-  };
-$("arrival").oninput = () => invalidate("Confirm the arrival time to update results.");
+address.onfocus = () => {
+  if (!address.value.trim() || address.value === chosenLabel) {
+    address.select();
+    quickPicks();
+  }
+};
 address.oninput = () => {
-  invalidate("Choose a suggestion or press Search.");
-  chosenLabel = "";
   closeSuggestions();
-  const q = address.value.trim(),
-    seq = suggestNumber;
+  const q = address.value.trim(), seq = suggestNumber;
+  if (!q) return quickPicks();
   if (q.length < 2) return;
   debounce = setTimeout(async () => {
     try {
@@ -520,16 +526,27 @@ address.oninput = () => {
     } catch {
       if (seq === suggestNumber) closeSuggestions();
     }
-  }, 150);
+  }, 140);
 };
-document.addEventListener("pointerdown", (e) => {
+document.addEventListener("pointerdown", e => {
   if (!e.target.closest(".searchbox")) closeSuggestions();
 });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeSuggestions();
-  if (e.key === "ArrowDown" && e.target === address && !suggestions.hidden) {
+document.addEventListener("focusin", e => {
+  if (!e.target.closest(".searchbox")) closeSuggestions();
+});
+document.addEventListener("keydown", e => {
+  if (suggestions.hidden) return;
+  if (e.key === "Escape") {
+    e.preventDefault();
+    address.focus();
+    closeSuggestions();
+  } else if (e.key === "ArrowDown" && e.target === address) {
     e.preventDefault();
     suggestions.firstChild?.focus();
+  } else if (suggestions.contains(e.target) && ["ArrowDown", "ArrowUp"].includes(e.key)) {
+    e.preventDefault();
+    if (e.key === "ArrowUp") (e.target.previousElementSibling || address).focus();
+    else (e.target.nextElementSibling || suggestions.firstChild).focus();
   }
 });
 // Local map uses the same projection as tools/build_city.py. All routing is server-side.
@@ -572,36 +589,19 @@ function redraw() {
   }
 }
 function fit() {
-  if (!pin) {
-    draw();
-    return;
-  }
-  const bounds = [
-    pin,
-    ...options().map((v) => xy(v.latitude, v.longitude)),
-    ...(selected()?.road_path || []).map((v) => xy(...v)),
-  ];
-  const xs = bounds.map((v) => v[0]),
-    ys = bounds.map((v) => v[1]);
-  const left = Math.min(...xs),
-    right = Math.max(...xs),
-    top = Math.min(...ys),
-    bottom = Math.max(...ys);
-  const narrow = H < 420;
-  scale = Math.min(
-    1.55,
-    Math.max(
-      0.045,
-      Math.min(
-        (W - (narrow ? 95 : 170)) / Math.max(320, right - left),
-        (H - (narrow ? 142 : 210)) / Math.max(280, bottom - top),
-      ),
-    ),
-  );
-  center = [
-    (left + right) / 2 + (narrow ? 11 : 0) / scale,
-    (top + bottom) / 2 - (narrow ? 15 : 5) / scale,
-  ];
+  if (!pin || !W || !H) { draw(); return; }
+  const points = [pin, ...options().map(r => xy(r.latitude, r.longitude))];
+  const path = showDrive ? selected()?.road_path : selected()?.walk?.path;
+  if (path) points.push(...path.map(p => xy(...p)));
+  const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+  const x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys);
+  const small = H < 420 || W < 495;
+  const top = H < 420 ? 76 : 116, bottom = H < 420 ? 85 : 125;
+  const side = small ? 51 : 110;
+  scale = Math.max(.012, Math.min(1.22,
+    (W - 2 * side) / Math.max(250, x2 - x1),
+    (H - top - bottom) / Math.max(200, y2 - y1)));
+  center = [(x1 + x2) / 2, (y1 + y2) / 2 + (bottom - top) / (2 * scale)];
   draw();
 }
 function mapBase() {
@@ -651,7 +651,7 @@ function mapBase() {
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate((angle * Math.PI) / 180);
-    ctx.font = (main ? "600 11px" : "10px") + " -apple-system, sans-serif";
+    ctx.font = (main ? "600 11px" : "10px") + " -apple-system, Arial, 'Liberation Sans', sans-serif";
     ctx.lineWidth = 3;
     ctx.strokeStyle = main ? "#fff9e1" : "#f9fbf8";
     ctx.strokeText(label, 0, 0);
@@ -685,68 +685,130 @@ function circle(x, y, r, fill, stroke, width = 2) {
     ctx.stroke();
   }
 }
+function roundedBox(x, y, width, height, radius, fill, stroke) {
+  ctx.save();
+  ctx.fillStyle = fill;
+  ctx.shadowColor = "rgba(15,51,48,.2)";
+  ctx.shadowBlur = 8;
+  ctx.shadowOffsetY = 2;
+  ctx.beginPath();
+  const l = x - width/2, t = y - height/2, r = l + width, b = t + height;
+  ctx.moveTo(l + radius, t);
+  ctx.arcTo(r, t, r, b, radius);
+  ctx.arcTo(r, b, l, b, radius);
+  ctx.arcTo(l, b, l, t, radius);
+  ctx.arcTo(l, t, r, t, radius);
+  ctx.closePath();
+  ctx.fill();
+  ctx.shadowColor = "transparent";
+  if (stroke) {ctx.lineWidth = 1.5; ctx.strokeStyle = stroke; ctx.stroke();}
+  ctx.restore();
+}
+function textAt(text, x, y, style, color) {
+  ctx.font = style;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y + .5);
+}
+function occupied() {
+  const frame = canvas.getBoundingClientRect();
+  return [$("mapnote"), $("route"), document.querySelector(".zoom")].filter(n => !n.hidden)
+    .map(n => n.getBoundingClientRect()).map(r => ({
+      x: r.left - frame.left + r.width / 2, y: r.top - frame.top + r.height / 2, w: r.width, h: r.height,
+    }));
+}
+function labelPosition(point, w, h, blocks) {
+  // Offset crowded labels only. Stems keep the true parking pin visible.
+  const [px, py] = point;
+  if (px < -4 || py < -4 || px > W + 4 || py > H + 4) return null;
+  let best, minimum = Infinity;
+  for (let i = 0; i <= 84; i++) {
+    const ring = Math.ceil(i / 12), angle = i * Math.PI / 6;
+    const x = Math.min(W - w/2 - 6, Math.max(w/2 + 6, px + ring * 22 * Math.cos(angle)));
+    const y = Math.min(H - h/2 - 19, Math.max(h/2 + 6, py + ring * 22 * Math.sin(angle)));
+    const overlap = blocks.reduce((sum, b) =>
+      sum + Math.max(0, (w+b.w)/2 + 6 - Math.abs(x-b.x)) *
+            Math.max(0, (h+b.h)/2 + 6 - Math.abs(y-b.y)), 0);
+    const penalty = 1000 * overlap + Math.hypot(x - px, y - py);
+    if (penalty < minimum) {minimum = penalty; best = [x,y];}
+    if (minimum < 1000 && i % 12 === 0 && i > 0) break;
+    if (penalty === 0) break;
+  }
+  blocks.push({x: best[0], y: best[1], w, h});
+  return best;
+}
 function draw() {
   mapBase();
   markers = [];
   if (!pin) return;
-  const origin = screen(pin);
+  const origin = screen(pin), [ox, oy] = origin;
   const r = selected();
-  if (r) {
+  if (r && showDrive && r.road_path?.length) {
     const end = screen(xy(r.latitude, r.longitude));
-    const track = r.road_path.map((p) => screen(xy(...p)));
-    linePath([origin, track[0]], "#596b71", 2, [3, 5]);
-    linePath([track[track.length - 1], end], "#596b71", 2, [3, 5]);
-    linePath(track, "#ffffff", 8);
-    linePath(track, "#126cce", 4.5);
+    const track = r.road_path.map(p => screen(xy(...p)));
+    linePath([origin, track[0]], "#526963", 2, [3,5]);
+    linePath([track[track.length - 1], end], "#526963", 2, [3,5]);
+    linePath(track, "#fff", 8);
+    linePath(track, "#226bc4", 4.5);
   }
-  // Offset overlapping markers for touch hit targets. Thin stems mark their actual position.
-  options()
-    .map((v, i) => ({ pt: screen(xy(v.latitude, v.longitude)), i }))
-    .sort((a, b) => Number(b.i === active) - Number(a.i === active))
-    .forEach(({ pt, i }) => {
-      let label = pt;
-      for (let k = 0; k < 48; k++) {
-        if (
-          !(
-            label[1] > H - 72 &&
-            Math.abs(label[0] - W / 2) < Math.min(194, W * 0.43)
-          ) &&
-          !(label[0] > W - 75 && label[1] < 160) &&
-          gap(label, [origin[0], origin[1] - 14]) > 39 &&
-          !markers.some((m) => gap(label, m.label) < 33)
-        )
-          break;
-        const angle = k * Math.PI * 0.61,
-          offset = 34 + Math.floor(k / 7) * 15;
-        label = [
-          Math.max(20, Math.min(W - 20, pt[0] + Math.cos(angle) * offset)),
-          Math.max(26, Math.min(H - 26, pt[1] + Math.sin(angle) * offset)),
-        ];
-      }
-      markers.push({ pt, label, i });
-    });
-  for (const { label, pt, i } of [...markers].reverse()) {
-    const [x, y] = label,
-      on = i === active;
-    if (label !== pt) {
-      linePath([pt, label], "#40736d", 1.5);
-      circle(...pt, 3, "#087665", "#fff", 1);
+  if (r && !showDrive && r.walk?.path) {
+    const parking = screen(xy(r.latitude, r.longitude));
+    const route = r.walk.path.map(p => screen(xy(...p)));
+    for (const gap of [[parking, route[0]], [route[route.length-1], origin]]) {
+      linePath(gap, "#fff", 5);
+      linePath(gap, "#147968", 3, [2, 5]);
     }
-    circle(
-      x,
-      y,
-      on ? 17 : 14,
-      on ? "#096c5e" : "#fff",
-      on ? "#fff" : "#087665",
-      on ? 3 : 2,
-    );
-    ctx.fillStyle = on ? "white" : "#05685b";
-    ctx.font = "bold 13px sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(String(i + 1), x, y + 1);
+    linePath(route, "#fff", 8);
+    linePath(route, "#087665", 4.5);
   }
-  const [ox, oy] = origin;
+  const small = H < 420 || W < 495;
+  const font = "bold 13px -apple-system, BlinkMacSystemFont, Arial, 'Liberation Sans', sans-serif";
+  const blocks = occupied();
+  blocks.push({x: ox, y: oy-18, w: 39, h: 48});
+  let title = data?.destination.label || "Destination";
+  if (title.length > 32) title = title.slice(0,30).trimEnd() + "…";
+  ctx.font = font;
+  const titleWidth = Math.ceil(ctx.measureText(title).width + 24);
+  // Preserve space around the destination even with several nearby meters.
+  const titleX = Math.min(W - titleWidth / 2 - 8, Math.max(titleWidth / 2 + 8, ox));
+  // A destination label should never cover the exact parking coordinate.
+  const closeToTitle = options().some(v => {
+    const [x,y] = screen(xy(v.latitude, v.longitude));
+    return Math.abs(titleX - x) < titleWidth/2 + 18 && Math.abs(oy - 62 - y) < 27;
+  });
+  const titleY = closeToTitle ? oy + 25 : oy - 62;
+  const showTitle = !small && ox > 0 && ox < W && titleY > 21 && titleY < H - 66 &&
+    !blocks.some(b => Math.abs(titleX-b.x)<(titleWidth+b.w)/2 && Math.abs(titleY-b.y)<(30+b.h)/2);
+  if (showTitle) blocks.push({x:titleX, y:titleY, w:titleWidth, h:30});
+  const order = options().map((v,i) => i).sort((a,b) => Number(b===active) - Number(a===active));
+  for (const i of order) {
+    const item = options()[i], pt = screen(xy(item.latitude, item.longitude));
+    const text = item.status === "confirm" ? "?" : money(item.estimated_total_cad);
+    ctx.font = font;
+    const w = small ? 30 : Math.ceil(ctx.measureText(text).width) + 42;
+    const label = labelPosition(pt, w, small ? 30 : 34, blocks);
+    if (label) markers.push({pt, label, i, w, text});
+  }
+  for (const {pt, label} of markers) {
+    if (gap(pt, label) < 6) continue;
+    linePath([pt,label], "#497b73", 1.5);
+    circle(...pt, 3.5, "#087665", "white", 1.4);
+  }
+  for (const {label:[x,y], i, w, text} of [...markers].reverse()) {
+    const on = i === active;
+    const ink = "#006857", fill = on ? ink : "#fff";
+    roundedBox(x, y, w, small ? 30 : 34, 17, fill, on ? "#fff" : "#b1cac5");
+    if (!small) {
+      circle(x-w/2+17, y, 11, on ? "#fff" : "#e4f3ef");
+      textAt(text, x + 10, y, font, on ? "#fff" : "#103b35");
+    }
+    textAt(String(i+1), small ? x : x-w/2+17, y, font, small && on ? "#fff" : ink);
+  }
+  if (showTitle) {
+    roundedBox(titleX, titleY, titleWidth, 30, 9, "#fff");
+    textAt(title, titleX, titleY, font, "#263e3b");
+  }
   ctx.save();
   ctx.translate(ox, oy);
   ctx.beginPath();
@@ -754,7 +816,7 @@ function draw() {
   ctx.bezierCurveTo(-3, -7, -16, -16, -16, -26);
   ctx.arc(0, -26, 16, Math.PI, 2 * Math.PI);
   ctx.bezierCurveTo(16, -16, 3, -7, 0, 0);
-  ctx.fillStyle = "#e95436";
+  ctx.fillStyle = "#ed593a";
   ctx.fill();
   ctx.strokeStyle = "#fff";
   ctx.lineWidth = 2.5;
@@ -764,7 +826,7 @@ function draw() {
 }
 function zoomBy(factor, p = [W / 2, H / 2]) {
   const before = world(p);
-  scale = Math.min(5, Math.max(0.04, scale * factor));
+  scale = Math.min(5, Math.max(0.012, scale * factor));
   const after = world(p);
   center = center.map((c, i) => c + before[i] - after[i]);
   redraw();
@@ -782,7 +844,7 @@ canvas.onpointerdown = (e) => {
   canvas.setPointerCapture(e.pointerId);
   const p = point(e),
     base = pin && screen(pin);
-  const drag = base && gap([base[0], base[1] - 18], p) < 30;
+  const drag = base && gap([base[0], base[1] - 18], p) < 27;
   gesture = {
     id: e.pointerId,
     drag,
@@ -798,10 +860,6 @@ canvas.onpointermove = (e) => {
   if (!g || g.id !== e.pointerId) return;
   const p = point(e);
   if (!g.moved && gap(g.p, p) < 5) return;
-  if (!g.moved && g.drag) {
-    invalidate("Release the pin to update parking.");
-    closeSuggestions();
-  }
   g.moved = true;
   if (g.drag) pin = world(g.base.map((v, i) => v + p[i] - g.p[i]));
   else center = g.center.map((v, i) => v - (p[i] - g.p[i]) / scale);
@@ -809,11 +867,9 @@ canvas.onpointermove = (e) => {
 };
 canvas.onpointercancel = (e) => {
   if (gesture?.id === e.pointerId) {
-    const restore = gesture.drag && gesture.moved;
     pin = gesture.original;
     gesture = null;
     draw();
-    if (restore) search();
   }
 };
 canvas.onpointerup = (e) => {
@@ -822,9 +878,9 @@ canvas.onpointerup = (e) => {
   gesture = null;
   if (!g.moved) {
     if (g.drag) return;
-    const marker = markers.find((m) => gap(m.label, g.p) < 19);
+    const marker = markers.find(m => Math.abs(m.label[0]-g.p[0]) <= m.w/2 && Math.abs(m.label[1]-g.p[1]) <= 18);
     if (marker) {
-      selectRow(marker.i, true);
+      selectRow(marker.i, false, true);
       return;
     }
     pin = world(g.p);
@@ -832,7 +888,7 @@ canvas.onpointerup = (e) => {
   where = ll(...pin);
   chosenLabel = "";
   address.value = "";
-  address.placeholder = "Dropped pin · type an address";
+  address.placeholder = "Dropped pin";
   search();
 };
 new ResizeObserver(() => {
@@ -846,24 +902,16 @@ new ResizeObserver(() => {
 }).observe(canvas);
 async function start() {
   try {
-    const [meta, map] = await Promise.all([
-      request("/api/health"),
-      request("/api/map"),
-    ]);
-    if (!$("arrival").value) $("arrival").value = meta.default_arrival;
-    $("snapshot").textContent =
-      "CAD  ·  Rates checked " + meta.data_date + "  ·  No live vacancy data";
-    paths = Object.fromEntries(
-      Object.entries(map.paths).map(([k, v]) => [k, new Path2D(v)]),
-    );
+    const [meta, map] = await Promise.all([request("/api/health"), request("/api/map")]);
+    $("arrival").value = meta.default_arrival;
+    $("snapshot").textContent = "Local parking rates checked " + meta.data_date + ".";
+    paths = Object.fromEntries(Object.entries(map.paths).map(([k,v]) => [k, new Path2D(v)]));
     labels = map.labels;
     draw();
-    if (!searchNumber) {
-      address.value = where.address;
-      await search();
-    } else if (data) fit();
+    address.value = where.address;
+    await search();
   } catch (err) {
-    statusLine.textContent = "Could not load the local service. " + err.message;
+    statusLine.textContent = "Could not load ParkIO. " + err.message;
   }
 }
 start();
