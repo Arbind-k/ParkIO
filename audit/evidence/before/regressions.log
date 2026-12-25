@@ -1,0 +1,396 @@
+test_addresses_with_far_apart_city_points (test_audit.ExportTests.test_addresses_with_far_apart_city_points) ... FAIL
+test_all_calendar_dates (test_audit.ExportTests.test_all_calendar_dates) ... ok
+test_all_summaries_follow_eligibility (test_audit.ExportTests.test_all_summaries_follow_eligibility) ... ok
+test_bad_records_fail_at_load (test_audit.ExportTests.test_bad_records_fail_at_load) ... ERROR
+test_conflicting_meter_street_quarantined (test_audit.ExportTests.test_conflicting_meter_street_quarantined) ... ERROR
+test_no_price_after_expiry (test_audit.ExportTests.test_no_price_after_expiry) ... ok
+test_no_request_reloads_and_cache_is_bounded (test_audit.ExportTests.test_no_request_reloads_and_cache_is_bounded) ... ERROR
+test_relations_and_counts (test_audit.ExportTests.test_relations_and_counts) ... ERROR
+test_approach_ban_on_divided_road (test_audit.GeographicTests.test_approach_ban_on_divided_road) ... FAIL
+test_boundary_has_one_policy (test_audit.GeographicTests.test_boundary_has_one_policy) ... FAIL
+test_gaps_shown_not_added (test_audit.GeographicTests.test_gaps_shown_not_added) ... ERROR
+test_independent_ellipsoid (test_audit.GeographicTests.test_independent_ellipsoid) ... FAIL
+test_later_incoming_arc_can_unlock_exit (test_audit.GeographicTests.test_later_incoming_arc_can_unlock_exit) ... ok
+test_latitude_bands_match_exhaustive_membership (test_audit.GeographicTests.test_latitude_bands_match_exhaustive_membership) ... ERROR
+test_no_u_turn_does_not_ban_continuation (test_audit.GeographicTests.test_no_u_turn_does_not_ban_continuation) ... ok
+test_only_reversal (test_audit.GeographicTests.test_only_reversal) ... FAIL
+test_opposing_direction_and_dead_end (test_audit.GeographicTests.test_opposing_direction_and_dead_end) ... ok
+test_snap_limit_and_tie (test_audit.GeographicTests.test_snap_limit_and_tie) ... ok
+test_symmetric_nonnegative (test_audit.GeographicTests.test_symmetric_nonnegative) ... ok
+test_too_distant_road (test_audit.GeographicTests.test_too_distant_road) ... FAIL
+test_invalid_json_fields (test_audit.HTTPRegression.test_invalid_json_fields) ... 
+  test_invalid_json_fields (test_audit.HTTPRegression.test_invalid_json_fields) (body='{"address":"Rogers Arena","limit":1,"limit":2}') ... FAIL
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 53698)
+Traceback (most recent call last):
+  File "backend/server.py", line 111, in handle_request
+    method()
+  File "backend/server.py", line 107, in post
+    self.send(200, encode(engine.search(query)))
+                          ^^^^^^^^^^^^^^^^^^^^
+  File "backend/search.py", line 480, in search
+    raise SearchError(
+backend.geo.SearchError: Unsupported field \ud800
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 440, in handle
+    self.handle_one_request()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/server.py", line 428, in handle_one_request
+    method()
+  File "backend/server.py", line 132, in do_POST
+    self.handle_request(self.post)
+  File "backend/server.py", line 115, in handle_request
+    encode({"error": str(error), "suggestions": error.choices}),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "backend/server.py", line 23, in encode
+    ).encode("utf-8")
+      ^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 28: surrogates not allowed
+----------------------------------------
+  test_invalid_json_fields (test_audit.HTTPRegression.test_invalid_json_fields) (body='{"\\ud800":1}') ... ERROR
+test_methods (test_audit.HTTPRegression.test_methods) ... 
+  test_methods (test_audit.HTTPRegression.test_methods) (verb='GET') ... FAIL
+  test_methods (test_audit.HTTPRegression.test_methods) (verb='POST') ... FAIL
+  test_methods (test_audit.HTTPRegression.test_methods) (verb='PUT') ... ERROR
+  test_methods (test_audit.HTTPRegression.test_methods) (verb='DELETE') ... ERROR
+test_parallel_requests (test_audit.HTTPRegression.test_parallel_requests) ... FAIL
+test_deterministic_and_uncapped (test_audit.SearchRegression.test_deterministic_and_uncapped) ... ERROR
+test_inputs (test_audit.SearchRegression.test_inputs) ... ok
+test_invalid_or_duplicate_data (test_audit.SearchRegression.test_invalid_or_duplicate_data) ... FAIL
+test_response_mutation (test_audit.SearchRegression.test_response_mutation) ... ok
+test_clock_and_holidays (test_audit.TariffTests.test_clock_and_holidays) ... 
+  test_clock_and_holidays (test_audit.TariffTests.test_clock_and_holidays) (t='2026-10-30T06:30+01:60') ... FAIL
+  test_clock_and_holidays (test_audit.TariffTests.test_clock_and_holidays) (t='2026-12-20T11:00:59') ... FAIL
+test_conflicting_caps_and_primary (test_audit.TariffTests.test_conflicting_caps_and_primary) ... 
+  test_conflicting_caps_and_primary (test_audit.TariffTests.test_conflicting_caps_and_primary) (a={'product': 'day_cap', 'minutes': '', 'amount_cad': '7', 'days': 'daily', 'start_local': '09:00', 'end_local': '17:00'}) ... FAIL
+  test_conflicting_caps_and_primary (test_audit.TariffTests.test_conflicting_caps_and_primary) (a={'product': 'flat', 'minutes': '', 'amount_cad': '4', 'days': 'daily', 'start_local': '09:00', 'end_local': '17:00'}) ... FAIL
+  test_conflicting_caps_and_primary (test_audit.TariffTests.test_conflicting_caps_and_primary) (a={'product': 'per_interval', 'minutes': '10', 'amount_cad': '1', 'days': 'daily', 'start_local': '09:00', 'end_local': '17:00'}) ... FAIL
+  test_conflicting_caps_and_primary (test_audit.TariffTests.test_conflicting_caps_and_primary) (a={'product': 'duration', 'minutes': '180', 'amount_cad': '1', 'days': 'daily', 'start_local': '09:00', 'end_local': '17:00'}) ... FAIL
+test_daily_ceiling_and_reset (test_audit.TariffTests.test_daily_ceiling_and_reset) ... FAIL
+test_duration_pass_needs_all_dates (test_audit.TariffTests.test_duration_pass_needs_all_dates) ... FAIL
+test_expiring_inactive_cap_cannot_restart_charge (test_audit.TariffTests.test_expiring_inactive_cap_cannot_restart_charge) ... FAIL
+test_gap_end (test_audit.TariffTests.test_gap_end) ... FAIL
+test_no_fee_requires_explicit_coverage (test_audit.TariffTests.test_no_fee_requires_explicit_coverage) ... ok
+test_rate_override (test_audit.TariffTests.test_rate_override) ... ok
+test_restricted_and_incomplete (test_audit.TariffTests.test_restricted_and_incomplete) ... ok
+
+======================================================================
+ERROR: test_bad_records_fail_at_load (test_audit.ExportTests.test_bad_records_fail_at_load)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 470, in test_bad_records_fail_at_load
+    from backend.integrity import validate_rows
+ModuleNotFoundError: No module named 'backend.integrity'
+
+======================================================================
+ERROR: test_conflicting_meter_street_quarantined (test_audit.ExportTests.test_conflicting_meter_street_quarantined)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 442, in test_conflicting_meter_street_quarantined
+    self.assertIn("cov-621112", eng.unmatched_meters)
+                                ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Engine' object has no attribute 'unmatched_meters'
+
+======================================================================
+ERROR: test_no_request_reloads_and_cache_is_bounded (test_audit.ExportTests.test_no_request_reloads_and_cache_is_bounded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 524, in test_no_request_reloads_and_cache_is_bounded
+    old = eng._price.cache_info()
+          ^^^^^^^^^^
+AttributeError: 'Engine' object has no attribute '_price'
+
+======================================================================
+ERROR: test_relations_and_counts (test_audit.ExportTests.test_relations_and_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 491, in test_relations_and_counts
+    from backend.integrity import reconcile
+ModuleNotFoundError: No module named 'backend.integrity'
+
+======================================================================
+ERROR: test_gaps_shown_not_added (test_audit.GeographicTests.test_gaps_shown_not_added)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 174, in test_gaps_shown_not_added
+    self.assertAlmostEqual(a["snap_distance_m"], 55.768, delta=0.1)
+                           ~^^^^^^^^^^^^^^^^^^^
+KeyError: 'snap_distance_m'
+
+======================================================================
+ERROR: test_latitude_bands_match_exhaustive_membership (test_audit.GeographicTests.test_latitude_bands_match_exhaustive_membership)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 84, in test_latitude_bands_match_exhaustive_membership
+    self.assertEqual(eng.places.boundary.contains(y, x), inside(y, x, rings))
+                     ^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Places' object has no attribute 'boundary'
+
+======================================================================
+ERROR: test_invalid_json_fields (test_audit.HTTPRegression.test_invalid_json_fields) (body='{"\\ud800":1}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 393, in test_invalid_json_fields
+    s, _, obj = self.call("POST", "/api/search", body)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "backend/tests/test_audit.py", line 377, in call
+    r = c.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 1478, in getresponse
+    response.begin()
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/http/client.py", line 312, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+======================================================================
+ERROR: test_methods (test_audit.HTTPRegression.test_methods) (verb='PUT')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 406, in test_methods
+    self.assertEqual(self.call(verb, path)[:2], (405, allowed))
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "backend/tests/test_audit.py", line 378, in call
+    result = json.loads(r.read())
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_methods (test_audit.HTTPRegression.test_methods) (verb='DELETE')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 406, in test_methods
+    self.assertEqual(self.call(verb, path)[:2], (405, allowed))
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "backend/tests/test_audit.py", line 378, in call
+    result = json.loads(r.read())
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 338, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/decoder.py", line 356, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+ERROR: test_deterministic_and_uncapped (test_audit.SearchRegression.test_deterministic_and_uncapped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 307, in test_deterministic_and_uncapped
+    one = eng.compare_all(dict(q, radius_km=0.5))
+          ^^^^^^^^^^^^^^^
+AttributeError: 'Engine' object has no attribute 'compare_all'
+
+======================================================================
+FAIL: test_addresses_with_far_apart_city_points (test_audit.ExportTests.test_addresses_with_far_apart_city_points)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 433, in test_addresses_with_far_apart_city_points
+    with self.assertRaises(SearchError) as info:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SearchError not raised
+
+======================================================================
+FAIL: test_approach_ban_on_divided_road (test_audit.GeographicTests.test_approach_ban_on_divided_road)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 88, in test_approach_ban_on_divided_road
+    self.assertFalse(g.turn_ok(3306, 7695, 7877, 7847, 7696))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_boundary_has_one_policy (test_audit.GeographicTests.test_boundary_has_one_policy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 72, in test_boundary_has_one_policy
+    self.assertFalse(inside(*p, square))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_independent_ellipsoid (test_audit.GeographicTests.test_independent_ellipsoid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 49, in test_independent_ellipsoid
+    self.assertAlmostEqual(
+AssertionError: 1450.7891208397834 != 1455.21498038143 within 0.001 delta (4.42585954164656 difference)
+
+======================================================================
+FAIL: test_only_reversal (test_audit.GeographicTests.test_only_reversal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 109, in test_only_reversal
+    self.assertFalse(g.turn_ok(1, 0, 0, 1, 2))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_too_distant_road (test_audit.GeographicTests.test_too_distant_road)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 166, in test_too_distant_road
+    with self.assertRaises(SearchError) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SearchError not raised
+
+======================================================================
+FAIL: test_invalid_json_fields (test_audit.HTTPRegression.test_invalid_json_fields) (body='{"address":"Rogers Arena","limit":1,"limit":2}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 394, in test_invalid_json_fields
+    self.assertEqual(s, 400)
+AssertionError: 200 != 400
+
+======================================================================
+FAIL: test_methods (test_audit.HTTPRegression.test_methods) (verb='GET')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 406, in test_methods
+    self.assertEqual(self.call(verb, path)[:2], (405, allowed))
+AssertionError: Tuples differ: (405, None) != (405, 'POST')
+
+First differing element 1:
+None
+'POST'
+
+- (405, None)
++ (405, 'POST')
+
+======================================================================
+FAIL: test_methods (test_audit.HTTPRegression.test_methods) (verb='POST')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 406, in test_methods
+    self.assertEqual(self.call(verb, path)[:2], (405, allowed))
+AssertionError: Tuples differ: (404, None) != (405, 'GET')
+
+First differing element 0:
+404
+405
+
+- (404, None)
++ (405, 'GET')
+
+======================================================================
+FAIL: test_parallel_requests (test_audit.HTTPRegression.test_parallel_requests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 410, in test_parallel_requests
+    self.assertGreaterEqual(self.app.request_queue_size, 50)
+AssertionError: 5 not greater than or equal to 50
+
+======================================================================
+FAIL: test_invalid_or_duplicate_data (test_audit.SearchRegression.test_invalid_or_duplicate_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 328, in test_invalid_or_duplicate_data
+    with self.assertRaises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_clock_and_holidays (test_audit.TariffTests.test_clock_and_holidays) (t='2026-10-30T06:30+01:60')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 282, in test_clock_and_holidays
+    with self.subTest(t=t), self.assertRaises(SearchError):
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SearchError not raised
+
+======================================================================
+FAIL: test_clock_and_holidays (test_audit.TariffTests.test_clock_and_holidays) (t='2026-12-20T11:00:59')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 282, in test_clock_and_holidays
+    with self.subTest(t=t), self.assertRaises(SearchError):
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SearchError not raised
+
+======================================================================
+FAIL: test_conflicting_caps_and_primary (test_audit.TariffTests.test_conflicting_caps_and_primary) (a={'product': 'day_cap', 'minutes': '', 'amount_cad': '7', 'days': 'daily', 'start_local': '09:00', 'end_local': '17:00'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 228, in test_conflicting_caps_and_primary
+    self.assertIsNone(segment([rate, a, b], 180))
+AssertionError: (700, {'product': 'day_cap', 'minutes': '', 'amount_cad': '7', 'days': 'daily', 'start_local': '09:00', 'end_local': '17:00'}, 'Day cap applied', 800) is not None
+
+======================================================================
+FAIL: test_conflicting_caps_and_primary (test_audit.TariffTests.test_conflicting_caps_and_primary) (a={'product': 'flat', 'minutes': '', 'amount_cad': '4', 'days': 'daily', 'start_local': '09:00', 'end_local': '17:00'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 228, in test_conflicting_caps_and_primary
+    self.assertIsNone(segment([rate, a, b], 180))
+AssertionError: (1500, {'product': 'hourly', 'minutes': '60', 'amount_cad': '5', 'days': 'daily', 'start_local': '09:00', 'end_local': '17:00'}, '3 × 60 min at $5', 0) is not None
+
+======================================================================
+FAIL: test_conflicting_caps_and_primary (test_audit.TariffTests.test_conflicting_caps_and_primary) (a={'product': 'per_interval', 'minutes': '10', 'amount_cad': '1', 'days': 'daily', 'start_local': '09:00', 'end_local': '17:00'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 228, in test_conflicting_caps_and_primary
+    self.assertIsNone(segment([rate, a, b], 180))
+AssertionError: (1500, {'product': 'hourly', 'minutes': '60', 'amount_cad': '5', 'days': 'daily', 'start_local': '09:00', 'end_local': '17:00'}, '3 × 60 min at $5', 0) is not None
+
+======================================================================
+FAIL: test_conflicting_caps_and_primary (test_audit.TariffTests.test_conflicting_caps_and_primary) (a={'product': 'duration', 'minutes': '180', 'amount_cad': '1', 'days': 'daily', 'start_local': '09:00', 'end_local': '17:00'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 228, in test_conflicting_caps_and_primary
+    self.assertIsNone(segment([rate, a, b], 180))
+AssertionError: (100, {'product': 'duration', 'minutes': '180', 'amount_cad': '1', 'days': 'daily', 'start_local': '09:00', 'end_local': '17:00'}, 'Up to 180 min', 0) is not None
+
+======================================================================
+FAIL: test_daily_ceiling_and_reset (test_audit.TariffTests.test_daily_ceiling_and_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 191, in test_daily_ceiling_and_reset
+    self.assertEqual(quote("easy-90", when("10:00", 300)), 35.50)
+AssertionError: 36.25 != 35.5
+
+======================================================================
+FAIL: test_duration_pass_needs_all_dates (test_audit.TariffTests.test_duration_pass_needs_all_dates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 206, in test_duration_pass_needs_all_dates
+    self.assertNotEqual(quote("a9027", when("10:00", 900), rows), 21)
+AssertionError: 21.0 == 21
+
+======================================================================
+FAIL: test_expiring_inactive_cap_cannot_restart_charge (test_audit.TariffTests.test_expiring_inactive_cap_cannot_restart_charge)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 197, in test_expiring_inactive_cap_cannot_restart_charge
+    self.assertEqual(quote("i1646", when("18:00", 120)), 5.5)
+AssertionError: 11.0 != 5.5
+
+======================================================================
+FAIL: test_gap_end (test_audit.TariffTests.test_gap_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "backend/tests/test_audit.py", line 295, in test_gap_end
+    with self.assertRaises(SearchError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SearchError not raised
+
+----------------------------------------------------------------------
+Ran 36 tests in 4.844s
+
+FAILED (failures=21, errors=10)

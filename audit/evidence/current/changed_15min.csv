@@ -1,0 +1,75 @@
+location,arrival,duration,dec22_cad,current_cad,address
+a337,2026-12-22T17:58,15,9.48,4.74,410 W Georgia St.
+a337,2026-12-22T21:58,15,9.48,4.74,410 W Georgia St.
+a9113,2026-12-22T07:58,15,5.01,,510 Burrard Street
+a9113,2026-12-22T08:58,15,5.01,,510 Burrard Street
+a9113,2026-12-22T09:58,15,5.01,,510 Burrard Street
+a9113,2026-12-22T10:58,15,5.01,,510 Burrard Street
+a9113,2026-12-22T11:58,15,5.01,,510 Burrard Street
+a9113,2026-12-22T12:58,15,5.01,,510 Burrard Street
+a9113,2026-12-22T13:58,15,5.01,,510 Burrard Street
+a9113,2026-12-22T14:58,15,5.01,,510 Burrard Street
+a9113,2026-12-22T15:58,15,5.01,,510 Burrard Street
+a9113,2026-12-22T16:58,15,5.01,,510 Burrard Street
+a9113,2026-12-22T17:58,15,5.01,,510 Burrard Street
+a9160,2026-12-22T05:58,15,9.5,4.75,510 West Georgia Street
+a9051,2026-12-22T17:58,15,9.48,4.74,515 W. PENDER STREET
+a9149,2026-12-22T17:58,15,5.8,2.9,843 Seymour Street
+a9166,2026-12-22T05:58,15,7.82,3.91,900 Burrard St
+a9166,2026-12-22T17:58,15,7.82,3.91,900 Burrard St
+a9166,2026-12-22T23:58,15,7.82,3.91,900 Burrard St
+a9105,2026-12-22T17:58,15,13.54,6.77,930 Seymour Street
+a9105,2026-12-22T21:58,15,13.54,6.77,930 Seymour Street
+i808,2026-12-22T05:58,15,14.0,7.0,1110 Howe Street
+i808,2026-12-22T17:58,15,14.0,7.0,1110 Howe Street
+i1733,2026-12-22T08:58,15,10.4,5.2,1234 Hornby Street
+i1960,2026-12-22T17:58,15,9.0,4.5,189 Keefer Place
+i1960,2026-12-22T22:58,15,9.0,4.5,189 Keefer Place
+i695,2026-12-22T05:58,15,11.6,5.8,200 Burrard Street
+i695,2026-12-22T17:58,15,11.6,5.8,200 Burrard Street
+i525,2026-12-22T17:58,15,11.6,5.8,200 Granville Street
+i525,2026-12-22T23:58,15,11.6,5.8,200 Granville Street
+i42,2026-12-22T05:58,15,15.0,7.5,205 MAIN ST.
+i42,2026-12-22T17:58,15,15.0,7.5,205 MAIN ST.
+i118,2026-12-22T17:58,15,17.5,8.75,401 Burrard Street
+i531,2026-12-22T17:58,15,11.6,5.8,555 West Cordova Street
+i531,2026-12-22T23:58,15,11.6,5.8,555 West Cordova Street
+i1763,2026-12-22T05:58,15,6.0,3.0,603 Expo Boulevard
+i1763,2026-12-22T17:58,15,6.0,3.0,603 Expo Boulevard
+i622,2026-12-22T05:58,15,8.0,4.0,733 Helmcken Street
+i622,2026-12-22T18:58,15,8.0,4.0,733 Helmcken Street
+i1210,2026-12-22T17:58,15,11.0,5.5,837 West Hastings Street
+i971,2026-12-22T05:58,15,10.0,5.0,838 Hamilton Street
+i971,2026-12-22T17:58,15,10.0,5.0,838 Hamilton Street
+i952,2026-12-22T17:58,15,14.0,7.0,840 Howe Street
+i1880,2026-12-22T17:58,15,10.0,5.0,885 West Georgia Street
+i1747,2026-12-22T05:58,15,9.0,4.5,901 Seymour Street
+i1747,2026-12-22T17:58,15,9.0,4.5,901 Seymour Street
+i723,2026-12-22T06:58,15,9.0,4.5,999 West Hastings Street
+i723,2026-12-22T17:58,15,9.0,4.5,999 West Hastings Street
+precise-1111-1177-w-hastings-street,2026-12-22T05:58,15,8.46,4.23,1177 W Hastings St
+precise-1111-1177-w-hastings-street,2026-12-22T08:58,15,8.46,4.23,1177 W Hastings St
+precise-1111-1177-w-hastings-street,2026-12-22T17:58,15,8.46,4.23,1177 W Hastings St
+precise-commerce-place,2026-12-22T08:58,15,18.75,9.5,400 Burrard St
+precise-the-post-l5-l6,2026-12-22T07:58,15,14.0,7.0,658 Homer St
+precise-the-post-l5-l6,2026-12-22T17:58,15,14.0,7.0,658 Homer St
+precise-the-post-p1-p2,2026-12-22T07:58,15,14.0,7.0,658 Homer St
+precise-the-post-p1-p2,2026-12-22T17:58,15,14.0,7.0,658 Homer St
+precise-park-place,2026-12-22T08:58,15,8.5,4.25,666 Burrard St
+precise-777-hornby-street,2026-12-22T17:58,15,9.0,4.5,777 Hornby St
+precise-800-burrard-street,2026-12-22T08:58,15,4.5,2.25,800 Burrard St
+precise-800-burrard-street,2026-12-22T14:58,15,4.5,2.25,800 Burrard St
+precise-cathedral-place-building,2026-12-22T08:58,15,8.5,4.25,925 W Georgia St
+i150,2026-12-22T17:58,15,7.0,3.5,1025 Robson Street
+i1826,2026-12-22T05:58,15,9.0,4.5,1033 Haro Street
+i1826,2026-12-22T17:58,15,9.0,4.5,1033 Haro Street
+i1927,2026-12-22T05:58,15,7.0,3.5,1121 Alberni Street
+i1927,2026-12-22T17:58,15,7.0,3.5,1121 Alberni Street
+i493,2026-12-22T17:58,15,7.5,3.75,1133 Robson Street
+i1790,2026-12-22T05:58,15,10.84,5.42,1160 Davie Street
+i1790,2026-12-22T17:58,15,10.84,5.42,1160 Davie Street
+i696,2026-12-22T08:58,15,9.0,4.5,909 Burrard Street
+precise-robson-centre-place,2026-12-22T17:58,15,14.5,7.25,1056 Rosemary Brown Ln
+precise-1501-haro-street,2026-12-22T05:58,15,6.0,3.0,1501 Haro St
+precise-1501-haro-street,2026-12-22T17:58,15,6.0,3.0,1501 Haro St
+precise-745-thurlow-street,2026-12-22T07:58,15,14.5,7.25,745 Thurlow St

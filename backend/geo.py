@@ -8,33 +8,81 @@ import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass
 from heapq import heappop, heappush
+from itertools import combinations
+
+# Frozen affine transform shared by city.json.gz, the canvas and its inverse.
+# Changing this requires rebuilding the map. Do not use it as an odometer.
+MAP_WEST, MAP_NORTH = -123.16, 49.316
+MAP_X, MAP_Y = 72740.0, 111220.0
+WGS84_A, WGS84_F = 6378137.0, 1 / 298.257223563
+WGS84_E2 = WGS84_F * (2 - WGS84_F)
 
 
-# Local metric projection for spatial indexing and snapping only. Edges use great-circle length.
-def project(lat, lon):
-    return (lon + 123.16) * 72740, (49.316 - lat) * 111220
+def project(lat: float, lon: float) -> tuple[float, float]:
+    return (lon - MAP_WEST) * MAP_X, (MAP_NORTH - lat) * MAP_Y
 
 
-def metres(p, q):
-    a, b = math.radians(p[0]), math.radians(q[0])
-    h = (
-        math.sin((a - b) / 2) ** 2
-        + math.cos(a) * math.cos(b) * math.sin(math.radians(p[1] - q[1]) / 2) ** 2
+def scales(lat: float) -> tuple[float, float]:
+    """East and north metres per degree from the WGS84 radii of curvature."""
+    phi = math.radians(lat)
+    q = 1 - WGS84_E2 * math.sin(phi) ** 2
+    normal = WGS84_A / math.sqrt(q)
+    return (
+        math.radians(normal * math.cos(phi)),
+        math.radians(normal * (1 - WGS84_E2) / q),
     )
-    return 12742000 * math.asin(min(1, math.sqrt(h)))
+
+
+def metres(p, q) -> float:
+    """Short local WGS84 separation in Vancouver, using the midpoint tangent plane."""
+    east, north = scales((p[0] + q[0]) / 2)
+    return math.hypot((p[1] - q[1]) * east, (p[0] - q[0]) * north)
+
+
+def _segments(ring):
+    return zip(ring, ring[-1:] + ring[:-1])
+
+
+def _interior(lat, lon, segments):
+    """Ray parity with a strict boundary, matching build_city.contains."""
+    ok = False
+    for (x, y), (a, b) in segments:
+        if not (y <= lat <= b or b <= lat <= y):
+            continue
+        if min(a, x) <= lon <= max(a, x) and abs(
+            (lon - x) * (b - y) - (lat - y) * (a - x)
+        ) <= 1e-13 * math.hypot(b - y, a - x):
+            return False
+        if (y > lat) != (b > lat) and lon < (a - x) * (lat - y) / (b - y) + x:
+            ok = not ok
+    return ok
 
 
 def inside(lat, lon, rings):
-    for ring in rings:
-        ok = False
-        a, b = ring[-1]
-        for x, y in ring:
-            if (y > lat) != (b > lat) and lon < (a - x) * (lat - y) / (b - y) + x:
-                ok = not ok
-            a, b = x, y
-        if ok:
-            return True
-    return False
+    """Strict interior of a union of exterior longitude/latitude rings."""
+    return any(_interior(lat, lon, _segments(ring)) for ring in rings if len(ring) >= 3)
+
+
+class Coverage:
+    """Index every polygon segment in every 0.001-degree latitude band it touches."""
+
+    BANDS_PER_DEGREE = 1000
+
+    def __init__(self, rings):
+        self.bands = defaultdict(lambda: defaultdict(list))
+        for i, ring in enumerate(rings):
+            if len(ring) < 3:
+                continue
+            for edge in _segments(ring):
+                low, high = sorted(
+                    math.floor(y * self.BANDS_PER_DEGREE) for _, y in edge
+                )
+                for j in range(low, high + 1):
+                    self.bands[j][i].append(edge)
+
+    def contains(self, lat, lon):
+        rings = self.bands.get(math.floor(lat * self.BANDS_PER_DEGREE), {})
+        return any(_interior(lat, lon, edges) for edges in rings.values())
 
 
 WORDS = {
@@ -86,10 +134,24 @@ class SearchError(ValueError):
 class Places:
     """Use local civic records first. Never silently pick a distant fuzzy match."""
 
+    CLUSTER_M = 42
+    AMBIGUOUS_CIVIC_M = 150
+
     def __init__(self, city, osm, locations):
         self.coverage = city["coverage"]
+        self.boundary = Coverage(self.coverage)
         self.index = defaultdict(list)
         self.city = city
+        self.address_grid = defaultdict(list)
+        by_address = defaultdict(list)
+        for addr in city["addresses"]:
+            self.address_grid[self._block(*addr[1:])].append(addr)
+            by_address[norm(addr[0])].append(addr[1:])
+        self.spreads = {
+            key: max(metres(a, b) for a, b in combinations(points, 2))
+            for key, points in by_address.items()
+            if len(points) > 1
+        }
 
         def insert(name, y, x, kind):
             if not name:
@@ -98,7 +160,13 @@ class Places:
             if not key:
                 return
             candidates = self.index[key]
-            if candidates and kind in {"City address", "address"}:
+            if candidates and (
+                kind == "address"
+                or (
+                    kind == "City address"
+                    and self.spreads.get(key, 0) <= self.AMBIGUOUS_CIVIC_M
+                )
+            ):
                 return
             if (
                 candidates
@@ -108,10 +176,13 @@ class Places:
                 return
             y, x = float(y), float(x)
             if any(
-                metres((y, x), (v["latitude"], v["longitude"])) < 42 for v in candidates
+                metres((y, x), (v["latitude"], v["longitude"])) < self.CLUSTER_M
+                for v in candidates
             ):
                 return
             item = {"label": name, "latitude": y, "longitude": x, "source": kind}
+            if kind == "City address" and self.spreads.get(key, 0) > self.CLUSTER_M:
+                item["address_spread_m"] = round(self.spreads[key], 2)
             candidates.append(item)
             if " & " in key:
                 self.index[" & ".join(reversed(key.split(" & ")))].append(item)
@@ -121,7 +192,7 @@ class Places:
         for name, y, x in city["junctions"]:
             insert(name, y, x, "intersection")
         for name, y, x in osm["addresses"]:
-            if inside(y, x, self.coverage):
+            if self.boundary.contains(y, x):
                 insert(name, y, x, "address")
         for rec in locations:
             if rec["kind"] == "street_meter":
@@ -146,7 +217,7 @@ class Places:
             if norm(name) not in self.index and re.match(r"^\d+\s", name):
                 insert(name, rec["latitude"], rec["longitude"], "facility address")
         for name, y, x in osm["places"]:
-            if inside(y, x, self.coverage):
+            if self.boundary.contains(y, x):
                 insert(name, y, x, "landmark")
         for rec in locations:
             if rec["kind"] != "street_meter" and norm(rec["name"]) not in self.index:
@@ -203,12 +274,20 @@ class Places:
                 self.index[key] = self.index[key][:1]
         self.keys = tuple(sorted(self.index))
 
+    @staticmethod
+    def _block(lat, lon):
+        # At these latitudes both dimensions span more than 100 m.
+        return math.floor(lat * 500), math.floor(lon * 500)
+
     def nearby_address(self, lat, lon, street_hint=""):
+        i, j = self._block(lat, lon)
         # Keep meter references on the named block's street, including the direction.
         wanted = street(street_hint)
         matches = (
             (metres((lat, lon), (y, x)), label)
-            for label, y, x in self.city["addresses"]
+            for a in range(i - 1, i + 2)
+            for b in range(j - 1, j + 2)
+            for label, y, x in self.address_grid.get((a, b), ())
             if abs(y - lat) < 0.001
             and abs(x - lon) < 0.0015
             and (not wanted or street(label) == wanted)
@@ -283,6 +362,14 @@ class RoadNetwork:
     """
 
     CELL = 120
+    SNAP_LIMIT_M = 80
+    STREET_MISMATCH_M = 50
+    SERVICE_PENALTY_M = 14
+    VIADUCT_PENALTY_M = 35
+    EXCLUDED = frozenset({"motorway", "motorway_link", "trunk", "trunk_link"})
+    # The downtown portion of Seymour serves signed parking entrances. In
+    # this extract it is tagged trunk. Only a matching street can use it.
+    NAMED_FRONTAGES = frozenset({"seymour st"})
 
     def __init__(self, data):
         self.points = data["nodes"]
@@ -297,7 +384,15 @@ class RoadNetwork:
             if not k.endswith("_on_red"):
                 self.bans[n, a].append((b, k))
         for idx, (a, b, direction, way, name, kind) in enumerate(self.edges):
+            if not (
+                0 <= a < len(self.points)
+                and 0 <= b < len(self.points)
+                and direction in (1, 2, 3)
+            ):
+                raise ValueError(f"Invalid segment {idx}")
             length = metres(self.points[a], self.points[b])
+            if not math.isfinite(length):
+                raise ValueError(f"Invalid coordinates on segment {idx}")
             self.lengths.append(length)
             self.names.append(street(name))
             if length < 0.001:
@@ -306,7 +401,9 @@ class RoadNetwork:
                 self.adj[a].append((b, idx, length))
             if direction & 2:
                 self.adj[b].append((a, idx, length))
-            if kind in {"motorway", "motorway_link", "trunk", "trunk_link"}:
+            if kind in self.EXCLUDED and not (
+                kind == "trunk" and self.names[idx] in self.NAMED_FRONTAGES
+            ):
                 continue
             (x, y), (u, v) = self.xy[a], self.xy[b]
             for i in range(
@@ -318,71 +415,81 @@ class RoadNetwork:
                 ):
                     self.grid[i, j].append(idx)
 
-    def snap(self, lat, lon, hint="", max_gap=350):
+    def snap(
+        self, lat, lon, hint="", max_gap=150, *, require_street=False
+    ) -> Snap | None:
+        """Find the minimum penalized score inside a hard, unpenalized gap.
+
+        The grid uses canvas coordinates. Query a bounding box in the query's
+        own metric, then project onto each segment in that metric. A candidate
+        within the limit must intersect this box. No score-based early exit.
+        """
         x, y = project(lat, lon)
+        east, north = scales(lat)
+        sx, sy = east / MAP_X, north / MAP_Y
         short = street(hint) if hint else ""
-        best = math.inf
+
+        def cells(pos, scale):
+            reach = max_gap / scale
+            return range(
+                math.floor((pos - reach) / self.CELL),
+                math.floor((pos + reach) / self.CELL) + 1,
+            )
+
+        candidates = set()
+        for i in cells(x, sx):
+            for j in cells(y, sy):
+                candidates.update(self.grid.get((i, j), ()))
+        best = (math.inf, math.inf)
         result = None
-        cx, cy = math.floor(x / self.CELL), math.floor(y / self.CELL)
-        seen = set()
-        for ring in range(1, math.ceil(max_gap / self.CELL) + 2):
-            for i in range(cx - ring, cx + ring + 1):
-                for j in range(cy - ring, cy + ring + 1):
-                    if ring > 1 and max(abs(i - cx), abs(j - cy)) < ring:
-                        continue
-                    for edge in self.grid.get((i, j), ()):
-                        if edge in seen:
-                            continue
-                        seen.add(edge)
-                        a, b, _, _, name, kind = self.edges[edge]
-                        ax, ay = self.xy[a]
-                        bx, by = self.xy[b]
-                        dx, dy = bx - ax, by - ay
-                        t = max(
-                            0.0,
-                            min(
-                                1.0,
-                                ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy),
-                            ),
-                        )
-                        gap = math.hypot(x - ax - t * dx, y - ay - t * dy)
-                        score = (
-                            gap
-                            + (50 if short and self.names[edge] != short else 0)
-                            + (14 if kind == "service" else 0)
-                            + (35 if "viaduct" in name.lower() else 0)
-                        )
-                        if score >= best or gap > max_gap:
-                            continue
-                        p, q = self.points[a], self.points[b]
-                        best = score
-                        result = Snap(
-                            edge,
-                            t,
-                            tuple(round(u + (v - u) * t, 7) for u, v in zip(p, q)),
-                            gap,
-                        )
-            if best <= ring * self.CELL:
-                break
+        for edge in candidates:
+            a, b, _, _, name, kind = self.edges[edge]
+            if (require_street or kind in self.EXCLUDED) and (
+                not short or short != self.names[edge]
+            ):
+                continue
+            p, q = self.points[a], self.points[b]
+            dx, dy = (q[1] - p[1]) * east, (q[0] - p[0]) * north
+            u, v = (lon - p[1]) * east, (lat - p[0]) * north
+            t = max(0.0, min(1.0, (u * dx + v * dy) / (dx * dx + dy * dy)))
+            gap = math.hypot(u - t * dx, v - t * dy)
+            if gap > max_gap:
+                continue
+            score = gap
+            if short and self.names[edge] != short:
+                score += self.STREET_MISMATCH_M
+            if kind == "service":
+                score += self.SERVICE_PENALTY_M
+            if "viaduct" in name.lower():
+                score += self.VIADUCT_PENALTY_M
+            if (score, edge) < best:
+                best = score, edge
+                point = tuple(j + (k - j) * t for j, k in zip(p, q))
+                result = Snap(edge, t, point, metres((lat, lon), point))
         return result
 
     def turn_ok(self, node, prev, edge, other, target):
+        """Match restrictions by way pair. Same-way reversals need direction too."""
         old, new = self.edges[edge][3], self.edges[other][3]
-        if target == prev and len(self.adj[node]) > 1:
-            return False
-        only = False
-        permitted = False
-        for b, kind in self.bans.get((node, old), ()):
+        reverse = target == prev
+        only = permitted = mandated_reversal = False
+        for to, kind in self.bans.get((node, old), ()):
+            match = to == new
+            # A divided road may have distinct ways and distinct far nodes.
+            if old == to:
+                if kind.endswith("u_turn"):
+                    match &= reverse
+                elif kind.endswith("straight_on"):
+                    match &= not reverse
             if kind.startswith("only_"):
                 only = True
-                permitted |= b == new
-            elif b == new:
-                if kind == "no_u_turn" and target != prev:
-                    continue
-                if kind == "no_straight_on" and target == prev:
-                    continue
+                permitted |= match
+                mandated_reversal |= match and kind == "only_u_turn"
+            elif match:
                 return False
-        return permitted or not only
+        if reverse and len(self.adj[node]) > 1 and not mandated_reversal:
+            return False
+        return not only or permitted
 
     def distances(self, start, radius):
         return Drive(self, start, radius)
@@ -421,6 +528,9 @@ class Drive:
             p, q = g.edges[edge][:2] if edge != -1 else (-1, -1)
             prev = p if node == q else q
             for target, other, length in g.adj[node]:
+                # The heap settles incoming states in distance order. The first
+                # LEGAL approach minimizes cost for this outgoing arc. Beyond
+                # it, via-node restrictions cannot depend on earlier history.
                 if (node, other) in self.approaches:
                     continue
                 if edge != -1 and not g.turn_ok(node, prev, edge, other, target):

@@ -1,17 +1,20 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
 const money = (n) => "$" + n.toFixed(2);
-const km = (r) => r.driving_km.toFixed(3) + " km";
+const km = (r) => r.drive_m < 1 ? "<1 m" : r.driving_km.toFixed(3) + " km";
 const short = (r) => r.address.replace(/, Vancouver, BC$/i, "");
 const groups = {
   paid: "Paid",
+  check_price: "Check price",
   no_meter_fee: "$0 meters",
   conditional_free: "Offers",
   community_tips: "Tips",
   event_rates: "Events",
 };
 const explanations = {
-  paid: "Estimated stay total in CAD · driving distance from pin",
+  paid: "Estimated stay in CAD · shortest mapped drive",
+  check_price:
+    "The minimum payment or current rate needs confirmation. Check the machine or app before parking.",
   no_meter_fee:
     "No standard meter fee for this stay. Check overnight signs and limits.",
   conditional_free:
@@ -75,6 +78,48 @@ let chosenLabel = "",
   debounce;
 const options = () => data?.[group] || [];
 const selected = () => options()[active];
+function durationLabel(n) {
+  return n % 60 ? n + " min" : n / 60 + (n === 60 ? " hour" : " hours");
+}
+function localTime(iso) {
+  // These are already Vancouver times. Do not convert to the device time zone.
+  const [hour, min] = iso.slice(11, 16).split(":").map(Number);
+  if (!hour && !min) return "midnight";
+  return (hour % 12 || 12) + ":" + String(min).padStart(2, "0") + (hour >= 12 ? " PM" : " AM");
+}
+function showTiming(previous) {
+  const box = $("timing"), later = data.free_later;
+  if (!later && !previous) return;
+  box.hidden = false;
+  const action = make("button");
+  action.type = "button";
+  if (later) {
+    box.append(make("strong", "Arrive " + later.wait_minutes + " min later for a $0 meter fee"));
+    line(box, "", localTime(later.arrival) + " to " + localTime(later.departure) +
+      " · " + durationLabel(data.duration_minutes), "window");
+    line(box, "Nearby", later.examples.map(short).join(" · "), "places");
+    action.textContent = "Show $0 meters at " + localTime(later.arrival);
+    box.append(action);
+    line(box, "", later.warning, "signs");
+    action.onclick = () => {
+      $("arrival").value = later.arrival;
+      search(data.arrival);
+    };
+  } else {
+    box.classList.add("applied");
+    line(box, "Updated stay", localTime(data.arrival) + " to " + localTime(data.departure));
+    action.textContent = "Back to " + localTime(previous);
+    box.append(action);
+    action.onclick = () => {
+      $("arrival").value = previous;
+      search();
+    };
+  }
+}
+function purchaseLabel(part) {
+  if (!part || !(part.billed_minutes > part.stay_minutes)) return "";
+  return durationLabel(part.stay_minutes) + " stay · " + durationLabel(part.billed_minutes) + " billed";
+}
 function describeRate(rate) {
   const value =
     rate.amount_cad === null
@@ -101,6 +146,29 @@ function describeRate(rate) {
 }
 function details(r) {
   const d = make("div", undefined, "extra");
+  const start = data.origin;
+  const payment = r.meter_payment;
+  if (r.access_note) line(d, "Check entrance", r.access_note, "warn");
+  if (r.price_basis === "conflicting_rates") line(d, "Check rate", r.warnings[0], "warn");
+  if (payment?.needs_confirmation) {
+    line(d, "Payment", "Some older machines have a " +
+      money(payment.older_station_minimum_cad) + " minimum. Newer ones may sell " +
+      payment.newer_station_step_minutes + "-minute blocks. App rules vary.", "warn");
+  }
+  for (const part of r.breakdown || []) {
+    const label = r.breakdown.length > 1 ? purchaseLabel(part) : "";
+    line(d, part.from + "–" + part.until, [
+      part.description,
+      part.amount_cad === null ? "Check price" : money(part.amount_cad),
+      part.limit_minutes ? part.limit_minutes + " min max" : "",
+      label,
+    ].filter(Boolean).join(" · "));
+  }
+  line(d, "Mapped drive", start.road + " to " + (r.approach_street || "access road") + ".");
+  line(d, "Dotted gaps excluded", Math.round(start.snap_distance_m) + " m at the pin and " +
+    Math.round(r.destination_snap_m) + " m at parking. Check both access points.", 
+    start.snap_confidence === "review" || r.access_confidence === "review" ? "warn" : "");
+  line(d, "Straight line", Math.round(r.straight_line_m) + " m between pins. Walking distance unavailable.");
   if (r.nearby_address)
     line(d, "Nearby address", r.nearby_address + " (approximate)");
   if (r.payment_zone && r.kind !== "street_meter")
@@ -124,16 +192,6 @@ function details(r) {
       ]
         .filter(Boolean)
         .join(" · "),
-    );
-  }
-  for (const part of r.breakdown || []) {
-    line(
-      d,
-      part.from + "–" + part.until,
-      part.description +
-        " · " +
-        money(part.amount_cad) +
-        (part.limit_minutes ? " · " + part.limit_minutes + " min max" : ""),
     );
   }
   if (r.schedule?.length)
@@ -181,7 +239,9 @@ function details(r) {
     for (const t of r.tariffs) line(more, "", describeRate(t));
     d.append(more);
   }
-  const warnings = (r.warnings || []).filter((v) => v && v !== r.entrance);
+  const warnings = (r.warnings || []).filter((v, i) =>
+    v && v !== r.entrance && v !== r.access_note &&
+    !(i === 0 && (r.price_basis === "conflicting_rates" || payment?.needs_confirmation)));
   if (warnings.length) line(d, "", warnings.join(" "), "warn");
   const links = make("p", undefined, "links");
   link(links, "Map pin ↗", r.map_url);
@@ -206,7 +266,7 @@ function selectRow(index, focusCard = false) {
       el.append(details(r));
       if (focusCard && window.innerWidth > 760)
         $("results").scrollTo({
-          top: el.offsetTop - cards.offsetTop,
+          top: el.offsetTop - tabs.offsetHeight - 8,
           behavior: "smooth",
         });
     }
@@ -226,7 +286,8 @@ function showGroup(key) {
   cards.replaceChildren();
   tabs.replaceChildren();
   for (const [id, name] of Object.entries(groups)) {
-    if (id === "event_rates" && !data.counts[id]) continue;
+    if (["event_rates", "check_price"].includes(id) && !data.counts[id]) continue;
+    if (id === "no_meter_fee" && data.counts.check_price && !data.counts[id]) continue;
     const btn = make("button", name);
     btn.setAttribute("aria-pressed", String(id === group));
     btn.dataset.group = id;
@@ -240,11 +301,17 @@ function showGroup(key) {
   const rows = options();
   const prefix = rows.length ? "" : "No matches for this stay in range. ";
   statusLine.textContent = prefix + explanations[key];
+  if (data.origin.address_spread_m)
+    line(statusLine, "Multiple address points", "Spread " + Math.round(data.origin.address_spread_m) + " m. Confirm the pin.", "warn");
+  if (data.origin.snap_confidence === "review")
+    line(statusLine, "Check start", Math.round(data.origin.snap_distance_m) +
+      " m from pin on " + data.origin.road + ".", "warn");
   if (
     key === "paid" &&
     data.sort === "cheapest" &&
     data.best.nearest_paid &&
-    rows[0]?.location_id !== data.best.nearest_paid.location_id
+    (rows[0]?.location_id !== data.best.nearest_paid.location_id ||
+      rows[0]?.station_id !== data.best.nearest_paid.station_id)
   ) {
     const n = data.best.nearest_paid;
     line(
@@ -264,7 +331,7 @@ function showGroup(key) {
           ? "$0 if eligible"
           : key === "event_rates"
             ? "Check rate"
-            : "Unverified";
+            : key === "check_price" ? "Check price" : "Unverified";
     btn.append(
       make(
         "span",
@@ -284,6 +351,15 @@ function showGroup(key) {
           : r.name +
             (r.lot_number && !r.station_id ? " · Lot " + r.lot_number : "");
     btn.append(make("span", sub, "name"), make("span", km(r) + " drive", "km"));
+    if (r.price_basis === "conflicting_rates") {
+      btn.append(make("span", "Conflicting published rates", "badge confirm"));
+    } else if (r.meter_payment?.needs_confirmation) {
+      btn.append(make("span", r.meter_payment.paid_minutes + " min in paid hours · Minimum may apply", "badge confirm"));
+    } else if (r.breakdown?.length === 1 && purchaseLabel(r.breakdown[0])) {
+      btn.append(make("span", purchaseLabel(r.breakdown[0]), "badge"));
+    } else if (r.breakdown?.length > 1 && r.kind !== "street_meter") {
+      btn.append(make("span", "Rate changes at " + r.breakdown[1].from, "badge"));
+    }
     if (r.discount)
       btn.append(
         make(
@@ -343,10 +419,9 @@ function choices(items) {
     btn.onclick = () => {
       address.value = item.label;
       chosenLabel = item.label;
-      where =
-        duplicate || item.label.includes(" · ")
-          ? { latitude: item.latitude, longitude: item.longitude }
-          : { address: item.label };
+      where = duplicate || item.label.includes(" · ") || item.source === "intersection"
+        ? {latitude: item.latitude, longitude: item.longitude}
+        : {address: item.label};
       search();
     };
     suggestions.append(btn);
@@ -355,15 +430,28 @@ function choices(items) {
 }
 function clearResults() {
   data = null;
+  $("timing").hidden = true;
+  $("timing").replaceChildren();
+  $("timing").classList.remove("applied");
+  markers = [];
   cards.replaceChildren();
   tabs.replaceChildren();
   $("fine").replaceChildren();
   $("route").hidden = true;
   redraw();
 }
-async function search() {
-  if (!$("filters").reportValidity()) return;
+function invalidate(message) {
+  ++searchNumber;
+  clearResults();
+  statusLine.className = "";
+  statusLine.textContent = message;
+}
+async function search(previous = null) {
   const current = ++searchNumber;
+  if (!$("filters").reportValidity()) {
+    invalidate("Check the arrival time and search settings.");
+    return;
+  }
   closeSuggestions();
   const input = {
     ...where,
@@ -390,17 +478,9 @@ async function search() {
           : data.origin.road
         : address.value;
     $("mapnote").textContent = label + " · Drag pin or tap map";
-    const first = data.counts.no_meter_fee
-      ? "no_meter_fee"
-      : data.counts.paid
-        ? "paid"
-        : data.counts.event_rates
-          ? "event_rates"
-          : data.counts.conditional_free
-            ? "conditional_free"
-            : data.counts.community_tips
-              ? "community_tips"
-              : "paid";
+    showTiming(previous);
+    const first = ["no_meter_fee", "paid", "check_price", "event_rates",
+      "conditional_free", "community_tips"].find((key) => data.counts[key]) || "paid";
     showGroup(first);
     fit();
   } catch (error) {
@@ -422,9 +502,12 @@ for (const id of ["arrival", "duration", "radius", "event", "sort"])
   $(id).onchange = () => {
     if (address.value.trim() && address.value.trim() !== chosenLabel)
       where = { address: address.value.trim() };
+    else if (!address.value.trim() && pin) where = ll(...pin);
     search();
   };
+$("arrival").oninput = () => invalidate("Confirm the arrival time to update results.");
 address.oninput = () => {
+  invalidate("Choose a suggestion or press Search.");
   chosenLabel = "";
   closeSuggestions();
   const q = address.value.trim(),
@@ -435,7 +518,7 @@ address.oninput = () => {
       const body = await request("/api/suggest?q=" + encodeURIComponent(q));
       if (seq === suggestNumber) choices(body.suggestions);
     } catch {
-      closeSuggestions();
+      if (seq === suggestNumber) closeSuggestions();
     }
   }, 150);
 };
@@ -715,6 +798,10 @@ canvas.onpointermove = (e) => {
   if (!g || g.id !== e.pointerId) return;
   const p = point(e);
   if (!g.moved && gap(g.p, p) < 5) return;
+  if (!g.moved && g.drag) {
+    invalidate("Release the pin to update parking.");
+    closeSuggestions();
+  }
   g.moved = true;
   if (g.drag) pin = world(g.base.map((v, i) => v + p[i] - g.p[i]));
   else center = g.center.map((v, i) => v - (p[i] - g.p[i]) / scale);
@@ -722,9 +809,11 @@ canvas.onpointermove = (e) => {
 };
 canvas.onpointercancel = (e) => {
   if (gesture?.id === e.pointerId) {
+    const restore = gesture.drag && gesture.moved;
     pin = gesture.original;
     gesture = null;
     draw();
+    if (restore) search();
   }
 };
 canvas.onpointerup = (e) => {
@@ -761,7 +850,7 @@ async function start() {
       request("/api/health"),
       request("/api/map"),
     ]);
-    $("arrival").value = meta.default_arrival;
+    if (!$("arrival").value) $("arrival").value = meta.default_arrival;
     $("snapshot").textContent =
       "CAD  ·  Rates checked " + meta.data_date + "  ·  No live vacancy data";
     paths = Object.fromEntries(
@@ -769,8 +858,10 @@ async function start() {
     );
     labels = map.labels;
     draw();
-    address.value = where.address;
-    await search();
+    if (!searchNumber) {
+      address.value = where.address;
+      await search();
+    } else if (data) fit();
   } catch (err) {
     statusLine.textContent = "Could not load the local service. " + err.message;
   }

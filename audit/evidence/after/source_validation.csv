@@ -1,0 +1,301 @@
+object,test,units,exceptions,result,detail
+area_vertices.csv,"UTF-8, columns, row widths",3536,0,PASS,7 fields
+caps_and_discounts.csv,"UTF-8, columns, row widths",375,0,PASS,34 fields
+city_facilities.csv,"UTF-8, columns, row widths",28,0,PASS,14 fields
+city_rules.csv,"UTF-8, columns, row widths",16,0,PASS,9 fields
+conditional_offers.csv,"UTF-8, columns, row widths",14,0,PASS,34 fields
+free_parking.csv,"UTF-8, columns, row widths",549,0,PASS,34 fields
+licence_links.csv,"UTF-8, columns, row widths",187,0,PASS,4 fields
+location_zones.csv,"UTF-8, columns, row widths",965,0,PASS,3 fields
+meter_price_changes.csv,"UTF-8, columns, row widths",830,0,PASS,25 fields
+municipal_lot_links.csv,"UTF-8, columns, row widths",31,0,PASS,4 fields
+operator_summary.csv,"UTF-8, columns, row widths",19,0,PASS,12 fields
+parking_areas.csv,"UTF-8, columns, row widths",4,0,PASS,7 fields
+parking_discounts.csv,"UTF-8, columns, row widths",46,0,PASS,33 fields
+parking_facilities.csv,"UTF-8, columns, row widths",250,0,PASS,58 fields
+parking_hours.csv,"UTF-8, columns, row widths",1170,0,PASS,9 fields
+parking_licences.csv,"UTF-8, columns, row widths",207,0,PASS,21 fields
+parking_locations.csv,"UTF-8, columns, row widths",1170,0,PASS,57 fields
+parking_meters.csv,"UTF-8, columns, row widths",920,0,PASS,58 fields
+parking_operators.csv,"UTF-8, columns, row widths",20,0,PASS,4 fields
+parking_price_caps.csv,"UTF-8, columns, row widths",251,0,PASS,33 fields
+parking_rates.csv,"UTF-8, columns, row widths",5481,0,PASS,33 fields
+parking_restrictions.csv,"UTF-8, columns, row widths",415,0,PASS,13 fields
+parking_sources.csv,"UTF-8, columns, row widths",393,0,PASS,13 fields
+parking_verifications.csv,"UTF-8, columns, row widths",1170,0,PASS,23 fields
+parking_zones.csv,"UTF-8, columns, row widths",832,0,PASS,6 fields
+property_evidence.csv,"UTF-8, columns, row widths",59,0,PASS,17 fields
+quick_picks.csv,"UTF-8, columns, row widths",27,0,PASS,17 fields
+source_catalogue.csv,"UTF-8, columns, row widths",50,0,PASS,9 fields
+special_curb.csv,"UTF-8, columns, row widths",24,0,PASS,13 fields
+stanley_park_stations.csv,"UTF-8, columns, row widths",51,0,PASS,17 fields
+weekly_and_multiday.csv,"UTF-8, columns, row widths",17,0,PASS,33 fields
+before_after_comparison.csv,"UTF-8, columns, row widths",19,0,PASS,5 fields
+column_profiles.csv,"UTF-8, columns, row widths",389,0,PASS,11 fields
+data_quality_report.csv,"UTF-8, columns, row widths",22,0,PASS,17 fields
+file_inventory.csv,"UTF-8, columns, row widths",32,0,PASS,10 fields
+geospatial_issues.csv,"UTF-8, columns, row widths",36,0,PASS,14 fields
+issues_log.csv,"UTF-8, columns, row widths",3514,0,PASS,14 fields
+missing_values_report.csv,"UTF-8, columns, row widths",389,0,PASS,9 fields
+overlapping_windows.csv,"UTF-8, columns, row widths",15,0,PASS,9 fields
+pricing_issues.csv,"UTF-8, columns, row widths",2190,0,PASS,14 fields
+representation_differences.csv,"UTF-8, columns, row widths",0,0,PASS,5 fields
+score_components.csv,"UTF-8, columns, row widths",27,0,PASS,8 fields
+scorecard.csv,"UTF-8, columns, row widths",9,0,PASS,4 fields
+source_registry.csv,"UTF-8, columns, row widths",393,0,PASS,13 fields
+corrections_log.csv,"UTF-8, columns, row widths",17151,0,PASS,9 fields
+duplicates_log.csv,"UTF-8, columns, row widths",121,0,PASS,10 fields
+record_mapping.csv,"UTF-8, columns, row widths",10585,0,PASS,8 fields
+city_licence_comparison.csv,"UTF-8, columns, row widths",207,0,PASS,7 fields
+city_meter_comparison.csv,"UTF-8, columns, row widths",920,0,PASS,9 fields
+external_evidence.csv,"UTF-8, columns, row widths",41,0,PASS,5 fields
+point_checks.csv,"UTF-8, columns, row widths",1498,0,PASS,16 fields
+pricing_test_results.csv,"UTF-8, columns, row widths",18416,0,PASS,12 fields
+restriction_overlap_tests.csv,"UTF-8, columns, row widths",1109,0,PASS,11 fields
+source_checks.csv,"UTF-8, columns, row widths",186,0,PASS,6 fields
+validation_results.csv,"UTF-8, columns, row widths",300,0,PASS,6 fields
+conflicting_records.csv,"UTF-8, columns, row widths",20,0,PASS,14 fields
+invalid_records.csv,"UTF-8, columns, row widths",7,0,PASS,14 fields
+manual_review_required.csv,"UTF-8, columns, row widths",3028,0,PASS,14 fields
+research_leads.csv,"UTF-8, columns, row widths",46,0,PASS,20 fields
+unverified_records.csv,"UTF-8, columns, row widths",2063,0,PASS,8 fields
+column_mapping.csv,"UTF-8, columns, row widths",389,0,PASS,5 fields
+data_dictionary.csv,"UTF-8, columns, row widths",734,0,PASS,10 fields
+sqlite_schema.csv,"UTF-8, columns, row widths",49,0,PASS,7 fields
+table_relationships.csv,"UTF-8, columns, row widths",83,0,PASS,5 fields
+change_history.csv,"UTF-8, columns, row widths",18,0,PASS,8 fields
+coverage_snapshot.csv,"UTF-8, columns, row widths",275,0,PASS,2 fields
+guide_snapshot.csv,"UTF-8, columns, row widths",1306,0,PASS,3 fields
+park_board_2027.csv,"UTF-8, columns, row widths",19,0,PASS,15 fields
+parking_price_history.csv,"UTF-8, columns, row widths",38,0,PASS,10 fields
+superseded_offer.csv,"UTF-8, columns, row widths",1,0,PASS,22 fields
+area_vertices,Key vertex_id,3536,0,PASS,
+area_vertices,Typed import,24752,0,PASS,{}
+caps_and_discounts,Key rate_id,375,0,PASS,
+caps_and_discounts,Typed import,12750,0,PASS,{}
+change_history,Key change_id,18,0,PASS,
+change_history,Typed import,144,0,PASS,{}
+city_facilities,Key lot_number,28,0,PASS,
+city_facilities,Typed import,392,0,PASS,{}
+city_rules,Key rule_id,16,0,PASS,
+city_rules,Typed import,144,0,PASS,{}
+conditional_offers,Key offer_id,14,0,PASS,
+conditional_offers,Typed import,476,0,PASS,{}
+coverage_snapshot,Key json_path,275,0,PASS,
+coverage_snapshot,Typed import,550,0,PASS,{}
+free_parking,Key offer_id,549,0,PASS,
+free_parking,Typed import,18666,0,PASS,{}
+guide_snapshot,Key card_id,1306,0,PASS,
+guide_snapshot,Typed import,3918,0,PASS,{}
+licence_links,Key link_id,187,0,PASS,
+licence_links,Typed import,748,0,PASS,{}
+location_zones,Key zone_link_id,965,0,PASS,
+location_zones,Typed import,2895,0,PASS,{}
+meter_price_changes,Key location_id,830,0,PASS,
+meter_price_changes,Typed import,20750,0,PASS,{}
+municipal_lot_links,Key link_id,31,0,PASS,
+municipal_lot_links,Typed import,124,0,PASS,{}
+operator_summary,Key operator_id,19,0,PASS,
+operator_summary,Typed import,228,0,PASS,{}
+park_board_2027,Key schedule_id,19,0,PASS,
+park_board_2027,Typed import,285,0,PASS,{}
+parking_areas,Key area,4,0,PASS,
+parking_areas,Typed import,28,0,PASS,{}
+parking_discounts,Key rate_id,46,0,PASS,
+parking_discounts,Typed import,1518,0,PASS,{}
+parking_facilities,Key location_id,250,0,PASS,
+parking_facilities,Typed import,14500,0,PASS,{}
+parking_hours,Key location_id,1170,0,PASS,
+parking_hours,Typed import,10530,0,PASS,{}
+parking_licences,Key licence_id,207,0,PASS,
+parking_licences,Typed import,4347,0,PASS,{}
+parking_locations,Key location_id,1170,0,PASS,
+parking_locations,Typed import,66690,0,PASS,{}
+parking_meters,Key location_id,920,0,PASS,
+parking_meters,Typed import,53360,0,PASS,{}
+parking_operators,Key operator_id,20,0,PASS,
+parking_operators,Typed import,80,0,PASS,{}
+parking_price_caps,Key rate_id,251,0,PASS,
+parking_price_caps,Typed import,8283,0,PASS,{}
+parking_price_history,Key history_id,38,0,PASS,
+parking_price_history,Typed import,380,0,PASS,{}
+parking_rates,Key rate_id,5481,0,PASS,
+parking_rates,Typed import,180873,0,PASS,{}
+parking_restrictions,Key restriction_id,415,0,PASS,
+parking_restrictions,Typed import,5395,0,PASS,{}
+parking_sources,Key source_id,393,0,PASS,
+parking_sources,Typed import,5109,0,PASS,{}
+parking_verifications,Key location_id,1170,0,PASS,
+parking_verifications,Typed import,26910,0,PASS,{}
+parking_zones,Key zone_id,832,0,PASS,
+parking_zones,Typed import,4992,0,PASS,{}
+property_evidence,Key location_id,59,0,PASS,
+property_evidence,Typed import,1003,0,PASS,{}
+quick_picks,Key example_id,27,0,PASS,
+quick_picks,Typed import,459,0,PASS,{}
+research_leads,Key lead_id,46,0,PASS,
+research_leads,Typed import,920,0,PASS,{}
+source_catalogue,Key source_key,50,0,PASS,
+source_catalogue,Typed import,450,0,PASS,{}
+special_curb,Key curb_id,24,0,PASS,
+special_curb,Typed import,312,0,PASS,{}
+stanley_park_stations,Key station_id,51,0,PASS,
+stanley_park_stations,Typed import,867,0,PASS,{}
+superseded_offer,Key location_id,1,0,PASS,
+superseded_offer,Typed import,22,0,PASS,{}
+weekly_and_multiday,Key rate_id,17,0,PASS,
+weekly_and_multiday,Typed import,561,0,PASS,{}
+parking_locations,operator_id to parking_operators.operator_id,1170,0,PASS,
+parking_locations,area to parking_areas.area,1170,0,PASS,
+parking_locations,source_id to parking_sources.source_id,1170,0,PASS,
+parking_facilities,operator_id to parking_operators.operator_id,250,0,PASS,
+parking_facilities,area to parking_areas.area,250,0,PASS,
+parking_facilities,location_id to parking_locations.location_id,250,0,PASS,
+parking_facilities,source_id to parking_sources.source_id,250,0,PASS,
+parking_meters,area to parking_areas.area,920,0,PASS,
+parking_meters,location_id to parking_locations.location_id,920,0,PASS,
+parking_meters,source_id to parking_sources.source_id,920,0,PASS,
+parking_rates,location_id to parking_locations.location_id,5481,0,PASS,
+parking_rates,source_id to parking_sources.source_id,5481,0,PASS,
+parking_rates,evidence_source_id to parking_sources.source_id,5481,0,PASS,
+parking_restrictions,location_id to parking_locations.location_id,415,0,PASS,
+parking_restrictions,source_id to parking_sources.source_id,415,0,PASS,
+free_parking,area to parking_areas.area,549,0,PASS,
+free_parking,location_id to parking_locations.location_id,549,0,PASS,
+free_parking,source_id to parking_sources.source_id,549,0,PASS,
+free_parking,rate_id to parking_rates.rate_id,549,0,PASS,
+conditional_offers,area to parking_areas.area,14,0,PASS,
+conditional_offers,location_id to parking_locations.location_id,14,0,PASS,
+conditional_offers,source_id to parking_sources.source_id,14,0,PASS,
+conditional_offers,rate_id to parking_rates.rate_id,14,0,PASS,
+quick_picks,operator_id to parking_operators.operator_id,27,0,PASS,
+quick_picks,location_id to parking_locations.location_id,27,0,PASS,
+quick_picks,source_id to parking_sources.source_id,27,0,PASS,
+meter_price_changes,area to parking_areas.area,830,0,PASS,
+meter_price_changes,location_id to parking_locations.location_id,830,0,PASS,
+meter_price_changes,source_id to parking_sources.source_id,830,0,PASS,
+city_rules,source_id to parking_sources.source_id,16,0,PASS,
+parking_licences,area to parking_areas.area,207,0,PASS,
+parking_licences,source_id to parking_sources.source_id,207,0,PASS,
+park_board_2027,source_id to parking_sources.source_id,19,0,PASS,
+stanley_park_stations,location_id to parking_locations.location_id,51,0,PASS,
+stanley_park_stations,source_id to parking_sources.source_id,51,0,PASS,
+operator_summary,operator_id to parking_operators.operator_id,19,0,PASS,
+source_catalogue,source_id to parking_sources.source_id,50,0,PASS,
+special_curb,area to parking_areas.area,24,0,PASS,
+special_curb,source_id to parking_sources.source_id,24,0,PASS,
+city_facilities,source_id to parking_sources.source_id,28,0,PASS,
+change_history,source_id to parking_sources.source_id,18,0,PASS,
+weekly_and_multiday,area to parking_areas.area,17,0,PASS,
+weekly_and_multiday,location_id to parking_locations.location_id,17,0,PASS,
+weekly_and_multiday,source_id to parking_sources.source_id,17,0,PASS,
+weekly_and_multiday,rate_id to parking_rates.rate_id,17,0,PASS,
+property_evidence,operator_id to parking_operators.operator_id,59,0,PASS,
+property_evidence,area to parking_areas.area,59,0,PASS,
+property_evidence,location_id to parking_locations.location_id,59,0,PASS,
+property_evidence,source_id to parking_sources.source_id,59,0,PASS,
+caps_and_discounts,operator_id to parking_operators.operator_id,375,0,PASS,
+caps_and_discounts,location_id to parking_locations.location_id,375,0,PASS,
+caps_and_discounts,source_id to parking_sources.source_id,375,0,PASS,
+caps_and_discounts,rate_id to parking_rates.rate_id,375,0,PASS,
+research_leads,location_id to parking_locations.location_id,24,0,PASS,
+research_leads,licence_id to parking_licences.licence_id,6,0,PASS,
+research_leads,source_id to parking_sources.source_id,46,0,PASS,
+parking_verifications,location_id to parking_locations.location_id,1170,0,PASS,
+parking_verifications,source_id to parking_sources.source_id,1170,0,PASS,
+parking_hours,location_id to parking_locations.location_id,1170,0,PASS,
+parking_hours,source_id to parking_sources.source_id,1170,0,PASS,
+parking_zones,operator_id to parking_operators.operator_id,832,0,PASS,
+location_zones,location_id to parking_locations.location_id,965,0,PASS,
+location_zones,zone_id to parking_zones.zone_id,965,0,PASS,
+licence_links,location_id to parking_locations.location_id,187,0,PASS,
+licence_links,licence_id to parking_licences.licence_id,187,0,PASS,
+municipal_lot_links,location_id to parking_locations.location_id,31,0,PASS,
+municipal_lot_links,lot_number to city_facilities.lot_number,31,0,PASS,
+parking_price_caps,location_id to parking_locations.location_id,251,0,PASS,
+parking_price_caps,source_id to parking_sources.source_id,251,0,PASS,
+parking_price_caps,evidence_source_id to parking_sources.source_id,251,0,PASS,
+parking_price_caps,rate_id to parking_rates.rate_id,251,0,PASS,
+parking_discounts,location_id to parking_locations.location_id,46,0,PASS,
+parking_discounts,source_id to parking_sources.source_id,46,0,PASS,
+parking_discounts,evidence_source_id to parking_sources.source_id,46,0,PASS,
+parking_discounts,rate_id to parking_rates.rate_id,46,0,PASS,
+parking_price_history,source_id to parking_sources.source_id,38,0,PASS,
+parking_price_history,schedule_id to park_board_2027.schedule_id,38,0,PASS,
+parking_price_history,lot_number to city_facilities.lot_number,38,0,PASS,
+superseded_offer,location_id to parking_locations.location_id,1,0,PASS,
+superseded_offer,rate_id to parking_rates.rate_id,1,0,PASS,
+area_vertices,area to parking_areas.area,3536,0,PASS,
+conditional_offers,offer_id to free_parking.offer_id,14,0,PASS,
+park_board_2027,lot to city_facilities.lot_number,19,0,PASS,
+Original ZIP,SHA-256 for every member,32,0,PASS,
+caps_and_discounts.csv,Mapped row count,375,0,PASS,
+caps_and_discounts.csv,Reverse all logged changes and compare original cells,9375,0,PASS,
+changes.csv,Mapped row count,18,0,PASS,
+changes.csv,Reverse all logged changes and compare original cells,90,0,PASS,
+city_facilities.csv,Mapped row count,28,0,PASS,
+city_facilities.csv,Reverse all logged changes and compare original cells,336,0,PASS,
+city_rules.csv,Mapped row count,16,0,PASS,
+city_rules.csv,Reverse all logged changes and compare original cells,96,0,PASS,
+conditional_offers.csv,Mapped row count,14,0,PASS,
+conditional_offers.csv,Reverse all logged changes and compare original cells,322,0,PASS,
+free_parking.csv,Mapped row count,549,0,PASS,
+free_parking.csv,Reverse all logged changes and compare original cells,12627,0,PASS,
+locations.csv,Mapped row count,1170,0,PASS,
+locations.csv,Reverse all logged changes and compare original cells,47970,0,PASS,
+meter_price_changes.csv,Mapped row count,830,0,PASS,
+meter_price_changes.csv,Reverse all logged changes and compare original cells,14110,0,PASS,
+off_street.csv,Mapped row count,250,0,PASS,
+off_street.csv,Reverse all logged changes and compare original cells,10500,0,PASS,
+operators.csv,Mapped row count,19,0,PASS,
+operators.csv,Reverse all logged changes and compare original cells,190,0,PASS,
+park_board_2027.csv,Mapped row count,19,0,PASS,
+park_board_2027.csv,Reverse all logged changes and compare original cells,171,0,PASS,
+parking_licences.csv,Mapped row count,207,0,PASS,
+parking_licences.csv,Reverse all logged changes and compare original cells,3726,0,PASS,
+property_evidence.csv,Mapped row count,59,0,PASS,
+property_evidence.csv,Reverse all logged changes and compare original cells,767,0,PASS,
+quick_picks.csv,Mapped row count,27,0,PASS,
+quick_picks.csv,Reverse all logged changes and compare original cells,270,0,PASS,
+rates.csv,Mapped row count,5481,0,PASS,
+rates.csv,Reverse all logged changes and compare original cells,109620,0,PASS,
+research_leads.csv,Mapped row count,46,0,PASS,
+research_leads.csv,Reverse all logged changes and compare original cells,690,0,PASS,
+restrictions.csv,Mapped row count,415,0,PASS,
+restrictions.csv,Reverse all logged changes and compare original cells,2905,0,PASS,
+sources.csv,Mapped row count,50,0,PASS,
+sources.csv,Reverse all logged changes and compare original cells,350,0,PASS,
+special_curb.csv,Mapped row count,24,0,PASS,
+special_curb.csv,Reverse all logged changes and compare original cells,216,0,PASS,
+stanley_park_stations.csv,Mapped row count,51,0,PASS,
+stanley_park_stations.csv,Reverse all logged changes and compare original cells,714,0,PASS,
+street_meters.csv,Mapped row count,920,0,PASS,
+street_meters.csv,Reverse all logged changes and compare original cells,34960,0,PASS,
+weekly_and_multiday.csv,Mapped row count,17,0,PASS,
+weekly_and_multiday.csv,Reverse all logged changes and compare original cells,425,0,PASS,
+corrections_log,All entries used once,17151,0,PASS,
+parking_rates,Reconcile master counts,1170,0,PASS,
+free_parking,Reconcile master counts,1170,0,PASS,
+parking_restrictions,Reconcile master counts,1170,0,PASS,
+parking_facilities,Shared fields agree with master,250,0,PASS,
+parking_meters,Shared fields agree with master,920,0,PASS,
+property_evidence,Shared fields agree with master,59,0,PASS,
+parking_price_caps,Master tariff fields,251,0,PASS,
+parking_discounts,Master tariff fields,46,0,PASS,
+caps_and_discounts,Master tariff fields,375,0,PASS,
+weekly_and_multiday,Master tariff fields,17,0,PASS,
+conditional_offers,Master tariff fields,14,0,PASS,
+free_parking,Master tariff fields,549,0,PASS,
+parking_rates,Nonnegative and ordered amounts,5481,0,PASS,
+parking_rates,All unknowns retained,300,0,PASS,
+parking_rates,CAD and ordered validity dates,5481,0,PASS,
+parking_rates,Conflict and missing-price holds,5481,0,PASS,
+parking_locations,WGS84 point ranges,1170,0,PASS,
+parking_locations,No live availability or automatic final quote,1170,0,PASS,
+parking_locations,Only screened ordinary meters,535,0,PASS,
+parking_locations,Exclude time-restricted rows from conservative set,535,0,PASS,
+parking_rates,Four full City bands for each active meter,920,0,PASS,
+parking_rates,Published values in the City comparison,3668,0,PASS,
+parking_rates,Restricted cases do not enter standard tariff records,3,0,PASS,
+pricing_test_results,Reference fee checks,18416,0,PASS,
+parking_verifications,Score reconstruction,1170,0,PASS,

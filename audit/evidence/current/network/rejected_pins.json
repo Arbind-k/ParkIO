@@ -1,0 +1,90 @@
+[
+  {
+    "pin": "probe_63",
+    "request": {
+      "latitude": 49.2893,
+      "longitude": -123.114
+    },
+    "message": "No mapped car road within 150 m. Move the pin closer to a street."
+  },
+  {
+    "pin": "probe_65",
+    "request": {
+      "latitude": 49.272,
+      "longitude": -123.118
+    },
+    "message": "No mapped car road within 150 m. Move the pin closer to a street."
+  },
+  {
+    "pin": "probe_66",
+    "request": {
+      "latitude": 49.28,
+      "longitude": -123.09
+    },
+    "message": "Outside coverage. Place the pin between Stanley Park, False Creek and Main Street."
+  },
+  {
+    "pin": "probe_67",
+    "request": {
+      "latitude": 49.278,
+      "longitude": -122.918
+    },
+    "message": "Outside coverage. Place the pin between Stanley Park, False Creek and Main Street."
+  },
+  {
+    "pin": "probe_68",
+    "request": {
+      "latitude": 49.264,
+      "longitude": -123.12
+    },
+    "message": "Outside coverage. Place the pin between Stanley Park, False Creek and Main Street."
+  },
+  {
+    "pin": "probe_70",
+    "request": {
+      "latitude": 49.301399,
+      "longitude": -123.140544
+    },
+    "message": "No mapped car road within 150 m. Move the pin closer to a street."
+  },
+  {
+    "pin": "probe_71",
+    "request": {
+      "latitude": 49.30032601424939,
+      "longitude": -123.16140194910025
+    },
+    "message": "Outside coverage. Place the pin between Stanley Park, False Creek and Main Street."
+  },
+  {
+    "pin": "probe_72",
+    "request": {
+      "latitude": 49.315074035195074,
+      "longitude": -123.14731530667245
+    },
+    "message": "Outside coverage. Place the pin between Stanley Park, False Creek and Main Street."
+  },
+  {
+    "pin": "probe_73",
+    "request": {
+      "latitude": 49.30563610539518,
+      "longitude": -123.13034550454357
+    },
+    "message": "Outside coverage. Place the pin between Stanley Park, False Creek and Main Street."
+  },
+  {
+    "pin": "probe_74",
+    "request": {
+      "latitude": 49.296308328856334,
+      "longitude": -123.11741033908089
+    },
+    "message": "Outside coverage. Place the pin between Stanley Park, False Creek and Main Street."
+  },
+  {
+    "pin": "probe_75",
+    "request": {
+      "latitude": 49.29549666020738,
+      "longitude": -123.15669514839242
+    },
+    "message": "Outside coverage. Place the pin between Stanley Park, False Creek and Main Street."
+  }
+]

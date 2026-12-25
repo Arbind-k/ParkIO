@@ -1,0 +1,17 @@
+first,second,distance_m,address1,address2,first_policy,second_policy,action
+a9051,a9168,5.113,515 W. PENDER STREET,515 Pender St W,manual_comparison,restricted_or_special,Review separately. No automated merge.
+i1777,i280,10.172,1055 West Georgia Street,1055 W. Georgia Street,manual_comparison,restricted_or_special,Review separately. No automated merge.
+i1282,i525,22.675,601 West Cordova Street,200 Granville Street,restricted_or_special,manual_comparison,Review separately. No automated merge.
+i527,i525,24.789,601 West Cordova Street,200 Granville Street,restricted_or_special,manual_comparison,Review separately. No automated merge.
+i527,i1282,10.822,601 West Cordova Street,601 West Cordova Street,restricted_or_special,restricted_or_special,Review separately. No automated merge.
+i563,i1188,62.399,770 Pacific Boulevard,770 Pacific Boulevard,manual_comparison,manual_comparison,Review separately. No automated merge.
+i1945,i1920,16.602,815 Cambie Street,815 Cambie Street,manual_comparison,restricted_or_special,Review separately. No automated merge.
+indigo-lot-208-sheraton-wall-centre,indigo-lot-208-courtyard-wall-centre,39.19,1088 Burrard Street,1088 Burrard Street,restricted_or_special,hold,Review separately. No automated merge.
+precise-the-post-p1-p2,precise-the-post-l5-l6,69.201,658 Homer St,658 Homer St,manual_comparison,manual_comparison,Review separately. No automated merge.
+i150,i515,12.938,1025 Robson Street,1012 Robson Street,manual_comparison,manual_comparison,Review separately. No automated merge.
+i201,i199,183.642,1081 Burrard Street,1081 Burrard Street,restricted_or_special,restricted_or_special,Review separately. No automated merge.
+i374,diamond-4746,2.68,1195 Robson Street,1194 Robson St,manual_comparison,restricted_or_special,Review separately. No automated merge.
+i2376,easy-91,15.235,1707 Davie St,1707 Davie Street,restricted_or_special,restricted_or_special,Review separately. No automated merge.
+i2379,easy-91,15.235,1755  Davie St,1707 Davie Street,manual_comparison,restricted_or_special,Review separately. No automated merge.
+i2379,i2376,0.0,1755  Davie St,1707 Davie St,manual_comparison,restricted_or_special,Review separately. No automated merge.
+indigo-lot-127-the-carlyle-gated-portion,indigo-lot-007-the-carlyle,10.133,1060 Alberni Street,1060 Alberni Street,hold,hold,Review separately. No automated merge.
