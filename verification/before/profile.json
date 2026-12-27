@@ -1,0 +1,21 @@
+{
+  "view": "compact",
+  "load_ms": 829.0,
+  "first_ms": 169.2,
+  "n": 75,
+  "median_ms": 180.28,
+  "p95_ms": 218.29,
+  "peak_mib_at_load_and_after_each_25": [
+    87.5,
+    115.83,
+    116.45,
+    116.7
+  ],
+  "price_cache": {
+    "hits": 0,
+    "misses": 37906,
+    "maxsize": 4096,
+    "currsize": 4096
+  },
+  "drive_cache": null
+}

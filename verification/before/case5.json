@@ -1,0 +1,1637 @@
+{
+  "request": {
+    "address": "Rogers Arena",
+    "arrival": "2026-12-28T10:00",
+    "duration_minutes": 120,
+    "view": "compact",
+    "radius_km": 1.5,
+    "sort": "drive"
+  },
+  "response": {
+    "destination": {
+      "latitude": 49.277919,
+      "longitude": -123.109019,
+      "label": "Rogers Arena",
+      "source": "landmark",
+      "nearby_address": "89 W Georgia St, Vancouver, BC"
+    },
+    "arrival": "2026-12-28T10:00",
+    "departure": "2026-12-28T12:00",
+    "duration_minutes": 120,
+    "currency": "CAD",
+    "sort": "drive",
+    "event_parking": false,
+    "distance_basis": "drive_from_pin",
+    "options": [
+      {
+        "location_id": "i1888",
+        "name": "Costco - Downtown",
+        "address": "605 Expo Boulevard, Vancouver, BC",
+        "latitude": 49.277983,
+        "longitude": -123.110572,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.277983%2C-123.110572",
+        "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0",
+        "distance_km": 0.09,
+        "status": "paid",
+        "estimated_total_cad": 2.0,
+        "driving_km": 0.09,
+        "road_path": [
+          [
+            49.27831601204882,
+            -123.10948720496019
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778712859021,
+            -123.11054409656269
+          ]
+        ],
+        "kind": "off_street",
+        "operator": "Impark",
+        "lot_number": "1888",
+        "event_sensitive": true,
+        "details": {
+          "entrance": "north off expo blvd and south off beatty st",
+          "hours": "07:00\u201323:00. Lower clearance in some parts.",
+          "event_rates": [
+            {
+              "amount_cad": 25.0,
+              "upper_amount_cad": 55.0,
+              "product": "event",
+              "terms": "P2 only",
+              "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0"
+            }
+          ],
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 2.0,
+              "description": "1 \u00d7 120 min at $2.00"
+            }
+          ]
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2779830%2C-123.1105720&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 3,
+          "path": [
+            [
+              49.2778712859021,
+              -123.11054409656269
+            ],
+            [
+              49.2778729,
+              -123.110529
+            ],
+            [
+              49.2778832,
+              -123.1104716
+            ],
+            [
+              49.2779001,
+              -123.11039
+            ],
+            [
+              49.277928,
+              -123.1102993
+            ],
+            [
+              49.2779465,
+              -123.110247
+            ],
+            [
+              49.2779603,
+              -123.110209
+            ],
+            [
+              49.2779966,
+              -123.110123
+            ],
+            [
+              49.2780264,
+              -123.1100609
+            ],
+            [
+              49.27831601204882,
+              -123.10948720496019
+            ]
+          ],
+          "distance_km": 0.16
+        }
+      },
+      {
+        "location_id": "easy-161",
+        "name": "EasyPark 161 \u00b7 800 Block Expo Blvd",
+        "address": "800 Block Expo Blvd, Vancouver, BC",
+        "latitude": 49.2774867,
+        "longitude": -123.1131459,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2774867%2C-123.1131459",
+        "source_url": "https://findparking.easypark.ca/lots/800-block-expo-blvd",
+        "distance_km": 0.29,
+        "status": "paid",
+        "estimated_total_cad": 7.5,
+        "driving_km": 0.29,
+        "road_path": [
+          [
+            49.27831601204882,
+            -123.10948720496019
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778389,
+            -123.110847
+          ],
+          [
+            49.2778436,
+            -123.1111813
+          ],
+          [
+            49.2778709,
+            -123.1115192
+          ],
+          [
+            49.2778668,
+            -123.1117569
+          ],
+          [
+            49.2778245,
+            -123.1120859
+          ],
+          [
+            49.2777564,
+            -123.1123171
+          ],
+          [
+            49.2776454,
+            -123.1126335
+          ],
+          [
+            49.2774957,
+            -123.1129402
+          ],
+          [
+            49.277426201594096,
+            -123.11307054439983
+          ]
+        ],
+        "kind": "off_street",
+        "operator": "EasyPark",
+        "lot_number": "161",
+        "payment_zone": "16100",
+        "event_sensitive": true,
+        "details": {
+          "event_rates": [
+            {
+              "amount_cad": 45.0,
+              "product": "event",
+              "terms": "Stadium or arena. Starts two hours before event.",
+              "source_url": "https://findparking.easypark.ca/lots/800-block-expo-blvd"
+            }
+          ],
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 7.5,
+              "description": "2 \u00d7 60 min at $3.75"
+            }
+          ]
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2774867%2C-123.1131459&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 5,
+          "path": [
+            [
+              49.277426201594096,
+              -123.11307054439983
+            ],
+            [
+              49.2774957,
+              -123.1129402
+            ],
+            [
+              49.2776454,
+              -123.1126335
+            ],
+            [
+              49.2777564,
+              -123.1123171
+            ],
+            [
+              49.2778245,
+              -123.1120859
+            ],
+            [
+              49.2778668,
+              -123.1117569
+            ],
+            [
+              49.2778709,
+              -123.1115192
+            ],
+            [
+              49.2778436,
+              -123.1111813
+            ],
+            [
+              49.2778389,
+              -123.110847
+            ],
+            [
+              49.2778729,
+              -123.110529
+            ],
+            [
+              49.2778832,
+              -123.1104716
+            ],
+            [
+              49.2779001,
+              -123.11039
+            ],
+            [
+              49.277928,
+              -123.1102993
+            ],
+            [
+              49.2779465,
+              -123.110247
+            ],
+            [
+              49.2779603,
+              -123.110209
+            ],
+            [
+              49.2779966,
+              -123.110123
+            ],
+            [
+              49.2780264,
+              -123.1100609
+            ],
+            [
+              49.27831601204882,
+              -123.10948720496019
+            ]
+          ],
+          "distance_km": 0.35
+        }
+      },
+      {
+        "location_id": "cov-280915",
+        "name": "Pay Station 280915",
+        "address": "900 block of Expo Boulevard, Vancouver, BC",
+        "latitude": 49.2753908,
+        "longitude": -123.1154031,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2753908%2C-123.1154031",
+        "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+        "distance_km": 0.58,
+        "status": "paid",
+        "estimated_total_cad": 5.0,
+        "driving_km": 0.58,
+        "road_path": [
+          [
+            49.27831601204882,
+            -123.10948720496019
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778389,
+            -123.110847
+          ],
+          [
+            49.2778436,
+            -123.1111813
+          ],
+          [
+            49.2778709,
+            -123.1115192
+          ],
+          [
+            49.2778668,
+            -123.1117569
+          ],
+          [
+            49.2778245,
+            -123.1120859
+          ],
+          [
+            49.2777564,
+            -123.1123171
+          ],
+          [
+            49.2776454,
+            -123.1126335
+          ],
+          [
+            49.2774957,
+            -123.1129402
+          ],
+          [
+            49.2773214,
+            -123.1132671
+          ],
+          [
+            49.2771413,
+            -123.113549
+          ],
+          [
+            49.2769564,
+            -123.1137343
+          ],
+          [
+            49.2766261,
+            -123.1138728
+          ],
+          [
+            49.2764994,
+            -123.113926
+          ],
+          [
+            49.2764328,
+            -123.1139672
+          ],
+          [
+            49.2763687,
+            -123.1140116
+          ],
+          [
+            49.2762907,
+            -123.11408
+          ],
+          [
+            49.2761827,
+            -123.1142129
+          ],
+          [
+            49.2760519,
+            -123.1143883
+          ],
+          [
+            49.275898,
+            -123.114608
+          ],
+          [
+            49.2758779,
+            -123.114634
+          ],
+          [
+            49.2758342,
+            -123.114688
+          ],
+          [
+            49.2757787,
+            -123.1147565
+          ],
+          [
+            49.275685,
+            -123.114871
+          ],
+          [
+            49.2755298,
+            -123.1150757
+          ],
+          [
+            49.2754789,
+            -123.1151428
+          ],
+          [
+            49.275343168958216,
+            -123.11531581584988
+          ]
+        ],
+        "kind": "street_meter",
+        "operator": "City of Vancouver",
+        "payment_zone": "64323",
+        "later": {
+          "arrive_at": "18:00",
+          "leave_at": "20:00",
+          "estimated_total_cad": 4.0,
+          "savings_cad": 1.0,
+          "wait_minutes": 480
+        },
+        "details": {
+          "hours": "Meter billing 09:00\u201322:00 daily. Other signs control access.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 5.0,
+              "description": "120 min at $2.50/h",
+              "hourly_cad": 2.5,
+              "limit_minutes": 120
+            }
+          ]
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2753908%2C-123.1154031&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 9,
+          "path": [
+            [
+              49.275343168958216,
+              -123.11531581584988
+            ],
+            [
+              49.2754789,
+              -123.1151428
+            ],
+            [
+              49.2755298,
+              -123.1150757
+            ],
+            [
+              49.275685,
+              -123.114871
+            ],
+            [
+              49.2757787,
+              -123.1147565
+            ],
+            [
+              49.2758342,
+              -123.114688
+            ],
+            [
+              49.2758779,
+              -123.114634
+            ],
+            [
+              49.275898,
+              -123.114608
+            ],
+            [
+              49.2760519,
+              -123.1143883
+            ],
+            [
+              49.2761827,
+              -123.1142129
+            ],
+            [
+              49.2762907,
+              -123.11408
+            ],
+            [
+              49.2763687,
+              -123.1140116
+            ],
+            [
+              49.2764328,
+              -123.1139672
+            ],
+            [
+              49.2764994,
+              -123.113926
+            ],
+            [
+              49.2766261,
+              -123.1138728
+            ],
+            [
+              49.2769564,
+              -123.1137343
+            ],
+            [
+              49.2771413,
+              -123.113549
+            ],
+            [
+              49.2773214,
+              -123.1132671
+            ],
+            [
+              49.2774957,
+              -123.1129402
+            ],
+            [
+              49.2776454,
+              -123.1126335
+            ],
+            [
+              49.2777564,
+              -123.1123171
+            ],
+            [
+              49.2778245,
+              -123.1120859
+            ],
+            [
+              49.2778668,
+              -123.1117569
+            ],
+            [
+              49.2778709,
+              -123.1115192
+            ],
+            [
+              49.2778436,
+              -123.1111813
+            ],
+            [
+              49.2778389,
+              -123.110847
+            ],
+            [
+              49.2778729,
+              -123.110529
+            ],
+            [
+              49.2778832,
+              -123.1104716
+            ],
+            [
+              49.2779001,
+              -123.11039
+            ],
+            [
+              49.277928,
+              -123.1102993
+            ],
+            [
+              49.2779465,
+              -123.110247
+            ],
+            [
+              49.2779603,
+              -123.110209
+            ],
+            [
+              49.2779966,
+              -123.110123
+            ],
+            [
+              49.2780264,
+              -123.1100609
+            ],
+            [
+              49.27831601204882,
+              -123.10948720496019
+            ]
+          ],
+          "distance_km": 0.64
+        }
+      },
+      {
+        "location_id": "i1610",
+        "name": "858 Beatty - Pivotal Building",
+        "address": "858 Beatty Street, Vancouver, BC",
+        "latitude": 49.27668,
+        "longitude": -123.115323,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.27668%2C-123.115323",
+        "source_url": "https://lots.impark.com/IMP/en/details/1/1610?csr=0",
+        "distance_km": 0.65,
+        "status": "paid",
+        "estimated_total_cad": 15.0,
+        "driving_km": 0.65,
+        "road_path": [
+          [
+            49.27831601204882,
+            -123.10948720496019
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778389,
+            -123.110847
+          ],
+          [
+            49.2778436,
+            -123.1111813
+          ],
+          [
+            49.2778709,
+            -123.1115192
+          ],
+          [
+            49.2778668,
+            -123.1117569
+          ],
+          [
+            49.2778245,
+            -123.1120859
+          ],
+          [
+            49.2777564,
+            -123.1123171
+          ],
+          [
+            49.2776454,
+            -123.1126335
+          ],
+          [
+            49.2774957,
+            -123.1129402
+          ],
+          [
+            49.2773214,
+            -123.1132671
+          ],
+          [
+            49.2771413,
+            -123.113549
+          ],
+          [
+            49.2769564,
+            -123.1137343
+          ],
+          [
+            49.2766261,
+            -123.1138728
+          ],
+          [
+            49.2764994,
+            -123.113926
+          ],
+          [
+            49.2764328,
+            -123.1139672
+          ],
+          [
+            49.2763687,
+            -123.1140116
+          ],
+          [
+            49.2762907,
+            -123.11408
+          ],
+          [
+            49.2761827,
+            -123.1142129
+          ],
+          [
+            49.2760519,
+            -123.1143883
+          ],
+          [
+            49.275898,
+            -123.114608
+          ],
+          [
+            49.2758779,
+            -123.114634
+          ],
+          [
+            49.2758342,
+            -123.114688
+          ],
+          [
+            49.2757787,
+            -123.1147565
+          ],
+          [
+            49.2758879,
+            -123.114831
+          ],
+          [
+            49.2760385,
+            -123.1149556
+          ],
+          [
+            49.2761116,
+            -123.1150247
+          ],
+          [
+            49.2762022,
+            -123.1151262
+          ],
+          [
+            49.2762648,
+            -123.1152079
+          ],
+          [
+            49.2764315,
+            -123.1154569
+          ],
+          [
+            49.276464,
+            -123.1155043
+          ],
+          [
+            49.2764876,
+            -123.115543
+          ],
+          [
+            49.2765172,
+            -123.115593
+          ],
+          [
+            49.276566,
+            -123.1155194
+          ],
+          [
+            49.276592,
+            -123.1154808
+          ],
+          [
+            49.2766046,
+            -123.1154613
+          ],
+          [
+            49.2766694,
+            -123.1153623
+          ],
+          [
+            49.276687554598226,
+            -123.11533454216473
+          ]
+        ],
+        "kind": "off_street",
+        "operator": "Impark",
+        "lot_number": "1610",
+        "event_sensitive": false,
+        "later": {
+          "arrive_at": "18:00",
+          "leave_at": "20:00",
+          "estimated_total_cad": 9.0,
+          "savings_cad": 6.0,
+          "wait_minutes": 480
+        },
+        "details": {
+          "entrance": "south off beatty st & north off expo blvd",
+          "hours": "max height 6' 8\" off beatty/11' off expo decreases to 6'8\".no propane vehicles perrmitted. public pay parking. lot closes at 1am.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 15.0,
+              "description": "Flat fee"
+            }
+          ]
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2766800%2C-123.1153230&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 9,
+          "path": [
+            [
+              49.276687554598226,
+              -123.11533454216473
+            ],
+            [
+              49.2766694,
+              -123.1153623
+            ],
+            [
+              49.2766046,
+              -123.1154613
+            ],
+            [
+              49.276592,
+              -123.1154808
+            ],
+            [
+              49.276566,
+              -123.1155194
+            ],
+            [
+              49.2765172,
+              -123.115593
+            ],
+            [
+              49.2764876,
+              -123.115543
+            ],
+            [
+              49.276464,
+              -123.1155043
+            ],
+            [
+              49.2764315,
+              -123.1154569
+            ],
+            [
+              49.2762648,
+              -123.1152079
+            ],
+            [
+              49.2762022,
+              -123.1151262
+            ],
+            [
+              49.2761116,
+              -123.1150247
+            ],
+            [
+              49.2760385,
+              -123.1149556
+            ],
+            [
+              49.2758879,
+              -123.114831
+            ],
+            [
+              49.2757787,
+              -123.1147565
+            ],
+            [
+              49.2758342,
+              -123.114688
+            ],
+            [
+              49.2758779,
+              -123.114634
+            ],
+            [
+              49.275898,
+              -123.114608
+            ],
+            [
+              49.2760519,
+              -123.1143883
+            ],
+            [
+              49.2761827,
+              -123.1142129
+            ],
+            [
+              49.2762907,
+              -123.11408
+            ],
+            [
+              49.2763687,
+              -123.1140116
+            ],
+            [
+              49.2764328,
+              -123.1139672
+            ],
+            [
+              49.2764994,
+              -123.113926
+            ],
+            [
+              49.2766261,
+              -123.1138728
+            ],
+            [
+              49.2769564,
+              -123.1137343
+            ],
+            [
+              49.2771413,
+              -123.113549
+            ],
+            [
+              49.2773214,
+              -123.1132671
+            ],
+            [
+              49.2774957,
+              -123.1129402
+            ],
+            [
+              49.2776454,
+              -123.1126335
+            ],
+            [
+              49.2777564,
+              -123.1123171
+            ],
+            [
+              49.2778245,
+              -123.1120859
+            ],
+            [
+              49.2778668,
+              -123.1117569
+            ],
+            [
+              49.2778709,
+              -123.1115192
+            ],
+            [
+              49.2778436,
+              -123.1111813
+            ],
+            [
+              49.2778389,
+              -123.110847
+            ],
+            [
+              49.2778729,
+              -123.110529
+            ],
+            [
+              49.2778832,
+              -123.1104716
+            ],
+            [
+              49.2779001,
+              -123.11039
+            ],
+            [
+              49.277928,
+              -123.1102993
+            ],
+            [
+              49.2779465,
+              -123.110247
+            ],
+            [
+              49.2779603,
+              -123.110209
+            ],
+            [
+              49.2779966,
+              -123.110123
+            ],
+            [
+              49.2780264,
+              -123.1100609
+            ],
+            [
+              49.27831601204882,
+              -123.10948720496019
+            ]
+          ],
+          "distance_km": 0.7
+        }
+      },
+      {
+        "location_id": "cov-550917",
+        "name": "Pay Station 550917",
+        "address": "900 block of Beatty St, Vancouver, BC",
+        "latitude": 49.2761902,
+        "longitude": -123.1162317,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2761902%2C-123.1162317",
+        "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+        "distance_km": 0.68,
+        "status": "paid",
+        "estimated_total_cad": 5.0,
+        "driving_km": 0.68,
+        "road_path": [
+          [
+            49.27831601204882,
+            -123.10948720496019
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778389,
+            -123.110847
+          ],
+          [
+            49.2778436,
+            -123.1111813
+          ],
+          [
+            49.2778709,
+            -123.1115192
+          ],
+          [
+            49.2778668,
+            -123.1117569
+          ],
+          [
+            49.2778245,
+            -123.1120859
+          ],
+          [
+            49.2777564,
+            -123.1123171
+          ],
+          [
+            49.2776454,
+            -123.1126335
+          ],
+          [
+            49.2774957,
+            -123.1129402
+          ],
+          [
+            49.2773214,
+            -123.1132671
+          ],
+          [
+            49.2771413,
+            -123.113549
+          ],
+          [
+            49.2769564,
+            -123.1137343
+          ],
+          [
+            49.2766261,
+            -123.1138728
+          ],
+          [
+            49.2764994,
+            -123.113926
+          ],
+          [
+            49.2764328,
+            -123.1139672
+          ],
+          [
+            49.2763687,
+            -123.1140116
+          ],
+          [
+            49.2762907,
+            -123.11408
+          ],
+          [
+            49.2761827,
+            -123.1142129
+          ],
+          [
+            49.2760519,
+            -123.1143883
+          ],
+          [
+            49.275898,
+            -123.114608
+          ],
+          [
+            49.2758779,
+            -123.114634
+          ],
+          [
+            49.2758342,
+            -123.114688
+          ],
+          [
+            49.2757787,
+            -123.1147565
+          ],
+          [
+            49.2758879,
+            -123.114831
+          ],
+          [
+            49.2760385,
+            -123.1149556
+          ],
+          [
+            49.2761116,
+            -123.1150247
+          ],
+          [
+            49.2762022,
+            -123.1151262
+          ],
+          [
+            49.2762648,
+            -123.1152079
+          ],
+          [
+            49.2764315,
+            -123.1154569
+          ],
+          [
+            49.276464,
+            -123.1155043
+          ],
+          [
+            49.2764876,
+            -123.115543
+          ],
+          [
+            49.2765172,
+            -123.115593
+          ],
+          [
+            49.276462,
+            -123.1156701
+          ],
+          [
+            49.2764417,
+            -123.1157026
+          ],
+          [
+            49.276222,
+            -123.116032
+          ],
+          [
+            49.27614052534227,
+            -123.11615456229372
+          ]
+        ],
+        "kind": "street_meter",
+        "operator": "City of Vancouver",
+        "payment_zone": "65105",
+        "later": {
+          "arrive_at": "18:00",
+          "leave_at": "20:00",
+          "estimated_total_cad": 4.0,
+          "savings_cad": 1.0,
+          "wait_minutes": 480
+        },
+        "details": {
+          "nearby_address": "939 Beatty St, Vancouver, BC",
+          "hours": "Meter billing 09:00\u201322:00 daily. Other signs control access.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 5.0,
+              "description": "120 min at $2.50/h",
+              "hourly_cad": 2.5,
+              "limit_minutes": 180
+            }
+          ]
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2761902%2C-123.1162317&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 10,
+          "path": [
+            [
+              49.27614052534227,
+              -123.11615456229372
+            ],
+            [
+              49.276222,
+              -123.116032
+            ],
+            [
+              49.2764417,
+              -123.1157026
+            ],
+            [
+              49.276462,
+              -123.1156701
+            ],
+            [
+              49.2765172,
+              -123.115593
+            ],
+            [
+              49.2764876,
+              -123.115543
+            ],
+            [
+              49.276464,
+              -123.1155043
+            ],
+            [
+              49.2764315,
+              -123.1154569
+            ],
+            [
+              49.2762648,
+              -123.1152079
+            ],
+            [
+              49.2762022,
+              -123.1151262
+            ],
+            [
+              49.2761116,
+              -123.1150247
+            ],
+            [
+              49.2760385,
+              -123.1149556
+            ],
+            [
+              49.2758879,
+              -123.114831
+            ],
+            [
+              49.2757787,
+              -123.1147565
+            ],
+            [
+              49.2758342,
+              -123.114688
+            ],
+            [
+              49.2758779,
+              -123.114634
+            ],
+            [
+              49.275898,
+              -123.114608
+            ],
+            [
+              49.2760519,
+              -123.1143883
+            ],
+            [
+              49.2761827,
+              -123.1142129
+            ],
+            [
+              49.2762907,
+              -123.11408
+            ],
+            [
+              49.2763687,
+              -123.1140116
+            ],
+            [
+              49.2764328,
+              -123.1139672
+            ],
+            [
+              49.2764994,
+              -123.113926
+            ],
+            [
+              49.2766261,
+              -123.1138728
+            ],
+            [
+              49.2769564,
+              -123.1137343
+            ],
+            [
+              49.2771413,
+              -123.113549
+            ],
+            [
+              49.2773214,
+              -123.1132671
+            ],
+            [
+              49.2774957,
+              -123.1129402
+            ],
+            [
+              49.2776454,
+              -123.1126335
+            ],
+            [
+              49.2777564,
+              -123.1123171
+            ],
+            [
+              49.2778245,
+              -123.1120859
+            ],
+            [
+              49.2778668,
+              -123.1117569
+            ],
+            [
+              49.2778709,
+              -123.1115192
+            ],
+            [
+              49.2778436,
+              -123.1111813
+            ],
+            [
+              49.2778389,
+              -123.110847
+            ],
+            [
+              49.2778729,
+              -123.110529
+            ],
+            [
+              49.2778832,
+              -123.1104716
+            ],
+            [
+              49.2779001,
+              -123.11039
+            ],
+            [
+              49.277928,
+              -123.1102993
+            ],
+            [
+              49.2779465,
+              -123.110247
+            ],
+            [
+              49.2779603,
+              -123.110209
+            ],
+            [
+              49.2779966,
+              -123.110123
+            ],
+            [
+              49.2780264,
+              -123.1100609
+            ],
+            [
+              49.27831601204882,
+              -123.10948720496019
+            ]
+          ],
+          "distance_km": 0.74
+        }
+      }
+    ],
+    "reddit": [
+      {
+        "name": "Costco \u00b7 605 Expo Blvd",
+        "address": "605 Expo Boulevard, Vancouver, BC",
+        "latitude": 49.277983,
+        "longitude": -123.110572,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.277983%2C-123.110572",
+        "source_url": "https://www.reddit.com/r/CostcoCanada/comments/1m9kjto",
+        "distance_km": 0.09,
+        "type": "reddit",
+        "reported_terms": "Customers caution about different payment levels.",
+        "review": "Impark posts $2 per two hours regular rate, public parking and P2-only event parking $25\u201355. Use the correct stall and rate.",
+        "cross_check": "https://lots.impark.com/IMP/en/details/1/1888?csr=0",
+        "topic": "reddit_checked",
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2779830%2C-123.1105720&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 3,
+          "distance_km": 0.16
+        },
+        "quote": {
+          "location_id": "i1888",
+          "total_cad": 2.0,
+          "tax_extra": false,
+          "event_sensitive": true,
+          "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0"
+        }
+      },
+      {
+        "name": "Parq \u00b7 39 Smithe St",
+        "address": "39 Smithe St, Vancouver, BC",
+        "latitude": 49.2751791,
+        "longitude": -123.1130878,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2751791%2C-123.1130878",
+        "source_url": "https://www.reddit.com/r/askvan/comments/1dg9nbz",
+        "distance_km": 0.95,
+        "type": "reddit",
+        "reported_terms": "Reports about free parking with a membership.",
+        "review": "Membership alone does not qualify. Check daily play, 15-point requirement, registration and approval. No guaranteed savings.",
+        "cross_check": "https://www.parqcasino.com/parking-transport",
+        "topic": "reddit_checked",
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2751791%2C-123.1130878&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 8,
+          "distance_km": 0.57
+        },
+        "quote": {
+          "location_id": "parq",
+          "total_cad": 10.0,
+          "tax_extra": false,
+          "event_sensitive": true,
+          "source_url": "https://www.parqcasino.com/parking-transport"
+        },
+        "offers": [
+          {
+            "eligibility": "eligible Encore Rewards members",
+            "conditions": "Conditional on qualifying play and at least 15 points. Register plate at Level 2 Guest Services. Management approval applies.",
+            "source_url": "https://www.parqcasino.com/parking-transport"
+          }
+        ]
+      },
+      {
+        "name": "City Market, The Post \u00b7 658 Homer St",
+        "address": "658 Homer St, Vancouver, BC",
+        "latitude": 49.2803051,
+        "longitude": -123.1139637,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2803051%2C-123.1139637",
+        "source_url": "https://www.reddit.com/r/askvan/comments/1l7bwc6",
+        "distance_km": 1.2,
+        "type": "reddit",
+        "reported_terms": "A customer reports a one-hour validation. PlugShare mentions $20 spend.",
+        "review": "Ask cashier first about the threshold, level and entry. Public garage prices apply if it is not validated. Enter via Hamilton.",
+        "cross_check": "https://www.plugshare.com/location/614982",
+        "topic": "reddit_offer_unconfirmed",
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2803051%2C-123.1139637&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 14,
+          "distance_km": 1.05
+        },
+        "quote": {
+          "location_id": "precise-the-post-p1-p2",
+          "total_cad": 14.0,
+          "tax_extra": false,
+          "event_sensitive": true,
+          "source_url": "https://www.vancouverparking.preciseparklink.com/the-post-p1-p2"
+        }
+      },
+      {
+        "name": "Urban Fare, Yaletown \u00b7 189 Davie St parkade",
+        "address": "189 Davie Street, Vancouver, BC",
+        "latitude": 49.273814,
+        "longitude": -123.120756,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.273814%2C-123.120756",
+        "source_url": "https://www.reddit.com/r/vancouver/comments/zev4gy/",
+        "distance_km": 1.32,
+        "type": "reddit",
+        "reported_terms": "Shopper reported the first hour refunded with purchase.",
+        "review": "No current store terms found. Do not confuse with the separate chiropractic patient waiver.",
+        "cross_check": "https://lots.impark.com/IMP/en/details/1/1301?csr=0",
+        "topic": "reddit_offer_unconfirmed",
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2738140%2C-123.1207560&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 15,
+          "distance_km": 1.18
+        },
+        "quote": {
+          "location_id": "i1301",
+          "total_cad": 5.75,
+          "tax_extra": false,
+          "event_sensitive": false,
+          "source_url": "https://lots.impark.com/IMP/en/details/1/1301?csr=0"
+        }
+      }
+    ],
+    "tips": [
+      {
+        "name": "Marinaside Crescent from Cooperage Way toward Aquarius Mews",
+        "address": "Marinaside Crescent from Cooperage Way toward Aquarius Mews, Vancouver, BC",
+        "latitude": 49.2738684,
+        "longitude": -123.1148615,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2738684%2C-123.1148615",
+        "source_url": "https://www.parkme.com/meter/47502992",
+        "distance_km": 0.79,
+        "type": "report",
+        "reported_terms": "Section 4. 2 hours Mon\u2013Sat 09:00\u201318:00.",
+        "review": "Third-party record. Mixed restrictions and fees. Recheck on site. Intersection is a search reference only. Never park in an intersection."
+      },
+      {
+        "location_id": "parq",
+        "name": "Parq Vancouver",
+        "address": "39 Smithe St, Vancouver, BC",
+        "latitude": 49.2751791,
+        "longitude": -123.1130878,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2751791%2C-123.1130878",
+        "source_url": "https://www.parqcasino.com/parking-transport",
+        "distance_km": 0.95,
+        "type": "offer",
+        "eligibility": "eligible Encore Rewards members",
+        "conditions": "Conditional on qualifying play and at least 15 points. Register plate at Level 2 Guest Services. Management approval applies.",
+        "days": "unspecified"
+      },
+      {
+        "location_id": "everyday-athletes",
+        "name": "Everyday Athletes Gym",
+        "address": "1271 Homer St, Vancouver, BC",
+        "latitude": 49.27470027,
+        "longitude": -123.12466258,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.27470027%2C-123.12466258",
+        "source_url": "https://www.everydayathletesgym.com/faq",
+        "distance_km": 1.38,
+        "type": "offer",
+        "eligibility": "Gym clients",
+        "conditions": "Five spaces behind the gym. Confirm the designated bay with staff.",
+        "days": "unspecified"
+      }
+    ],
+    "calculation_ms": 33.9
+  }
+}

@@ -3,20 +3,76 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone, tzinfo
 from functools import lru_cache
 from zoneinfo import ZoneInfo
 
-# Vancouver's last spring clock change was in March 2026. Handle older Mac tzdata too.
-VAN = ZoneInfo("America/Vancouver")
-PACIFIC = timezone(timedelta(hours=-7))
-TRANSITION = datetime(2026, 3, 8, 10, tzinfo=timezone.utc)
+class _SnapshotZone(tzinfo):
+    """Compatibility only for old host clocks, limited to this snapshot."""
+    def __init__(self, zone):
+        self.base = zone
+        self.final = timezone(zone.utcoffset(datetime(2026, 7, 1)))
+
+    def _source(self, dt):
+        return self.final if dt is not None and dt.year >= 2026 and (
+            dt.year > 2026 or dt.month >= 7) else self.base
+
+    def utcoffset(self, dt):
+        return self._source(dt).utcoffset(dt)
+
+    def dst(self, dt):
+        return self._source(dt).dst(dt) or timedelta(0)
+
+    def fromutc(self, dt):
+        source = self._source(dt)
+        return source.fromutc(dt.replace(tzinfo=source)).replace(tzinfo=self)
+
+    def tzname(self, dt):
+        return "America/Vancouver"
+
+
+def vancouver_zone():
+    """Prefer a maintained database, including on Macs with pre-2026 system rules."""
+    from importlib.resources import files
+    key = "America/Vancouver"
+    zone = ZoneInfo(key)
+    summer = datetime(2026, 7, 1)
+    winter = datetime(2026, 12, 1)
+    if zone.utcoffset(winter) != zone.utcoffset(summer):
+        try:
+            with files("tzdata.zoneinfo.America").joinpath("Vancouver").open("rb") as data:
+                zone = ZoneInfo.from_file(data, key)
+        except (ModuleNotFoundError, FileNotFoundError):
+            pass
+        if zone.utcoffset(winter) != zone.utcoffset(summer):
+            # The old system database still has the final Vancouver spring
+            # transition. Preserve that observed summer offset for this snapshot.
+            import warnings
+            warnings.warn("Update tzdata for Vancouver. Using the snapshot's final spring offset.")
+            return _SnapshotZone(zone)
+    return zone
+
+
+VAN = vancouver_zone()
 
 
 def local(dt):
     if dt.tzinfo is not None:
-        dt = dt.astimezone(PACIFIC if dt >= TRANSITION else VAN)
+        dt = dt.astimezone(VAN)
     return dt.replace(tzinfo=None)
+
+
+def validate_interval(dt, duration):
+    """Reject skipped, repeated or offset-changing civil intervals before billing."""
+    end = dt + timedelta(minutes=duration)
+    for t in (dt, end):
+        first = t.replace(tzinfo=VAN, fold=0)
+        second = t.replace(tzinfo=VAN, fold=1)
+        if (local(first.astimezone(timezone.utc)) != t
+                or first.utcoffset() != second.utcoffset()):
+            raise ValueError("Choose a Vancouver time outside the clock change.")
+    if dt.replace(tzinfo=VAN).utcoffset() != end.replace(tzinfo=VAN).utcoffset():
+        raise ValueError("The stay crosses a clock change. Adjust the arrival or duration.")
 
 
 def local_now():
@@ -215,3 +271,17 @@ def hours_ok(key, hours, s):
         if lo <= through < hi:
             through = hi
     return through >= s.end
+
+
+@lru_cache(maxsize=1)
+def offset_table():
+    """Let older browser engines use the server's zone rules for local timer labels."""
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    stop = datetime(2028, 1, 3, tzinfo=timezone.utc)
+    table = []
+    while start <= stop:
+        offset = int(start.astimezone(VAN).utcoffset().total_seconds())
+        if not table or table[-1][1] != offset:
+            table.append((int(start.timestamp()), offset))
+        start += timedelta(hours=1)
+    return tuple(table)

@@ -195,8 +195,8 @@ def reddit_tip(row, rate, walks):
     return result
 
 
-def build(bins, query, stay, origin, road, drive, annotate, reprice, delayed, walks):
-    spots, tips = pick(bins, query)
+def build(bins, query, stay, origin, road, drive, annotate, reprice, delayed, walks, selection=None):
+    spots, tips = selection if selection is not None else pick(bins, query)
     destination = fields(origin, "latitude longitude label source nearby_address")
     if origin["source"] == "pin":
         destination["label"] = (
