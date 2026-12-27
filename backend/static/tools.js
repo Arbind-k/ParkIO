@@ -6,9 +6,7 @@ async function start() {
     ocrAvailable=meta.sign_ocr; calendarLoaded=meta.calendar_loaded;
     $("arrival").value = meta.default_arrival;
     $("snapshot").textContent = "Latest source check in this snapshot · " + meta.data_date + ".";
-    paths = Object.fromEntries(Object.entries(map.paths).map(([k,v]) => [k, new Path2D(v)]));
-    labels = map.labels;
-    draw();
+    loadMap(map);
     address.value = where.address;
     restoreShare();
     await search(0,pendingFocus);
@@ -163,7 +161,7 @@ $("tools").onclick=()=>{
   theme.id="choose-theme";theme.value=$("theme").value;
   theme.onchange=()=>{$("theme").value=theme.value;$("theme").onchange();};
   const label=make("label","Appearance");label.append(theme);c.append(label);
-  for(const [name,run] of [["Share current search",shareSearch],["Compare arrival times",()=>{
+  for(const [name,run] of [["Share current search",shareSearch],["Ways to save",showSavings],["Compare arrival times",()=>{
     if(!selected())return;
     const body=panel("Compare arrival times");
     line(body,"",shortAddress(selected()));

@@ -5,6 +5,12 @@ from decimal import Decimal
 from math import isfinite
 
 from .geo import SearchError
+from .walking import PACE_M_PER_MINUTE
+
+# This is a user preference for an extra one-way walk, never a parking charge.
+DEFAULT_MINUTES_PER_DOLLAR = 4
+SHORT_WALK = 8
+LONG_WALK = 15
 
 FACTORS = ("cost", "walk", "availability", "drive")
 PROFILES = {
@@ -66,50 +72,106 @@ def bands(rows):
     return colours
 
 
-def compare(row, nearest):
-    if (not nearest or row["cost"] is None or nearest["cost"] is None
-            or row.get("tax_extra") != nearest.get("tax_extra")
-            or row.get("limited_access") != nearest.get("limited_access")
-            or row.get("uncertain") or nearest.get("uncertain")):
+def route_minutes(row):
+    """Use the same street route as the walking directions, before display rounding."""
+    if row.get("walk_m") is not None:
+        return row["walk_m"] / PACE_M_PER_MINUTE
+    return row.get("walk")
+
+
+def walk_penalty(minutes, tolerance):
+    """Continuous one-way walking cost. Only minutes above each threshold
+    carry the higher weight, so crossing a threshold never creates a cliff.
+    Use the entire walk to avoid resetting the penalty when a filter changes
+    the shortest available route. This value is never added to the quote.
+    """
+    minutes = max(0, minutes)
+    weighted = minutes + max(0, minutes - SHORT_WALK) + 2 * max(0, minutes - LONG_WALK)
+    return weighted / tolerance
+
+
+def price_order(row):
+    """Break equal full-stay prices by actual walking distance, then proximity."""
+    walk = route_minutes(row)
+    return row["cost"], walk if walk is not None else float("inf"), row["straight"], row["id"]
+
+
+def comparable(row):
+    return (row.get("cost") is not None and not row.get("uncertain")
+            and not row.get("tax_extra") and not row.get("limited_access"))
+
+
+def compare(row, reference):
+    """Compare full-stay totals with the shortest eligible, priced walk."""
+    if (not reference or not comparable(row) or not comparable(reference)
+            or row.get("walk") is None or reference.get("walk") is None):
         return None
-    delta = Decimal(str(nearest["cost"])) - Decimal(str(row["cost"]))
-    minutes = (row["walk"] - nearest["walk"]
-               if row.get("walk") is not None and nearest.get("walk") is not None else None)
-    result = dict(reference_id=nearest["id"], reference_cost=nearest["cost"],
+    delta = Decimal(str(reference["cost"])) - Decimal(str(row["cost"]))
+    minutes = row["walk"] - reference["walk"]
+    result = dict(reference_id=reference["id"], reference_cost=reference["cost"],
+                  reference_walk_minutes=reference["walk"], reference_basis="shortest_walk",
+                  reference_address=reference.get("row", {}).get("address"),
                   difference_cad=float(delta), extra_minutes=minutes)
     if delta > 0:
-        phrase = f"Save ${delta:.2f} vs. the closest estimate"
-        if minutes and minutes > 0:
-            phrase = f"Walk {minutes} min more and save ${delta:.2f} vs. closest"
-        result["explanation"] = phrase + "."
+        amount = f"${delta:.2f}".removesuffix(".00")
+        if minutes > 0:
+            unit = "minute" if minutes == 1 else "minutes"
+            phrase = f"Save {amount} by walking {minutes} extra {unit}."
+        else:
+            phrase = f"Save {amount} with no extra walking time."
+        result["explanation"] = phrase
     return result
 
 
-def rank(rows, requested, sort="value", *, distance=False):
-    """Rows are private to one request. Keep unknown prices out of every award."""
+def rank(rows, requested, sort="value", *, distance=False, profile=None,
+         minutes_per_dollar=DEFAULT_MINUTES_PER_DOLLAR):
+    """Rank the complete filtered set before grouping or pagination."""
     priced = [r for r in rows if r["cost"] is not None]
     unpriced = [r for r in rows if r["cost"] is None]
-    effective = normalize(priced, requested)
+    supported = [r for r in priced if comparable(r)]
+    measured = [r for r in supported if route_minutes(r) is not None]
+    reference = min(measured, key=lambda r: (route_minutes(r), r["cost"], r["id"]), default=None)
+    balanced = profile == "balanced" if profile is not None else requested == weights("balanced")
+    # Keep the existing normalized factor contract. For Balanced the reported
+    # weights describe the marginal trade-off in the first interval only.
+    factors = (dict(cost=minutes_per_dollar, walk=1, drive=0, availability=0)
+               if balanced else requested)
+    effective = normalize(priced, factors)
     for row in rows:
         row["badges"] = []
-        row["score"] = score(row, effective, distance=distance) if row["cost"] is not None else None
-    # Known limits and prices are part of eligibility. Isolate weaker evidence
-    # from badges, while still allowing an explicit price sort across estimates.
-    supported = [r for r in priced if not r.get("uncertain")]
-    near = lambda r: (r["straight"], r["cost"], r["id"])
-    cheap = lambda r: (r["cost"], r["straight"], r["id"])
-    value = lambda r: (bool(r.get("uncertain")), -r["score"], *cheap(r))
+        row["score"] = None
+        row["comparison"] = compare(row, reference)
+        if row["cost"] is None:
+            continue
+        if balanced:
+            minutes = route_minutes(row)
+            if minutes is None:
+                continue
+            equivalent = round(row["cost"] + walk_penalty(minutes, minutes_per_dollar), 10)
+            # A monotone transform keeps utility in [0,1] without changing the order.
+            row["score"] = SCALES["cost"] / (SCALES["cost"] + equivalent)
+        else:
+            row["score"] = score(row, effective, distance=distance)
+
+    def near(r):
+        return r["straight"], r["cost"], r["id"]
+
+    def value(r):
+        # An unavailable walk cannot look like a zero-minute walk. In Balanced
+        # mode use the driver's road distance only as a tie-break.
+        drive = r.get("drive") if balanced else None
+        return (not comparable(r), r["score"] is None, -(r["score"] or 0),
+                r["cost"], drive if drive is not None else float("inf"), *near(r))
+
     winners = {}
-    nearest = min(supported, key=near, default=None)
-    for title, key in (("Best Value", value), ("Cheapest", cheap), ("Closest", near)):
-        if supported:
-            winner = min(supported, key=key)
+    for title, key in (("Best Value", value), ("Cheapest", price_order), ("Closest", near)):
+        pool = measured if title == "Best Value" and balanced else supported
+        if pool:
+            winner = min(pool, key=key)
             winner["badges"].append(title)
             winners[title] = winner["id"]
-    for row in priced:
-        row["comparison"] = compare(row, nearest)
-    key = dict(value=value, nearest=near, cheapest=cheap,
-               walk=lambda r: (r["walk_m"], *cheap(r)),
-               drive=lambda r: (r["drive_m"], *cheap(r)))[sort]
+    key = dict(value=value, nearest=near, cheapest=price_order,
+               walk=lambda r: (r["walk_m"] if r["walk_m"] is not None else float("inf"), *price_order(r)),
+               drive=lambda r: (r["drive_m"], *price_order(r)))[sort]
     ordered = sorted(priced, key=key) + sorted(unpriced, key=lambda r: (r["range"], r["id"]))
     return ordered, effective, winners

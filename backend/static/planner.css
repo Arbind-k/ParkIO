@@ -274,7 +274,7 @@ select {text-overflow:ellipsis}
 }
 @media(max-height:620px) and (max-width:760px),(max-height:540px) {
   [data-sheet="1"] {--sheet:calc(100% - 152px)}
-  [data-sheet="1"] #context,[data-sheet="1"] #bar,[data-sheet="1"] #timing {display:none}
+  [data-sheet="1"] #context:empty {display:none}
   #sheet-nav {height:38px}
   .zoom {max-width:44vw}
   .map-tools {top:103px}
@@ -289,3 +289,261 @@ select {text-overflow:ellipsis}
 .bar-row meter::-webkit-meter-bar {background:var(--line);border:none;border-radius:5px}
 .bar-row meter::-webkit-meter-optimum-value {background:var(--teal);border-radius:5px}
 .bar-row meter::-moz-meter-bar {background:var(--teal);border-radius:5px}
+
+/* Map movement and feedback */
+#map {cursor:grab;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#map.moving {cursor:grabbing}
+#map-hint {position:absolute;z-index:3;top:23%;left:50%;transform:translateX(-50%);width:max-content;
+  max-width:min(85%,400px);border-radius:10px;padding:10px 15px;box-shadow:var(--shadow);
+  background:var(--ink);color:var(--panel);font-size:13px;line-height:1.45;pointer-events:none;text-align:center}
+#recenter {color:var(--teal)}
+#map-address {max-width:min(26vw,340px)}
+#map-distance {font-variant-numeric:tabular-nums}
+#route .route-info {min-width:0}
+#legend {white-space:nowrap}
+#mapnote {font-size:12px}
+#bar {flex-wrap:nowrap;gap:10px}
+#stats {min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:0 5px;line-height:1.3}
+#stats b {font-size:13px;margin-right:0}
+.stay-time {font-size:12px;white-space:nowrap}
+#tips {white-space:nowrap}
+.spot:not(.active):not(.best) .trade {display:none}
+.location .trade {font-size:13px;line-height:1.4;font-weight:650;margin-top:1px}
+.price {font-variant-numeric:tabular-nums}
+#walk-choice {margin-block:9px 4px;padding:12px 14px;background:var(--soft);border-radius:10px}
+#walk-choice label {margin:0;font-size:14px}
+.range-line {display:flex;align-items:center;gap:14px}
+.range-line #tolerance {padding:0;margin:0;flex:1;accent-color:var(--teal);cursor:pointer;background:transparent;border:none}
+#tolerance-label {min-width:56px;font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
+#tolerance-hint {font-size:13px;margin:0}
+.tip-reference,.local-note {padding:12px var(--pad);display:grid;gap:4px;background:var(--surface);
+  color:var(--muted);border-bottom:1px solid var(--line);font-size:13px}
+.tip-reference strong,.local-note b {font-size:14px;color:var(--ink)}
+.tip-reference small,.checked,.local-note small {font-size:12px;color:var(--muted)}
+#notes .reddit {gap:7px}
+#notes .tip-switch {background:var(--surface);margin-bottom:0;border:1px solid var(--line);margin-block:10px}
+#notes .quick {gap:4px 8px;flex-wrap:wrap}
+#notes .tip-price {align-items:center;font-size:14px;min-height:28px}
+#notes .tip-price b {font-size:16px}
+#notes .view-spot {font-size:13px;text-decoration:none;min-height:36px;background:var(--soft);border-radius:7px;padding:5px 12px}
+#notes .saving {font-size:13px}
+#notes .links {gap:8px 14px;flex-wrap:wrap;padding:0}
+#notes a {margin:0;min-height:36px;display:inline-flex;align-items:center}
+#notes summary {padding:6px 0}
+#notes .local-note {grid-template-columns:1fr 1fr;align-items:center;gap:6px 16px}
+.local-note .link {text-align:left}
+.local-note :is(small,b){grid-column:1/-1}
+@media(min-width:761px) and (max-width:1120px) {
+  #route #map-address {max-width:20vw}
+  #route .route-info {margin-right:4px}
+  #route {bottom:38px}
+  .stay-time {display:none}
+}
+@media(max-width:760px),(max-height:540px){
+  #stats {display:flex;font-size:12px}
+  #stats b {font-size:12px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  .stay-time {display:none}
+  #tips .difference {display:none}
+  #map-hint {top:47%;max-width:80%}
+  #route #map-address {max-width:none}
+  .zoom button {height:40px;width:40px}
+  .location .trade {font-size:12px}
+  #notes a,#notes .view-spot,#notes .tip-switch button {min-height:42px}
+  #notes summary {padding-block:10px}
+}
+@media(max-height:760px) and (max-width:760px), (max-height:540px) {
+  .zoom {top:62px}
+  .zoom button {height:36px;width:37px}
+}
+@media(max-height:620px) and (max-width:760px), (max-height:540px) {
+  .zoom {max-width:185px}
+  .zoom button + button {border-top:none;border-left:1px solid var(--line)}
+  #trip {max-width:calc(100% - 192px)}
+}
+@media(max-width:360px) {
+  #notes .tip-price {font-size:12px}
+  .row-actions {gap:4px}
+  .row-actions .primary {padding:0 10px}
+}
+
+/* Arrival can be edited without opening the rest of the trip controls. */
+.mobile-trip {display:none}
+.time-button {display:flex;align-items:center;justify-content:space-between;gap:4px;
+  font-size:13px;font-weight:600;white-space:nowrap;color:var(--ink);background:var(--panel);
+  border:1px solid var(--weak);border-radius:8px;padding:0 10px;min-height:40px}
+.time-button:after {content:"";width:6px;height:6px;border-right:1.6px solid currentColor;
+  border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-right:2px}
+.time-button:hover {border-color:var(--teal);color:var(--teal)}
+#time-dialog {width:430px}
+#time-form {display:grid;gap:16px;clear:both;padding-top:12px}
+#time-form :is(input,select,label) {margin:0}
+#time-form :is(input,select) {min-height:44px;font-size:16px}
+.date-edit,.time-edit,.time-quick,.period,.time-stay,.time-actions {display:grid;align-items:center;gap:6px}
+.date-edit {grid-template-columns:1fr 1.2fr minmax(150px,1.8fr)}
+.time-edit {grid-template-columns:1fr auto 1fr 1.55fr;font-size:22px;font-weight:700;gap:8px}
+#time-form .time-edit select {font-size:22px;text-align:center;font-variant-numeric:tabular-nums}
+.period {grid-template-columns:1fr 1fr;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:11px;gap:3px}
+.time-quick {grid-template-columns:repeat(4,1fr)}
+#time-form :is(.time-quick,.date-edit,.period) button {min-height:44px;color:var(--teal);
+  font-size:14px;font-weight:650;white-space:nowrap;border-radius:8px;background:var(--soft)}
+#time-form .period button {background:transparent}
+#time-form button[aria-pressed="true"] {background:var(--action);color:white}
+#time-form :is(.time-quick,.date-edit,.period) button:not(:disabled):hover {box-shadow:inset 0 0 0 1px var(--teal)}
+.time-stay {grid-template-columns:auto 1fr;gap:14px}
+#time-form .time-stay label {font-size:15px}
+#time-preview {font-size:14px;color:var(--ink);margin:0;font-weight:600;text-align:center;padding:10px 6px;
+  background:var(--surface);border-radius:8px;font-variant-numeric:tabular-nums}
+.time-actions {grid-template-columns:1fr 2fr;gap:16px}
+.time-actions button {min-height:44px;font-size:15px;text-align:center}
+#timing {background:var(--soft);color:var(--ink);gap:6px;padding-block:9px}
+#timing .try {text-decoration:none;border-radius:8px;background:var(--action);color:white;min-height:40px;padding:6px 13px}
+#timing .try:hover {background:#06594e}
+.time-offer {display:grid;line-height:1.35;gap:2px}
+.time-offer strong {font-size:15px;color:var(--teal)}
+.time-offer span {font-size:12px;color:var(--muted)}
+#notes .comparison {font-size:13px;font-weight:550;color:var(--muted)}
+#notes .saving {width:fit-content;background:var(--soft);padding:6px 9px;border-radius:6px}
+#notes .reddit summary {font-size:13px;color:var(--teal);font-weight:600}
+@media(max-width:760px),(max-height:540px) {
+  .mobile-trip {display:flex;align-items:center;gap:6px;margin-top:6px;max-width:calc(100% - 47px)}
+  #trip,#mobile-arrival {min-height:38px;border:0;box-shadow:var(--shadow);font-size:12px;padding:0 9px}
+  #mobile-arrival {flex:none;gap:7px}
+  #trip {margin:0;max-width:none;min-width:0}
+  #trip-fields .arrival-label {display:none}
+}
+@media(max-width:405px){
+  .date-edit {grid-template-columns:1fr 1fr}
+  #time-date {grid-column:1/-1}
+  #time-form :is(.time-quick,.date-edit,.period) button {font-size:13px}
+  #time-form .time-edit select {font-size:19px;padding-inline:4px}
+  #time-form {gap:12px}
+  #trip,#mobile-arrival {font-size:11.5px;padding:0 7px}
+}
+@media(max-height:620px) and (max-width:760px),(max-height:540px) {
+  .mobile-trip {max-width:none}
+  [data-sheet="0"] .zoom {top:108px;max-width:185px}
+  [data-sheet="0"] .map-tools {top:108px}
+  [data-sheet="1"] #bar {min-height:32px}
+  [data-sheet="1"] #tips {min-height:32px}
+}
+.spot #timing {grid-column:1/-1;border:1px solid var(--line);margin:0 var(--pad) 12px calc(var(--pad) + 40px);
+  padding:8px 10px 8px 12px;border-radius:10px;background:var(--panel);overflow-wrap:anywhere}
+@media(max-width:760px),(max-height:540px) {
+  .spot #timing {margin:0 var(--pad) 8px;padding:6px 8px 6px 10px}
+}
+@media(max-width:355px) {
+  #trip .trip-duration {display:none}
+  .spot #timing .try {padding-inline:9px;font-size:12px}
+}
+
+/* A single compact offer stays attached to the active parking card.
+   The additional comparisons live behind the persistent Ways to save button. */
+#timing {display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;gap:0;font-variant-numeric:tabular-nums}
+.spot #timing {padding-block:0}
+.main-deal,.save-undo,.save-tools,.save-choice {display:flex;justify-content:space-between;gap:10px;align-items:center}
+.main-deal {padding:9px 0}
+.main-deal .time-offer {min-width:0}
+.main-deal .try {white-space:nowrap}
+.save-tools,.save-undo {min-height:36px;font-size:12px;color:var(--muted)}
+.main-deal+.save-tools,.save-undo+.save-tools,.save-undo+.main-deal {border-top:1px solid var(--line)}
+#timing :is(.ways,.short-wait,.undo-deal) {padding:6px 0;min-height:36px;font-size:12px;
+  font-weight:650;text-decoration:none;white-space:normal;color:var(--teal);text-align:left}
+#timing .ways {margin-left:auto;white-space:nowrap}
+#timing .ways::after,.save-date::after {content:"";display:inline-block;width:6px;height:6px;
+  border-style:solid;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);margin:0 3px 1px 6px}
+#timing :is(.ways,.short-wait,.undo-deal):hover,.save-date:hover {text-decoration:underline}
+#timing .short-wait {flex:1}
+#timing .undo-deal {text-decoration:underline}
+.save-deck {clear:both;display:grid;margin-top:12px;font-size:14px;line-height:1.38}
+.save-current {padding:13px 15px 3px;background:var(--surface);border-radius:12px;display:grid;gap:3px}
+.save-current span {font-size:13px;color:var(--muted)}
+.save-date {text-align:left;color:var(--teal);font-weight:650;min-height:41px}
+.save-choice {width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;
+  margin:6px 0 0;min-height:58px;padding:11px 13px;transition:background .14s}
+.save-choice:hover,.save-choice:focus-visible {background:var(--soft);border-color:var(--teal)}
+.save-choice span {display:grid;gap:3px;min-width:0}
+.save-choice span+span {text-align:right;flex-shrink:0}
+.save-choice small {font-size:12px;color:var(--muted)}
+.save-choice span+span strong {color:var(--teal)}
+.save-deck h3 {margin:17px 0 2px;font-size:15px}
+.save-deck p {font-size:13px;margin-bottom:0}
+.save-deck .link {justify-self:start;font-size:13px}
+.save-deck .save-list {display:grid}
+#date-week {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#date-week .date-pick {display:grid;place-content:center;font-size:12px;gap:1px;border-radius:9px;
+  color:var(--muted);min-height:51px;border:1px solid var(--line)}
+#date-week .date-pick b {font-size:15px;color:var(--ink)}
+#date-week .date-pick[aria-pressed=true] {background:var(--soft);border-color:var(--teal);color:var(--teal)}
+#date-week .date-pick[aria-pressed=true] b {color:var(--teal)}
+#date-week .date-pick:hover {border-color:var(--teal)}
+.trip-preview {background:var(--surface);border-radius:9px}
+#time-quote {display:grid;text-align:center;gap:3px;color:var(--muted);font-size:13px;
+  padding:10px 7px;border-top:1px solid var(--line);margin-inline:9px}
+#time-quote strong {color:var(--teal);font-size:15px}
+#time-form {gap:12px}
+@media(max-width:760px),(max-height:540px) {
+  .spot #timing {margin-top:0}
+  .main-deal {padding:7px 0}
+  .save-tools,.save-undo,#timing :is(.ways,.short-wait,.undo-deal) {min-height:39px}
+  .time-actions {position:sticky;bottom:-16px;padding-block:8px;background:var(--panel)}
+}
+@media(max-width:355px) {
+  .save-tools {gap:4px}
+  #timing :is(.ways,.short-wait) {font-size:11.5px}
+  .save-choice {padding:10px;gap:6px;font-size:13px}
+  .save-choice small {font-size:11px}
+  #date-week {gap:2px}
+}
+@media(max-height:700px) {
+  #time-form {gap:8px}
+  #time-dialog {max-height:95dvh}
+  #date-week .date-pick {min-height:44px}
+}
+
+/* The budget divider stays inside the first budget row so row numbers,
+   keyboard selection and map pins continue to refer to the same places. */
+#stats .budget-jump {color:var(--teal);font-size:12px;line-height:1.3;min-height:38px;
+  font-weight:650;white-space:nowrap;padding:2px 3px}
+#stats .budget-jump:hover {text-decoration:underline;text-underline-offset:3px}
+.budget-heading {display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap;grid-column:1/-1;
+  padding:11px var(--pad);background:var(--surface);border-bottom:1px solid var(--line)}
+.budget-heading h3 {font-size:14px;color:var(--teal)}
+.budget-heading span,.budget-difference {font-size:12px;color:var(--muted)}
+.budget-pick .saving,.budget-difference {line-height:1.4}
+#notes .community-card {grid-template-columns:minmax(0,1fr);padding-block:17px 10px;gap:7px}
+#notes .community-head {display:flex;align-items:start;justify-content:space-between;gap:12px}
+#notes .community-head h3 {font-size:16px;line-height:1.25;letter-spacing:-.25px;margin:0}
+#notes .community-head p {margin-top:2px}
+.community-price {max-width:44%;flex:none;text-align:right;color:var(--ink);display:grid;gap:1px;
+  font-variant-numeric:tabular-nums;line-height:1.25}
+.community-price strong {font-size:19px;letter-spacing:-.4px}
+.community-price small {font-size:12px;color:var(--muted)}
+.community-price.conditional strong {color:var(--teal);font-size:16px}
+.community-price.check strong {color:var(--warn);font-size:14px;letter-spacing:0}
+.community-meta,.community-foot {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#notes .tip-walk {color:var(--teal);font-size:13px;font-weight:600;min-height:32px;
+  text-decoration:none;margin-block:-5px}
+#notes a.tip-walk:hover {text-decoration:underline;text-underline-offset:3px}
+#notes .current-pick {font-size:12px;color:var(--teal);font-weight:650}
+#notes .community-card p {line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+#notes .community-head p,#notes .community-card details p {color:var(--muted)}
+#notes .community-card .tip-caution {color:var(--warn)}
+#notes .offer-eligibility {font-size:14px;color:var(--teal);font-weight:650}
+#notes .community-card .saving {max-width:100%}
+#notes .community-foot details {min-width:0}
+#notes .community-foot details[open] {width:100%}
+#notes .community-foot summary {padding-block:8px;color:var(--teal)}
+#notes .community-foot .checked {display:block;margin-top:6px}
+#notes .community-foot .view-spot {color:var(--teal);font-weight:600}
+@media (max-width:760px), (max-height:540px) {
+  #notes .tip-walk {min-height:40px;margin-block:-7px}
+  #notes .community-foot summary {padding-block:11px}
+  #notes .community-card {padding-block:15px 9px}
+  #stats .budget-jump {min-height:32px}
+}
+@media (max-width:360px) {
+  #stats .budget-jump {font-size:11px;padding:0}
+  #notes .community-head h3 {font-size:15px}
+  .community-price strong {font-size:17px}
+}
+#notes .tip-walk .icon {width:17px;height:17px;margin-right:5px;flex:none}

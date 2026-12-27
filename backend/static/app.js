@@ -3,12 +3,14 @@ const $ = id => document.getElementById(id);
 const address = $("address"), list = $("list"), cards = $("cards");
 const statusLine = $("status"), suggestions = $("suggestions");
 const notes = $("notes"), tips = $("tips"), timing = $("timing");
+let lastInput = null;
 let data = null, active = 0, expanded = -1, showDrive = false;
 let where = { address: "Rogers Arena" }, chosenLabel = where.address;
 let searchNumber = 0, suggestNumber = 0, debounce, controller;
 const options = () => data?.options || [];
 const selected = () => options()[active];
 const money = n => Number.isFinite(n) ? "$" + n.toFixed(2) : "Check price";
+const shortMoney = n => money(n).replace(/\.00$/,"");
 const distanceLabel = m => m < 1000 ? Math.round(m) + " m" : (m / 1000).toFixed(1) + " km";
 const km = n => n === 0 ? "<5 m" : distanceLabel(n*1000);
 const short = label => label.replace(/, Vancouver, BC$/i, "");
@@ -74,10 +76,7 @@ function eventRate(rates) {
 function rateButton(label, arrival, focus="") {
   const btn = make("button", label, "try");
   btn.type = "button";
-  btn.onclick = () => {
-    $("arrival").value = arrival;
-    search(0,focus);
-  };
+  btn.onclick = () => tryArrival(arrival,focus);
   return btn;
 }
 function walkLabel(r) {
@@ -107,6 +106,14 @@ function details(r, index) {
     line(d, "Access", info.hours);
   }
   line(d, "Address", r.address);
+  if (r.comparison?.difference_cad>0) {
+    const ref=r.comparison;
+    const where=ref.reference_address ? " at "+short(ref.reference_address) : "";
+    line(d,"Compared with the shortest walk",ref.reference_walk_minutes+" min"+where+" · "+shortMoney(ref.reference_cost)+" total.");
+  } else if (timeSavedAgainstCheapest(r)) {
+    const cheap=data.recommendations.Cheapest;
+    line(d,"Compared with the cheapest spot",cheap.walk_minutes+" min at "+short(cheap.address)+" · "+shortMoney(cheap.total)+" total.");
+  }
   if (r.open_24h) line(d,"Access","Listed 24/7");
   if (r.private_site) line(d,"Site","Public parking listed at a privately held property. Ownership of individual spaces is unconfirmed.");
   if (r.clearance_m) line(d,"Posted clearance",r.clearance_m+" m · check your entrance");
@@ -160,8 +167,26 @@ function details(r, index) {
   d.append(tools);
   return d;
 }
+function timeSavedAgainstCheapest(r) {
+  const cheap=data.recommendations.Cheapest;
+  if (!r.badges.includes("Best Value") || !cheap || cheap.walk_minutes==null ||
+      r.walk.minutes==null || !canCompare(r)) return "";
+  const extra=(Math.round(r.estimated_total_cad*100)-Math.round(cheap.total*100))/100;
+  const saved=cheap.walk_minutes-r.walk.minutes;
+  return extra>0 && saved>0 ? saved+" min closer · "+shortMoney(extra)+" more than cheapest" : "";
+}
 function rowItem(r, i) {
   const item = make("article", undefined, "spot " + r.status);
+  if (r.budget_pick) {
+    item.classList.add("budget-pick");
+    if (!options()[i-1]?.budget_pick) {
+      const head=make("div",undefined,"budget-heading");
+      const count=options().filter(o=>o.budget_pick).length;
+      head.append(make("h3",count===1?"Budget pick":"Budget picks"),
+        make("span","Lowest "+(count===1?"price":"prices")+" outside the top "+(i+data.offset)));
+      item.append(head);
+    }
+  }
   const btn = make("button", undefined, "select");
   const title = shortAddress(r);
   const location = make("span", undefined, "location");
@@ -178,17 +203,34 @@ function rowItem(r, i) {
     location.append(tags);
   }
   location.append(make("strong", title), meta);
-  if (r.comparison?.explanation) location.append(make("span",r.comparison.explanation,"saving"));
+  const best=data.recommendations["Best Value"];
+  if (r.budget_pick && best && canCompare(r)) {
+    const delta=(Math.round(best.total*100)-Math.round(r.estimated_total_cad*100))/100;
+    const price=delta===0?"Same price as #1":shortMoney(Math.abs(delta))+(delta>0?" less":" more")+" than #1";
+    const diff=r.walk.minutes!=null && best.walk_minutes!=null ? r.walk.minutes-best.walk_minutes : null;
+    const walk=diff==null?"":diff===0?" · same walk time":
+      " · "+Math.abs(diff)+" min "+(diff>0?"longer":"shorter")+" walk";
+    location.append(make("span",price+walk,delta>0?"saving":"budget-difference"));
+  } else if (r.comparison?.explanation) {
+    const why=make("span",r.comparison.explanation,"saving trade");
+    why.title="Compared with the shortest priced walk · "+shortMoney(r.comparison.reference_cost)+
+      " · "+r.comparison.reference_walk_minutes+" min";
+    location.append(why);
+  } else {
+    const why=timeSavedAgainstCheapest(r);
+    if (why) location.append(make("span",why,"saving trade"));
+  }
+  if (r.badges.includes("Best Value")) item.classList.add("best");
   if (r.event_sensitive || r.needs_check || r.status==="confirm") {
     const warning=r.status==="confirm"?"Confirm price before parking":r.needs_check?"Check access or fees":"Regular rate · check events";
     location.append(make("span",warning,"caution"));
   }
   if (r.discount) {
-    const saved = r.savings_cad > 0 ? " · Save " + money(r.savings_cad) : "";
+    const saved = r.savings_cad > 0 ? " · "+shortMoney(r.savings_cad)+" off included" : "";
     const label = r.discount.includes(",") ? "Price caps applied" : r.discount;
     location.append(make("span", label + saved, "saving"));
   }
-  const price = make("span", money(r.estimated_total_cad), "price");
+  const price = make("span", shortMoney(r.estimated_total_cad), "price");
   if (r.tax_extra && r.status === "paid") price.append(make("small", "+ tax", "extra-charge"));
   if (r.status!=="confirm" && !r.tax_extra) price.append(make("small","total","extra-charge"));
   btn.append(make("span", String(data.offset + i + 1), "rank"), location, price);
@@ -198,8 +240,10 @@ function rowItem(r, i) {
   toggle.setAttribute("aria-label", "Details for " + title);
   toggle.setAttribute("aria-controls", "detail-" + i);
   toggle.onclick = () => selectRow(i, true);
-  const more = details(r, i);
-  more.hidden = true;
+  // Build the full price chart and directions only when a row is opened.
+  const more = make("div",undefined,"extra");
+  more.id="detail-"+i;
+  more.hidden=true;
   const commands=make("div",undefined,"row-actions");
   const detailButton=action("Details",()=>selectRow(i,true));
   detailButton.setAttribute("aria-controls",more.id);
@@ -207,201 +251,437 @@ function rowItem(r, i) {
   item.append(btn, toggle, commands, more);
   return item;
 }
+// Both tabs use the same route, price hierarchy and source disclosure.
+function tipCard(t, amount, note, tone="") {
+  const card=make("article",undefined,"community-card "+t.type);
+  const head=make("div",undefined,"community-head");
+  const title=make("div"), place=shortAddress(t);
+  let name=t.name?.split(" · ")[0].trim();
+  if (!name || !t.name.includes(" · ") && t.type!=="offer" && t.type!=="event") name=place;
+  title.append(make("h3",name));
+  if (name.toLowerCase()!==place.toLowerCase() && !name.includes(place)) title.append(make("p",place));
+  const cost=make("div",undefined,"community-price "+tone);
+  cost.append(make("strong",amount));
+  if (note) cost.append(make("small",note));
+  head.append(title,cost);
+  const info=make("div",undefined,"community-meta");
+  const route=t.walk?.directions_url;
+  const label=t.walk?.minutes!=null ? walkLabel(t) :
+    Number.isFinite(t.straight_line_m) ? distanceLabel(t.straight_line_m)+" straight line · walk unknown" : "Walk unavailable";
+  if (route && /^https?:\/\//i.test(route)) {
+    const a=make("a",label,"tip-walk");
+    const icon=$("directions").querySelector("svg")?.cloneNode(true);
+    if (icon) a.prepend(icon);
+    a.href=route;
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+    a.setAttribute("aria-label",label+". Walking directions to "+short(data.destination.label));
+    info.append(a);
+  } else info.append(make("span",label,"tip-walk"));
+  card.append(head,info);
+  return card;
+}
+function tipFooter(card,t) {
+  const q=t.quote, foot=make("div",undefined,"community-foot");
+  const more=make("details");
+  more.append(make("summary","Details & sources"));
+  if (t.reported_terms) line(more,"Reported",t.reported_terms);
+  if (t.review) line(more,"Check",t.review);
+  if (t.conditions) line(more,"Terms",t.conditions);
+  if (t.rates?.length) line(more,"Event rates",eventRate(t.rates));
+  for (const offer of t.offers || []) line(more,offer.eligibility,offer.conditions);
+  if (t.source_checked_on) more.append(make("small","Source checked "+t.source_checked_on,"checked"));
+  const source=q?.source_url || t.rates?.[0]?.source_url;
+  links(more,[t.type==="reddit"?"Original post":"Source",t.source_url],
+    ["Rates",source!==t.source_url ? source : null],
+    ["Check terms",t.cross_check!==source?t.cross_check:null],
+    ...(t.offers || []).map(o=>["Offer terms",o.source_url]),["Parking pin",t.map_url]);
+  foot.append(more);
+  if (q?.option_id && selected()?.id!==q.option_id)
+    foot.append(action("Show on map",()=>findOption(q.option_id),"view-spot"));
+  card.append(foot);
+  notes.append(card);
+}
+function addOffer(card,t) {
+  const limit=t.limit_minutes ? " · up to "+t.limit_minutes+" min":"";
+  card.append(make("strong",(t.eligibility || "Eligible visitors")+limit,"offer-eligibility"));
+  // Keep every condition available, with the action needed at arrival first.
+  const steps=(t.conditions || "").match(/[^.]+(?:\.|$)/g)?.map(s=>s.trim()) || [];
+  const actionText=steps.find(s=>/^Register (the |your )?plate\b/i.test(s));
+  const extra=steps.filter(s=>s!==actionText && !/^(Use the .*parkade|Clinic address is )/i.test(s));
+  line(card,"",actionText && !extra.length?actionText:t.conditions || "Confirm eligibility at the entrance.");
+  const times=[t.days && !["daily","unspecified"].includes(t.days) ? t.days.replaceAll("_"," ") : "",
+    t.from && "from "+clock(t.from), t.until && "until "+clock(t.until),
+    t.valid_through && "through "+t.valid_through].filter(Boolean);
+  if (times.length) line(card,"",times.join(" · "));
+}
+function reportSummary(t) {
+  // Full report and correction stay together in Details. Never use the
+  // reported price or a possible refund in a calculation.
+  const terms=t.reported_terms || "", check=t.review || "";
+  if (t.topic==="reddit_offer_unconfirmed" || t.topic==="possible_customer_free") {
+    if (/refund/i.test(terms)) {
+      const deal=/first hour refunded with purchase/i.test(terms)?"Ask if a purchase covers the first hour.":"Ask the store before you pay.";
+      return "Shopper refund unconfirmed. "+deal;
+    }
+    if (/validat/i.test(terms+check))
+      return "Ask the store which stalls qualify and how much you must spend. Validation is unconfirmed.";
+    return "Shopper parking is unconfirmed. Ask the store about time limits and registration.";
+  }
+  if (t.topic==="possible_free_curb" && /mixed restrictions/i.test(check))
+    return "Some spaces may be free. Check the fee and time limit on your sign. The pin marks the area.";
+  if (/membership alone does not qualify/i.test(check))
+    return "Membership alone won’t cover parking. Check the play, points and registration requirements.";
+  if (/two hours for registered mall patrons/i.test(check) && /non-patrons pay/i.test(check))
+    return "Registered mall customers may qualify for two hours. Theatre validation covers the screening. Other visitors pay from arrival.";
+  return check || "Confirm fees and restrictions at the entrance.";
+}
+function eventAmount(t) {
+  if (t.rates?.length!==1) return "Check rate";
+  const r=t.rates[0];
+  if (!Number.isFinite(r.amount_cad)) return "Check rate";
+  const high=Number.isFinite(r.upper_amount_cad)?"–"+shortMoney(r.upper_amount_cad):"";
+  return shortMoney(r.amount_cad)+high+(r.minutes?" / "+r.minutes+" min":r.product==="event_hourly"?"/h":"");
+}
 function otherNotes() {
   for (const t of data.tips || []) {
-    const article = make("article", undefined, t.type);
-    const tag = t.type === "offer" ? "Customer offer" : t.type === "event" ? "Event rate" : "Community tip · Verify";
-    const top = make("div", undefined, "quick");
-    top.append(make("span", tag), make("span", km(t.distance_km) + (data.sort === "drive" ? " drive" : data.sort === "walk" ? " walk" : " away")));
-    article.append(top, make("h3", shortAddress(t)));
-    if (t.type === "offer") {
-      const limit = t.limit_minutes ? " · " + t.limit_minutes + " min max" : "";
-      line(article, "No fee for", t.eligibility + limit);
-      line(article, "", t.conditions);
-      const times = [t.days && !["daily", "unspecified"].includes(t.days) ? t.days : "",
-        t.from && "from " + clock(t.from), t.until && "until " + clock(t.until),
-        t.valid_through && "through " + t.valid_through].filter(Boolean);
-      line(article, "", times.join(" · "));
-    } else if (t.type === "event") {
-      line(article, "", eventRate(t.rates));
-      line(article, "", "Confirm the price for your event.");
+    let card;
+    if (t.type==="offer") {
+      card=tipCard(t,"No fee","if eligible","conditional");
+      addOffer(card,t);
+    } else if (t.type==="event") {
+      card=tipCard(t,eventAmount(t),"event rate","check");
+      line(card,"",t.rates?.length===1 && t.rates[0].terms ? t.rates[0].terms :
+        "Special pricing may replace the regular rate. Confirm the price for your event.");
     } else {
-      // Keep the correction prominent. Unverified reports never become quotes.
-      line(article, "", t.review);
-      if (t.reported_terms) {
-        const more = make("details");
-        more.append(make("summary", "Reported terms"), make("p", t.reported_terms));
-        article.append(more);
-      }
+      const curb=["possible_free_curb","local_curb_report"].includes(t.topic);
+      card=tipCard(t,curb?"Check signs":"Check price","unverified","check");
+      line(card,"",reportSummary(t));
     }
-    if(t.source_checked_on)line(article,"Source checked",t.source_checked_on+" · terms unconfirmed");
-    links(article, ["Map", t.map_url], ["Source", t.source_url], ["Cross-check", t.cross_check]);
-    notes.append(article);
+    tipFooter(card,t);
   }
 }
-function cheaperBy(t) {
-  const current = selected(), q = t.quote;
-  if (!q || current?.status !== "paid" || current.location_id === q.location_id ||
-      current.needs_check || Boolean(current.tax_extra) !== q.tax_extra) return 0;
-  return Math.max(0, Math.round((current.estimated_total_cad - q.total_cad) * 100) / 100);
+// Compare like-for-like estimates only. Never turn an unverified post or
+// a conditional customer discount into a price.
+function priceDifference(t) {
+  const r=selected(), q=t.quote;
+  if (!q || !r || r.location_id===q.location_id || r.needs_check || q.tax_extra || r.tax_extra ||
+      !Number.isFinite(r.estimated_total_cad) || !Number.isFinite(q.total_cad)) return null;
+  return (Math.round(r.estimated_total_cad*100)-Math.round(q.total_cad*100))/100;
 }
 function compareTip() {
   if (!notes.hidden || tips.hidden) return;
-  const best = Math.max(0, ...(data.reddit || []).map(cheaperBy));
-  tips.textContent = "Community Tips";
-  if (best > 0) {
-    tips.textContent = "Community Tips";
-    if (!mobile()) tips.append(make("span", "≈" + money(best) + " less", "difference"));
-    tips.title = "Estimated savings on regular rates compared with option " + (data.offset+active+1);
+  const best=Math.max(0,...(data.reddit || []).map(t=>priceDifference(t) ?? 0));
+  tips.textContent="Community tips";
+  if (best>0) {
+    tips.append(make("span",shortMoney(best)+" cheaper","difference"));
+    tips.title="Estimated regular price compared with "+shortAddress(selected());
   } else tips.removeAttribute("title");
 }
-
-function redditNotes() {
-  notes.append(make("p", "Saved Reddit posts. Estimates use ParkIO’s rates for your stay. Check signs and event prices.", "report-intro"));
-  const rows = [...data.reddit].sort((a,b) => cheaperBy(b) - cheaperBy(a));
-  for (const t of rows) {
-    const article = make("article", undefined, "reddit");
-    const top = make("div", undefined, "quick");
-    const tag = t.topic === "reddit_offer_unconfirmed" ? "Shopper tip · Unverified"
-      : t.topic === "reddit_curb_report" ? "Street tip · Check signs"
-      : t.offers?.length ? "Free if eligible" : "Reddit tip";
-    top.append(make("span", tag, t.offers?.length ? "eligible" : ""), make("span", walkLabel(t)));
-    const address = shortAddress(t);
-    const title = t.name.includes("·") ? t.name.split("·")[0].trim() + " · " + address : address;
-    article.append(top, make("h3", title));
-    const q = t.quote;
+function findOption(id) {
+  const i=options().findIndex(o=>o.id===id);
+  if (!notes.hidden) setPanel(false);
+  if (mobile()) sheet(1);
+  if (i<0) {search(0,id);return;}
+  showDrive=false;
+  selectRow(i);
+  const row=cards.children[i];
+  list.scrollTop=row.offsetTop;
+  row.querySelector(".select").focus({preventScroll:true});
+}
+function comparisonText(t,delta) {
+  const price=delta===0 ? "Same price" : shortMoney(Math.abs(delta))+(delta>0?" cheaper":" more");
+  const a=t.walk?.minutes, b=selected()?.walk?.minutes;
+  if (a==null || b==null) return price;
+  if (a===b) return price+" · same walk time";
+  return price+" · "+Math.abs(a-b)+" min "+(a>b?"longer":"shorter")+" walk";
+}
+function communityNotes() {
+  for (const t of data.reddit || []) {
+    const q=t.quote, delta=priceDifference(t);
+    const card=q ? tipCard(t,shortMoney(q.total_cad),q.tax_extra?"+ tax":q.event_sensitive?"regular rate":"for your stay") :
+      tipCard(t,t.topic==="reddit_curb_report"?"Check signs":"Check price","unverified","check");
     if (q) {
-      const saving = cheaperBy(t);
-      const p = make("p", undefined, "tip-price");
-      p.append(make("b", money(q.total_cad) + (q.tax_extra ? " + tax" : "") + (q.event_sensitive ? " regular" : " total")));
-      if (saving) p.append(make("span", "Est. " + money(saving) + " less than #" + (data.offset+active+1), "saving"));
-      else if (selected()?.location_id === q.location_id) p.append(make("span", "Selected · #" + (data.offset+active+1)));
-      article.append(p);
+      if (selected()?.location_id===q.location_id)
+        card.querySelector(".community-meta").append(make("span","Your pick","current-pick"));
+      else if (delta!==null) card.append(make("strong",comparisonText(t,delta),delta>0?"saving":"comparison"));
+      line(card,"",q.rate_reason);
     }
-    if (t.offers?.length) {
-      const offer = t.offers[0];
-      const limit = offer.limit_minutes ? " · " + offer.limit_minutes + " min max" : "";
-      line(article, "No fee for", offer.eligibility + limit);
-      line(article, "", offer.conditions);
-      const more = make("details");
-      more.append(make("summary", "Reddit report & other terms"));
-      for (const item of t.offers.slice(1)) line(more, "For " + item.eligibility, item.conditions);
-      line(more, "Reported", t.reported_terms);
-      line(more, "Check", t.review);
-      article.append(more);
-    } else if (t.topic === "reddit_offer_unconfirmed" || t.topic === "reddit_curb_report") {
-      line(article, "Reported", t.reported_terms);
-      line(article, "", t.review);
-    } else {
-      // Corrections and eligibility take priority over old prices in a post.
-      if (data.event_parking && !q) {
-        line(article, "", "Check the event rate. Regular prices and offers may change.");
-      } else line(article, "", t.review);
-      if (t.reported_terms) {
-        const more = make("details");
-        more.append(make("summary", "What people reported"), make("p", t.reported_terms));
-        if (data.event_parking && !q) line(more, "Regular terms", t.review);
-        article.append(more);
-      }
-    }
-    if(t.source_checked_on)line(article,"Source checked",t.source_checked_on+" · community report");
-    links(article, ["Reddit post", t.source_url], ["Check terms", t.cross_check || q?.source_url],
-      ["Walking directions", t.walk.directions_url]);
-    const number = q ? options().findIndex(r => r.location_id === q.location_id) : -1;
-    if (number >= 0 && number !== active) {
-      const go = make("button", "View #" + (data.offset+number + 1), "view-spot");
-      go.type = "button";
-      go.onclick = () => {
-        setPanel(false);
-        showDrive = false;
-        selectRow(number, false, true);
-        cards.children[number].querySelector(".select").focus({preventScroll: true});
-        if (window.innerWidth <= 760) canvas.scrollIntoView({block: "center"});
-      };
-      article.querySelector(".tip-price")?.append(go);
-    }
-    notes.append(article);
+    for (const offer of t.offers || []) addOffer(card,offer);
+    const unconfirmed=t.topic==="reddit_offer_unconfirmed";
+    if (t.review || unconfirmed || !q && !t.offers?.length)
+      card.append(make("p",reportSummary(t),unconfirmed?"tip-caution":""));
+    if ((q?.event_sensitive || data.event_parking) && !/event/i.test(t.review||""))
+      card.append(make("p","Check the event rate before parking.","tip-caution"));
+    tipFooter(card,t);
   }
 }
-function showNotes(reddit = !!data.reddit?.length) {
-  notes.textContent = "";
+function showNotes(community = !!data.reddit?.length) {
+  notes.replaceChildren();
   if (data.reddit?.length && data.tips?.length) {
-    const tabs = make("div", undefined, "tip-switch");
-    for (const [label, first] of [["Community Tips", true], ["Offers & more", false]]) {
-      const b = make("button", label);
-      b.type = "button";
-      b.setAttribute("aria-pressed", String(reddit === first));
-      b.onclick = () => {
+    const tabs=make("div",undefined,"tip-switch");
+    for(const [label,first] of [["Nearby",true],["Offers & rates",false]]) {
+      const b=action(label,()=>{
         showNotes(first);
         notes.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
-      };
+      },"tab");
+      b.setAttribute("aria-pressed",String(community===first));
       tabs.append(b);
     }
     notes.append(tabs);
   }
-  if (reddit) redditNotes();
-  else otherNotes();
-  list.scrollTop = 0;
+  if (community) {
+    const r=selected(),intro=make("div",undefined,"tip-reference");
+    if (r) {
+      intro.append(make("strong","Your pick · "+shortAddress(r)),
+        make("span",shortMoney(r.estimated_total_cad)+(r.tax_extra?" + tax":"")+" · "+walkLabel(r)));
+    }
+    intro.append(make("small","Prices cover your stay. Unconfirmed discounts are excluded."));
+    notes.append(intro);
+    communityNotes();
+  } else {
+    const intro=make("div",undefined,"tip-reference");
+    const reportsOnly=data.tips.every(t=>t.type==="report");
+    intro.append(make("strong",reportsOnly?"Nearby reports":"Offers & rates nearby"),
+      make("small",(reportsOnly?"Check the signs. ":"Check who qualifies. ")+
+        "Walking times are to "+short(data.destination.label)+"."));
+    notes.append(intro);
+    otherNotes();
+  }
+  if (selected()) {
+    const own=make("div",undefined,"local-note");
+    own.append(make("b","Your notes"),make("small","Private to this browser."),
+      action("Add a report",()=>reportForm(selected())),action("View reports",reviewReports));
+    notes.append(own);
+  }
+  list.scrollTop=0;
 }
+function updateHeading(open) {
+  const deals=open ? [] : options().filter(o=>o.budget_pick);
+  const heading=open ? "Community tips" : options().length ? options().length+
+    (deals.length?" spots":options().length===1?" parking option":" parking options") : "No matches";
+  $("stats").replaceChildren(make("b",heading));
+  if (deals.length) {
+    const jump=action(deals.length+(deals.length===1?" budget pick":" budget picks")+" ↓",()=>{
+      if (mobile()) sheet(2);
+      const row=cards.querySelector(".budget-pick");
+      list.scrollTop=row.offsetTop;
+      row.querySelector(".select").focus({preventScroll:true});
+    },"budget-jump");
+    $("stats").append(jump);
+  } else if (!open && !mobile()) $("stats").append(make("span",timeRange(data.arrival,data.departure),"stay-time"));
+  $("summary").textContent=heading;
+}
+let communityReturn=null;
 function setPanel(open) {
+  if (open) {
+    communityReturn={results:data,scroll:list.scrollTop,level:sheetLevel()};
+    if (mobile()) sheet(2);
+  }
   tips.setAttribute("aria-expanded", String(open));
-  const label = "Community Tips";
-  tips.textContent = open ? "Back to parking" : label;
+  tips.textContent = open ? "Back to parking" : "Community tips";
   tips.removeAttribute("title");
-  $("pager").hidden=open||data.total<=options().length;
+  $("pager").hidden=open||!$("pager").childElementCount;
   $("picks").hidden=$("context").hidden=open;
   cards.hidden = open;
   notes.hidden = !open;
   timing.hidden = open || !timing.childElementCount;
   $("fine").hidden = open || !options().length;
   statusLine.hidden = open;
-  $("stats").textContent = "";
-  const heading = open ? (selected() ? "Compare with #" + (data.offset+active+1) : label)
-    : data.total ? (data.offset+1)+"–"+(data.offset+options().length)+" of "+data.total : "0 matches";
-  $("stats").append(make("b", heading));
-  if (!open && !mobile()) $("stats").append(document.createTextNode(timeRange(data.arrival, data.departure)));
+  updateHeading(open);
   if (open) showNotes();
-  $("summary").textContent=heading;
   compareTip();
-  list.scrollTop = 0;
+  if (!open) {
+    const back=communityReturn?.results===data ? communityReturn : null;
+    if (back && mobile() && sheetLevel()===2) sheet(back.level);
+    list.scrollTop=back?.scroll ?? 0;
+    communityReturn=null;
+  }
 }
-tips.onclick = () => { if (data) setPanel(notes.hidden); };
-function showTiming() {
-  timing.hidden = true;
-  timing.textContent = "";
-  const wait = data.free_later;
-  if (wait) {
-    const timingAt = wait.arrival.slice(11, 16);
-    timing.append(make("span", "Arrive " + wait.wait_minutes + " min later for no meter fee."),
-      rateButton("Try " + clock(timingAt), wait.arrival));
-  } else {
-    // Show a shared price change once, not beneath every meter.
-    const changes = new Map();
-    for (const [index, r] of options().entries()) {
-      if (!r.later || r.later.arrival.slice(0,10)!==data.arrival.slice(0,10)) continue;
-      const t = r.later.arrive_at;
-      if (!changes.has(t)) changes.set(t, []);
-      changes.get(t).push({...r.later, number: data.offset+index + 1});
-    }
-    for (const t of [...changes.keys()].sort()) {
-      const group = changes.get(t);
-      if (group[0].wait_minutes > 360) continue;
-      const saving = Math.max(...group.map(v => v.savings_cad));
-      const text = group.length === 1
-        ? "Save " + money(saving) + " on option " + group[0].number + " by arriving later."
-        : "Save up to " + money(saving) + " on " + group.length + " options.";
-      timing.append(make("span", text), rateButton("Try " + clock(t), data.arrival.slice(0, 11) + t));
-      break;
+tips.onclick=()=>{if (data) setPanel(notes.hidden);};
+let previousTime=null;
+function tryArrival(arrival,focus="",duration=data?.duration_minutes) {
+  if (!data || list.hasAttribute("aria-busy")) return;
+  const undo={arrival:data.arrival,id:selected()?.id || "",duration:data.duration_minutes};
+  $("arrival").value=arrival;
+  $("duration").value=String(duration);
+  search(0,focus,null,undo);
+}
+function undoArrival() {
+  if (!previousTime) return;
+  const prev=previousTime;
+  $("arrival").value=prev.arrival;
+  $("duration").value=String(prev.duration);
+  search(0,prev.id);
+}
+const atTime=value=>clock(value)+(value.slice(0,10)!==data.arrival.slice(0,10)?" next day":"");
+function howLong(minutes) {
+  const h=Math.floor(minutes/60), m=minutes%60;
+  return [h?h+"h":"",m?m+" min":""].filter(Boolean).join(" ");
+}
+const waitLabel=minutes=>data.arrival<vancouverNow() ? howLong(minutes)+" later" : "Wait "+howLong(minutes);
+const canCompare=r=>!!r && Number.isFinite(r.estimated_total_cad) && !r.needs_check && !r.tax_extra;
+function elsewhere(r) {
+  const next=data.free_later;
+  if (!next || r?.status==="waived" || r?.later?.estimated_total_cad===0) return null;
+  return {...next, same:!!r && next.id===r.id, savings_cad:canCompare(r)?r.estimated_total_cad:null};
+}
+function usefulWaits(r) {
+  const steps=r?.time_savings || [];
+  // Avoid crowding the card with penny differences near a rate boundary.
+  return steps.filter((s,i)=>s.savings_cad>=.25 || i===steps.length-1);
+}
+function quickWait(r) {
+  // A short alternative is useful when the cheapest start is hours away.
+  const steps=usefulWaits(r).slice(0,-1);
+  if (!steps.length) return null;
+  const target=Math.min(60,r.later.wait_minutes/2);
+  return steps.reduce((best,s)=>Math.abs(s.wait_minutes-target)<Math.abs(best.wait_minutes-target)?s:best);
+}
+function walkChange(r,spot) {
+  const a=r?.walk?.minutes, b=spot.walk_minutes;
+  if (b==null) return "Walk unavailable";
+  if (a==null) return b+" min walk";
+  if (a===b) return b+" min walk · same time";
+  return b+" min walk · "+Math.abs(b-a)+" min "+(b>a?"longer":"shorter");
+}
+function showSavings() {
+  if (!data || list.hasAttribute("aria-busy")) return;
+  const r=selected(), earliest=data.arrival, base=data, steps=usefulWaits(r), nearby=elsewhere(r);
+  const content=panel("Ways to save");
+  const deck=make("div",undefined,"save-deck");
+  const lead=make("div",undefined,"save-current");
+  lead.append(make("strong",r?shortAddress(r):short(data.destination.label)),
+    make("span",tripDay(earliest)+" · "+clock(earliest)+" · "+howLong(data.duration_minutes)+
+      (r?" · "+shortMoney(r.estimated_total_cad)+(r.tax_extra?" + tax":""):"")));
+  const change=action("Compare another date or time",()=>{
+    $("panel").close();
+    if (data===base) editTime(true);
+  },"save-date");
+  lead.append(change);
+  deck.append(lead);
+  function deal(title,info,amount,value,apply,tag) {
+    const b=action("",()=>{
+      $("panel").close();
+      if (data===base) apply();
+    },"save-choice");
+    b.dataset.kind=tag;
+    const left=make("span"),right=make("span");
+    left.append(make("strong",title),make("small",info));
+    right.append(make("strong",amount>0?"Save "+shortMoney(amount):"Try time"),make("small",value));
+    b.append(left,right);
+    return b;
+  }
+  function waitRow(s) {
+    return deal("Try "+atTime(s.arrival),waitLabel(s.wait_minutes),s.savings_cad,
+      s.estimated_total_cad===0?"No meter fee":shortMoney(s.estimated_total_cad)+" total",
+      ()=>tryArrival(s.arrival,r.id),"wait");
+  }
+  if (steps.length) {
+    deck.append(make("h3","Arrive later here"));
+    // First real saving, a shorter wait and the lowest total. Keep the
+    // remaining valid starts one tap away, in chronological order.
+    const halfway=quickWait(r);
+    const featured=new Set([steps[0],halfway,steps.at(-1)]);
+    if (steps.length>3 && steps.at(-1).wait_minutes-steps.at(-2).wait_minutes<=15) featured.add(steps.at(-2));
+    const featuredRows=make("div",undefined,"save-list");
+    const fill=all=>{
+      featuredRows.replaceChildren(...steps.filter(s=>all || featured.has(s)).map(waitRow));
+    };
+    fill(false);
+    deck.append(featuredRows);
+    if (steps.some(s=>!featured.has(s))) {
+      const expand=action("Show all cheaper times",()=>{
+        const open=expand.getAttribute("aria-expanded")!=="true";
+        fill(open);
+        expand.textContent=open?"Show fewer times":"Show all cheaper times";
+        expand.setAttribute("aria-expanded",String(open));
+      },"link");
+      expand.setAttribute("aria-expanded","false");
+      deck.append(expand);
     }
   }
-  timing.hidden = !timing.childElementCount;
+  if (r?.cheaper_spots?.length) {
+    deck.append(make("h3","Park nearby at "+clock(earliest)));
+    for (const spot of r.cheaper_spots) {
+      deck.append(deal(shortAddress(spot),walkChange(r,spot),spot.savings_cad,
+        shortMoney(spot.estimated_total_cad)+(spot.event_sensitive?" regular":" total"),
+        ()=>tryArrival(earliest,spot.id),"spot"));
+    }
+  }
+  if (nearby) {
+    deck.append(make("h3","Try "+atTime(nearby.arrival)+(nearby.same?" here":" nearby")),
+      deal(nearby.address?shortAddress(nearby):"Nearby meters",waitLabel(nearby.wait_minutes)+
+        (nearby.walk_minutes!=null?" · "+nearby.walk_minutes+" min walk":""),
+        nearby.savings_cad,"No meter fee",()=>tryArrival(nearby.arrival,nearby.id),"nearby"));
+  }
+  if (!steps.length && !nearby && !r?.cheaper_spots?.length) {
+    line(deck,"",r?.status==="waived"?"This stay already has no meter fee.":
+      canCompare(r)?"No lower price found for these times and spots. Try another date or time.":
+      "There’s no confirmed total to compare. Try another arrival time.");
+  }
+  if (previousTime) deck.append(action("Undo last change",()=>{$("panel").close();undoArrival();}));
+  line(deck,"","Estimates cover the same length of stay. Check posted signs and event rates.");
+  content.append(deck);
 }
-function selectRow(index, toggle = false, fromMap = false) {
+function showTiming() {
+  timing.replaceChildren();
+  const r=selected(), later=r?.later, nearby=elsewhere(r), other=r?.cheaper_spots?.[0];
+  const primary=make("div",undefined,"main-deal");
+  function offer(title,detail,control) {
+    const copy=make("div",undefined,"time-offer");
+    copy.append(make("strong",title),make("span",detail));
+    primary.append(copy,control);
+  }
+  if (previousTime) {
+    const day=previousTime.arrival.slice(0,10)!==data.arrival.slice(0,10)?tripDay(data.arrival)+" · ":"";
+    const message=previousTime.arrival!==data.arrival?"Arrival · "+day+clock(data.arrival):
+      previousTime.duration!==data.duration_minutes?"Stay · "+howLong(data.duration_minutes):"Parking changed";
+    const undo=action("Undo",undoArrival,"undo-deal");
+    undo.setAttribute("aria-label","Undo change and return to "+clock(previousTime.arrival));
+    const line=make("div",undefined,"save-undo");
+    line.append(make("span",message),undo);
+    timing.append(line);
+  }
+  if (later?.savings_cad>0) {
+    offer("Save "+shortMoney(later.savings_cad)+" here",waitLabel(later.wait_minutes)+" · "+
+      (later.estimated_total_cad===0?"No meter fee":shortMoney(later.estimated_total_cad)+" total"),
+      rateButton("Try "+atTime(later.arrival),later.arrival,r.id));
+  } else if (nearby) {
+    const where=nearby.same?" here":" nearby";
+    offer((nearby.savings_cad?"Save "+shortMoney(nearby.savings_cad):"No meter fee")+where,
+      waitLabel(nearby.wait_minutes)+(nearby.address?" · "+shortAddress(nearby):""),
+      rateButton("Try "+atTime(nearby.arrival),nearby.arrival,nearby.id));
+  } else if (other) {
+    offer("Save "+shortMoney(other.savings_cad)+" nearby",shortAddress(other)+" · "+other.walk_minutes+" min walk",
+      action("Show spot",()=>tryArrival(data.arrival,other.id),"try"));
+  }
+  if (primary.childElementCount) timing.append(primary);
+  const bar=make("div",undefined,"save-tools"), quick=quickWait(r);
+  if (quick) {
+    bar.append(action(atTime(quick.arrival)+" · Save "+shortMoney(quick.savings_cad),
+      ()=>tryArrival(quick.arrival,r.id),"short-wait"));
+  } else if (!primary.childElementCount && !previousTime) {
+    bar.append(make("span",r?.status==="waived"?"No meter fee":"Compare arrival times"));
+  }
+  const more=action("Ways to save",showSavings,"ways");
+  more.setAttribute("aria-haspopup","dialog");
+  bar.append(more);
+  timing.append(bar);
+  timing.hidden=!notes.hidden;
+}
+function selectRow(index, toggle = false, fromMap = false, initial = false) {
+  const changed = active!==index;
   if (fromMap && !notes.hidden) setPanel(false);
   active = index;
+  if (!initial && selected() && (changed || fromMap)) {
+    highlightPoint(xy(selected().latitude,selected().longitude),"#087665");
+  }
   expanded = fromMap || (toggle && index !== expanded) ? index : -1;
   if (fromMap && mobile() && !sheetLevel()) sheet(1);
   if (fromMap && document.body.classList.contains("collapsed")) $("collapse").click();
+  const detail=cards.children[expanded]?.querySelector(".extra");
+  if (detail && !detail.childElementCount) detail.replaceWith(details(options()[expanded],expanded));
   [...cards.children].forEach((el, i) => {
     el.classList.toggle("active", i === active);
     el.querySelector(".select").setAttribute("aria-pressed", String(i === active));
@@ -411,14 +691,26 @@ function selectRow(index, toggle = false, fromMap = false) {
     el.querySelector(".row-actions .link").setAttribute("aria-expanded",String(i===expanded));
   });
   const row = cards.children[index];
-  if ((toggle || fromMap) && row) {
+  // Keep the time offer next to its price, even when the selected spot
+  // moves to a different rank after a time change.
+  if (row) row.querySelector(".row-actions").before(timing);
+  else cards.before(timing);
+  showTiming();
+  if ((toggle || fromMap || (changed && !initial)) && row) {
     const box = list.getBoundingClientRect(), rect = row.getBoundingClientRect();
     if (rect.top < box.top) list.scrollTop += rect.top - box.top;
     else if (rect.bottom > box.bottom) list.scrollTop += Math.min(rect.bottom - box.bottom, rect.top - box.top);
   }
   updateRoute();
   compareTip();
-  if (fromMap || manualView && !toggle) redraw(); else fit();
+  // Expanding details, choosing a visible marker or switching filters should
+  // never undo a pan. Only fit a new destination or reveal an offscreen pick.
+  if (initial && !manualView && !pointers.size) fit(false);
+  else if (changed && !fromMap && !initial && selected()) {
+    const [x,y]=screen(xy(selected().latitude,selected().longitude));
+    if (x<30 || x>W-30 || y<45 || y>H-86) fit();
+    else redraw();
+  } else redraw();
 }
 function updateRoute() {
   const r = selected();
@@ -426,7 +718,7 @@ function updateRoute() {
   if (!r) return;
   $("map-address").textContent = shortAddress(r);
   const distance = showDrive ? (r.driver_m!=null?distanceLabel(r.driver_m)+" from your location":distanceLabel(r.drive_m)+" drive from pin") : walkLabel(r);
-  $("map-distance").textContent = distance + " · " + money(r.estimated_total_cad);
+  $("map-distance").textContent = distance + " · " + shortMoney(r.estimated_total_cad);
   $("directions").href = r.walk.directions_url;
   $("directions").setAttribute("aria-label", "Walking directions from " + shortAddress(r) + " to " + data.destination.label);
   $("route-toggle").disabled = !r.road_path?.length;
@@ -444,7 +736,7 @@ function render(focus) {
     "Increase your budget, walk limit or radius. Try another arrival time or clear filters.";
   if (!options().length && Object.keys(filters).length) statusLine.append(action("Clear all",()=>{filters={}; chips(); search();}));
   plannerContext();
-  showTiming();
+  cards.before(timing);
   cards.textContent = "";
   cards.append(...options().map(rowItem));
   const waived = options().some(r => r.status === "waived");
@@ -454,7 +746,7 @@ function render(focus) {
     : "Estimated totals in CAD. Check signs and event rates. No live availability.");
   if (!data.reddit?.length) {
     const place = data.destination.source === "landmark" ? data.destination.label : "downtown Vancouver";
-    const a = make("a", "Search Reddit for parking tips");
+    const a = make("a", "Search community posts");
     a.href = "https://www.reddit.com/r/askvan/search/?" + new URLSearchParams({
       q: "cheap free parking " + place, restrict_sr: "on", sort: "relevance",
     });
@@ -463,11 +755,15 @@ function render(focus) {
     $("fine").append(" ", a);
   }
   $("elapsed").textContent = "Calculated in " + data.calculation_ms.toFixed(2) + " ms.";
-  $("elapsed").hidden = false;
+  $("elapsed").hidden = true;
   setPanel(false);
   const match=options().findIndex(o=>o.id===focus);
-  selectRow(Math.max(0,match));
+  selectRow(Math.max(0,match),false,false,true);
   if (match>0) list.scrollTop=cards.children[match].offsetTop;
+  if (focus && match>=0 && manualView && !pointers.size) {
+    const [x,y]=screen(xy(selected().latitude,selected().longitude));
+    if (x<30 || x>W-30 || y<45 || y>H-86) fit();
+  }
   if (focus && match<0) message("That parking option is no longer in this search. Showing current matches.");
 }
 
@@ -503,6 +799,7 @@ function quickPicks() {
 function clearResults() {
   data = null;
   $("picks").replaceChildren(); $("context").replaceChildren(); $("pager").hidden=true;
+  cards.before(timing);
   cards.textContent = "";
   notes.textContent = "";
   $("bar").hidden = timing.hidden = $("route").hidden = true;
@@ -510,23 +807,66 @@ function clearResults() {
   statusLine.hidden = false;
   statusLine.className = "";
   $("summary").textContent="";
+  $("search-counts").hidden=true;
   list.scrollTop = 0;
   redraw();
 }
-async function search(offset=0, focus="") {
+async function loadMore(e) {
+  if (!data || !lastInput || !notes.hidden || list.hasAttribute("aria-busy")) return;
+  const before=data, number=searchNumber, button=e.currentTarget;
+  const count=options().length, offset=data.offset+count;
+  const input={...lastInput,offset,focus:""};
+  button.disabled=true; button.textContent="Loading…";
+  try {
+    const next=await request("/api/search",input,controller.signal);
+    if (before!==data || number!==searchNumber) return;
+    if (next.offset!==offset || !next.options.length || next.total!==data.total) {
+      message("Parking results have changed. Search again for current options.");
+      return;
+    }
+    const fragment=document.createDocumentFragment();
+    next.options.forEach((r,i)=>{
+      const row=rowItem(r,count+i);
+      row.querySelector(".select").setAttribute("aria-pressed","false");
+      row.querySelector(".expand").setAttribute("aria-expanded","false");
+      fragment.append(row);
+    });
+    data.options.push(...next.options);
+    cards.append(fragment);
+    const scroll=list.scrollTop;
+    plannerContext();
+    updateHeading(!notes.hidden);
+    $("pager").hidden=!notes.hidden||!$("pager").childElementCount;
+    list.scrollTop=scroll;
+    if (notes.hidden) cards.children[count].querySelector(".select").focus({preventScroll:true});
+    redraw();
+  } catch (err) {
+    if (before===data && number===searchNumber && err.name!=="AbortError") message("Couldn’t load more parking. Try again.");
+  } finally {
+    button.disabled=false; button.textContent="Show more";
+  }
+}
+async function search(offset=0, focus="", dropped=null, undo=null) {
+  syncTrip();
+  previousTime=undo;
   if (!$("filters").checkValidity()) {
     list.removeAttribute("aria-busy");
     ++searchNumber; controller?.abort(); $("go").disabled=false;
     clearResults(); statusLine.textContent="Choose a valid Vancouver arrival during 2026 or 2027.";
     if (mobile()) {$("filters").classList.add("editing");$("trip").setAttribute("aria-expanded","true");}
-    $("filters").reportValidity(); return;
+    if (!$("arrival").validity.valid) editTime(); else $("filters").reportValidity();
+    return;
   }
-  const current = ++searchNumber;
+  const current = ++searchNumber, cameraAtStart=viewRevision;
+  pinPreview=dropped;
   controller?.abort();
   controller = new AbortController();
   closeSuggestions();
   const inputText = address.value.trim();
-  if (inputText && inputText !== chosenLabel) {
+  if (dropped) {
+    // Keep the selected route and destination until the server accepts the pin.
+    redraw();
+  } else if (inputText && inputText !== chosenLabel) {
     privatePin=false; where = {address: inputText};
     chosenLabel = "";
   } else if (!inputText && pin) {
@@ -539,35 +879,51 @@ async function search(offset=0, focus="") {
     return;
   }
   const input = {
-    view: "planner", ...where, offset,focus,filters,profile:preferences.profile,
-    ...(preferences.profile==="custom"?{weights:preferences.weights}:{}), ...(driver?{driver}:{}),
+    view: "planner", ...(dropped ? ll(...dropped) : where), offset,focus,filters:{...filters},
+    ...rankingInput(), ...(driver?{driver}:{}),
     arrival: $("arrival").value,
     duration_minutes: Number($("duration").value), radius_km: Number($("radius").value),
     event: $("event").checked ? "event" : "unknown", sort: $("sort").value,
   };
   $("radius-label").textContent = input.sort === "drive" ? "Max drive" : input.sort === "walk" ? "Max walk" : "Radius";
-  clearResults();
-  statusLine.textContent = "Finding parking…";
+  if (!dropped || !data) {
+    clearResults();
+    statusLine.textContent = "Finding parking…";
+  }
   $("go").disabled=true; list.setAttribute("aria-busy","true"); closeTrip();
   try {
     const result = await request("/api/search", input, controller.signal);
     if (current !== searchNumber) return;
     data = result;
+    lastInput=input;
+    if (dropped) {
+      where=ll(...dropped);
+      userSearched=true; privatePin=false;
+      chosenLabel=address.value="";
+    }
+    mapHint("");
     const dest = data.destination;
     const nextPin=xy(dest.latitude,dest.longitude);
-    if (!pin || gap(nextPin,pin)>.05 || offset || focus) manualView=false;
+    if (cameraAtStart===viewRevision && !dropped && (!pin || gap(nextPin,pin)>.05)) {
+      manualView=false;
+      heatView=null;
+    }
     pin = nextPin;
-    if (inputText === address.value.trim()) {
+    if (dropped || inputText === address.value.trim()) {
       if (where.address) address.value = chosenLabel = dest.label;
       address.placeholder = dest.source === "pin" ? dest.label : "Venue, address or intersection";
     }
-    $("mapnote").textContent = "Tap the map or drag the pin";
-    $("trip").textContent=clock(data.arrival)+" · "+$("duration").selectedOptions[0].textContent+" · "+input.radius_km+" km · "+$("sort").selectedOptions[0].textContent+" ▾";
+    $("mapnote").textContent = "Drag to move · Tap to drop a pin";
+    syncTrip();
     render(focus);
     if (!privatePin && userSearched) recordRecent(dest);
-    if (mobile() && sheetLevel()===0) sheet(1);
+    if (mobile() && sheetLevel()===0 && !dropped) sheet(1);
   } catch (err) {
     if (current !== searchNumber || err.name === "AbortError") return;
+    if (dropped && data) {
+      mapHint(err.name==="TypeError"?"Couldn’t reach ParkIO. Your pin is unchanged.":err.message);
+      return;
+    }
     if (mobile() && !sheetLevel()) sheet(1);
     clearResults();
     statusLine.className = "error";
@@ -577,7 +933,11 @@ async function search(offset=0, focus="") {
     $("mapnote").textContent = "Tap the map to set your destination";
     if (err.choices?.length && inputText === address.value.trim()) choices(err.choices);
   } finally {
-    if (current===searchNumber) {$("go").disabled=false;list.removeAttribute("aria-busy");}
+    if (current===searchNumber) {
+      $("go").disabled=false; list.removeAttribute("aria-busy");
+      if (!gesture?.drag) pinPreview=null;
+      redraw();
+    }
   }
 }
 $("filters").onsubmit = e => {e.preventDefault(); userSearched=true; search();};
@@ -595,6 +955,7 @@ address.onfocus = () => {
   }
 };
 address.oninput = () => {
+  pinPreview=null; redraw();
   closeSuggestions();
   ++searchNumber; controller?.abort(); $("go").disabled=false; list.removeAttribute("aria-busy");
   if (!data) statusLine.textContent="Choose a destination to search.";

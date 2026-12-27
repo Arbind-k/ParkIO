@@ -769,7 +769,7 @@ class Engine:
         # when a particular meter is ineligible at the original time.
         shifted = (
             shifted_stay(s, METER_END)
-            if 0 < METER_END - s.start <= WAIT_SUGGESTION_MINUTES
+            if s.start < METER_END and (plan or METER_END - s.start <= WAIT_SUGGESTION_MINUTES)
             and s.duration <= 1440 - METER_END + METER_START
             else None
         )
@@ -797,9 +797,16 @@ class Engine:
                         and alt["price_basis"] == "off_hours_only"
                         and alt["estimated_total_cad"] == 0
                     ):
-                        if not plan or (not events.action(upcoming, k) and planner.qualifies(
-                                plan["filters"], self.features[k], walks.measure(coordinates(t)), 0)):
+                        if not plan:
                             future.setdefault(identity, (route[0], k))
+                        else:
+                            attrs = self.features[k]
+                            walk_m = walks.measure(coordinates(self.route_sites[k]))
+                            if (not events.action(upcoming, k) and not attrs["limited_access"]
+                                    and not attrs["access_uncertain"] and walk_m is not None
+                                    and "Tax is extra." not in alt.get("warnings", ())
+                                    and planner.qualifies(plan["filters"], attrs, walk_m, 0)):
+                                future.setdefault(identity, (route[0], k))
                 if k not in self.free_meters and (
                     s.start < METER_START or s.end > METER_END
                 ):
@@ -808,7 +815,7 @@ class Engine:
                 if not price:
                     continue
                 dedup = (identity, price["estimated_total_cad"])
-                if dedup in seen:
+                if dedup in seen and not (plan and plan["focus"] == k):
                     continue
                 seen.add(dedup)
             else:

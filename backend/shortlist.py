@@ -90,7 +90,12 @@ def pick(bins, query):
             key = address_key(row)
             if key not in shown_events:
                 tips.setdefault(key, row)
-    return spots, sorted(tips.values(), key=proximity)[:min(MAX_TIPS, limit)]
+    def tip_order(row):
+        # Keep a time-eligible offer or a posted event rate from being
+        # crowded out by unverified curb reports.
+        priority = 0 if row.get("offer_id") else 1 if row.get("event_rates") else 2
+        return priority, proximity(row)
+    return spots, sorted(tips.values(), key=tip_order)[:min(MAX_TIPS, limit)]
 
 
 def fields(row, keys):
@@ -126,7 +131,7 @@ def tip(row):
     elif row.get("event_rates"):
         info.update(type="event", rates=event_info(row))
     else:
-        info.update(type="report", **fields(row, "reported_terms review cross_check"))
+        info.update(type="report", **fields(row, "topic reported_terms review cross_check"))
     return info
 
 

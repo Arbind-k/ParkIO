@@ -35,7 +35,7 @@ function reusePlace(p) {
   $("panel").close();
   privatePin=!!p.pin; userSearched=true;
   if (p.pin) {
-    pin=xy(p.latitude,p.longitude); where=pointOf(p);
+    manualView=false; pin=xy(p.latitude,p.longitude); where=pointOf(p);
     address.value=chosenLabel="";
   } else {
     address.value=chosenLabel=p.label; where={address:p.label};
@@ -223,8 +223,8 @@ async function beginParking(r){
   line(c,"","Rechecking this parking location for a stay starting now.");
   try{
     const current=await request("/api/search",{...where,view:"planner",focus:r.id,
-      sort:original.sort, event:original.event_parking?"event":"unknown",duration_minutes:original.duration_minutes,
-      radius_km:+$("radius").value,filters:original.filters,limit:8});
+      ...rankingInput(), sort:original.sort, event:original.event_parking?"event":"unknown",duration_minutes:original.duration_minutes,
+      radius_km:+$("radius").value,filters:original.filters,limit:1});
     const match=current.options.find(o=>o.id===r.id);
     draft.start=current.arrival_epoch*1000; draft.end=current.departure_epoch*1000;
     if(match){draft.cost=match.tax_extra?null:match.estimated_total_cad;draft.compare=match.comparison??null;}
@@ -242,7 +242,7 @@ function parkingPanel(){
     for(const k of ["level","stall","meter","note"])if(s[k])line(c,k[0].toUpperCase()+k.slice(1),s[k]);
     const find=action("Find my car",()=>{
       $("panel").close(); if(mobile())sheet(0);
-      center=xy(s.latitude,s.longitude);scale=1.2;manualView=true;redraw();
+      centerCar(xy(s.latitude,s.longitude));
       message("Your saved car is marked C. Confirm your stall and level.");
     },"primary");
     const tools=make("div",undefined,"actions");
