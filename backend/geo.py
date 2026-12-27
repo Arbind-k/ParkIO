@@ -245,6 +245,7 @@ class Places:
         # In this Vancouver-only index use the venue's actual name and point.
         for alias, venue in (("Rogers Stadium", "Rogers Arena"),
                              ("BC Place Stadium", "BC Place"),
+                             ("Orpheum Theatre", "Orpheum"),
                              ("B.C. Place", "BC Place")):
             matches = self.index.get(norm(venue))
             if matches and not self.index.get(norm(alias)):

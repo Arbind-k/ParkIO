@@ -3,17 +3,22 @@
 from __future__ import annotations
 
 import json
+import ipaddress
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import BoundedSemaphore
 from urllib.parse import parse_qs, urlsplit
 
+from . import signs
 from .search import HERE, Engine, SearchError
 
 MAX_BODY = 16384
 STATIC = {
     "/": ("index.html", "text/html"),
     "/app.js": ("app.js", "text/javascript"),
+    **{"/" + name + ".js": (name + ".js", "text/javascript")
+       for name in ("controls", "map", "personal", "tools")},
+    "/planner.css": ("planner.css", "text/css"),
     "/style.css": ("style.css", "text/css"),
 }
 
@@ -61,7 +66,7 @@ def _invalid_number(_token):
     raise ValueError("Non-finite number")
 
 
-def make_server(engine: Engine, host="127.0.0.1", port=8000):
+def make_server(engine: Engine, host="127.0.0.1", port=8000, *, sign_ocr=False):
     assets = {
         url: ((HERE / "static" / name).read_bytes(), kind)
         for url, (name, kind) in STATIC.items()
@@ -86,7 +91,7 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000):
             if status == 405:
                 self.send_header(
                     "Allow",
-                    "POST" if self.path.partition("?")[0] == "/api/search" else "GET",
+                    "POST" if self.path.partition("?")[0] in ("/api/search", "/api/sign") else "GET",
                 )
             self.send_header("Cache-Control", "no-store")
             self.send_header("Referrer-Policy", "no-referrer")
@@ -101,7 +106,7 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000):
 
         def unsupported(self):
             path = self.path.partition("?")[0]
-            if path in assets or path in ("/api/health", "/api/suggest", "/api/search"):
+            if path in assets or path in ("/api/health", "/api/suggest", "/api/search", "/api/sign"):
                 raise SearchError("Unsupported method for this endpoint.", 405)
             raise SearchError("Endpoint not found.", 404)
 
@@ -115,6 +120,8 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000):
                 return
             if url.path == "/api/health":
                 data = engine.metadata()
+                data["sign_ocr"] = bool(sign_ocr and signs.available())
+                data["calendar_loaded"] = bool(engine.calendar)
             elif url.path == "/api/suggest":
                 if len(url.query) > 2048:
                     raise SearchError("Query is too long.")
@@ -126,18 +133,23 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000):
                     if len(q.strip()) >= 2
                     else []
                 }
-            elif url.path == "/api/search":
+            elif url.path in ("/api/search", "/api/sign"):
                 raise SearchError("Use POST with a JSON body.", 405)
             else:
                 raise SearchError("Endpoint not found.", 404)
             self.send(200, encode(data))
 
         def post(self):
-            if self.path.partition("?")[0] != "/api/search":
+            ocr = self.path.partition("?")[0] == "/api/sign"
+            if not ocr and self.path.partition("?")[0] != "/api/search":
                 self.unsupported()
             if "?" in self.path:
                 raise SearchError("Use a JSON body without query parameters.")
-            if self.headers.get_content_type() != "application/json":
+            if ocr and (not sign_ocr or not ipaddress.ip_address(self.client_address[0]).is_loopback):
+                raise SearchError("Local sign OCR is disabled.", 403)
+            if ocr and self.headers.get_content_type() != "application/octet-stream":
+                raise SearchError("Expected a grayscale image.", 415)
+            if not ocr and self.headers.get_content_type() != "application/json":
                 raise SearchError("Send application/json.", 415)
             if (
                 self.headers.get("Transfer-Encoding")
@@ -148,6 +160,15 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000):
                 n = int(self.headers["Content-Length"])
             except ValueError:
                 raise SearchError("Invalid Content-Length.") from None
+            if ocr:
+                try:
+                    w,h = int(self.headers.get("X-Width","")),int(self.headers.get("X-Height",""))
+                except ValueError:
+                    raise SearchError("Invalid dimensions.") from None
+                if not (100 <= w <= signs.LIMIT and 100 <= h <= signs.LIMIT and w*h == n):
+                    raise SearchError("Invalid grayscale image size.", 413)
+                self.send(200, encode(signs.extract(self.rfile.read(n),w,h)))
+                return
             if n > MAX_BODY:
                 raise SearchError("Request exceeds 16 KiB.", 413)
             if n <= 0:
@@ -161,10 +182,7 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000):
                     object_pairs_hook=_pairs,
                     parse_constant=_invalid_number,
                 )
-                if isinstance(query, dict):
-                    for value in (*query.keys(), *query.values()):
-                        if isinstance(value, str):
-                            value.encode("utf-8")
+                json.dumps(query, ensure_ascii=False, allow_nan=False).encode("utf-8")
             except (ValueError, RecursionError):
                 raise SearchError("Malformed JSON.") from None
             self.send(200, encode(engine.search(query)))
@@ -200,6 +218,6 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000):
         def do_PUT(self):
             self.handle_request(self.unsupported)
 
-        do_PATCH = do_DELETE = do_HEAD = do_OPTIONS = do_PUT
+        do_PATCH = do_DELETE = do_HEAD = do_OPTIONS = do_TRACE = do_CONNECT = do_PUT
 
     return LocalServer((host, port), Handler)

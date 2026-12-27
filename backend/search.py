@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import gzip
 import json
+import math
 import re
 from collections import defaultdict
 from copy import deepcopy
@@ -14,9 +15,9 @@ from pathlib import Path
 from time import perf_counter
 from urllib.parse import urlencode
 
-from . import community, shortlist
+from . import community, shortlist, planner, events, restrictions as rules
 from .walking import WalkNetwork
-from .clock import Stay, hours_ok, local, local_now, valid
+from .clock import Stay, hours_ok, local, local_now, valid, validate_interval, offset_table
 from .geo import Places, RoadNetwork, SearchError, metres, norm, street
 from .integrity import coordinates, reconcile, unique_by, validate_rows
 from .pricing import (
@@ -112,14 +113,10 @@ def parse_stay(req):
         raise SearchError(
             "This snapshot supports arrivals and parking periods in 2026 and 2027."
         )
-    transition = datetime(2026, 3, 8, 2)
-    if (
-        dt < transition + timedelta(hours=1)
-        and dt + timedelta(minutes=duration) >= transition
-    ):
-        raise SearchError(
-            "This stay includes the March 2026 clock change. Choose a time outside that transition."
-        )
+    try:
+        validate_interval(dt, duration)
+    except ValueError as error:
+        raise SearchError(str(error)) from None
     if req["event"] not in ("unknown", "regular", "event"):
         raise SearchError("event must be unknown, regular or event.")
     if req.get("holiday") is not None and not isinstance(req["holiday"], bool):
@@ -332,7 +329,13 @@ class Engine:
             and r["use_policy"] == "conditions_only"
             and r["amount_cad"] == "0.00"
         }
-        self.restricted = {r["location_id"] for r in restrictions}
+        self.restrictions = defaultdict(list)
+        for rule in restrictions:
+            self.restrictions[rule["location_id"]].append(rule)
+        self.restricted = set(self.restrictions)
+        self.features = {k: rules.attributes(t, self.hours[k], self.meters.get(k))
+                         for k,t in self.locations.items()}
+        self.calendar = ()
         self.offers = read(
             "conditional_offers",
             "offer_id location_id eligibility conditions amount_cad days start_local end_local limit_minutes expiration_date source_url verification_status use_policy",
@@ -367,6 +370,8 @@ class Engine:
         osm = json.loads(gzip.decompress((HERE / "assets/roads.json.gz").read_bytes()))
         self.roads = RoadNetwork(osm)
         self.walking = WalkNetwork(self.roads)
+        # Only immutable drive trees are reused. Never cache a client's response.
+        self._drive = lru_cache(maxsize=3)(self.roads.distances)
         self.road_date = osm["as_of"]
         self.route_sites = access_references(self.locations, osm)
         self.places = Places(city, osm, self.route_sites.values())
@@ -464,6 +469,8 @@ class Engine:
 
     def _compute_price(self, key, stay, station_id):
         """Immutable snapshot per engine. Never hand cached nested lists to callers."""
+        if rules.interval_conflicts(self.restrictions.get(key, ()), stay):
+            return None
         if key in self.meters:
             return meter_quote(self.rates[key], stay)
         station = (
@@ -553,6 +560,7 @@ class Engine:
             timezone="America/Vancouver",
             data_date=self.data_date,
             roads_as_of=self.road_date,
+            vancouver_offsets=offset_table(),
             default_arrival=local_now().isoformat(timespec="minutes"),
             defaults=DEFAULTS.copy(),
             max_pin_gap_m=ORIGIN_LIMIT_M,
@@ -672,12 +680,12 @@ class Engine:
         )
 
     def search(self, query):
-        if isinstance(query, dict) and query.get("view") == "compact":
+        if isinstance(query, dict) and query.get("view") in ("compact", "planner"):
             started = perf_counter()
             request = dict(query)
-            del request["view"]
+            plan = planner.parse(request) if request.pop("view") == "planner" else None
             request.setdefault("sort", "nearest")
-            result = self._search(request, uncapped=False, compact=True)
+            result = self._search(request, uncapped=False, compact=True, plan=plan)
             result["calculation_ms"] = round((perf_counter() - started) * 1000, 2)
             return result
         return self._search(query, uncapped=False)
@@ -686,7 +694,7 @@ class Engine:
         """Offline validation only. The HTTP endpoint always enforces the row cap."""
         return self._search(query, uncapped=True)
 
-    def _search(self, query, *, uncapped, compact=False):
+    def _search(self, query, *, uncapped, compact=False, plan=None):
         if not isinstance(query, dict):
             raise SearchError("Expected a JSON object.")
         if set(query) - FIELDS:
@@ -694,7 +702,7 @@ class Engine:
         q = {**DEFAULTS, **query}
         limit = check_number(q["limit"], 1, 20, "limit", True)
         radius = check_number(q["radius_km"], 0.01, MAX_KM, "radius_km")
-        if compact and q["sort"] not in ("nearest", "cheapest", "walk", "drive"):
+        if compact and not plan and q["sort"] not in ("nearest", "cheapest", "walk", "drive"):
             raise SearchError("Choose nearest, cheapest, walk or drive.")
         if not compact and q["sort"] not in ("cheapest", "nearest"):
             raise SearchError("sort must be cheapest or nearest.")
@@ -705,16 +713,22 @@ class Engine:
         # Venue searches need nearby parking even when a one-way road makes the
         # drive longer than the radius. The original API remains road-based.
         direct = compact and q["sort"] != "drive"
-        drive = self.roads.distances(start, (MAX_KM if direct else radius) * 1000)
+        # One representable step protects inclusive km -> metres round trips.
+        radius_m = math.nextafter(radius * 1000, math.inf)
+        distance_tree = self._drive if plan else self.roads.distances
+        drive = distance_tree(start, MAX_KM*1000 if direct else radius_m)
+        if plan and plan["driver"]:
+            _, driver_snap = self.origin(plan["driver"])
+            plan["tree"] = self._drive(driver_snap, MAX_KM * 1000)
         pin = coordinates(origin)
         by_walk = compact and q["sort"] == "walk"
         if compact:
             walks = self.walking.to(
-                pin, radius * 1000 if by_walk else float("inf"), origin["label"]
+                pin, radius_m if by_walk else float("inf"), origin["label"]
             )
 
         def route_for(snap, point):
-            if direct and metres(pin, point) > radius * 1000:
+            if direct and metres(pin, point) > radius_m:
                 return None
             route = drive.route(snap)
             if route and by_walk and walks.measure(point) is None:
@@ -760,6 +774,7 @@ class Engine:
             else None
         )
         future = {}
+        upcoming = events.overlapping(self.calendar, shifted) if plan and shifted else []
         for k, station, snap in self.options:
             if k in self.unmatched_meters:
                 continue
@@ -782,7 +797,9 @@ class Engine:
                         and alt["price_basis"] == "off_hours_only"
                         and alt["estimated_total_cad"] == 0
                     ):
-                        future.setdefault(identity, (route[0], k))
+                        if not plan or (not events.action(upcoming, k) and planner.qualifies(
+                                plan["filters"], self.features[k], walks.measure(coordinates(t)), 0)):
+                            future.setdefault(identity, (route[0], k))
                 if k not in self.free_meters and (
                     s.start < METER_START or s.end > METER_END
                 ):
@@ -961,6 +978,9 @@ class Engine:
                 else None,
             }
 
+        if plan:
+            return planner.build(self, plan, bins, q, s, origin, road, drive, annotate,
+                                 self.delay_suggestion(s, shifted, future), walks, parse_stay)
         if compact:
             return shortlist.build(
                 bins, q, s, origin, road, drive, annotate, self.later_prices,

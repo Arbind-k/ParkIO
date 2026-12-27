@@ -1,0 +1,4369 @@
+{
+  "request": {
+    "address": "Rogers Arena",
+    "arrival": "2026-12-28T10:00",
+    "duration_minutes": 120,
+    "view": "planner",
+    "radius_km": 1.5,
+    "sort": "drive"
+  },
+  "response": {
+    "destination": {
+      "latitude": 49.277919,
+      "longitude": -123.109019,
+      "label": "Rogers Arena",
+      "source": "landmark",
+      "nearby_address": "89 W Georgia St, Vancouver, BC"
+    },
+    "arrival": "2026-12-28T10:00",
+    "departure": "2026-12-28T12:00",
+    "duration_minutes": 120,
+    "currency": "CAD",
+    "sort": "drive",
+    "event_parking": false,
+    "distance_basis": "drive_from_pin",
+    "options": [
+      {
+        "location_id": "i1888",
+        "name": "Costco - Downtown",
+        "address": "605 Expo Boulevard, Vancouver, BC",
+        "latitude": 49.277983,
+        "longitude": -123.110572,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.277983%2C-123.110572",
+        "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0",
+        "distance_km": 0.09,
+        "status": "paid",
+        "estimated_total_cad": 2.0,
+        "driving_km": 0.09,
+        "road_path": [
+          [
+            49.27831601204882,
+            -123.10948720496019
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778712859021,
+            -123.11054409656269
+          ]
+        ],
+        "kind": "off_street",
+        "operator": "Impark",
+        "lot_number": "1888",
+        "event_sensitive": true,
+        "details": {
+          "entrance": "north off expo blvd and south off beatty st",
+          "hours": "07:00\u201323:00. Lower clearance in some parts.",
+          "event_rates": [
+            {
+              "amount_cad": 25.0,
+              "upper_amount_cad": 55.0,
+              "product": "event",
+              "terms": "P2 only",
+              "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0"
+            }
+          ],
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 2.0,
+              "description": "1 \u00d7 120 min at $2.00",
+              "rate_id": "rate_3800da56901e917f",
+              "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0",
+              "stay_minutes": 120,
+              "billed_minutes": 120,
+              "billing_unit_minutes": 120
+            }
+          ],
+          "conditions": "Event parking on P2 only.",
+          "warnings": [
+            "Compare the posted price and gate hours before entering. This is a planning estimate.",
+            "Regular rates only. Event pricing can replace them. Check the posted tariff for your visit.",
+            "Check taxes and fees.",
+            "Some eligible days are unspecified. Confirm the rate applies today."
+          ],
+          "approach_street": "Expo Boulevard",
+          "gap_m": 12.589,
+          "access_point": [
+            49.2778712859021,
+            -123.11054409656269
+          ],
+          "events": []
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2779830%2C-123.1105720&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 3,
+          "path": [
+            [
+              49.2778712859021,
+              -123.11054409656269
+            ],
+            [
+              49.2778729,
+              -123.110529
+            ],
+            [
+              49.2778832,
+              -123.1104716
+            ],
+            [
+              49.2779001,
+              -123.11039
+            ],
+            [
+              49.277928,
+              -123.1102993
+            ],
+            [
+              49.2779465,
+              -123.110247
+            ],
+            [
+              49.2779603,
+              -123.110209
+            ],
+            [
+              49.2779966,
+              -123.110123
+            ],
+            [
+              49.2780264,
+              -123.1100609
+            ],
+            [
+              49.27831601204882,
+              -123.10948720496019
+            ]
+          ],
+          "distance_km": 0.16,
+          "metres": 160.588
+        },
+        "id": "i1888",
+        "badges": [
+          "Best Value",
+          "Cheapest"
+        ],
+        "utility": 0.7152777777777778,
+        "colour": "low",
+        "comparison": {
+          "reference_id": "cov-PQ0729",
+          "reference_cost": 5.0,
+          "difference_cad": 3.0,
+          "extra_minutes": 1,
+          "explanation": "Walk 1 min more and save $3.00 vs. closest."
+        },
+        "needs_check": false,
+        "straight_line_m": 113.226,
+        "drive_m": 92.229,
+        "availability": {
+          "status": "unavailable",
+          "probability": null
+        },
+        "private_site": false,
+        "open_24h": false,
+        "clearance_m": null,
+        "parking_type": "lot",
+        "credit_card": false,
+        "source_checked_on": "2026-12-21",
+        "last_verified_date": null,
+        "verification": "Partially verified",
+        "limited_access": false,
+        "access_uncertain": false,
+        "alternatives": [
+          {
+            "arrival": "2026-12-28T09:00",
+            "offset": -60,
+            "total": 2.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T09:30",
+            "offset": -30,
+            "total": 2.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T09:45",
+            "offset": -15,
+            "total": 2.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:00",
+            "offset": 0,
+            "total": 2.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:15",
+            "offset": 15,
+            "total": 2.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:30",
+            "offset": 30,
+            "total": 2.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T11:00",
+            "offset": 60,
+            "total": 2.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T12:00",
+            "offset": 120,
+            "total": 2.0,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "location_id": "easy-161",
+        "name": "EasyPark 161 \u00b7 800 Block Expo Blvd",
+        "address": "800 Block Expo Blvd, Vancouver, BC",
+        "latitude": 49.2774867,
+        "longitude": -123.1131459,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2774867%2C-123.1131459",
+        "source_url": "https://findparking.easypark.ca/lots/800-block-expo-blvd",
+        "distance_km": 0.29,
+        "status": "paid",
+        "estimated_total_cad": 7.5,
+        "driving_km": 0.29,
+        "road_path": [
+          [
+            49.27831601204882,
+            -123.10948720496019
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778389,
+            -123.110847
+          ],
+          [
+            49.2778436,
+            -123.1111813
+          ],
+          [
+            49.2778709,
+            -123.1115192
+          ],
+          [
+            49.2778668,
+            -123.1117569
+          ],
+          [
+            49.2778245,
+            -123.1120859
+          ],
+          [
+            49.2777564,
+            -123.1123171
+          ],
+          [
+            49.2776454,
+            -123.1126335
+          ],
+          [
+            49.2774957,
+            -123.1129402
+          ],
+          [
+            49.277426201594096,
+            -123.11307054439983
+          ]
+        ],
+        "kind": "off_street",
+        "operator": "EasyPark",
+        "lot_number": "161",
+        "payment_zone": "16100",
+        "event_sensitive": true,
+        "details": {
+          "event_rates": [
+            {
+              "amount_cad": 45.0,
+              "product": "event",
+              "terms": "Stadium or arena. Starts two hours before event.",
+              "source_url": "https://findparking.easypark.ca/lots/800-block-expo-blvd"
+            }
+          ],
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 7.5,
+              "description": "2 \u00d7 60 min at $3.75",
+              "rate_id": "rate_3b6a8f565494689e",
+              "source_url": "https://findparking.easypark.ca/lots/800-block-expo-blvd",
+              "stay_minutes": 120,
+              "billed_minutes": 120,
+              "billing_unit_minutes": 60
+            }
+          ],
+          "conditions": "Event rates begin two hours before events.",
+          "warnings": [
+            "Compare the posted price and gate hours before entering. This is a planning estimate.",
+            "Regular rates only. Event pricing can replace them. Check the posted tariff for your visit.",
+            "Gate hours need confirmation."
+          ],
+          "approach_street": "Expo Boulevard",
+          "gap_m": 8.68,
+          "access_point": [
+            49.277426201594096,
+            -123.11307054439983
+          ],
+          "events": []
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2774867%2C-123.1131459&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 5,
+          "path": [
+            [
+              49.277426201594096,
+              -123.11307054439983
+            ],
+            [
+              49.2774957,
+              -123.1129402
+            ],
+            [
+              49.2776454,
+              -123.1126335
+            ],
+            [
+              49.2777564,
+              -123.1123171
+            ],
+            [
+              49.2778245,
+              -123.1120859
+            ],
+            [
+              49.2778668,
+              -123.1117569
+            ],
+            [
+              49.2778709,
+              -123.1115192
+            ],
+            [
+              49.2778436,
+              -123.1111813
+            ],
+            [
+              49.2778389,
+              -123.110847
+            ],
+            [
+              49.2778729,
+              -123.110529
+            ],
+            [
+              49.2778832,
+              -123.1104716
+            ],
+            [
+              49.2779001,
+              -123.11039
+            ],
+            [
+              49.277928,
+              -123.1102993
+            ],
+            [
+              49.2779465,
+              -123.110247
+            ],
+            [
+              49.2779603,
+              -123.110209
+            ],
+            [
+              49.2779966,
+              -123.110123
+            ],
+            [
+              49.2780264,
+              -123.1100609
+            ],
+            [
+              49.27831601204882,
+              -123.10948720496019
+            ]
+          ],
+          "distance_km": 0.35,
+          "metres": 354.465
+        },
+        "id": "easy-161",
+        "badges": [],
+        "utility": 0.4865319865319865,
+        "colour": "high",
+        "comparison": null,
+        "needs_check": true,
+        "straight_line_m": 304.115,
+        "drive_m": 290.016,
+        "availability": {
+          "status": "unavailable",
+          "probability": null
+        },
+        "private_site": false,
+        "open_24h": false,
+        "clearance_m": null,
+        "parking_type": "lot",
+        "credit_card": false,
+        "source_checked_on": "2026-12-21",
+        "last_verified_date": null,
+        "verification": "Partially verified",
+        "limited_access": false,
+        "access_uncertain": true,
+        "alternatives": [
+          {
+            "arrival": "2026-12-28T09:00",
+            "offset": -60,
+            "total": 7.5,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T09:30",
+            "offset": -30,
+            "total": 7.5,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T09:45",
+            "offset": -15,
+            "total": 7.5,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:00",
+            "offset": 0,
+            "total": 7.5,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:15",
+            "offset": 15,
+            "total": 7.5,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:30",
+            "offset": 30,
+            "total": 7.5,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T11:00",
+            "offset": 60,
+            "total": 7.5,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T12:00",
+            "offset": 120,
+            "total": 7.5,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "location_id": "cov-280915",
+        "name": "Pay Station 280915",
+        "address": "900 block of Expo Boulevard, Vancouver, BC",
+        "latitude": 49.2753908,
+        "longitude": -123.1154031,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2753908%2C-123.1154031",
+        "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+        "distance_km": 0.58,
+        "status": "paid",
+        "estimated_total_cad": 5.0,
+        "driving_km": 0.58,
+        "road_path": [
+          [
+            49.27831601204882,
+            -123.10948720496019
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778389,
+            -123.110847
+          ],
+          [
+            49.2778436,
+            -123.1111813
+          ],
+          [
+            49.2778709,
+            -123.1115192
+          ],
+          [
+            49.2778668,
+            -123.1117569
+          ],
+          [
+            49.2778245,
+            -123.1120859
+          ],
+          [
+            49.2777564,
+            -123.1123171
+          ],
+          [
+            49.2776454,
+            -123.1126335
+          ],
+          [
+            49.2774957,
+            -123.1129402
+          ],
+          [
+            49.2773214,
+            -123.1132671
+          ],
+          [
+            49.2771413,
+            -123.113549
+          ],
+          [
+            49.2769564,
+            -123.1137343
+          ],
+          [
+            49.2766261,
+            -123.1138728
+          ],
+          [
+            49.2764994,
+            -123.113926
+          ],
+          [
+            49.2764328,
+            -123.1139672
+          ],
+          [
+            49.2763687,
+            -123.1140116
+          ],
+          [
+            49.2762907,
+            -123.11408
+          ],
+          [
+            49.2761827,
+            -123.1142129
+          ],
+          [
+            49.2760519,
+            -123.1143883
+          ],
+          [
+            49.275898,
+            -123.114608
+          ],
+          [
+            49.2758779,
+            -123.114634
+          ],
+          [
+            49.2758342,
+            -123.114688
+          ],
+          [
+            49.2757787,
+            -123.1147565
+          ],
+          [
+            49.275685,
+            -123.114871
+          ],
+          [
+            49.2755298,
+            -123.1150757
+          ],
+          [
+            49.2754789,
+            -123.1151428
+          ],
+          [
+            49.275343168958216,
+            -123.11531581584988
+          ]
+        ],
+        "kind": "street_meter",
+        "operator": "City of Vancouver",
+        "payment_zone": "64323",
+        "details": {
+          "hours": "Meter billing 09:00\u201322:00 daily. Other signs control access.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 5.0,
+              "description": "120 min at $2.50/h",
+              "rate_id": "rate_1d7729cc7c9db065",
+              "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+              "hourly_cad": 2.5,
+              "limit_minutes": 120,
+              "stay_minutes": 120
+            }
+          ],
+          "conditions": "Approximate block. Check the meter and zone at your space.",
+          "warnings": [
+            "Check the payment zone, posted limits and temporary restrictions.",
+            "Estimated by the minute. Check the final amount and time increments before paying."
+          ],
+          "approach_street": "Expo Boulevard",
+          "gap_m": 8.271,
+          "access_point": [
+            49.275343168958216,
+            -123.11531581584988
+          ],
+          "events": []
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2753908%2C-123.1154031&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 9,
+          "path": [
+            [
+              49.275343168958216,
+              -123.11531581584988
+            ],
+            [
+              49.2754789,
+              -123.1151428
+            ],
+            [
+              49.2755298,
+              -123.1150757
+            ],
+            [
+              49.275685,
+              -123.114871
+            ],
+            [
+              49.2757787,
+              -123.1147565
+            ],
+            [
+              49.2758342,
+              -123.114688
+            ],
+            [
+              49.2758779,
+              -123.114634
+            ],
+            [
+              49.275898,
+              -123.114608
+            ],
+            [
+              49.2760519,
+              -123.1143883
+            ],
+            [
+              49.2761827,
+              -123.1142129
+            ],
+            [
+              49.2762907,
+              -123.11408
+            ],
+            [
+              49.2763687,
+              -123.1140116
+            ],
+            [
+              49.2764328,
+              -123.1139672
+            ],
+            [
+              49.2764994,
+              -123.113926
+            ],
+            [
+              49.2766261,
+              -123.1138728
+            ],
+            [
+              49.2769564,
+              -123.1137343
+            ],
+            [
+              49.2771413,
+              -123.113549
+            ],
+            [
+              49.2773214,
+              -123.1132671
+            ],
+            [
+              49.2774957,
+              -123.1129402
+            ],
+            [
+              49.2776454,
+              -123.1126335
+            ],
+            [
+              49.2777564,
+              -123.1123171
+            ],
+            [
+              49.2778245,
+              -123.1120859
+            ],
+            [
+              49.2778668,
+              -123.1117569
+            ],
+            [
+              49.2778709,
+              -123.1115192
+            ],
+            [
+              49.2778436,
+              -123.1111813
+            ],
+            [
+              49.2778389,
+              -123.110847
+            ],
+            [
+              49.2778729,
+              -123.110529
+            ],
+            [
+              49.2778832,
+              -123.1104716
+            ],
+            [
+              49.2779001,
+              -123.11039
+            ],
+            [
+              49.277928,
+              -123.1102993
+            ],
+            [
+              49.2779465,
+              -123.110247
+            ],
+            [
+              49.2779603,
+              -123.110209
+            ],
+            [
+              49.2779966,
+              -123.110123
+            ],
+            [
+              49.2780264,
+              -123.1100609
+            ],
+            [
+              49.27831601204882,
+              -123.10948720496019
+            ]
+          ],
+          "distance_km": 0.64,
+          "metres": 642.869
+        },
+        "id": "cov-280915",
+        "badges": [],
+        "utility": 0.48484848484848486,
+        "colour": "low",
+        "comparison": {
+          "reference_id": "cov-PQ0729",
+          "reference_cost": 5.0,
+          "difference_cad": 0.0,
+          "extra_minutes": 7
+        },
+        "needs_check": false,
+        "straight_line_m": 543.009,
+        "drive_m": 578.829,
+        "availability": {
+          "status": "unavailable",
+          "probability": null
+        },
+        "private_site": false,
+        "open_24h": false,
+        "clearance_m": null,
+        "parking_type": "street",
+        "credit_card": true,
+        "source_checked_on": "2026-12-21",
+        "last_verified_date": "2026-12-21",
+        "verification": "Verified",
+        "limited_access": false,
+        "access_uncertain": false,
+        "alternatives": [
+          {
+            "arrival": "2026-12-28T09:00",
+            "offset": -60,
+            "total": 5.0,
+            "boundary": true
+          },
+          {
+            "arrival": "2026-12-28T09:30",
+            "offset": -30,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T09:45",
+            "offset": -15,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:00",
+            "offset": 0,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:15",
+            "offset": 15,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:30",
+            "offset": 30,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T11:00",
+            "offset": 60,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T12:00",
+            "offset": 120,
+            "total": 5.0,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "location_id": "i1610",
+        "name": "858 Beatty - Pivotal Building",
+        "address": "858 Beatty Street, Vancouver, BC",
+        "latitude": 49.27668,
+        "longitude": -123.115323,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.27668%2C-123.115323",
+        "source_url": "https://lots.impark.com/IMP/en/details/1/1610?csr=0",
+        "distance_km": 0.65,
+        "status": "paid",
+        "estimated_total_cad": 15.0,
+        "driving_km": 0.65,
+        "road_path": [
+          [
+            49.27831601204882,
+            -123.10948720496019
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778389,
+            -123.110847
+          ],
+          [
+            49.2778436,
+            -123.1111813
+          ],
+          [
+            49.2778709,
+            -123.1115192
+          ],
+          [
+            49.2778668,
+            -123.1117569
+          ],
+          [
+            49.2778245,
+            -123.1120859
+          ],
+          [
+            49.2777564,
+            -123.1123171
+          ],
+          [
+            49.2776454,
+            -123.1126335
+          ],
+          [
+            49.2774957,
+            -123.1129402
+          ],
+          [
+            49.2773214,
+            -123.1132671
+          ],
+          [
+            49.2771413,
+            -123.113549
+          ],
+          [
+            49.2769564,
+            -123.1137343
+          ],
+          [
+            49.2766261,
+            -123.1138728
+          ],
+          [
+            49.2764994,
+            -123.113926
+          ],
+          [
+            49.2764328,
+            -123.1139672
+          ],
+          [
+            49.2763687,
+            -123.1140116
+          ],
+          [
+            49.2762907,
+            -123.11408
+          ],
+          [
+            49.2761827,
+            -123.1142129
+          ],
+          [
+            49.2760519,
+            -123.1143883
+          ],
+          [
+            49.275898,
+            -123.114608
+          ],
+          [
+            49.2758779,
+            -123.114634
+          ],
+          [
+            49.2758342,
+            -123.114688
+          ],
+          [
+            49.2757787,
+            -123.1147565
+          ],
+          [
+            49.2758879,
+            -123.114831
+          ],
+          [
+            49.2760385,
+            -123.1149556
+          ],
+          [
+            49.2761116,
+            -123.1150247
+          ],
+          [
+            49.2762022,
+            -123.1151262
+          ],
+          [
+            49.2762648,
+            -123.1152079
+          ],
+          [
+            49.2764315,
+            -123.1154569
+          ],
+          [
+            49.276464,
+            -123.1155043
+          ],
+          [
+            49.2764876,
+            -123.115543
+          ],
+          [
+            49.2765172,
+            -123.115593
+          ],
+          [
+            49.276566,
+            -123.1155194
+          ],
+          [
+            49.276592,
+            -123.1154808
+          ],
+          [
+            49.2766046,
+            -123.1154613
+          ],
+          [
+            49.2766694,
+            -123.1153623
+          ],
+          [
+            49.276687554598226,
+            -123.11533454216473
+          ]
+        ],
+        "kind": "off_street",
+        "operator": "Impark",
+        "lot_number": "1610",
+        "event_sensitive": false,
+        "details": {
+          "entrance": "south off beatty st & north off expo blvd",
+          "hours": "max height 6' 8\" off beatty/11' off expo decreases to 6'8\".no propane vehicles perrmitted. public pay parking. lot closes at 1am.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 15.0,
+              "description": "Flat fee",
+              "rate_id": "rate_34f536cdb1e060e1",
+              "source_url": "https://lots.impark.com/IMP/en/details/1/1610?csr=0",
+              "stay_minutes": 120,
+              "billed_minutes": null,
+              "billing_unit_minutes": null
+            }
+          ],
+          "conditions": null,
+          "warnings": [
+            "Compare the posted price and gate hours before entering. This is a planning estimate.",
+            "Check taxes and fees.",
+            "Some eligible days are unspecified. Confirm the rate applies today.",
+            "Gate hours need confirmation."
+          ],
+          "approach_street": "Beatty Street",
+          "gap_m": 1.188,
+          "access_point": [
+            49.276687554598226,
+            -123.11533454216473
+          ],
+          "events": []
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2766800%2C-123.1153230&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 9,
+          "path": [
+            [
+              49.276687554598226,
+              -123.11533454216473
+            ],
+            [
+              49.2766694,
+              -123.1153623
+            ],
+            [
+              49.2766046,
+              -123.1154613
+            ],
+            [
+              49.276592,
+              -123.1154808
+            ],
+            [
+              49.276566,
+              -123.1155194
+            ],
+            [
+              49.2765172,
+              -123.115593
+            ],
+            [
+              49.2764876,
+              -123.115543
+            ],
+            [
+              49.276464,
+              -123.1155043
+            ],
+            [
+              49.2764315,
+              -123.1154569
+            ],
+            [
+              49.2762648,
+              -123.1152079
+            ],
+            [
+              49.2762022,
+              -123.1151262
+            ],
+            [
+              49.2761116,
+              -123.1150247
+            ],
+            [
+              49.2760385,
+              -123.1149556
+            ],
+            [
+              49.2758879,
+              -123.114831
+            ],
+            [
+              49.2757787,
+              -123.1147565
+            ],
+            [
+              49.2758342,
+              -123.114688
+            ],
+            [
+              49.2758779,
+              -123.114634
+            ],
+            [
+              49.275898,
+              -123.114608
+            ],
+            [
+              49.2760519,
+              -123.1143883
+            ],
+            [
+              49.2761827,
+              -123.1142129
+            ],
+            [
+              49.2762907,
+              -123.11408
+            ],
+            [
+              49.2763687,
+              -123.1140116
+            ],
+            [
+              49.2764328,
+              -123.1139672
+            ],
+            [
+              49.2764994,
+              -123.113926
+            ],
+            [
+              49.2766261,
+              -123.1138728
+            ],
+            [
+              49.2769564,
+              -123.1137343
+            ],
+            [
+              49.2771413,
+              -123.113549
+            ],
+            [
+              49.2773214,
+              -123.1132671
+            ],
+            [
+              49.2774957,
+              -123.1129402
+            ],
+            [
+              49.2776454,
+              -123.1126335
+            ],
+            [
+              49.2777564,
+              -123.1123171
+            ],
+            [
+              49.2778245,
+              -123.1120859
+            ],
+            [
+              49.2778668,
+              -123.1117569
+            ],
+            [
+              49.2778709,
+              -123.1115192
+            ],
+            [
+              49.2778436,
+              -123.1111813
+            ],
+            [
+              49.2778389,
+              -123.110847
+            ],
+            [
+              49.2778729,
+              -123.110529
+            ],
+            [
+              49.2778832,
+              -123.1104716
+            ],
+            [
+              49.2779001,
+              -123.11039
+            ],
+            [
+              49.277928,
+              -123.1102993
+            ],
+            [
+              49.2779465,
+              -123.110247
+            ],
+            [
+              49.2779603,
+              -123.110209
+            ],
+            [
+              49.2779966,
+              -123.110123
+            ],
+            [
+              49.2780264,
+              -123.1100609
+            ],
+            [
+              49.27831601204882,
+              -123.10948720496019
+            ]
+          ],
+          "distance_km": 0.7,
+          "metres": 702.436
+        },
+        "id": "i1610",
+        "badges": [],
+        "utility": 0.33333333333333337,
+        "colour": "high",
+        "comparison": null,
+        "needs_check": true,
+        "straight_line_m": 478.959,
+        "drive_m": 645.479,
+        "availability": {
+          "status": "unavailable",
+          "probability": null
+        },
+        "private_site": false,
+        "open_24h": false,
+        "clearance_m": null,
+        "parking_type": "lot",
+        "credit_card": false,
+        "source_checked_on": "2026-12-21",
+        "last_verified_date": null,
+        "verification": "Partially verified",
+        "limited_access": false,
+        "access_uncertain": true,
+        "alternatives": [
+          {
+            "arrival": "2026-12-28T09:00",
+            "offset": -60,
+            "total": 15.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T09:30",
+            "offset": -30,
+            "total": 15.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T09:45",
+            "offset": -15,
+            "total": 15.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:00",
+            "offset": 0,
+            "total": 15.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:15",
+            "offset": 15,
+            "total": 15.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:30",
+            "offset": 30,
+            "total": 15.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T11:00",
+            "offset": 60,
+            "total": 15.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T12:00",
+            "offset": 120,
+            "total": 15.0,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "location_id": "cov-550917",
+        "name": "Pay Station 550917",
+        "address": "900 block of Beatty St, Vancouver, BC",
+        "latitude": 49.2761902,
+        "longitude": -123.1162317,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2761902%2C-123.1162317",
+        "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+        "distance_km": 0.68,
+        "status": "paid",
+        "estimated_total_cad": 5.0,
+        "driving_km": 0.68,
+        "road_path": [
+          [
+            49.27831601204882,
+            -123.10948720496019
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778389,
+            -123.110847
+          ],
+          [
+            49.2778436,
+            -123.1111813
+          ],
+          [
+            49.2778709,
+            -123.1115192
+          ],
+          [
+            49.2778668,
+            -123.1117569
+          ],
+          [
+            49.2778245,
+            -123.1120859
+          ],
+          [
+            49.2777564,
+            -123.1123171
+          ],
+          [
+            49.2776454,
+            -123.1126335
+          ],
+          [
+            49.2774957,
+            -123.1129402
+          ],
+          [
+            49.2773214,
+            -123.1132671
+          ],
+          [
+            49.2771413,
+            -123.113549
+          ],
+          [
+            49.2769564,
+            -123.1137343
+          ],
+          [
+            49.2766261,
+            -123.1138728
+          ],
+          [
+            49.2764994,
+            -123.113926
+          ],
+          [
+            49.2764328,
+            -123.1139672
+          ],
+          [
+            49.2763687,
+            -123.1140116
+          ],
+          [
+            49.2762907,
+            -123.11408
+          ],
+          [
+            49.2761827,
+            -123.1142129
+          ],
+          [
+            49.2760519,
+            -123.1143883
+          ],
+          [
+            49.275898,
+            -123.114608
+          ],
+          [
+            49.2758779,
+            -123.114634
+          ],
+          [
+            49.2758342,
+            -123.114688
+          ],
+          [
+            49.2757787,
+            -123.1147565
+          ],
+          [
+            49.2758879,
+            -123.114831
+          ],
+          [
+            49.2760385,
+            -123.1149556
+          ],
+          [
+            49.2761116,
+            -123.1150247
+          ],
+          [
+            49.2762022,
+            -123.1151262
+          ],
+          [
+            49.2762648,
+            -123.1152079
+          ],
+          [
+            49.2764315,
+            -123.1154569
+          ],
+          [
+            49.276464,
+            -123.1155043
+          ],
+          [
+            49.2764876,
+            -123.115543
+          ],
+          [
+            49.2765172,
+            -123.115593
+          ],
+          [
+            49.276462,
+            -123.1156701
+          ],
+          [
+            49.2764417,
+            -123.1157026
+          ],
+          [
+            49.276222,
+            -123.116032
+          ],
+          [
+            49.27614052534227,
+            -123.11615456229372
+          ]
+        ],
+        "kind": "street_meter",
+        "operator": "City of Vancouver",
+        "payment_zone": "65105",
+        "details": {
+          "nearby_address": "939 Beatty St, Vancouver, BC",
+          "hours": "Meter billing 09:00\u201322:00 daily. Other signs control access.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 5.0,
+              "description": "120 min at $2.50/h",
+              "rate_id": "rate_b01611038df6b29c",
+              "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+              "hourly_cad": 2.5,
+              "limit_minutes": 180,
+              "stay_minutes": 120
+            }
+          ],
+          "conditions": "Approximate block. Check the meter and zone at your space.",
+          "warnings": [
+            "Check the payment zone, posted limits and temporary restrictions.",
+            "Estimated by the minute. Check the final amount and time increments before paying."
+          ],
+          "approach_street": "Beatty Street",
+          "gap_m": 7.876,
+          "access_point": [
+            49.27614052534227,
+            -123.11615456229372
+          ],
+          "events": []
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2761902%2C-123.1162317&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 10,
+          "path": [
+            [
+              49.27614052534227,
+              -123.11615456229372
+            ],
+            [
+              49.276222,
+              -123.116032
+            ],
+            [
+              49.2764417,
+              -123.1157026
+            ],
+            [
+              49.276462,
+              -123.1156701
+            ],
+            [
+              49.2765172,
+              -123.115593
+            ],
+            [
+              49.2764876,
+              -123.115543
+            ],
+            [
+              49.276464,
+              -123.1155043
+            ],
+            [
+              49.2764315,
+              -123.1154569
+            ],
+            [
+              49.2762648,
+              -123.1152079
+            ],
+            [
+              49.2762022,
+              -123.1151262
+            ],
+            [
+              49.2761116,
+              -123.1150247
+            ],
+            [
+              49.2760385,
+              -123.1149556
+            ],
+            [
+              49.2758879,
+              -123.114831
+            ],
+            [
+              49.2757787,
+              -123.1147565
+            ],
+            [
+              49.2758342,
+              -123.114688
+            ],
+            [
+              49.2758779,
+              -123.114634
+            ],
+            [
+              49.275898,
+              -123.114608
+            ],
+            [
+              49.2760519,
+              -123.1143883
+            ],
+            [
+              49.2761827,
+              -123.1142129
+            ],
+            [
+              49.2762907,
+              -123.11408
+            ],
+            [
+              49.2763687,
+              -123.1140116
+            ],
+            [
+              49.2764328,
+              -123.1139672
+            ],
+            [
+              49.2764994,
+              -123.113926
+            ],
+            [
+              49.2766261,
+              -123.1138728
+            ],
+            [
+              49.2769564,
+              -123.1137343
+            ],
+            [
+              49.2771413,
+              -123.113549
+            ],
+            [
+              49.2773214,
+              -123.1132671
+            ],
+            [
+              49.2774957,
+              -123.1129402
+            ],
+            [
+              49.2776454,
+              -123.1126335
+            ],
+            [
+              49.2777564,
+              -123.1123171
+            ],
+            [
+              49.2778245,
+              -123.1120859
+            ],
+            [
+              49.2778668,
+              -123.1117569
+            ],
+            [
+              49.2778709,
+              -123.1115192
+            ],
+            [
+              49.2778436,
+              -123.1111813
+            ],
+            [
+              49.2778389,
+              -123.110847
+            ],
+            [
+              49.2778729,
+              -123.110529
+            ],
+            [
+              49.2778832,
+              -123.1104716
+            ],
+            [
+              49.2779001,
+              -123.11039
+            ],
+            [
+              49.277928,
+              -123.1102993
+            ],
+            [
+              49.2779465,
+              -123.110247
+            ],
+            [
+              49.2779603,
+              -123.110209
+            ],
+            [
+              49.2779966,
+              -123.110123
+            ],
+            [
+              49.2780264,
+              -123.1100609
+            ],
+            [
+              49.27831601204882,
+              -123.10948720496019
+            ]
+          ],
+          "distance_km": 0.74,
+          "metres": 740.956
+        },
+        "id": "cov-550917",
+        "badges": [],
+        "utility": 0.4744318181818182,
+        "colour": "low",
+        "comparison": {
+          "reference_id": "cov-PQ0729",
+          "reference_cost": 5.0,
+          "difference_cad": 0.0,
+          "extra_minutes": 8
+        },
+        "needs_check": false,
+        "straight_line_m": 558.942,
+        "drive_m": 677.311,
+        "availability": {
+          "status": "unavailable",
+          "probability": null
+        },
+        "private_site": false,
+        "open_24h": false,
+        "clearance_m": null,
+        "parking_type": "street",
+        "credit_card": true,
+        "source_checked_on": "2026-12-21",
+        "last_verified_date": "2026-12-21",
+        "verification": "Verified",
+        "limited_access": false,
+        "access_uncertain": false,
+        "alternatives": [
+          {
+            "arrival": "2026-12-28T09:00",
+            "offset": -60,
+            "total": 5.0,
+            "boundary": true
+          },
+          {
+            "arrival": "2026-12-28T09:30",
+            "offset": -30,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T09:45",
+            "offset": -15,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:00",
+            "offset": 0,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:15",
+            "offset": 15,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:30",
+            "offset": 30,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T11:00",
+            "offset": 60,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T12:00",
+            "offset": 120,
+            "total": 5.0,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "location_id": "cov-140023",
+        "name": "Pay Station 140023",
+        "address": "0 block of Nelson St, Vancouver, BC",
+        "latitude": 49.2747436,
+        "longitude": -123.1155976,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2747436%2C-123.1155976",
+        "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+        "distance_km": 0.68,
+        "status": "paid",
+        "estimated_total_cad": 5.0,
+        "driving_km": 0.68,
+        "road_path": [
+          [
+            49.27831601204882,
+            -123.10948720496019
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778389,
+            -123.110847
+          ],
+          [
+            49.2778436,
+            -123.1111813
+          ],
+          [
+            49.2778709,
+            -123.1115192
+          ],
+          [
+            49.2778668,
+            -123.1117569
+          ],
+          [
+            49.2778245,
+            -123.1120859
+          ],
+          [
+            49.2777564,
+            -123.1123171
+          ],
+          [
+            49.2776454,
+            -123.1126335
+          ],
+          [
+            49.2774957,
+            -123.1129402
+          ],
+          [
+            49.2773214,
+            -123.1132671
+          ],
+          [
+            49.2771413,
+            -123.113549
+          ],
+          [
+            49.2769564,
+            -123.1137343
+          ],
+          [
+            49.2766261,
+            -123.1138728
+          ],
+          [
+            49.2764994,
+            -123.113926
+          ],
+          [
+            49.2764328,
+            -123.1139672
+          ],
+          [
+            49.2763687,
+            -123.1140116
+          ],
+          [
+            49.2762907,
+            -123.11408
+          ],
+          [
+            49.2761827,
+            -123.1142129
+          ],
+          [
+            49.2760519,
+            -123.1143883
+          ],
+          [
+            49.275898,
+            -123.114608
+          ],
+          [
+            49.2758779,
+            -123.114634
+          ],
+          [
+            49.2758342,
+            -123.114688
+          ],
+          [
+            49.2757787,
+            -123.1147565
+          ],
+          [
+            49.275685,
+            -123.114871
+          ],
+          [
+            49.2755298,
+            -123.1150757
+          ],
+          [
+            49.2754789,
+            -123.1151428
+          ],
+          [
+            49.2752896,
+            -123.1153841
+          ],
+          [
+            49.2749608,
+            -123.1158382
+          ],
+          [
+            49.2749354,
+            -123.115874
+          ],
+          [
+            49.2748745,
+            -123.115957
+          ],
+          [
+            49.2748172,
+            -123.115869
+          ],
+          [
+            49.2748037,
+            -123.115848
+          ],
+          [
+            49.2747197,
+            -123.1157202
+          ],
+          [
+            49.27469159282704,
+            -123.11567742669321
+          ]
+        ],
+        "kind": "street_meter",
+        "operator": "City of Vancouver",
+        "payment_zone": "66904",
+        "details": {
+          "nearby_address": "89 Nelson St, Vancouver, BC",
+          "hours": "Meter billing 09:00\u201322:00 daily. Other signs control access.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 5.0,
+              "description": "120 min at $2.50/h",
+              "rate_id": "rate_a2eb06cb05b85468",
+              "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+              "hourly_cad": 2.5,
+              "limit_minutes": 180,
+              "stay_minutes": 120
+            }
+          ],
+          "conditions": "Approximate block. Check the meter and zone at your space.",
+          "warnings": [
+            "Check the payment zone, posted limits and temporary restrictions.",
+            "Estimated by the minute. Check the final amount and time increments before paying."
+          ],
+          "approach_street": "Nelson Street",
+          "gap_m": 8.197,
+          "access_point": [
+            49.27469159282704,
+            -123.11567742669321
+          ],
+          "events": []
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2747436%2C-123.1155976&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 10,
+          "path": [
+            [
+              49.27469159282704,
+              -123.11567742669321
+            ],
+            [
+              49.2747197,
+              -123.1157202
+            ],
+            [
+              49.2748037,
+              -123.115848
+            ],
+            [
+              49.2748172,
+              -123.115869
+            ],
+            [
+              49.2748745,
+              -123.115957
+            ],
+            [
+              49.2749354,
+              -123.115874
+            ],
+            [
+              49.2749608,
+              -123.1158382
+            ],
+            [
+              49.2752896,
+              -123.1153841
+            ],
+            [
+              49.2754789,
+              -123.1151428
+            ],
+            [
+              49.2755298,
+              -123.1150757
+            ],
+            [
+              49.275685,
+              -123.114871
+            ],
+            [
+              49.2757787,
+              -123.1147565
+            ],
+            [
+              49.2758342,
+              -123.114688
+            ],
+            [
+              49.2758779,
+              -123.114634
+            ],
+            [
+              49.275898,
+              -123.114608
+            ],
+            [
+              49.2760519,
+              -123.1143883
+            ],
+            [
+              49.2761827,
+              -123.1142129
+            ],
+            [
+              49.2762907,
+              -123.11408
+            ],
+            [
+              49.2763687,
+              -123.1140116
+            ],
+            [
+              49.2764328,
+              -123.1139672
+            ],
+            [
+              49.2764994,
+              -123.113926
+            ],
+            [
+              49.2766261,
+              -123.1138728
+            ],
+            [
+              49.2769564,
+              -123.1137343
+            ],
+            [
+              49.2771413,
+              -123.113549
+            ],
+            [
+              49.2773214,
+              -123.1132671
+            ],
+            [
+              49.2774957,
+              -123.1129402
+            ],
+            [
+              49.2776454,
+              -123.1126335
+            ],
+            [
+              49.2777564,
+              -123.1123171
+            ],
+            [
+              49.2778245,
+              -123.1120859
+            ],
+            [
+              49.2778668,
+              -123.1117569
+            ],
+            [
+              49.2778709,
+              -123.1115192
+            ],
+            [
+              49.2778436,
+              -123.1111813
+            ],
+            [
+              49.2778389,
+              -123.110847
+            ],
+            [
+              49.2778729,
+              -123.110529
+            ],
+            [
+              49.2778832,
+              -123.1104716
+            ],
+            [
+              49.2779001,
+              -123.11039
+            ],
+            [
+              49.277928,
+              -123.1102993
+            ],
+            [
+              49.2779465,
+              -123.110247
+            ],
+            [
+              49.2779603,
+              -123.110209
+            ],
+            [
+              49.2779966,
+              -123.110123
+            ],
+            [
+              49.2780264,
+              -123.1100609
+            ],
+            [
+              49.27831601204882,
+              -123.10948720496019
+            ]
+          ],
+          "distance_km": 0.74,
+          "metres": 741.526
+        },
+        "id": "cov-140023",
+        "badges": [],
+        "utility": 0.4744318181818182,
+        "colour": "low",
+        "comparison": {
+          "reference_id": "cov-PQ0729",
+          "reference_cost": 5.0,
+          "difference_cad": 0.0,
+          "extra_minutes": 8
+        },
+        "needs_check": false,
+        "straight_line_m": 594.869,
+        "drive_m": 677.56,
+        "availability": {
+          "status": "unavailable",
+          "probability": null
+        },
+        "private_site": false,
+        "open_24h": false,
+        "clearance_m": null,
+        "parking_type": "street",
+        "credit_card": true,
+        "source_checked_on": "2026-12-21",
+        "last_verified_date": "2026-12-21",
+        "verification": "Verified",
+        "limited_access": false,
+        "access_uncertain": false,
+        "alternatives": [
+          {
+            "arrival": "2026-12-28T09:00",
+            "offset": -60,
+            "total": 5.0,
+            "boundary": true
+          },
+          {
+            "arrival": "2026-12-28T09:30",
+            "offset": -30,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T09:45",
+            "offset": -15,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:00",
+            "offset": 0,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:15",
+            "offset": 15,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:30",
+            "offset": 30,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T11:00",
+            "offset": 60,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T12:00",
+            "offset": 120,
+            "total": 5.0,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "location_id": "cov-550821",
+        "name": "Pay Station 550821",
+        "address": "800 block of Beatty St, Vancouver, BC",
+        "latitude": 49.2770451,
+        "longitude": -123.1149429,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2770451%2C-123.1149429",
+        "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+        "distance_km": 0.69,
+        "status": "paid",
+        "estimated_total_cad": 5.0,
+        "driving_km": 0.69,
+        "road_path": [
+          [
+            49.27831601204882,
+            -123.10948720496019
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778389,
+            -123.110847
+          ],
+          [
+            49.2778436,
+            -123.1111813
+          ],
+          [
+            49.2778709,
+            -123.1115192
+          ],
+          [
+            49.2778668,
+            -123.1117569
+          ],
+          [
+            49.2778245,
+            -123.1120859
+          ],
+          [
+            49.2777564,
+            -123.1123171
+          ],
+          [
+            49.2776454,
+            -123.1126335
+          ],
+          [
+            49.2774957,
+            -123.1129402
+          ],
+          [
+            49.2773214,
+            -123.1132671
+          ],
+          [
+            49.2771413,
+            -123.113549
+          ],
+          [
+            49.2769564,
+            -123.1137343
+          ],
+          [
+            49.2766261,
+            -123.1138728
+          ],
+          [
+            49.2764994,
+            -123.113926
+          ],
+          [
+            49.2764328,
+            -123.1139672
+          ],
+          [
+            49.2763687,
+            -123.1140116
+          ],
+          [
+            49.2762907,
+            -123.11408
+          ],
+          [
+            49.2761827,
+            -123.1142129
+          ],
+          [
+            49.2760519,
+            -123.1143883
+          ],
+          [
+            49.275898,
+            -123.114608
+          ],
+          [
+            49.2758779,
+            -123.114634
+          ],
+          [
+            49.2758342,
+            -123.114688
+          ],
+          [
+            49.2757787,
+            -123.1147565
+          ],
+          [
+            49.2758879,
+            -123.114831
+          ],
+          [
+            49.2760385,
+            -123.1149556
+          ],
+          [
+            49.2761116,
+            -123.1150247
+          ],
+          [
+            49.2762022,
+            -123.1151262
+          ],
+          [
+            49.2762648,
+            -123.1152079
+          ],
+          [
+            49.2764315,
+            -123.1154569
+          ],
+          [
+            49.276464,
+            -123.1155043
+          ],
+          [
+            49.2764876,
+            -123.115543
+          ],
+          [
+            49.2765172,
+            -123.115593
+          ],
+          [
+            49.276566,
+            -123.1155194
+          ],
+          [
+            49.276592,
+            -123.1154808
+          ],
+          [
+            49.2766046,
+            -123.1154613
+          ],
+          [
+            49.2766694,
+            -123.1153623
+          ],
+          [
+            49.2767626,
+            -123.1152198
+          ],
+          [
+            49.276996877329886,
+            -123.11486790251918
+          ]
+        ],
+        "kind": "street_meter",
+        "operator": "City of Vancouver",
+        "payment_zone": "62241",
+        "details": {
+          "nearby_address": "857 Beatty St, Vancouver, BC",
+          "hours": "Meter billing 09:00\u201322:00 daily. Other signs control access.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 5.0,
+              "description": "120 min at $2.50/h",
+              "rate_id": "rate_125c392a3d5fb3ba",
+              "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+              "hourly_cad": 2.5,
+              "limit_minutes": 180,
+              "stay_minutes": 120
+            }
+          ],
+          "conditions": "Approximate block. Check the meter and zone at your space.",
+          "warnings": [
+            "Check the payment zone, posted limits and temporary restrictions.",
+            "Estimated by the minute. Check the final amount and time increments before paying."
+          ],
+          "approach_street": "Beatty Street",
+          "gap_m": 7.651,
+          "access_point": [
+            49.276996877329886,
+            -123.11486790251918
+          ],
+          "events": []
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2770451%2C-123.1149429&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 10,
+          "path": [
+            [
+              49.276996877329886,
+              -123.11486790251918
+            ],
+            [
+              49.2767626,
+              -123.1152198
+            ],
+            [
+              49.2766694,
+              -123.1153623
+            ],
+            [
+              49.2766046,
+              -123.1154613
+            ],
+            [
+              49.276592,
+              -123.1154808
+            ],
+            [
+              49.276566,
+              -123.1155194
+            ],
+            [
+              49.2765172,
+              -123.115593
+            ],
+            [
+              49.2764876,
+              -123.115543
+            ],
+            [
+              49.276464,
+              -123.1155043
+            ],
+            [
+              49.2764315,
+              -123.1154569
+            ],
+            [
+              49.2762648,
+              -123.1152079
+            ],
+            [
+              49.2762022,
+              -123.1151262
+            ],
+            [
+              49.2761116,
+              -123.1150247
+            ],
+            [
+              49.2760385,
+              -123.1149556
+            ],
+            [
+              49.2758879,
+              -123.114831
+            ],
+            [
+              49.2757787,
+              -123.1147565
+            ],
+            [
+              49.2758342,
+              -123.114688
+            ],
+            [
+              49.2758779,
+              -123.114634
+            ],
+            [
+              49.275898,
+              -123.114608
+            ],
+            [
+              49.2760519,
+              -123.1143883
+            ],
+            [
+              49.2761827,
+              -123.1142129
+            ],
+            [
+              49.2762907,
+              -123.11408
+            ],
+            [
+              49.2763687,
+              -123.1140116
+            ],
+            [
+              49.2764328,
+              -123.1139672
+            ],
+            [
+              49.2764994,
+              -123.113926
+            ],
+            [
+              49.2766261,
+              -123.1138728
+            ],
+            [
+              49.2769564,
+              -123.1137343
+            ],
+            [
+              49.2771413,
+              -123.113549
+            ],
+            [
+              49.2773214,
+              -123.1132671
+            ],
+            [
+              49.2774957,
+              -123.1129402
+            ],
+            [
+              49.2776454,
+              -123.1126335
+            ],
+            [
+              49.2777564,
+              -123.1123171
+            ],
+            [
+              49.2778245,
+              -123.1120859
+            ],
+            [
+              49.2778668,
+              -123.1117569
+            ],
+            [
+              49.2778709,
+              -123.1115192
+            ],
+            [
+              49.2778436,
+              -123.1111813
+            ],
+            [
+              49.2778389,
+              -123.110847
+            ],
+            [
+              49.2778729,
+              -123.110529
+            ],
+            [
+              49.2778832,
+              -123.1104716
+            ],
+            [
+              49.2779001,
+              -123.11039
+            ],
+            [
+              49.277928,
+              -123.1102993
+            ],
+            [
+              49.2779465,
+              -123.110247
+            ],
+            [
+              49.2779603,
+              -123.110209
+            ],
+            [
+              49.2779966,
+              -123.110123
+            ],
+            [
+              49.2780264,
+              -123.1100609
+            ],
+            [
+              49.27831601204882,
+              -123.10948720496019
+            ]
+          ],
+          "distance_km": 0.76,
+          "metres": 757.236
+        },
+        "id": "cov-550821",
+        "badges": [],
+        "utility": 0.4744318181818182,
+        "colour": "low",
+        "comparison": {
+          "reference_id": "cov-PQ0729",
+          "reference_cost": 5.0,
+          "difference_cad": 0.0,
+          "extra_minutes": 8
+        },
+        "needs_check": false,
+        "straight_line_m": 441.871,
+        "drive_m": 693.816,
+        "availability": {
+          "status": "unavailable",
+          "probability": null
+        },
+        "private_site": false,
+        "open_24h": false,
+        "clearance_m": null,
+        "parking_type": "street",
+        "credit_card": true,
+        "source_checked_on": "2026-12-21",
+        "last_verified_date": "2026-12-21",
+        "verification": "Verified",
+        "limited_access": false,
+        "access_uncertain": false,
+        "alternatives": [
+          {
+            "arrival": "2026-12-28T09:00",
+            "offset": -60,
+            "total": 5.0,
+            "boundary": true
+          },
+          {
+            "arrival": "2026-12-28T09:30",
+            "offset": -30,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T09:45",
+            "offset": -15,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:00",
+            "offset": 0,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:15",
+            "offset": 15,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:30",
+            "offset": 30,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T11:00",
+            "offset": 60,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T12:00",
+            "offset": 120,
+            "total": 5.0,
+            "boundary": false
+          }
+        ]
+      },
+      {
+        "location_id": "cov-560816",
+        "name": "Pay Station 560816",
+        "address": "800 block of Cambie St, Vancouver, BC",
+        "latitude": 49.2776555,
+        "longitude": -123.1156607,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2776555%2C-123.1156607",
+        "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+        "distance_km": 0.8,
+        "status": "paid",
+        "estimated_total_cad": 5.0,
+        "driving_km": 0.8,
+        "road_path": [
+          [
+            49.27831601204882,
+            -123.10948720496019
+          ],
+          [
+            49.2780264,
+            -123.1100609
+          ],
+          [
+            49.2779966,
+            -123.110123
+          ],
+          [
+            49.2779603,
+            -123.110209
+          ],
+          [
+            49.2779465,
+            -123.110247
+          ],
+          [
+            49.277928,
+            -123.1102993
+          ],
+          [
+            49.2779001,
+            -123.11039
+          ],
+          [
+            49.2778832,
+            -123.1104716
+          ],
+          [
+            49.2778729,
+            -123.110529
+          ],
+          [
+            49.2778389,
+            -123.110847
+          ],
+          [
+            49.2778436,
+            -123.1111813
+          ],
+          [
+            49.2778709,
+            -123.1115192
+          ],
+          [
+            49.2778668,
+            -123.1117569
+          ],
+          [
+            49.2778245,
+            -123.1120859
+          ],
+          [
+            49.2777564,
+            -123.1123171
+          ],
+          [
+            49.2776454,
+            -123.1126335
+          ],
+          [
+            49.2774957,
+            -123.1129402
+          ],
+          [
+            49.2773214,
+            -123.1132671
+          ],
+          [
+            49.2771413,
+            -123.113549
+          ],
+          [
+            49.2769564,
+            -123.1137343
+          ],
+          [
+            49.2766261,
+            -123.1138728
+          ],
+          [
+            49.2764994,
+            -123.113926
+          ],
+          [
+            49.2764328,
+            -123.1139672
+          ],
+          [
+            49.2763687,
+            -123.1140116
+          ],
+          [
+            49.2762907,
+            -123.11408
+          ],
+          [
+            49.2761827,
+            -123.1142129
+          ],
+          [
+            49.2760519,
+            -123.1143883
+          ],
+          [
+            49.275898,
+            -123.114608
+          ],
+          [
+            49.2758779,
+            -123.114634
+          ],
+          [
+            49.2758342,
+            -123.114688
+          ],
+          [
+            49.2757787,
+            -123.1147565
+          ],
+          [
+            49.2758879,
+            -123.114831
+          ],
+          [
+            49.2760385,
+            -123.1149556
+          ],
+          [
+            49.2761116,
+            -123.1150247
+          ],
+          [
+            49.2762022,
+            -123.1151262
+          ],
+          [
+            49.2762648,
+            -123.1152079
+          ],
+          [
+            49.2764315,
+            -123.1154569
+          ],
+          [
+            49.276464,
+            -123.1155043
+          ],
+          [
+            49.2764876,
+            -123.115543
+          ],
+          [
+            49.2765172,
+            -123.115593
+          ],
+          [
+            49.2765588,
+            -123.1156629
+          ],
+          [
+            49.2765779,
+            -123.1156963
+          ],
+          [
+            49.2768051,
+            -123.1160367
+          ],
+          [
+            49.2770689,
+            -123.1164308
+          ],
+          [
+            49.2771042,
+            -123.1164816
+          ],
+          [
+            49.2771504,
+            -123.1165505
+          ],
+          [
+            49.2771818,
+            -123.1165038
+          ],
+          [
+            49.2772084,
+            -123.1164634
+          ],
+          [
+            49.2772319,
+            -123.1164282
+          ],
+          [
+            49.2774585,
+            -123.1160882
+          ],
+          [
+            49.27769863788349,
+            -123.11572785780955
+          ]
+        ],
+        "kind": "street_meter",
+        "operator": "City of Vancouver",
+        "payment_zone": "60843",
+        "details": {
+          "nearby_address": "840 Cambie St, Vancouver, BC",
+          "hours": "Meter billing 09:00\u201322:00 daily. Other signs control access.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 5.0,
+              "description": "120 min at $2.50/h",
+              "rate_id": "rate_0b8bdb839d2ffac7",
+              "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+              "hourly_cad": 2.5,
+              "limit_minutes": 120,
+              "stay_minutes": 120
+            }
+          ],
+          "conditions": "Approximate block. Check the meter and zone at your space.",
+          "warnings": [
+            "Check the payment zone, posted limits and temporary restrictions.",
+            "Estimated by the minute. Check the final amount and time increments before paying."
+          ],
+          "approach_street": "Cambie Street",
+          "gap_m": 6.848,
+          "access_point": [
+            49.27769863788349,
+            -123.11572785780955
+          ],
+          "events": []
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2776555%2C-123.1156607&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 11,
+          "path": [
+            [
+              49.27769863788349,
+              -123.11572785780955
+            ],
+            [
+              49.2774585,
+              -123.1160882
+            ],
+            [
+              49.2772319,
+              -123.1164282
+            ],
+            [
+              49.2772084,
+              -123.1164634
+            ],
+            [
+              49.2771818,
+              -123.1165038
+            ],
+            [
+              49.2771504,
+              -123.1165505
+            ],
+            [
+              49.2771042,
+              -123.1164816
+            ],
+            [
+              49.2770689,
+              -123.1164308
+            ],
+            [
+              49.2768051,
+              -123.1160367
+            ],
+            [
+              49.2765779,
+              -123.1156963
+            ],
+            [
+              49.2765588,
+              -123.1156629
+            ],
+            [
+              49.2765172,
+              -123.115593
+            ],
+            [
+              49.2764876,
+              -123.115543
+            ],
+            [
+              49.276464,
+              -123.1155043
+            ],
+            [
+              49.2764315,
+              -123.1154569
+            ],
+            [
+              49.2762648,
+              -123.1152079
+            ],
+            [
+              49.2762022,
+              -123.1151262
+            ],
+            [
+              49.2761116,
+              -123.1150247
+            ],
+            [
+              49.2760385,
+              -123.1149556
+            ],
+            [
+              49.2758879,
+              -123.114831
+            ],
+            [
+              49.2757787,
+              -123.1147565
+            ],
+            [
+              49.2758342,
+              -123.114688
+            ],
+            [
+              49.2758779,
+              -123.114634
+            ],
+            [
+              49.275898,
+              -123.114608
+            ],
+            [
+              49.2760519,
+              -123.1143883
+            ],
+            [
+              49.2761827,
+              -123.1142129
+            ],
+            [
+              49.2762907,
+              -123.11408
+            ],
+            [
+              49.2763687,
+              -123.1140116
+            ],
+            [
+              49.2764328,
+              -123.1139672
+            ],
+            [
+              49.2764994,
+              -123.113926
+            ],
+            [
+              49.2766261,
+              -123.1138728
+            ],
+            [
+              49.2769564,
+              -123.1137343
+            ],
+            [
+              49.2771413,
+              -123.113549
+            ],
+            [
+              49.2773214,
+              -123.1132671
+            ],
+            [
+              49.2774957,
+              -123.1129402
+            ],
+            [
+              49.2776454,
+              -123.1126335
+            ],
+            [
+              49.2777564,
+              -123.1123171
+            ],
+            [
+              49.2778245,
+              -123.1120859
+            ],
+            [
+              49.2778668,
+              -123.1117569
+            ],
+            [
+              49.2778709,
+              -123.1115192
+            ],
+            [
+              49.2778436,
+              -123.1111813
+            ],
+            [
+              49.2778389,
+              -123.110847
+            ],
+            [
+              49.2778729,
+              -123.110529
+            ],
+            [
+              49.2778832,
+              -123.1104716
+            ],
+            [
+              49.2779001,
+              -123.11039
+            ],
+            [
+              49.277928,
+              -123.1102993
+            ],
+            [
+              49.2779465,
+              -123.110247
+            ],
+            [
+              49.2779603,
+              -123.110209
+            ],
+            [
+              49.2779966,
+              -123.110123
+            ],
+            [
+              49.2780264,
+              -123.1100609
+            ],
+            [
+              49.27831601204882,
+              -123.10948720496019
+            ]
+          ],
+          "distance_km": 0.87,
+          "metres": 865.929
+        },
+        "id": "cov-560816",
+        "badges": [],
+        "utility": 0.4652406417112299,
+        "colour": "low",
+        "comparison": {
+          "reference_id": "cov-PQ0729",
+          "reference_cost": 5.0,
+          "difference_cad": 0.0,
+          "extra_minutes": 9
+        },
+        "needs_check": false,
+        "straight_line_m": 484.164,
+        "drive_m": 803.312,
+        "availability": {
+          "status": "unavailable",
+          "probability": null
+        },
+        "private_site": false,
+        "open_24h": false,
+        "clearance_m": null,
+        "parking_type": "street",
+        "credit_card": true,
+        "source_checked_on": "2026-12-21",
+        "last_verified_date": "2026-12-21",
+        "verification": "Verified",
+        "limited_access": false,
+        "access_uncertain": false,
+        "alternatives": [
+          {
+            "arrival": "2026-12-28T09:00",
+            "offset": -60,
+            "total": 5.0,
+            "boundary": true
+          },
+          {
+            "arrival": "2026-12-28T09:30",
+            "offset": -30,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T09:45",
+            "offset": -15,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:00",
+            "offset": 0,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:15",
+            "offset": 15,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T10:30",
+            "offset": 30,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T11:00",
+            "offset": 60,
+            "total": 5.0,
+            "boundary": false
+          },
+          {
+            "arrival": "2026-12-28T12:00",
+            "offset": 120,
+            "total": 5.0,
+            "boundary": false
+          }
+        ]
+      }
+    ],
+    "reddit": [
+      {
+        "name": "Costco \u00b7 605 Expo Blvd",
+        "address": "605 Expo Boulevard, Vancouver, BC",
+        "latitude": 49.277983,
+        "longitude": -123.110572,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.277983%2C-123.110572",
+        "source_url": "https://www.reddit.com/r/CostcoCanada/comments/1m9kjto",
+        "distance_km": 0.09,
+        "type": "reddit",
+        "reported_terms": "Customers caution about different payment levels.",
+        "review": "Impark posts $2 per two hours regular rate, public parking and P2-only event parking $25\u201355. Use the correct stall and rate.",
+        "cross_check": "https://lots.impark.com/IMP/en/details/1/1888?csr=0",
+        "topic": "reddit_checked",
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2779830%2C-123.1105720&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 3,
+          "distance_km": 0.16
+        },
+        "quote": {
+          "location_id": "i1888",
+          "total_cad": 2.0,
+          "tax_extra": false,
+          "event_sensitive": true,
+          "source_url": "https://lots.impark.com/IMP/en/details/1/1888?csr=0"
+        },
+        "source_checked_on": "2026-12-21"
+      },
+      {
+        "name": "Parq \u00b7 39 Smithe St",
+        "address": "39 Smithe St, Vancouver, BC",
+        "latitude": 49.2751791,
+        "longitude": -123.1130878,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2751791%2C-123.1130878",
+        "source_url": "https://www.reddit.com/r/askvan/comments/1dg9nbz",
+        "distance_km": 0.95,
+        "type": "reddit",
+        "reported_terms": "Reports about free parking with a membership.",
+        "review": "Membership alone does not qualify. Check daily play, 15-point requirement, registration and approval. No guaranteed savings.",
+        "cross_check": "https://www.parqcasino.com/parking-transport",
+        "topic": "reddit_checked",
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2751791%2C-123.1130878&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 8,
+          "distance_km": 0.57
+        },
+        "quote": {
+          "location_id": "parq",
+          "total_cad": 10.0,
+          "tax_extra": false,
+          "event_sensitive": true,
+          "source_url": "https://www.parqcasino.com/parking-transport"
+        },
+        "offers": [
+          {
+            "eligibility": "eligible Encore Rewards members",
+            "conditions": "Conditional on qualifying play and at least 15 points. Register plate at Level 2 Guest Services. Management approval applies.",
+            "source_url": "https://www.parqcasino.com/parking-transport"
+          }
+        ],
+        "source_checked_on": "2026-12-21"
+      },
+      {
+        "name": "City Market, The Post \u00b7 658 Homer St",
+        "address": "658 Homer St, Vancouver, BC",
+        "latitude": 49.2803051,
+        "longitude": -123.1139637,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2803051%2C-123.1139637",
+        "source_url": "https://www.reddit.com/r/askvan/comments/1l7bwc6",
+        "distance_km": 1.2,
+        "type": "reddit",
+        "reported_terms": "A customer reports a one-hour validation. PlugShare mentions $20 spend.",
+        "review": "Ask cashier first about the threshold, level and entry. Public garage prices apply if it is not validated. Enter via Hamilton.",
+        "cross_check": "https://www.plugshare.com/location/614982",
+        "topic": "reddit_offer_unconfirmed",
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2803051%2C-123.1139637&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 14,
+          "distance_km": 1.05
+        },
+        "quote": {
+          "location_id": "precise-the-post-p1-p2",
+          "total_cad": 14.0,
+          "tax_extra": false,
+          "event_sensitive": true,
+          "source_url": "https://www.vancouverparking.preciseparklink.com/the-post-p1-p2"
+        },
+        "source_checked_on": "2026-12-21"
+      },
+      {
+        "name": "Urban Fare, Yaletown \u00b7 189 Davie St parkade",
+        "address": "189 Davie Street, Vancouver, BC",
+        "latitude": 49.273814,
+        "longitude": -123.120756,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.273814%2C-123.120756",
+        "source_url": "https://www.reddit.com/r/vancouver/comments/zev4gy/",
+        "distance_km": 1.32,
+        "type": "reddit",
+        "reported_terms": "Shopper reported the first hour refunded with purchase.",
+        "review": "No current store terms found. Do not confuse with the separate chiropractic patient waiver.",
+        "cross_check": "https://lots.impark.com/IMP/en/details/1/1301?csr=0",
+        "topic": "reddit_offer_unconfirmed",
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2738140%2C-123.1207560&destination=49.2779190%2C-123.1090190&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 15,
+          "distance_km": 1.18
+        },
+        "quote": {
+          "location_id": "i1301",
+          "total_cad": 5.75,
+          "tax_extra": false,
+          "event_sensitive": false,
+          "source_url": "https://lots.impark.com/IMP/en/details/1/1301?csr=0"
+        },
+        "source_checked_on": "2026-12-21"
+      }
+    ],
+    "tips": [
+      {
+        "name": "Marinaside Crescent from Cooperage Way toward Aquarius Mews",
+        "address": "Marinaside Crescent from Cooperage Way toward Aquarius Mews, Vancouver, BC",
+        "latitude": 49.2738684,
+        "longitude": -123.1148615,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2738684%2C-123.1148615",
+        "source_url": "https://www.parkme.com/meter/47502992",
+        "distance_km": 0.79,
+        "type": "report",
+        "reported_terms": "Section 4. 2 hours Mon\u2013Sat 09:00\u201318:00.",
+        "review": "Third-party record. Mixed restrictions and fees. Recheck on site. Intersection is a search reference only. Never park in an intersection.",
+        "source_checked_on": "2026-12-21"
+      },
+      {
+        "location_id": "parq",
+        "name": "Parq Vancouver",
+        "address": "39 Smithe St, Vancouver, BC",
+        "latitude": 49.2751791,
+        "longitude": -123.1130878,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2751791%2C-123.1130878",
+        "source_url": "https://www.parqcasino.com/parking-transport",
+        "distance_km": 0.95,
+        "type": "offer",
+        "eligibility": "eligible Encore Rewards members",
+        "conditions": "Conditional on qualifying play and at least 15 points. Register plate at Level 2 Guest Services. Management approval applies.",
+        "days": "unspecified"
+      },
+      {
+        "location_id": "everyday-athletes",
+        "name": "Everyday Athletes Gym",
+        "address": "1271 Homer St, Vancouver, BC",
+        "latitude": 49.27470027,
+        "longitude": -123.12466258,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.27470027%2C-123.12466258",
+        "source_url": "https://www.everydayathletesgym.com/faq",
+        "distance_km": 1.38,
+        "type": "offer",
+        "eligibility": "Gym clients",
+        "conditions": "Five spaces behind the gym. Confirm the designated bay with staff.",
+        "days": "unspecified"
+      }
+    ],
+    "total": 103,
+    "offset": 0,
+    "priced": 103,
+    "eligible_records": 193,
+    "supported": 91,
+    "weights": {
+      "cost": 0.5833333333333334,
+      "walk": 0.4166666666666667,
+      "availability": 0,
+      "drive": 0
+    },
+    "drive_basis": "excluded",
+    "recommendations": {
+      "Best Value": {
+        "id": "i1888",
+        "address": "605 Expo Boulevard, Vancouver, BC",
+        "total": 2.0
+      },
+      "Cheapest": {
+        "id": "i1888",
+        "address": "605 Expo Boulevard, Vancouver, BC",
+        "total": 2.0
+      },
+      "Closest": {
+        "id": "cov-PQ0729",
+        "address": "700 block of Pat Quinn Way, Vancouver, BC",
+        "total": 5.0
+      }
+    },
+    "heat": [
+      [
+        49.277983,
+        -123.110572,
+        2.0,
+        "low",
+        "Downtown",
+        "i1888"
+      ],
+      [
+        49.2753908,
+        -123.1154031,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-280915"
+      ],
+      [
+        49.2761902,
+        -123.1162317,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-550917"
+      ],
+      [
+        49.2747436,
+        -123.1155976,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-140023"
+      ],
+      [
+        49.2770451,
+        -123.1149429,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-550821"
+      ],
+      [
+        49.2776555,
+        -123.1156607,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-560816"
+      ],
+      [
+        49.2764745,
+        -123.1174179,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-560928"
+      ],
+      [
+        49.2778568,
+        -123.1145392,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-120110"
+      ],
+      [
+        49.2780112,
+        -123.1152823,
+        3.0,
+        "low",
+        "Downtown",
+        "i1945"
+      ],
+      [
+        49.2773414,
+        -123.1177907,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-290912"
+      ],
+      [
+        49.2785159,
+        -123.1165303,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-570815"
+      ],
+      [
+        49.2731307,
+        -123.1159975,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-341028"
+      ],
+      [
+        49.2784331,
+        -123.1154414,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-120208"
+      ],
+      [
+        49.2783745,
+        -123.116237,
+        10.0,
+        "high",
+        "Downtown",
+        "i971"
+      ],
+      [
+        49.2756562,
+        -123.1187072,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-561013"
+      ],
+      [
+        49.2751791,
+        -123.1130878,
+        10.0,
+        "high",
+        "Downtown",
+        "parq"
+      ],
+      [
+        49.278102,
+        -123.1188307,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-580908"
+      ],
+      [
+        49.278742,
+        -123.1181275,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-580833"
+      ],
+      [
+        49.2787869,
+        -123.1139514,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-560724"
+      ],
+      [
+        49.2746433,
+        -123.1184092,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-321013"
+      ],
+      [
+        49.2752071,
+        -123.1137296,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-130008"
+      ],
+      [
+        49.2744442,
+        -123.1203119,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-321117"
+      ],
+      [
+        49.275239,
+        -123.11186,
+        5.6,
+        "mid",
+        "Downtown",
+        "i1188"
+      ],
+      [
+        49.2763816,
+        -123.1194215,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-291017"
+      ],
+      [
+        49.2791587,
+        -123.1165583,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-120310"
+      ],
+      [
+        49.2787742,
+        -123.1197222,
+        4.0,
+        "low",
+        "Downtown",
+        "cov-590908"
+      ],
+      [
+        49.2786739,
+        -123.1111414,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-270628"
+      ],
+      [
+        49.2796558,
+        -123.1173245,
+        13.0,
+        "high",
+        "Downtown",
+        "cov-120408"
+      ],
+      [
+        49.2796536,
+        -123.11393,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-110214"
+      ],
+      [
+        49.2797773,
+        -123.1165635,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-580737"
+      ],
+      [
+        49.2770594,
+        -123.1206643,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-581011"
+      ],
+      [
+        49.2798409,
+        -123.1203148,
+        11.6,
+        "high",
+        "Downtown",
+        "a9149"
+      ],
+      [
+        49.2773907,
+        -123.1190121,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-570911"
+      ],
+      [
+        49.2739038,
+        -123.1223667,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-321213"
+      ],
+      [
+        49.2796724,
+        -123.1210241,
+        9.0,
+        "high",
+        "Downtown",
+        "i1747"
+      ],
+      [
+        49.273471,
+        -123.1206904,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-160114"
+      ],
+      [
+        49.2801031,
+        -123.1107762,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-100103"
+      ],
+      [
+        49.2799454,
+        -123.1119596,
+        18.5,
+        "high",
+        "Downtown",
+        "easy-21"
+      ],
+      [
+        49.2747375,
+        -123.1223396,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-1603NPB"
+      ],
+      [
+        49.2800733,
+        -123.1145802,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-110310"
+      ],
+      [
+        49.2752865,
+        -123.1210783,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-291119"
+      ],
+      [
+        49.2802938,
+        -123.1138627,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-570631"
+      ],
+      [
+        49.2798171,
+        -123.118146,
+        13.0,
+        "high",
+        "Downtown",
+        "cov-590810"
+      ],
+      [
+        49.2803005,
+        -123.1183158,
+        13.0,
+        "high",
+        "Downtown",
+        "cov-120508"
+      ],
+      [
+        49.277638,
+        -123.1214417,
+        4.0,
+        "low",
+        "Downtown",
+        "cov-591012"
+      ],
+      [
+        49.2804027,
+        -123.1095695,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-550526"
+      ],
+      [
+        49.2731091,
+        -123.1202837,
+        5.25,
+        "mid",
+        "Downtown",
+        "i1260"
+      ],
+      [
+        49.2765889,
+        -123.1091762,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-320704"
+      ],
+      [
+        49.2762201,
+        -123.1214121,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-1503NPB"
+      ],
+      [
+        49.2753488,
+        -123.1220804,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-571135"
+      ],
+      [
+        49.2728091,
+        -123.1202516,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-3412NPB"
+      ],
+      [
+        49.280798,
+        -123.1219,
+        14.0,
+        "high",
+        "Downtown",
+        "i952"
+      ],
+      [
+        49.2807137,
+        -123.1120867,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-100210"
+      ],
+      [
+        49.2760124,
+        -123.121987,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-581112"
+      ],
+      [
+        49.2766075,
+        -123.1220207,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-150407"
+      ],
+      [
+        49.2806537,
+        -123.1157913,
+        18.96,
+        "high",
+        "Downtown",
+        "a337"
+      ],
+      [
+        49.2754046,
+        -123.1236435,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-1604SPB"
+      ],
+      [
+        49.2750928,
+        -123.1236425,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-581207"
+      ],
+      [
+        49.2737016,
+        -123.1242454,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-1702SPB"
+      ],
+      [
+        49.2741338,
+        -123.1239179,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-571253"
+      ],
+      [
+        49.2730241,
+        -123.1231908,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-170140"
+      ],
+      [
+        49.273814,
+        -123.120756,
+        5.75,
+        "mid",
+        "Downtown",
+        "i1301"
+      ],
+      [
+        49.2810977,
+        -123.1183449,
+        18.0,
+        "high",
+        "Downtown",
+        "i116"
+      ],
+      [
+        49.2768779,
+        -123.1083302,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-320602"
+      ],
+      [
+        49.2762141,
+        -123.1207707,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-571053"
+      ],
+      [
+        49.2732215,
+        -123.1250825,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-321325"
+      ],
+      [
+        49.2813558,
+        -123.1127242,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-100307"
+      ],
+      [
+        49.276723,
+        -123.1228215,
+        4.0,
+        "low",
+        "Downtown",
+        "cov-591104"
+      ],
+      [
+        49.2771312,
+        -123.1230909,
+        4.0,
+        "low",
+        "Downtown",
+        "cov-150508"
+      ],
+      [
+        49.273368,
+        -123.1217496,
+        9.0,
+        "high",
+        "Downtown",
+        "easy-65"
+      ],
+      [
+        49.2808567,
+        -123.1165638,
+        13.0,
+        "high",
+        "Downtown",
+        "cov-590708"
+      ],
+      [
+        49.2756089,
+        -123.124793,
+        4.0,
+        "low",
+        "Downtown",
+        "cov-591213"
+      ],
+      [
+        49.2816866,
+        -123.1176061,
+        21.68,
+        "high",
+        "Downtown",
+        "i372"
+      ],
+      [
+        49.2811015,
+        -123.1075791,
+        6.0,
+        "mid",
+        "Downtown",
+        "i946"
+      ],
+      [
+        49.2770502,
+        -123.1071317,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-320010"
+      ],
+      [
+        49.2810668,
+        -123.1096675,
+        17.0,
+        "high",
+        "Downtown",
+        "easy-2"
+      ],
+      [
+        49.2818504,
+        -123.1097175,
+        10.0,
+        "high",
+        "Downtown",
+        "cov-560410"
+      ],
+      [
+        49.2741371,
+        -123.1246152,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-170309"
+      ],
+      [
+        49.2818522,
+        -123.1231108,
+        13.0,
+        "high",
+        "Downtown",
+        "cov-6308WPB"
+      ],
+      [
+        49.2789299,
+        -123.1210073,
+        13.54,
+        "high",
+        "Downtown",
+        "a9105"
+      ],
+      [
+        49.2810975,
+        -123.1071411,
+        4.0,
+        "low",
+        "Downtown",
+        "cov-080035"
+      ],
+      [
+        49.2805121,
+        -123.1170287,
+        23.7,
+        "high",
+        "Downtown",
+        "i2263"
+      ],
+      [
+        49.2734977,
+        -123.1258565,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-581329"
+      ],
+      [
+        49.2819906,
+        -123.1131973,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-580533"
+      ],
+      [
+        49.2776847,
+        -123.1239266,
+        4.0,
+        "low",
+        "Downtown",
+        "cov-1506SPB"
+      ],
+      [
+        49.2806239,
+        -123.1075132,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-540510"
+      ],
+      [
+        49.277924,
+        -123.1077489,
+        5.0,
+        "low",
+        "Downtown",
+        "cov-PQ0729"
+      ],
+      [
+        49.2725796,
+        -123.1260189,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-581409"
+      ],
+      [
+        49.2744071,
+        -123.1252876,
+        7.0,
+        "mid",
+        "Downtown",
+        "cov-1704SPB"
+      ],
+      [
+        49.2816069,
+        -123.1072571,
+        10.0,
+        "high",
+        "Downtown",
+        "cov-540410"
+      ],
+      [
+        49.2801742,
+        -123.1234461,
+        21.68,
+        "high",
+        "Downtown",
+        "a9167"
+      ]
+    ],
+    "events": [],
+    "filters": {},
+    "arrival_epoch": 1798477200,
+    "departure_epoch": 1798484400,
+    "availability": {
+      "status": "unavailable",
+      "probability": null
+    },
+    "calculation_ms": 46.78
+  }
+}

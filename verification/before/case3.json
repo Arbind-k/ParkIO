@@ -1,0 +1,1056 @@
+{
+  "request": {
+    "address": "Canada Place",
+    "arrival": "2026-12-28T10:00",
+    "duration_minutes": 120,
+    "view": "compact",
+    "radius_km": 1.5,
+    "sort": "walk"
+  },
+  "response": {
+    "destination": {
+      "latitude": 49.2878273,
+      "longitude": -123.1124309,
+      "label": "Canada Place \u00b7 999 Canada Place",
+      "source": "City address"
+    },
+    "arrival": "2026-12-28T10:00",
+    "departure": "2026-12-28T12:00",
+    "duration_minutes": 120,
+    "currency": "CAD",
+    "sort": "walk",
+    "event_parking": false,
+    "distance_basis": "walk_to_pin",
+    "options": [
+      {
+        "location_id": "i1210",
+        "name": "Terminal City Club",
+        "address": "837 West Hastings Street, Vancouver, BC",
+        "latitude": 49.2867687,
+        "longitude": -123.1142614,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2867687%2C-123.1142614",
+        "source_url": "https://lots.impark.com/IMP/en/details/1/1210?csr=0",
+        "distance_km": 0.22,
+        "status": "paid",
+        "estimated_total_cad": 22.0,
+        "driving_km": 0.14,
+        "road_path": [
+          [
+            49.287419,
+            -123.1131101
+          ],
+          [
+            49.2873752,
+            -123.1130684
+          ],
+          [
+            49.2873348,
+            -123.1130653
+          ],
+          [
+            49.2872904,
+            -123.1130676
+          ],
+          [
+            49.2872461,
+            -123.1131066
+          ],
+          [
+            49.2871906,
+            -123.1131835
+          ],
+          [
+            49.2870118,
+            -123.1134106
+          ],
+          [
+            49.2867134,
+            -123.113767
+          ],
+          [
+            49.2866188,
+            -123.1138882
+          ],
+          [
+            49.2866989,
+            -123.113987
+          ],
+          [
+            49.286716,
+            -123.1140106
+          ],
+          [
+            49.28682659944447,
+            -123.11416356838588
+          ]
+        ],
+        "kind": "off_street",
+        "operator": "Impark",
+        "lot_number": "1210",
+        "event_sensitive": false,
+        "details": {
+          "entrance": "on w cordova street",
+          "hours": "max height 6' 4\".no propane vehicles permitted.open weekdays 6am-11 pm, sat 7am-11pm and sun 7am-7pm,closed holidays. pay on exit.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 22.0,
+              "description": "4 \u00d7 30 min at $5.50"
+            }
+          ]
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2867687%2C-123.1142614&destination=49.2878273%2C-123.1124309&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 3,
+          "path": [
+            [
+              49.28682659944447,
+              -123.11416356838588
+            ],
+            [
+              49.286716,
+              -123.1140106
+            ],
+            [
+              49.2866989,
+              -123.113987
+            ],
+            [
+              49.2866188,
+              -123.1138882
+            ],
+            [
+              49.2867134,
+              -123.113767
+            ],
+            [
+              49.2870118,
+              -123.1134106
+            ],
+            [
+              49.2871906,
+              -123.1131835
+            ],
+            [
+              49.2872461,
+              -123.1131066
+            ],
+            [
+              49.2872904,
+              -123.1130676
+            ],
+            [
+              49.2873348,
+              -123.1130653
+            ],
+            [
+              49.2873752,
+              -123.1130684
+            ],
+            [
+              49.2873893,
+              -123.1129505
+            ],
+            [
+              49.2874321,
+              -123.112877
+            ],
+            [
+              49.2874441,
+              -123.1128662
+            ],
+            [
+              49.2877513,
+              -123.1126561
+            ]
+          ],
+          "distance_km": 0.22
+        }
+      },
+      {
+        "location_id": "cov-0407SPB",
+        "name": "Zone Only 0407SPB",
+        "address": "700 block of W Cordova St, Vancouver, BC",
+        "latitude": 49.2863129,
+        "longitude": -123.113546,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2863129%2C-123.113546",
+        "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+        "distance_km": 0.23,
+        "status": "paid",
+        "estimated_total_cad": 13.0,
+        "driving_km": 0.35,
+        "road_path": [
+          [
+            49.287419,
+            -123.1131101
+          ],
+          [
+            49.2873752,
+            -123.1130684
+          ],
+          [
+            49.2873348,
+            -123.1130653
+          ],
+          [
+            49.2872904,
+            -123.1130676
+          ],
+          [
+            49.2872461,
+            -123.1131066
+          ],
+          [
+            49.2871906,
+            -123.1131835
+          ],
+          [
+            49.2870118,
+            -123.1134106
+          ],
+          [
+            49.2867134,
+            -123.113767
+          ],
+          [
+            49.2866188,
+            -123.1138882
+          ],
+          [
+            49.2865304,
+            -123.114005
+          ],
+          [
+            49.2865096,
+            -123.1140366
+          ],
+          [
+            49.286282,
+            -123.1143815
+          ],
+          [
+            49.2863336,
+            -123.1144703
+          ],
+          [
+            49.2865672,
+            -123.1148354
+          ],
+          [
+            49.2863336,
+            -123.1144703
+          ],
+          [
+            49.286282,
+            -123.1143815
+          ],
+          [
+            49.2865096,
+            -123.1140366
+          ],
+          [
+            49.2865304,
+            -123.114005
+          ],
+          [
+            49.2866188,
+            -123.1138882
+          ],
+          [
+            49.2865586,
+            -123.113806
+          ],
+          [
+            49.2865366,
+            -123.1137744
+          ],
+          [
+            49.286357,
+            -123.113516
+          ],
+          [
+            49.2863338766734,
+            -123.11349414177941
+          ]
+        ],
+        "kind": "street_meter",
+        "operator": "City of Vancouver",
+        "payment_zone": "67690",
+        "later": {
+          "arrive_at": "18:00",
+          "leave_at": "20:00",
+          "estimated_total_cad": 8.0,
+          "savings_cad": 5.0,
+          "wait_minutes": 480
+        },
+        "details": {
+          "hours": "Meter billing 09:00\u201322:00 daily. Other signs control access.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 13.0,
+              "description": "120 min at $6.50/h",
+              "hourly_cad": 6.5,
+              "limit_minutes": 120
+            }
+          ]
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2863129%2C-123.1135460&destination=49.2878273%2C-123.1124309&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 3,
+          "path": [
+            [
+              49.2863338766734,
+              -123.11349414177941
+            ],
+            [
+              49.286357,
+              -123.113516
+            ],
+            [
+              49.2865366,
+              -123.1137744
+            ],
+            [
+              49.2865586,
+              -123.113806
+            ],
+            [
+              49.2866188,
+              -123.1138882
+            ],
+            [
+              49.2867134,
+              -123.113767
+            ],
+            [
+              49.2870118,
+              -123.1134106
+            ],
+            [
+              49.2871906,
+              -123.1131835
+            ],
+            [
+              49.2872461,
+              -123.1131066
+            ],
+            [
+              49.2872904,
+              -123.1130676
+            ],
+            [
+              49.2873348,
+              -123.1130653
+            ],
+            [
+              49.2873752,
+              -123.1130684
+            ],
+            [
+              49.2873893,
+              -123.1129505
+            ],
+            [
+              49.2874321,
+              -123.112877
+            ],
+            [
+              49.2874441,
+              -123.1128662
+            ],
+            [
+              49.2877513,
+              -123.1126561
+            ]
+          ],
+          "distance_km": 0.23
+        }
+      },
+      {
+        "location_id": "cov-040812",
+        "name": "Pay Station 040812",
+        "address": "800-900 block of W Cordova St, Vancouver, BC",
+        "latitude": 49.2869393,
+        "longitude": -123.1144992,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2869393%2C-123.1144992",
+        "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+        "distance_km": 0.24,
+        "status": "paid",
+        "estimated_total_cad": 13.0,
+        "driving_km": 0.17,
+        "road_path": [
+          [
+            49.287419,
+            -123.1131101
+          ],
+          [
+            49.2873752,
+            -123.1130684
+          ],
+          [
+            49.2873348,
+            -123.1130653
+          ],
+          [
+            49.2872904,
+            -123.1130676
+          ],
+          [
+            49.2872461,
+            -123.1131066
+          ],
+          [
+            49.2871906,
+            -123.1131835
+          ],
+          [
+            49.2870118,
+            -123.1134106
+          ],
+          [
+            49.2867134,
+            -123.113767
+          ],
+          [
+            49.2866188,
+            -123.1138882
+          ],
+          [
+            49.2866989,
+            -123.113987
+          ],
+          [
+            49.286716,
+            -123.1140106
+          ],
+          [
+            49.2868366,
+            -123.1141774
+          ],
+          [
+            49.2869,
+            -123.1142651
+          ],
+          [
+            49.28699270098605,
+            -123.11442832198156
+          ]
+        ],
+        "kind": "street_meter",
+        "operator": "City of Vancouver",
+        "payment_zone": "67614",
+        "later": {
+          "arrive_at": "18:00",
+          "leave_at": "20:00",
+          "estimated_total_cad": 8.0,
+          "savings_cad": 5.0,
+          "wait_minutes": 480
+        },
+        "details": {
+          "nearby_address": "900 W Cordova St, Vancouver, BC",
+          "hours": "Meter billing 09:00\u201322:00 daily. Other signs control access.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 13.0,
+              "description": "120 min at $6.50/h",
+              "hourly_cad": 6.5,
+              "limit_minutes": 120
+            }
+          ]
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2869393%2C-123.1144992&destination=49.2878273%2C-123.1124309&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 4,
+          "path": [
+            [
+              49.28699270098605,
+              -123.11442832198156
+            ],
+            [
+              49.2869,
+              -123.1142651
+            ],
+            [
+              49.2868366,
+              -123.1141774
+            ],
+            [
+              49.286716,
+              -123.1140106
+            ],
+            [
+              49.2866989,
+              -123.113987
+            ],
+            [
+              49.2866188,
+              -123.1138882
+            ],
+            [
+              49.2867134,
+              -123.113767
+            ],
+            [
+              49.2870118,
+              -123.1134106
+            ],
+            [
+              49.2871906,
+              -123.1131835
+            ],
+            [
+              49.2872461,
+              -123.1131066
+            ],
+            [
+              49.2872904,
+              -123.1130676
+            ],
+            [
+              49.2873348,
+              -123.1130653
+            ],
+            [
+              49.2873752,
+              -123.1130684
+            ],
+            [
+              49.2873893,
+              -123.1129505
+            ],
+            [
+              49.2874321,
+              -123.112877
+            ],
+            [
+              49.2874441,
+              -123.1128662
+            ],
+            [
+              49.2877513,
+              -123.1126561
+            ]
+          ],
+          "distance_km": 0.24
+        }
+      },
+      {
+        "location_id": "cov-620316",
+        "name": "Pay Station 620316",
+        "address": "300 block of Howe St, Vancouver, BC",
+        "latitude": 49.2861361,
+        "longitude": -123.1144497,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2861361%2C-123.1144497",
+        "source_url": "https://opendata.vancouver.ca/explore/assets/parking-meters/",
+        "distance_km": 0.25,
+        "status": "paid",
+        "estimated_total_cad": 13.0,
+        "driving_km": 0.18,
+        "road_path": [
+          [
+            49.287419,
+            -123.1131101
+          ],
+          [
+            49.2873752,
+            -123.1130684
+          ],
+          [
+            49.2873348,
+            -123.1130653
+          ],
+          [
+            49.2872904,
+            -123.1130676
+          ],
+          [
+            49.2872461,
+            -123.1131066
+          ],
+          [
+            49.2871906,
+            -123.1131835
+          ],
+          [
+            49.2870118,
+            -123.1134106
+          ],
+          [
+            49.2867134,
+            -123.113767
+          ],
+          [
+            49.2866188,
+            -123.1138882
+          ],
+          [
+            49.2865304,
+            -123.114005
+          ],
+          [
+            49.2865096,
+            -123.1140366
+          ],
+          [
+            49.286282,
+            -123.1143815
+          ],
+          [
+            49.28618591555069,
+            -123.11452672352841
+          ]
+        ],
+        "kind": "street_meter",
+        "operator": "City of Vancouver",
+        "payment_zone": "60910",
+        "later": {
+          "arrive_at": "18:00",
+          "leave_at": "20:00",
+          "estimated_total_cad": 8.0,
+          "savings_cad": 5.0,
+          "wait_minutes": 480
+        },
+        "details": {
+          "nearby_address": "325 Howe St, Vancouver, BC",
+          "hours": "Meter billing 09:00\u201322:00 daily. Other signs control access.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 13.0,
+              "description": "120 min at $6.50/h",
+              "hourly_cad": 6.5,
+              "limit_minutes": 120
+            }
+          ]
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2861361%2C-123.1144497&destination=49.2878273%2C-123.1124309&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 4,
+          "path": [
+            [
+              49.28618591555069,
+              -123.11452672352841
+            ],
+            [
+              49.286282,
+              -123.1143815
+            ],
+            [
+              49.2865096,
+              -123.1140366
+            ],
+            [
+              49.2865304,
+              -123.114005
+            ],
+            [
+              49.2866188,
+              -123.1138882
+            ],
+            [
+              49.2867134,
+              -123.113767
+            ],
+            [
+              49.2870118,
+              -123.1134106
+            ],
+            [
+              49.2871906,
+              -123.1131835
+            ],
+            [
+              49.2872461,
+              -123.1131066
+            ],
+            [
+              49.2872904,
+              -123.1130676
+            ],
+            [
+              49.2873348,
+              -123.1130653
+            ],
+            [
+              49.2873752,
+              -123.1130684
+            ],
+            [
+              49.2873893,
+              -123.1129505
+            ],
+            [
+              49.2874321,
+              -123.112877
+            ],
+            [
+              49.2874441,
+              -123.1128662
+            ],
+            [
+              49.2877513,
+              -123.1126561
+            ]
+          ],
+          "distance_km": 0.25
+        }
+      },
+      {
+        "location_id": "i695",
+        "name": "Waterfront Centre",
+        "address": "200 Burrard Street, Vancouver, BC",
+        "latitude": 49.2877425,
+        "longitude": -123.1152815,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2877425%2C-123.1152815",
+        "source_url": "https://lots.impark.com/IMP/en/details/1/695?csr=0",
+        "distance_km": 0.27,
+        "status": "paid",
+        "estimated_total_cad": 23.2,
+        "driving_km": 0.21,
+        "road_path": [
+          [
+            49.287419,
+            -123.1131101
+          ],
+          [
+            49.287419,
+            -123.1131101
+          ],
+          [
+            49.2874528,
+            -123.1131638
+          ],
+          [
+            49.2874892,
+            -123.1132743
+          ],
+          [
+            49.2875489,
+            -123.1134487
+          ],
+          [
+            49.2876381,
+            -123.1137112
+          ],
+          [
+            49.2876852,
+            -123.1138631
+          ],
+          [
+            49.2877544,
+            -123.114108
+          ],
+          [
+            49.287991,
+            -123.1149786
+          ],
+          [
+            49.2880848,
+            -123.1153175
+          ],
+          [
+            49.288097,
+            -123.1153651
+          ],
+          [
+            49.2881403,
+            -123.115517
+          ],
+          [
+            49.2880424,
+            -123.115604
+          ],
+          [
+            49.2880247,
+            -123.115631
+          ],
+          [
+            49.28799772434969,
+            -123.11567218491727
+          ]
+        ],
+        "kind": "off_street",
+        "operator": "Impark",
+        "lot_number": "695",
+        "event_sensitive": false,
+        "later": {
+          "arrive_at": "18:00",
+          "leave_at": "20:00",
+          "estimated_total_cad": 13.25,
+          "savings_cad": 9.95,
+          "wait_minutes": 480
+        },
+        "details": {
+          "entrance": "east off burrard, gated monthly entry on p4",
+          "hours": "24 hours. Height 6 ft 7 in. No propane.",
+          "access_note": "Check the entrance and street level before driving.",
+          "charges": [
+            {
+              "from": "10:00",
+              "until": "12:00",
+              "amount_cad": 23.2,
+              "description": "4 \u00d7 30 min at $5.80"
+            }
+          ]
+        },
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2877425%2C-123.1152815&destination=49.2878273%2C-123.1124309&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 4,
+          "path": [
+            [
+              49.288024371642365,
+              -123.11509917195734
+            ],
+            [
+              49.287991,
+              -123.1149786
+            ],
+            [
+              49.2877544,
+              -123.114108
+            ],
+            [
+              49.2876852,
+              -123.1138631
+            ],
+            [
+              49.2876381,
+              -123.1137112
+            ],
+            [
+              49.2875489,
+              -123.1134487
+            ],
+            [
+              49.2874892,
+              -123.1132743
+            ],
+            [
+              49.2874528,
+              -123.1131638
+            ],
+            [
+              49.287419,
+              -123.1131101
+            ],
+            [
+              49.2873752,
+              -123.1130684
+            ],
+            [
+              49.2873893,
+              -123.1129505
+            ],
+            [
+              49.2874321,
+              -123.112877
+            ],
+            [
+              49.2874441,
+              -123.1128662
+            ],
+            [
+              49.2877513,
+              -123.1126561
+            ]
+          ],
+          "distance_km": 0.27
+        }
+      }
+    ],
+    "reddit": [
+      {
+        "name": "International Village \u00b7 88 W Pender St",
+        "address": "88 West Pender Street, Vancouver, BC",
+        "latitude": 49.2804064,
+        "longitude": -123.1069714,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2804064%2C-123.1069714",
+        "source_url": "https://www.reddit.com/r/askvan/comments/1r2gx0g/parking_in_canada_place_and_gastown/",
+        "distance_km": 1.19,
+        "type": "reddit",
+        "reported_terms": "Some comments suggest three free hours.",
+        "review": "Use two hours for registered mall patrons. Theatre registration covers the screening only. Non-patrons pay from arrival.",
+        "cross_check": "https://internationalvillagemall.ca/info/",
+        "topic": "reddit_checked",
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2804064%2C-123.1069714&destination=49.2878273%2C-123.1124309&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 15,
+          "distance_km": 1.19
+        },
+        "quote": {
+          "location_id": "i1338",
+          "total_cad": 11.1,
+          "tax_extra": false,
+          "event_sensitive": true,
+          "source_url": "https://lots.impark.com/IMP/en/details/1/1338?csr=0"
+        },
+        "offers": [
+          {
+            "eligibility": "mall patrons",
+            "conditions": "Register your plate for a two-hour session. Pay for additional time. Non-patrons pay from arrival. Check gate hours and event rates.",
+            "limit_minutes": 120,
+            "source_url": "https://internationalvillagemall.ca/info/"
+          },
+          {
+            "eligibility": "cinema patrons",
+            "conditions": "Register the vehicle separately with Cineplex and keep the stub. Valid while attending the screening. Do not stack offers.",
+            "source_url": "https://internationalvillagemall.ca/info/"
+          }
+        ]
+      },
+      {
+        "name": "CF Pacific Centre, 701 W Georgia St",
+        "address": "CF Pacific Centre \u00b7 701 W Georgia St, Vancouver, BC",
+        "latitude": 49.2842678,
+        "longitude": -123.1174393,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2842678%2C-123.1174393",
+        "source_url": "https://www.reddit.com/r/askvan/comments/1msepeu/parking_in_downtown_vancouver/",
+        "distance_km": 0.55,
+        "type": "reddit",
+        "reported_terms": "Earlier post gives lower daily limits.",
+        "review": "Lot 9 lists $34 weekday or $16.75 weekend day cap 05:00\u201318:00. Separate evening charges.",
+        "cross_check": "https://findparking.easypark.ca/lots/pacific-centre-(spans-3-blocks)",
+        "topic": "reddit_checked",
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2842678%2C-123.1174393&destination=49.2878273%2C-123.1124309&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 7,
+          "distance_km": 0.55
+        },
+        "quote": {
+          "location_id": "easy-9",
+          "total_cad": 21.52,
+          "tax_extra": false,
+          "event_sensitive": false,
+          "source_url": "https://findparking.easypark.ca/lots/pacific-centre-(spans-3-blocks)"
+        }
+      },
+      {
+        "name": "535 Richards St",
+        "address": "535 Richards St, Vancouver, BC",
+        "latitude": 49.28295,
+        "longitude": -123.1138509,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.28295%2C-123.1138509",
+        "source_url": "https://www.reddit.com/r/askvan/comments/1q1bptu/best_place_to_park_all_day_downtown_today/",
+        "distance_km": 0.78,
+        "type": "reddit",
+        "reported_terms": "Threads suggest roughly $16\u201317 for daytime parking.",
+        "review": "Operator now lists $8.50/hour and $18 maximum 06:00\u201318:00. Check special events.",
+        "cross_check": "https://findparking.easypark.ca/lots/535-richards-st",
+        "topic": "reddit_checked",
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2829500%2C-123.1138509&destination=49.2878273%2C-123.1124309&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 10,
+          "distance_km": 0.78
+        },
+        "quote": {
+          "location_id": "easy-3",
+          "total_cad": 17.0,
+          "tax_extra": false,
+          "event_sensitive": true,
+          "source_url": "https://findparking.easypark.ca/lots/535-richards-st"
+        }
+      },
+      {
+        "name": "City Market, The Post \u00b7 658 Homer St",
+        "address": "658 Homer St, Vancouver, BC",
+        "latitude": 49.2803051,
+        "longitude": -123.1139637,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2803051%2C-123.1139637",
+        "source_url": "https://www.reddit.com/r/askvan/comments/1l7bwc6",
+        "distance_km": 1.19,
+        "type": "reddit",
+        "reported_terms": "A customer reports a one-hour validation. PlugShare mentions $20 spend.",
+        "review": "Ask cashier first about the threshold, level and entry. Public garage prices apply if it is not validated. Enter via Hamilton.",
+        "cross_check": "https://www.plugshare.com/location/614982",
+        "topic": "reddit_offer_unconfirmed",
+        "walk": {
+          "directions_url": "https://www.google.com/maps/dir/?api=1&origin=49.2803051%2C-123.1139637&destination=49.2878273%2C-123.1124309&travelmode=walking",
+          "basis": "street_estimate",
+          "minutes": 15,
+          "distance_km": 1.19
+        },
+        "quote": {
+          "location_id": "precise-the-post-p1-p2",
+          "total_cad": 14.0,
+          "tax_extra": false,
+          "event_sensitive": true,
+          "source_url": "https://www.vancouverparking.preciseparklink.com/the-post-p1-p2"
+        }
+      }
+    ],
+    "tips": [
+      {
+        "location_id": "hotel-van",
+        "name": "Fairmont Hotel Vancouver",
+        "address": "900 W Georgia St, Vancouver, BC",
+        "latitude": 49.28372262,
+        "longitude": -123.12111107,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.28372262%2C-123.12111107",
+        "source_url": "https://www.fairmont.com/en/hotels/vancouver/fairmont-hotel-vancouver/offers/pacific-northwest-alberta-residents.html",
+        "distance_km": 0.92,
+        "type": "offer",
+        "eligibility": "Qualifying full hotel package",
+        "conditions": "Resident package includes self-parking for one vehicle. Book and stay by 2027-04-29. Show proof of BC, Alberta or Washington State residency at check-in.",
+        "days": "unspecified",
+        "valid_through": "2027-04-29"
+      },
+      {
+        "name": "Jervis at W Cordova, Coal Harbour",
+        "address": "Jervis at W Cordova, Coal Harbour, Vancouver, BC",
+        "latitude": 49.29007777,
+        "longitude": -123.12393322,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.29007777%2C-123.12393322",
+        "source_url": "https://notaryinbc.com/finding-our-office/",
+        "distance_km": 0.97,
+        "type": "report",
+        "reported_terms": "Nearby office describes two hours free in some spaces.",
+        "review": "A mixed area with meters. Look for a posted visitor bay without a fee and confirm all arrows and hours.",
+        "cross_check": "https://opendata.vancouver.ca/explore/assets/parking-meters/"
+      },
+      {
+        "location_id": "i1338",
+        "name": "International Village Mall",
+        "address": "88 West Pender Street, Vancouver, BC",
+        "latitude": 49.2804064,
+        "longitude": -123.1069714,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2804064%2C-123.1069714",
+        "source_url": "https://internationalvillagemall.ca/info/",
+        "distance_km": 1.19,
+        "type": "offer",
+        "eligibility": "mall patrons",
+        "conditions": "Register your plate for a two-hour session. Pay for additional time. Non-patrons pay from arrival. Check gate hours and event rates.",
+        "limit_minutes": 120,
+        "days": "daily"
+      },
+      {
+        "location_id": "viti",
+        "name": "Viti Downtown",
+        "address": "900 Seymour St, Vancouver, BC",
+        "latitude": 49.2793155,
+        "longitude": -123.1204072,
+        "map_url": "https://www.google.com/maps/search/?api=1&query=49.2793155%2C-123.1204072",
+        "source_url": "https://www.vitiwinelagers.com/downtown",
+        "distance_km": 1.45,
+        "type": "offer",
+        "eligibility": "store customers",
+        "conditions": "A few stalls behind the store. No published time allowance. Check with store.",
+        "days": "unspecified"
+      }
+    ],
+    "calculation_ms": 170.75
+  }
+}

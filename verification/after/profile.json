@@ -1,0 +1,26 @@
+{
+  "view": "planner",
+  "load_ms": 803.33,
+  "first_ms": 228.22,
+  "n": 75,
+  "median_ms": 184.72,
+  "p95_ms": 261.39,
+  "peak_mib_at_load_and_after_each_25": [
+    88.8,
+    181.84,
+    181.84,
+    181.84
+  ],
+  "price_cache": {
+    "hits": 608,
+    "misses": 42121,
+    "maxsize": 4096,
+    "currsize": 4096
+  },
+  "drive_cache": {
+    "hits": 1,
+    "misses": 75,
+    "maxsize": 3,
+    "currsize": 3
+  }
+}

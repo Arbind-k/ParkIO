@@ -1,0 +1,76 @@
+{
+  "python": "3.12.16",
+  "tests": 136,
+  "observed": 3324,
+  "line_starts": 3453,
+  "modules": {
+    "__init__.py": {
+      "observed": 1,
+      "line_starts": 1
+    },
+    "__main__.py": {
+      "observed": 36,
+      "line_starts": 41
+    },
+    "clock.py": {
+      "observed": 216,
+      "line_starts": 228
+    },
+    "community.py": {
+      "observed": 70,
+      "line_starts": 74
+    },
+    "events.py": {
+      "observed": 65,
+      "line_starts": 67
+    },
+    "geo.py": {
+      "observed": 426,
+      "line_starts": 444
+    },
+    "integrity.py": {
+      "observed": 84,
+      "line_starts": 86
+    },
+    "observations.py": {
+      "observed": 93,
+      "line_starts": 102
+    },
+    "planner.py": {
+      "observed": 202,
+      "line_starts": 209
+    },
+    "pricing.py": {
+      "observed": 671,
+      "line_starts": 692
+    },
+    "ranking.py": {
+      "observed": 91,
+      "line_starts": 93
+    },
+    "restrictions.py": {
+      "observed": 54,
+      "line_starts": 57
+    },
+    "search.py": {
+      "observed": 842,
+      "line_starts": 852
+    },
+    "server.py": {
+      "observed": 154,
+      "line_starts": 177
+    },
+    "shortlist.py": {
+      "observed": 179,
+      "line_starts": 184
+    },
+    "signs.py": {
+      "observed": 28,
+      "line_starts": 34
+    },
+    "walking.py": {
+      "observed": 112,
+      "line_starts": 112
+    }
+  }
+}
