@@ -32,6 +32,7 @@ def load(path, engine):
         for field in ("venue", "name", "start", "updated", "source"):
             if not isinstance(record.get(field), str) or not 1 <= len(record[field].strip()) <= 500:
                 raise ValueError(f"Missing or invalid event {field}")
+            record[field].encode("utf-8")  # Catch unpaired surrogates before serving search results.
         url = urlsplit(record["source"])
         if url.scheme != "https" or not url.hostname or url.username:
             raise ValueError("Calendar needs an HTTPS source")

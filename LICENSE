@@ -19,3 +19,18 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Data attributions
+
+The above MIT licence covers the software. The data retains its own terms.
+
+The local road graph and place index are derived from OpenStreetMap
+(© OpenStreetMap contributors, https://www.openstreetmap.org/copyright).
+The derived database in backend/assets/roads.json.gz is available under
+the Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
+The source is the December 19, 2026 BBBike Vancouver extract
+(https://download.bbbike.org/osm/bbbike/Vancouver/).
+
+Contains information licensed under the Open Government Licence – Vancouver
+(https://opendata.vancouver.ca/pages/licence/).
+The parking tables retain their original operator and source links.

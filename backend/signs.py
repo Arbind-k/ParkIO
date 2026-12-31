@@ -32,11 +32,16 @@ def extract(pixels: bytes, width: int, height: int):
             if word["level"] == "5" and word["text"]:
                 key = tuple(word[k] for k in ("block_num","par_num","line_num"))
                 lines.setdefault(key, []).append(word["text"])
-                confidence.append(float(word["conf"]))
+                score = float(word["conf"])
+                if not 0 <= score <= 100:
+                    raise ValueError("Invalid OCR confidence")
+                confidence.append(score)
         if len(confidence)<2 or sum(confidence)/len(confidence)<65:
             raise SearchError("Text unclear. Try a sharper, straight-on photo or type the sign.",422)
         return {"text":"\n".join(" ".join(words) for words in lines.values())[:2000]}
-    except (subprocess.SubprocessError, OSError, UnicodeError, KeyError, TypeError):
+    except SearchError:
+        raise
+    except (subprocess.SubprocessError, OSError, ValueError, KeyError, TypeError, csv.Error):
         raise SearchError("Local OCR failed. Check Tesseract and its English data, or type the sign.",503) from None
     finally:
         _worker.release()

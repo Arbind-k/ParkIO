@@ -1,5 +1,5 @@
 "use strict";
-// Local map uses the same projection as tools/build_city.py. All routing is server-side.
+// Keep the local map projection in sync with geo.py. All routing is server-side.
 let heatMode = false, manualView = false, heatHits=[];
 const colours = {low:"#007855", free:"#007855", mid:"#a65b08", high:"#bf403b", unknown:"#626f80"};
 const markerColour=r=>r.needs_check || r.status==="confirm"?colours.unknown:colours[r.colour];
@@ -53,7 +53,7 @@ const point = (event) => {
 };
 const gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 // Projected land coordinates use exactly the same units as the rendered paths.
-// build_city emits a closed M/L/Z polygon. Retain its edges for smooth sliding
+// The city map uses a closed M/L/Z polygon. Retain its edges for smooth sliding
 // along the shore instead of jumping to a bounding rectangle or a street.
 const landTest = document.createElement("canvas").getContext("2d");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");

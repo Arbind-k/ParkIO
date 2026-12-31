@@ -2,9 +2,51 @@
 
 from __future__ import annotations
 
+import csv
+import gzip
+import json
 import re
+import zlib
 from collections import Counter
 from datetime import date
+
+
+def read_csv(path, columns):
+    """Fail during startup with the source filename, before serving any prices."""
+    try:
+        with path.open(encoding="utf-8-sig", newline="") as f:
+            reader = csv.DictReader(f, strict=True)
+            headers = reader.fieldnames or []
+            if any(not col.strip() for col in headers) or len(set(headers)) != len(headers):
+                raise ValueError(f"Blank or duplicate column in {path.name}")
+            missing = set(columns.split()) - set(headers)
+            if missing:
+                raise ValueError(f"{path.name} lacks {', '.join(sorted(missing))}")
+            return list(reader)
+    except FileNotFoundError:
+        raise ValueError(f"Missing {path}. Extract the entire ZIP or check --data-root.") from None
+    except (csv.Error, UnicodeError) as exc:
+        raise ValueError(f"Cannot read {path.name} as UTF-8 CSV ({exc}).") from exc
+
+
+def read_map(path, required):
+    """Identify a missing or damaged map extract by name."""
+    try:
+        with gzip.open(path, "rb") as source:
+            data = json.load(source)
+        if not isinstance(data, dict) or any(
+            not isinstance(data.get(key), kind) for key, kind in required.items()
+        ):
+            raise ValueError("Missing or invalid map fields")
+        if "map" in required:
+            layer = data["map"]
+            if (not isinstance(layer.get("labels"), list)
+                    or not isinstance(layer.get("paths"), dict)
+                    or not isinstance(layer["paths"].get("land"), str)):
+                raise ValueError("Missing city map layers")
+    except (OSError, EOFError, ValueError, RecursionError, zlib.error) as exc:
+        raise ValueError(f"Cannot load {path.name}. Extract the complete backend/assets folder.") from exc
+    return data
 
 
 def unique_by(rows, key):
@@ -39,7 +81,10 @@ def validate_rows(name, rows, locations):
         if "latitude" in r and (
             name != "research_leads" or r["latitude"] or r["longitude"]
         ):
-            y, x = coordinates(r)
+            try:
+                y, x = coordinates(r)
+            except ValueError:
+                raise ValueError(f"{tag} invalid coordinates") from None
             if not 49.254 <= y <= 49.325 or not -123.177 <= x <= -123.076:
                 raise ValueError(f"{tag} outside road extract")
         if (
@@ -48,8 +93,12 @@ def validate_rows(name, rows, locations):
         ):
             raise ValueError(f"{tag} unsupported currency or zone")
         for field in ("effective_date", "expiration_date", "source_checked_on"):
-            if r.get(field) and date.fromisoformat(r[field]).isoformat() != r[field]:
-                raise ValueError(f"{tag} invalid {field}")
+            if r.get(field):
+                try:
+                    if date.fromisoformat(r[field]).isoformat() != r[field]:
+                        raise ValueError
+                except ValueError:
+                    raise ValueError(f"{tag} invalid {field}") from None
         if (
             r.get("expiration_date")
             and r.get("effective_date", "") > r["expiration_date"]

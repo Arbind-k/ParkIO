@@ -97,18 +97,37 @@ function links(parent, ...items) {
   }
   if (group.childElementCount) parent.append(group);
 }
-async function request(path, body, signal) {
-  const response = await fetch(path, body ? {
+function request(path, body, signal) {
+  return fetchJSON(path, body ? {
     method: "POST", headers: {"Content-Type": "application/json"},
     body: JSON.stringify(body), signal,
   } : {signal});
-  let result;
-  try { result = await response.json(); }
-  catch { throw new Error("Couldn’t read the server response. Please try again."); }
-  if (!response.ok) throw Object.assign(new Error(result.error || "Search unavailable."), {
-    choices: result.suggestions,
-  });
-  return result;
+}
+async function fetchJSON(path, {signal, ...options} = {}) {
+  // Stop a stalled request without cancelling the next search or page.
+  const local = new AbortController();
+  const cancel = () => local.abort();
+  if (signal?.aborted) cancel();
+  else signal?.addEventListener("abort", cancel, {once:true});
+  const deadline = setTimeout(cancel, 15000);
+  try {
+    const response = await fetch(path, {...options, signal:local.signal});
+    const result = await response.json();
+    if (!response.ok) throw Object.assign(new Error(result.error || "Search unavailable."), {
+      choices: result.suggestions,
+    });
+    return result;
+  } catch (err) {
+    if (local.signal.aborted && !signal?.aborted) {
+      throw new Error("ParkIO took too long to respond. Check the local server and try again.");
+    }
+    // WebKit can report JSON parse failures as a DOMException named SyntaxError.
+    if (err.name === "SyntaxError") throw new Error("Couldn’t read the server response. Please try again.");
+    throw err;
+  } finally {
+    clearTimeout(deadline);
+    signal?.removeEventListener("abort", cancel);
+  }
 }
 function eventRate(rates) {
   if (!rates?.length) return "";
@@ -932,6 +951,8 @@ async function loadMore(e) {
   const count=options().length, offset=data.offset+count;
   const input={...lastInput,offset,focus:""};
   button.disabled=true; button.textContent="Loading…";
+  // Typing in the destination box can cancel the previous request while its results remain visible.
+  controller = new AbortController();
   try {
     const next=await request("/api/search",input,controller.signal);
     if (before!==data || number!==searchNumber) return;

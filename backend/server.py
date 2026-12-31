@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import math
-import ipaddress
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import BoundedSemaphore
 from urllib.parse import parse_qs, urlsplit
 
-from . import signs
-from .search import HERE, Engine, SearchError
+from . import HERE, signs
+from .search import Engine, SearchError
 
 MAX_BODY = 16384
 STATIC = {
@@ -65,6 +65,17 @@ def _pairs(items):
 
 def _invalid_number(_token):
     raise ValueError("Non-finite number")
+
+
+def _size_header(headers, name):
+    """Accept one unsigned decimal size before reading a request body."""
+    values = headers.get_all(name, [])
+    if len(values) != 1:
+        raise SearchError(f"A single {name} is required.", 411 if name == "Content-Length" else 400)
+    value = values[0].strip()
+    if len(value) > 20 or not value.isascii() or not value.isdecimal():
+        raise SearchError(f"Invalid {name}.")
+    return int(value)
 
 
 def map_with_context(engine):
@@ -121,6 +132,13 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000, *, sign_ocr=False):
             super().setup()
             self.connection.settimeout(15)
 
+        def handle(self):
+            # A superseded search can disconnect during a normal or error response.
+            try:
+                super().handle()
+            except (ConnectionError, TimeoutError):
+                self.close_connection = True
+
         def log_message(self, *_):
             # Neither typed suggestions nor search locations belong in an access log.
             pass
@@ -166,7 +184,10 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000, *, sign_ocr=False):
             elif url.path == "/api/suggest":
                 if len(url.query) > 2048:
                     raise SearchError("Query is too long.")
-                q = parse_qs(url.query).get("q", [""])[0]
+                terms = parse_qs(url.query, keep_blank_values=True).get("q", [""])
+                if len(terms) != 1:
+                    raise SearchError("Send one destination at a time.")
+                q = terms[0]
                 if len(q) > 180:
                     raise SearchError("Query is too long.")
                 data = {
@@ -181,10 +202,11 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000, *, sign_ocr=False):
             self.send(200, encode(data))
 
         def post(self):
-            ocr = self.path.partition("?")[0] == "/api/sign"
-            if not ocr and self.path.partition("?")[0] != "/api/search":
+            path, separator, _ = self.path.partition("?")
+            ocr = path == "/api/sign"
+            if not ocr and path != "/api/search":
                 self.unsupported()
-            if "?" in self.path:
+            if separator:
                 raise SearchError("Use a JSON body without query parameters.")
             if ocr and (not sign_ocr or not ipaddress.ip_address(self.client_address[0]).is_loopback):
                 raise SearchError("Local sign OCR is disabled.", 403)
@@ -192,23 +214,15 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000, *, sign_ocr=False):
                 raise SearchError("Expected a grayscale image.", 415)
             if not ocr and self.headers.get_content_type() != "application/json":
                 raise SearchError("Send application/json.", 415)
-            if (
-                self.headers.get("Transfer-Encoding")
-                or len(self.headers.get_all("Content-Length", [])) != 1
-            ):
+            if "Transfer-Encoding" in self.headers:
                 raise SearchError("A single Content-Length is required.", 411)
-            try:
-                n = int(self.headers["Content-Length"])
-            except ValueError:
-                raise SearchError("Invalid Content-Length.") from None
+            n = _size_header(self.headers, "Content-Length")
             if ocr:
-                try:
-                    w,h = int(self.headers.get("X-Width","")),int(self.headers.get("X-Height",""))
-                except ValueError:
-                    raise SearchError("Invalid dimensions.") from None
-                if not (100 <= w <= signs.LIMIT and 100 <= h <= signs.LIMIT and w*h == n):
+                w = _size_header(self.headers, "X-Width")
+                h = _size_header(self.headers, "X-Height")
+                if not (100 <= w <= signs.LIMIT and 100 <= h <= signs.LIMIT and w * h == n):
                     raise SearchError("Invalid grayscale image size.", 413)
-                self.send(200, encode(signs.extract(self.rfile.read(n),w,h)))
+                self.send(200, encode(signs.extract(self.rfile.read(n), w, h)))
                 return
             if n > MAX_BODY:
                 raise SearchError("Request exceeds 16 KiB.", 413)
@@ -223,7 +237,7 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000, *, sign_ocr=False):
                     object_pairs_hook=_pairs,
                     parse_constant=_invalid_number,
                 )
-                json.dumps(query, ensure_ascii=False, allow_nan=False).encode("utf-8")
+                encode(query)  # Reject invalid Unicode and numbers that overflowed during decoding.
             except (ValueError, RecursionError):
                 raise SearchError("Malformed JSON.") from None
             self.send(200, encode(engine.search(query)))
@@ -236,8 +250,8 @@ def make_server(engine: Engine, host="127.0.0.1", port=8000, *, sign_ocr=False):
                     error.status,
                     encode({"error": str(error), "suggestions": error.choices}),
                 )
-            except (BrokenPipeError, ConnectionResetError, TimeoutError):
-                self.close_connection = True
+            except (ConnectionError, TimeoutError):
+                raise
             except Exception as error:
                 print("Search failed.", type(error).__name__, file=sys.stderr)
                 self.send(

@@ -1,2 +1,0 @@
-# Offline candidate evaluation only. Not needed to run the map.
-scikit-learn>=1.4,<2

@@ -44,7 +44,7 @@ def _segments(ring):
 
 
 def _interior(lat, lon, segments):
-    """Ray parity with a strict boundary, matching build_city.contains."""
+    """Ray parity with a strict boundary. Points on the edge are outside."""
     ok = False
     for (x, y), (a, b) in segments:
         if not (y <= lat <= b or b <= lat <= y):
@@ -575,7 +575,7 @@ class Drive:
     def path(self, end, state):
         result = [end.point]
         while state is not None:
-            result.append(self.g.points[state[0]])
+            result.append(self.g.points[state[0]][:])
             state = self.parents[state]
         result.append(self.start.point)
         return result[::-1]

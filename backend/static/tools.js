@@ -15,8 +15,10 @@ async function start() {
     $("snapshot").textContent = "Latest source check in this snapshot · " + meta.data_date + ".";
     loadMap(map);
     $("mapnote").hidden=true;
-    address.value = where.address;
-    restoreShare();
+    if (!searchNumber) {
+      address.value = where.address;
+      restoreShare();
+    }
     await search(0,pendingFocus);
   } catch (err) {
     $("mapnote").textContent="Map unavailable";
@@ -141,11 +143,13 @@ async function signPhoto(file,box,result){
     if(Math.min(w,h)<100||Math.max(w,h)<320||sum/body.length-(total/body.length)**2<300){
       result.textContent="Photo too small or low contrast. Fill the frame and try better light.";return;
     }
-    const reply=await fetch("/api/sign",{method:"POST",headers:{"Content-Type":"application/octet-stream","X-Width":w,"X-Height":h},body});
-    const response=await reply.json();
-    if(!reply.ok) {result.textContent=response.error;return;}
+    const response=await fetchJSON("/api/sign",{
+      method:"POST",headers:{"Content-Type":"application/octet-stream","X-Width":w,"X-Height":h},body,
+    });
     box.value=response.text;result.textContent="Check every line, digit and arrow before continuing.";
-  }catch{result.textContent="Unable to read this image. Try a clearer photo or enter the text.";}
+  }catch(err){
+    result.textContent=err.name==="Error" ? err.message : "Unable to read this image. Try a clearer photo or enter the text.";
+  }
 }
 function signPanel(){
   const c=panel("Check a parking sign");

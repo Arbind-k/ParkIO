@@ -2,9 +2,6 @@
 
 from __future__ import annotations
 
-import csv
-import gzip
-import json
 import math
 import re
 from collections import defaultdict
@@ -15,11 +12,11 @@ from pathlib import Path
 from time import perf_counter
 from urllib.parse import urlencode
 
-from . import community, shortlist, planner, events, restrictions as rules
+from . import BASE, HERE, community, shortlist, planner, events, restrictions as rules
 from .walking import WalkNetwork
 from .clock import Stay, hours_ok, local, local_now, valid, validate_interval, offset_table
 from .geo import Places, RoadNetwork, SearchError, metres, norm, street
-from .integrity import coordinates, reconcile, unique_by, validate_rows
+from .integrity import coordinates, read_csv, read_map, reconcile, unique_by, validate_rows
 from .pricing import (
     METER_END,
     METER_START,
@@ -29,9 +26,10 @@ from .pricing import (
     meter_quote,
 )
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
-BASE = ROOT / "ParkIO_Cleaned_Data"
+OFFER_COLUMNS = (
+    "offer_id location_id rate_id amount_cad eligibility days start_local end_local "
+    "limit_minutes effective_date expiration_date use_policy"
+)
 DEFAULTS = {
     "duration_minutes": 120,
     "radius_km": 1.5,
@@ -55,17 +53,6 @@ FIELDS = set(DEFAULTS) | {
     "arrival",
     "holiday",
 }
-
-
-def read_csv(path, columns):
-    with path.open(encoding="utf-8-sig", newline="") as f:
-        reader = csv.DictReader(f)
-        if len(set(reader.fieldnames or [])) != len(reader.fieldnames or []):
-            raise ValueError(f"Duplicate header in {path.name}")
-        missing = set(columns.split()) - set(reader.fieldnames or [])
-        if missing:
-            raise ValueError(f"{path.name} lacks {', '.join(sorted(missing))}")
-        return list(reader)
 
 
 def check_number(n, lo, hi, label, integer=False):
@@ -267,9 +254,16 @@ def access_references(locations, osm):
 class Engine:
     def __init__(self, base=BASE):
         self.base = Path(base)
+        # Pick one layout for the entire search engine. Never mix exports.
+        legacy = (self.base / "01_Cleaned_Data").is_dir() and not (
+            self.base / "parking_locations.csv"
+        ).is_file()
 
         def read(name, cols, group="01_Cleaned_Data"):
-            rows = read_csv(self.base / group / (name + ".csv"), cols)
+            folder = self.base / group if legacy else self.base
+            rows = read_csv(folder / (name + ".csv"), cols)
+            if not rows and name in {"parking_locations", "parking_rates", "parking_hours"}:
+                raise ValueError(f"{name}.csv contains no records.")
             validate_rows(name, rows, getattr(self, "locations", None))
             key = {
                 "parking_restrictions": "restriction_id",
@@ -296,7 +290,8 @@ class Engine:
         self.meters = unique_by(
             read(
                 "parking_meters",
-                "location_id direction use_policy overnight_shortlist latitude longitude service_status vehicle_type ordinary_search full_sign_check",
+                "location_id direction use_policy overnight_shortlist latitude longitude "
+                "service_status vehicle_type ordinary_search full_sign_check credit_card",
             ),
             "location_id",
         )
@@ -316,11 +311,10 @@ class Engine:
         )
         for r in rate_rows:
             self.rates[r["location_id"]].append(r)
-        free = read(
-            "free_parking", "offer_id location_id rate_id type amount_cad use_policy"
-        )
+        free = read("free_parking", OFFER_COLUMNS + " type")
         restrictions = read(
-            "parking_restrictions", "restriction_id location_id restriction"
+            "parking_restrictions",
+            "restriction_id location_id restriction days start_local end_local all_day requires_day_check",
         )
         self.free_meters = {
             r["location_id"]
@@ -333,12 +327,10 @@ class Engine:
         for rule in restrictions:
             self.restrictions[rule["location_id"]].append(rule)
         self.restricted = set(self.restrictions)
-        self.features = {k: rules.attributes(t, self.hours[k], self.meters.get(k))
-                         for k,t in self.locations.items()}
         self.calendar = ()
         self.offers = read(
             "conditional_offers",
-            "offer_id location_id eligibility conditions amount_cad days start_local end_local limit_minutes expiration_date source_url verification_status use_policy",
+            OFFER_COLUMNS + " conditions source_url verification_status",
         )
         self.board = read(
             "park_board_2027",
@@ -363,11 +355,21 @@ class Engine:
             free,
             self.offers,
         )
+        self.features = {
+            k: rules.attributes(t, self.hours[k], self.meters.get(k))
+            for k, t in self.locations.items()
+        }
         # No request-time insertion when a facility has no products.
         self.rates = {k: self.rates.get(k, []) for k in self.locations}
         self.data_date = max(x["source_checked_on"] for x in self.locations.values())
-        city = json.loads(gzip.decompress((HERE / "assets/city.json.gz").read_bytes()))
-        osm = json.loads(gzip.decompress((HERE / "assets/roads.json.gz").read_bytes()))
+        city = read_map(
+            HERE / "assets/city.json.gz",
+            {"addresses": list, "coverage": list, "junctions": list, "map": dict},
+        )
+        osm = read_map(
+            HERE / "assets/roads.json.gz",
+            {"as_of": str, "nodes": list, "edges": list, "turns": list, "addresses": list, "places": list},
+        )
         self.roads = RoadNetwork(osm)
         self.walking = WalkNetwork(self.roads)
         # Only immutable drive trees are reused. Never cache a client's response.

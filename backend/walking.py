@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 from functools import lru_cache
 from heapq import heappop, heappush
+from types import MappingProxyType
 from urllib.parse import urlencode
 
 from .geo import RoadNetwork
@@ -32,6 +33,15 @@ def walking_url(parking, pin):
     })
 
 
+# The two venue pins refer to building centres. Consider streets on different
+# sides, without claiming that any point is a particular public gate. A pin
+# placed by the user at an entrance always uses its own nearest street.
+FRONTAGES = {
+    "BC Place": ("Expo Boulevard", "Pacific Boulevard"),
+    "Rogers Arena": ("Expo Boulevard", "Griffiths Way", "Pat Quinn Way", "Pacific Boulevard"),
+}
+
+
 class WalkNetwork:
     """Use the same nodes, preserving grade separation and partial segments."""
 
@@ -45,68 +55,59 @@ class WalkNetwork:
             and "tunnel" not in name.lower()
         ]
         self.graph = RoadNetwork({"nodes": roads.points, "edges": edges, "turns": []})
-        # Parking points repeat between searches. Only cache their street
-        # matches, never a route from a previous destination.
+        # Parking points and destinations repeat when the user changes dates or filters.
         self.match = lru_cache(maxsize=4096)(
             lambda p: self.graph.snap(*p, max_gap=100)
         )
+        self._tree = lru_cache(maxsize=2)(self._build_tree)
 
     def to(self, pin, limit=math.inf, label=""):
-        return Walks(self, pin, limit, label)
+        return Walks(self, tuple(pin), limit, label)
 
+    def sides(self, point):
+        a, b = self.graph.edges[point.edge][:2]
+        length = self.graph.lengths[point.edge]
+        return ((a, point.t * length), (b, (1 - point.t) * length))
 
-# The two venue pins refer to building centres. Consider streets on different
-# sides, without claiming that any point is a particular public gate. A pin
-# placed by the user at an entrance always uses its own nearest street.
-FRONTAGES = {
-    "BC Place": ("Expo Boulevard", "Pacific Boulevard"),
-    "Rogers Arena": ("Expo Boulevard", "Griffiths Way", "Pat Quinn Way", "Pacific Boulevard"),
-}
-
-
-class Walks:
-    """A single multi-source Dijkstra search, rooted at the destination.
-
-    A street can be walked in either direction in this approximation. This
-    needs just one state per node and ignores turn bans for motor vehicles.
-    """
-
-    def __init__(self, network, pin, limit, label):
-        self.pin = tuple(pin)
-        self.match = network.match
-        self.limit = limit
-        self.g = g = network.graph
-        self.routes = {}
-        self.parents = {}
-        self.costs = {}
-        self.ends = {}
+    def _build_tree(self, pin, limit, frontages):
+        """Multi-source Dijkstra from the destination and any known venue entrances."""
+        g = self.graph
+        costs, parents, ends = {}, {}, {}
         heap = []
 
         def push(node, cost, parent):
-            if cost <= limit and cost < self.costs.get(node, math.inf):
-                self.costs[node] = cost
-                self.parents[node] = parent
+            if cost <= limit and cost < costs.get(node, math.inf):
+                costs[node] = cost
+                parents[node] = parent
                 heappush(heap, (cost, node))
 
-        for name in ("", *FRONTAGES.get(label, ())):
+        for name in ("", *frontages):
             end = g.snap(*pin, name, max_gap=150, require_street=bool(name))
-            if end is None or end.edge in self.ends:
+            if end is None or end.edge in ends:
                 continue
-            self.ends[end.edge] = end
+            ends[end.edge] = end
             for node, partial in self.sides(end):
                 push(node, partial + end.gap, end)
 
         while heap:
             distance, node = heappop(heap)
-            if distance != self.costs[node]:
+            if distance != costs[node]:
                 continue
             for target, _, length in g.adj[node]:
                 push(target, distance + length, node)
 
-    def sides(self, point):
-        a, b = self.g.edges[point.edge][:2]
-        length = self.g.lengths[point.edge]
-        return ((a, point.t * length), (b, (1 - point.t) * length))
+        return MappingProxyType(costs), MappingProxyType(parents), MappingProxyType(ends)
+
+
+class Walks:
+    """Share read-only distances. Each search owns its parking matches and paths."""
+
+    def __init__(self, network, pin, limit, label):
+        self.pin = pin
+        self.network = network
+        self.limit = limit
+        self.routes = {}
+        self.costs, self.parents, self.ends = network._tree(pin, limit, FRONTAGES.get(label, ()))
 
     def measure(self, parking):
         p = tuple(parking)
@@ -114,16 +115,16 @@ class Walks:
             return 0.0
         if p in self.routes:
             return self.routes[p][0]
-        start = self.match(p)
+        start = self.network.match(p)
         if not start or not self.ends:
             return None
         best, first = math.inf, None
         end = self.ends.get(start.edge)
         if end:
             # Same segment, so no detour to the nearest intersection.
-            best = abs(start.t - end.t) * self.g.lengths[start.edge] + end.gap
+            best = abs(start.t - end.t) * self.network.graph.lengths[start.edge] + end.gap
             first = end
-        for node, partial in self.sides(start):
+        for node, partial in self.network.sides(start):
             cost = partial + self.costs.get(node, math.inf)
             if cost < best:
                 best, first = cost, node
@@ -139,7 +140,7 @@ class Walks:
         _, start, node = self.routes[p]
         result = [start.point]
         while isinstance(node, int):
-            result.append(self.g.points[node])
+            result.append(self.network.graph.points[node][:])
             node = self.parents[node]
         result.append(node.point)
         return result
