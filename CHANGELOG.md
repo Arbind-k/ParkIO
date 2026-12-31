@@ -1,3 +1,18 @@
+# Changes on December 30, 2026
+
+## Map and results
+
+- Reorganised search around the destination, arrival and stay. Moved the radius, walking limits, parking type, clearance and event settings into Filters.
+- Made full-stay estimates, walking distance, cautions and directions visible together. Added direct bookmarks and an explicit distinction between savings here and nearby.
+- Updated price markers, route lines, physical anchor dots, map layers and dark mode. Reduced the work needed to draw the blurred background around downtown.
+- Added a mobile navigation bar, a three-position sheet with drag and keyboard controls, and a side-by-side view for short landscape displays. Corrected camera movement when finding a parked vehicle during a sheet resize.
+
+## Saved data and verification
+
+- Separated saved parking, favourite destinations and recent searches. Updated the timer and made browser reminder limits visible.
+- Added optional VS Code tasks, repeatable screenshots, responsive assertions and 16 frozen search comparisons. Aligned two outdated Python expectations and the browser paging check with the supplied application. The data and runtime Python files are unchanged.
+- See [the redesign report](UI_REDESIGN_REPORT.md) for measurements and limitations. The December 26 notes below are historical.
+
 # Changes on December 26, 2026
 
 This update builds on the supplied ParkIO archive. See [the earlier audit changelog](audit/CHANGELOG.md) for previous work.

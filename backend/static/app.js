@@ -6,7 +6,7 @@ const notes = $("notes"), tips = $("tips"), timing = $("timing");
 let lastInput = null;
 let data = null, active = 0, expanded = -1, showDrive = false;
 let where = { address: "Rogers Arena" }, chosenLabel = where.address;
-let searchNumber = 0, suggestNumber = 0, debounce, controller;
+let searchNumber = 0, suggestNumber = 0, debounce, controller, suggestionController;
 const options = () => data?.options || [];
 const selected = () => options()[active];
 const money = n => Number.isFinite(n) ? "$" + n.toFixed(2) : "Check price";
@@ -33,6 +33,51 @@ const make = (tag, text, cls) => {
   if (cls) node.className = cls;
   return node;
 };
+// A small, local outline set. Only static paths are passed to the SVG renderer.
+const symbols = {
+  search:"M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5",
+  pin:"M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+  bookmark:"M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21Z",
+  car:"M4 11l2-6h12l2 6M2 9l2 2h16l2-2M4 11l-1 2v6h18v-6l-1-2M5 19v2m14-2v2M6 15h2m8 0h2",
+  dots:"M5 11a1 1 0 1 0 0 2 1 1 0 0 0 0-2m7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2m7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2",
+  settings:"M10 2h4l.7 2.5 2.2 1.2 2.4-.6 2 3.6-1.8 1.9v2.8l1.8 1.9-2 3.6-2.4-.6-2.2 1.2L14 22h-4l-.7-2.5-2.2-1.2-2.4.6-2-3.6 1.8-1.9v-2.8L2.7 8.7l2-3.6 2.4.6 2.2-1.2ZM15.4 12a3.4 3.4 0 1 0-6.8 0 3.4 3.4 0 0 0 6.8 0Z",
+  arrow:"M4 12h16m-7-7 7 7-7 7", x:"M6 6l12 12M18 6 6 18", plus:"M5 12h14M12 5v14", minus:"M5 12h14",
+  share:"M12 15V3M7 8l5-5 5 5M6 11H4v10h16V11h-2",
+  calendar:"M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M7 14h1m3 0h1m3 0h1m-9 3h1m3 0h1",
+  clock:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2",
+  layers:"M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5",
+  map:"M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16",
+  sidebar:"M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM10 4v16m6-11-3 3 3 3",
+  target:"M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM12 1v4m0 14v4M1 12h4m14 0h4M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
+  locate:"M3 10 21 3l-7 18-3-8Z", navigation:"M3 10 21 3l-7 18-3-8Z",
+  fit:"M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5", info:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v5m0-9v.2",
+  sliders:"M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm8 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z",
+  sort:"M7 20V4L3 8m4-4 4 4m6-4v16l-4-4m4 4 4-4",
+  down:"m6 9 6 6 6-6",up:"m6 15 6-6 6 6",right:"m9 6 6 6-6 6",
+  walk:"M15 4a1.7 1.7 0 1 1-3.4 0A1.7 1.7 0 0 1 15 4ZM5 12l2-4 5-1 4 5 4 1M12 7l-2 7 5 3 1 5M10 14l-2 5-4 2",
+  warning:"M10.5 4a1.7 1.7 0 0 1 3 0l9 15a1.7 1.7 0 0 1-1.5 2H3a1.7 1.7 0 0 1-1.5-2ZM12 9v5m0 3v.1",
+  ticket:"M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM14 5v3m0 3v2m0 3v3",
+  chat:"M5 4h14q2 0 2 2v10q0 2-2 2h-9l-6 4v-4q-1 0-1-2V6q0-2 2-2ZM8 9h8m-8 4h5",
+  trash:"M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7",
+  check:"m5 12 4 4L19 6", flag:"M5 22V4q3-3 7-1t8 0v11q-4 2-8 0t-7 1",
+  sign:"M12 2v20M3 5h15l3 3-3 3H3ZM21 14H6l-3 3 3 3h15Z"
+};
+function glyph(name) {
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  svg.setAttribute("viewBox","0 0 24 24");
+  svg.setAttribute("aria-hidden","true");
+  svg.setAttribute("class","icon");
+  const path=document.createElementNS(svg.namespaceURI,"path");
+  path.setAttribute("d",symbols[name]);
+  svg.append(path);
+  return svg;
+}
+document.querySelectorAll("[data-icon]").forEach(el=>el.prepend(glyph(el.dataset.icon)));
+function withIcon(button,name) {
+  button.prepend(glyph(name));
+  return button;
+}
+
 function line(parent, label, value) {
   if (!value) return;
   const p = make("p");
@@ -57,7 +102,9 @@ async function request(path, body, signal) {
     method: "POST", headers: {"Content-Type": "application/json"},
     body: JSON.stringify(body), signal,
   } : {signal});
-  const result = await response.json();
+  let result;
+  try { result = await response.json(); }
+  catch { throw new Error("Couldn’t read the server response. Please try again."); }
   if (!response.ok) throw Object.assign(new Error(result.error || "Search unavailable."), {
     choices: result.suggestions,
   });
@@ -90,6 +137,7 @@ function details(r, index) {
   d.id = "detail-" + index;
   const info = r.details;
   const meter = r.kind === "street_meter";
+  d.append(make("h3","Parking details"));
   if (!meter && r.name && short(r.address).toLowerCase() !== r.name.toLowerCase()) {
     const name = r.name.split(" · ")[0];
     if (!name.includes(short(r.address))) line(d, "", name);
@@ -104,8 +152,11 @@ function details(r, index) {
   if (!meter) {
     line(d, "Entrance", info.entrance);
     line(d, "Access", info.hours);
+    line(d, "Access note", info.access_note);
   }
+  if (meter) line(d,"Hours",info.hours);
   line(d, "Address", r.address);
+  if (r.badges.length) line(d,"Ranking",r.badges.join(" · "));
   if (r.comparison?.difference_cad>0) {
     const ref=r.comparison;
     const where=ref.reference_address ? " at "+short(ref.reference_address) : "";
@@ -142,6 +193,7 @@ function details(r, index) {
   if (r.status === "waived") line(d, "", "No meter fee for this stay. Check the posted parking limits.");
   if (r.status === "confirm") line(d, "", info.reason);
   if (r.status === "paid" && info.rate_note) line(d, "", info.rate_note);
+  d.append(make("h3","Restrictions & verification"));
   if (r.event_sensitive || info.event_rates)
     line(d, "Event rates", eventRate(info.event_rates) || "May replace the regular price.");
   for (const event of info.events || []) eventLine(d,event);
@@ -158,12 +210,13 @@ function details(r, index) {
     d.append(rateButton("Arrive at " + when + delay + " for " + price,
       r.later.arrival, r.id));
   }
+  d.append(make("h3","Directions"));
   line(d, "From pin", distanceLabel(r.drive_m)+" mapped drive · "+distanceLabel(r.straight_line_m)+" straight line");
   if (r.driver_m!=null) line(d,"From your location",distanceLabel(r.driver_m)+" mapped drive");
   line(d, "To " + short(data.destination.label), walkLabel(r));
   links(d, ["Walking directions", r.walk.directions_url], ["Parking pin", r.map_url], ["Rates", r.source_url]);
   const tools=make("div",undefined,"actions");
-  tools.append(action("Favourite",()=>savePlace(r)),action("Report",()=>reportForm(r)));
+  tools.append(withIcon(action("Share",shareSearch),"share"),withIcon(action("Report",()=>reportForm(r)),"flag"));
   d.append(tools);
   return d;
 }
@@ -187,22 +240,32 @@ function rowItem(r, i) {
       item.append(head);
     }
   }
-  const btn = make("button", undefined, "select");
-  const title = shortAddress(r);
-  const location = make("span", undefined, "location");
-  const meta = make("span", undefined, "meta");
-  const kind = r.status === "waived" ? "No meter fee" : r.kind === "street_meter" ? "Meter"
-    : r.station_id ? "Park station" : r.parking_type==="parkade"?"Parkade":"Lot";
-  meta.append(make("span", walkLabel(r), "walk"));
-  if (data.sort === "drive") meta.append(make("span", km(r.driving_km) + " drive"));
-  else if (!r.walk.path) meta.append(make("span", km(r.distance_km) + " away"));
-  meta.append(make("span", kind));
-  if (r.badges.length) {
-    const tags=make("span",undefined,"badges");
-    for (const label of r.badges) tags.append(make("span",label));
-    location.append(tags);
+  const title=short(r.address).split(" · ").pop();
+  const btn=action("",()=>selectRow(i),"select");
+  const heading=make("span",undefined,"spot-heading");
+  const rank=make("span",String(data.offset+i+1),"rank");
+  rank.setAttribute("aria-label","Rank "+rank.textContent);
+  heading.append(rank);
+  const award=r.badges.find(b=>b===({value:"Best Value",nearest:"Closest",cheapest:"Cheapest"})[data.sort]) || r.badges[0];
+  if (award || r.status==="waived" || r.private_site) {
+    const tag=make("span",award || (r.status==="waived"?"No meter fee":"Private site"),"badge");
+    if(award==="Best Value")tag.classList.add("value");
+    heading.append(tag);
   }
-  location.append(make("strong", title), meta);
+  const price=make("span",money(r.estimated_total_cad),"price");
+  if (Number.isFinite(r.estimated_total_cad)) {
+    price.append(make("small",r.tax_extra?"est. + tax":"est. total","extra-charge"));
+  }
+  const location=make("span",undefined,"location");
+  const meta=make("span",undefined,"meta");
+  const kind=r.status==="waived"?"No meter fee":r.kind==="street_meter"?"Street meter":
+    r.station_id?"Park station":r.parking_type==="parkade"?"Parkade":r.private_site?"Private lot":"Parking lot";
+  const walk=make("span",walkLabel(r),"walk");
+  walk.prepend(glyph("walk"));meta.append(walk);
+  if(data.sort==="drive")meta.append(make("span",km(r.driving_km)+" drive"));
+  else if(!r.walk.path)meta.append(make("span",km(r.distance_km)+" away"));
+  meta.append(make("span",kind));
+  btn.append(heading,make("strong",title,"address"),price,meta,location);
   const best=data.recommendations["Best Value"];
   if (r.budget_pick && best && canCompare(r)) {
     const delta=(Math.round(best.total*100)-Math.round(r.estimated_total_cad*100))/100;
@@ -221,34 +284,36 @@ function rowItem(r, i) {
     if (why) location.append(make("span",why,"saving trade"));
   }
   if (r.badges.includes("Best Value")) item.classList.add("best");
-  if (r.event_sensitive || r.needs_check || r.status==="confirm") {
-    const warning=r.status==="confirm"?"Confirm price before parking":r.needs_check?"Check access or fees":"Regular rate · check events";
-    location.append(make("span",warning,"caution"));
+  if (!heading.querySelector(".badge")) item.classList.add("standard");
+  const warnings=[];
+  if(r.status==="confirm")warnings.push("Confirm price before parking");
+  if(r.limited_access)warnings.push("Limited access");
+  else if(r.needs_check && !r.tax_extra)warnings.push("Check access or fees");
+  if(r.event_sensitive)warnings.push("Check event rates");
+  if(warnings.length) {
+    const warning=make("span",warnings.join(" · "),"caution");
+    warning.prepend(glyph("warning"));
+    location.append(warning);
   }
   if (r.discount) {
     const saved = r.savings_cad > 0 ? " · "+shortMoney(r.savings_cad)+" off included" : "";
     const label = r.discount.includes(",") ? "Price caps applied" : r.discount;
     location.append(make("span", label + saved, "saving"));
   }
-  const price = make("span", shortMoney(r.estimated_total_cad), "price");
-  if (r.tax_extra && r.status === "paid") price.append(make("small", "+ tax", "extra-charge"));
-  if (r.status!=="confirm" && !r.tax_extra) price.append(make("small","total","extra-charge"));
-  btn.append(make("span", String(data.offset + i + 1), "rank"), location, price);
-  btn.onclick = () => selectRow(i);
-  const toggle = make("button", undefined, "expand");
-  toggle.type = "button";
-  toggle.setAttribute("aria-label", "Details for " + title);
-  toggle.setAttribute("aria-controls", "detail-" + i);
-  toggle.onclick = () => selectRow(i, true);
-  // Build the full price chart and directions only when a row is opened.
-  const more = make("div",undefined,"extra");
-  more.id="detail-"+i;
-  more.hidden=true;
+  const save=withIcon(action("",()=>savePlace(r),"bookmark"),"bookmark");
+  save.setAttribute("aria-label","Save "+title);
+  // Assemble the long charge breakdown and comparison chart on demand.
+  const more=make("div",undefined,"extra");
+  more.id="detail-"+i;more.hidden=true;
   const commands=make("div",undefined,"row-actions");
-  const detailButton=action("Details",()=>selectRow(i,true));
+  const choose=fn=>{ if(active!==i)selectRow(i); fn(r); };
+  const detailButton=action("Details",()=>selectRow(i,true),"link expand");
   detailButton.setAttribute("aria-controls",more.id);
-  commands.append(action("Directions",()=>directions(r),"primary"),detailButton,action("Park here",()=>beginParking(r)));
-  item.append(btn, toggle, commands, more);
+  detailButton.setAttribute("aria-expanded","false");
+  detailButton.setAttribute("aria-label","Details for "+title);
+  commands.append(withIcon(action("Get directions",()=>choose(directions),"primary"),"navigation"),
+    detailButton,action("Park here",()=>choose(beginParking),"park"));
+  item.append(btn,save,commands,more);
   return item;
 }
 // Both tabs use the same route, price hierarchy and source disclosure.
@@ -372,7 +437,7 @@ function priceDifference(t) {
 function compareTip() {
   if (!notes.hidden || tips.hidden) return;
   const best=Math.max(0,...(data.reddit || []).map(t=>priceDifference(t) ?? 0));
-  tips.textContent="Community tips";
+  tips.replaceChildren(glyph("chat"),document.createTextNode("Community tips"));
   if (best>0) {
     tips.append(make("span",shortMoney(best)+" cheaper","difference"));
     tips.title="Estimated regular price compared with "+shortAddress(selected());
@@ -458,18 +523,18 @@ function showNotes(community = !!data.reddit?.length) {
 }
 function updateHeading(open) {
   const deals=open ? [] : options().filter(o=>o.budget_pick);
-  const heading=open ? "Community tips" : options().length ? options().length+
-    (deals.length?" spots":options().length===1?" parking option":" parking options") : "No matches";
-  $("stats").replaceChildren(make("b",heading));
+  const heading=open ? "Tips" : data.total===1?"1 result":data.total+" results";
+  $("stats").textContent=heading;
+  $("jumps").replaceChildren();
   if (deals.length) {
-    const jump=action(deals.length+(deals.length===1?" budget pick":" budget picks")+" ↓",()=>{
+    const jump=action(deals.length+(deals.length===1?" budget pick":" budget picks")+"",()=>{
       if (mobile()) sheet(2);
       const row=cards.querySelector(".budget-pick");
       list.scrollTop=row.offsetTop;
       row.querySelector(".select").focus({preventScroll:true});
     },"budget-jump");
-    $("stats").append(jump);
-  } else if (!open && !mobile()) $("stats").append(make("span",timeRange(data.arrival,data.departure),"stay-time"));
+    $("jumps").append(withIcon(jump,"ticket"));
+  } else if (!open && options().length) $("jumps").append(make("span",timeRange(data.arrival,data.departure),"stay-time"));
   $("summary").textContent=heading;
 }
 let communityReturn=null;
@@ -479,7 +544,8 @@ function setPanel(open) {
     if (mobile()) sheet(2);
   }
   tips.setAttribute("aria-expanded", String(open));
-  tips.textContent = open ? "Back to parking" : "Community tips";
+  tips.replaceChildren(glyph(open?"map":"chat"),document.createTextNode(open?"Back to parking":"Community tips"));
+  results.classList.toggle("community",open);
   tips.removeAttribute("title");
   $("pager").hidden=open||!$("pager").childElementCount;
   $("picks").hidden=$("context").hidden=open;
@@ -656,19 +722,33 @@ function showTiming() {
     offer("Save "+shortMoney(other.savings_cad)+" nearby",shortAddress(other)+" · "+other.walk_minutes+" min walk",
       action("Show spot",()=>tryArrival(data.arrival,other.id),"try"));
   }
-  if (primary.childElementCount) timing.append(primary);
+  // Keep a quick low-cost start. Long waits retain the destination, timing
+  // and cost context in Ways to save without crowding the selected card.
+  const alternative=later?.savings_cad>0?later:nearby;
+  const condensed=primary.childElementCount && alternative?.wait_minutes>60;
+  if (primary.childElementCount && !condensed) timing.append(primary);
   const bar=make("div",undefined,"save-tools"), quick=quickWait(r);
-  if (quick) {
+  if (condensed) {
+    const button=primary.querySelector("button");
+    const [title,description]=primary.querySelector(".time-offer").children;
+    button.title=title.textContent+" · "+description.textContent;
+    const place=alternative===nearby && !nearby.same?" nearby":" here";
+    button.textContent=atTime(alternative.arrival)+place+
+      (alternative.savings_cad?" · Save "+shortMoney(alternative.savings_cad):" · No fee");
+    button.setAttribute("aria-label","Try "+button.textContent+". "+description.textContent);
+    button.className="short-wait";
+    bar.append(button);
+  } else if (quick) {
     bar.append(action(atTime(quick.arrival)+" · Save "+shortMoney(quick.savings_cad),
       ()=>tryArrival(quick.arrival,r.id),"short-wait"));
   } else if (!primary.childElementCount && !previousTime) {
-    bar.append(make("span",r?.status==="waived"?"No meter fee":"Compare arrival times"));
+    if (r?.alternatives?.length) bar.append(action("Compare times",compareArrivals,"short-wait"));
   }
   const more=action("Ways to save",showSavings,"ways");
   more.setAttribute("aria-haspopup","dialog");
   bar.append(more);
   timing.append(bar);
-  timing.hidden=!notes.hidden;
+  timing.hidden=!notes.hidden || !r;
 }
 function selectRow(index, toggle = false, fromMap = false, initial = false) {
   const changed = active!==index;
@@ -687,13 +767,12 @@ function selectRow(index, toggle = false, fromMap = false, initial = false) {
     el.querySelector(".select").setAttribute("aria-pressed", String(i === active));
     el.querySelector(".expand").setAttribute("aria-expanded", String(i === expanded));
     el.querySelector(".extra").hidden = i !== expanded;
-    el.querySelector(".row-actions .link").textContent=i===expanded?"Less":"Details";
-    el.querySelector(".row-actions .link").setAttribute("aria-expanded",String(i===expanded));
+    el.querySelector(".expand").textContent=i===expanded?"Less":"Details";
   });
   const row = cards.children[index];
   // Keep the time offer next to its price, even when the selected spot
   // moves to a different rank after a time change.
-  if (row) row.querySelector(".row-actions").before(timing);
+  if (row) row.querySelector(".row-actions").after(timing);
   else cards.before(timing);
   showTiming();
   if ((toggle || fromMap || (changed && !initial)) && row) {
@@ -712,17 +791,21 @@ function selectRow(index, toggle = false, fromMap = false, initial = false) {
     else redraw();
   } else redraw();
 }
+function routeDistance(r) {
+  return showDrive ? (r.driver_m!=null?distanceLabel(r.driver_m)+" from your location":distanceLabel(r.drive_m)+" drive from pin") : walkLabel(r);
+}
 function updateRoute() {
   const r = selected();
+  updatePeek();
   $("route").hidden = !r;
   if (!r) return;
   $("map-address").textContent = shortAddress(r);
-  const distance = showDrive ? (r.driver_m!=null?distanceLabel(r.driver_m)+" from your location":distanceLabel(r.drive_m)+" drive from pin") : walkLabel(r);
-  $("map-distance").textContent = distance + " · " + shortMoney(r.estimated_total_cad);
+  $("map-distance").textContent=routeDistance(r);
   $("directions").href = r.walk.directions_url;
   $("directions").setAttribute("aria-label", "Walking directions from " + shortAddress(r) + " to " + data.destination.label);
   $("route-toggle").disabled = !r.road_path?.length;
   $("route-toggle").textContent = showDrive ? (r.walk.path ? "Walk" : "Hide drive") : "Drive";
+  $("route-toggle").prepend(glyph(showDrive?"walk":"car"));
   $("route-toggle").setAttribute("aria-pressed", String(showDrive));
 }
 $("route-toggle").onclick = () => { showDrive = !showDrive; updateRoute(); fit(); };
@@ -734,11 +817,15 @@ function render(focus) {
   $("bar").hidden = !options().length && tips.hidden;
   statusLine.textContent = options().length ? "" : (filters.budget===0 ? "No supported $0 stays. " : "No matching parking. ") +
     "Increase your budget, walk limit or radius. Try another arrival time or clear filters.";
-  if (!options().length && Object.keys(filters).length) statusLine.append(action("Clear all",()=>{filters={}; chips(); search();}));
+  if (!options().length) {
+    if (!$("applied").hidden) statusLine.append(action("Clear all",clearFilters));
+    statusLine.append(action("Change distance",()=>$("more").click()));
+  }
   plannerContext();
   cards.before(timing);
   cards.textContent = "";
   cards.append(...options().map(rowItem));
+  syncSaved();
   const waived = options().some(r => r.status === "waived");
   const uncertain = options().some(r => r.status === "confirm");
   $("fine").textContent = "Walks are approximate. " + (waived ? "No meter fee only where parking is permitted. Check the signs."
@@ -769,35 +856,63 @@ function render(focus) {
 
 function closeSuggestions() {
   ++suggestNumber;
+  suggestionController?.abort();
   clearTimeout(debounce);
-  suggestions.hidden = true;
+  suggestions.hidden=true;
+  address.setAttribute("aria-expanded","false");
+  address.removeAttribute("aria-busy");
+  $("clear").hidden=!address.value;
 }
-function choices(items) {
-  suggestions.textContent = "";
-  for (const item of items || []) {
-    const duplicate = items.some(o => o !== item && o.label === item.label);
-    const btn = make("button", item.label);
-    btn.type = "button";
-    if (duplicate) btn.append(make("small", item.source + " · " +
-      item.latitude.toFixed(5) + ", " + item.longitude.toFixed(5)));
-    btn.onclick = () => {
-      privatePin=false; userSearched=true;
-      const asPin = item.pin || duplicate || item.label.includes(" · ");
-      where = asPin ? {latitude: item.latitude, longitude: item.longitude} : {address: item.label};
-      address.value = chosenLabel = item.label;
-      search();
-    };
+function choices(items,quick=false) {
+  suggestions.replaceChildren();
+  function add(name,detail,icon,run){
+    const btn=withIcon(action("",run,"suggestion"),icon);
+    const text=make("span",name);
+    text.append(make("small",detail));
+    btn.append(text);
+    btn.setAttribute("role","option");
+    btn.setAttribute("aria-selected","false");
+    btn.onfocus=()=>btn.setAttribute("aria-selected","true");
+    btn.onblur=()=>btn.setAttribute("aria-selected","false");
     suggestions.append(btn);
   }
-  suggestions.hidden = !suggestions.childElementCount;
+  if (quick) add("Use my location","Set as destination","locate",()=>{closeSuggestions();$("locate").click();});
+  for (const item of items || []) {
+    const duplicate=items.some(o=>o!==item && o.label===item.label);
+    const category=item.group || ({landmark:"Landmark",address:"Address",intersection:"Intersection"})[item.source] || "Destination";
+    const support=duplicate && validPoint(item) ? item.latitude.toFixed(5)+", "+item.longitude.toFixed(5)
+      : item.nearby_address || "Vancouver, BC";
+    add(short(item.label),category+" · "+support,item.icon || "pin",()=>{
+      closeSuggestions();
+      if(item.group==="Saved" || item.group==="Recent") {reusePlace(item);return;}
+      privatePin=false; userSearched=true;
+      const asPin=item.pin || duplicate || item.label.includes(" · ");
+      where=asPin ? {latitude:item.latitude,longitude:item.longitude}:{address:item.label};
+      address.value=chosenLabel=item.label;
+      search();
+    });
+  }
+  if (!suggestions.childElementCount) {
+    const empty=make("p","No local matches. Try another address or drop a pin downtown.");
+    empty.setAttribute("role","status");
+    suggestions.append(empty);
+  }
+  suggestions.hidden=false;
+  address.setAttribute("aria-expanded","true");
+  address.removeAttribute("aria-busy");
 }
 function quickPicks() {
-  const places=recentPlaces();
-  choices([...places, ...["Rogers Arena","BC Place","Canada Place","Orpheum Theatre","Queen Elizabeth Theatre"]
-    .filter(label=>!places.some(p=>p.label===label)).map(label=>({label}))].slice(0,7));
+  const places=[...favourites().slice(0,3).map(p=>({...p,group:"Saved",icon:"bookmark"})),
+    ...recentPlaces().map(p=>({...p,group:"Recent",icon:"clock"}))];
+  choices([...places,...["Rogers Arena","BC Place","Canada Place","Orpheum Theatre","Queen Elizabeth Theatre"]
+    .filter(label=>!places.some(p=>p.label===label)).map(label=>({label,group:"Landmark"}))].slice(0,8),true);
 }
 function clearResults() {
   data = null;
+  $("stats").textContent="Parking";
+  notes.hidden=true;
+  results.classList.remove("community");
+  $("peek").replaceChildren();
   $("picks").replaceChildren(); $("context").replaceChildren(); $("pager").hidden=true;
   cards.before(timing);
   cards.textContent = "";
@@ -833,6 +948,7 @@ async function loadMore(e) {
     });
     data.options.push(...next.options);
     cards.append(fragment);
+    syncSaved();
     const scroll=list.scrollTop;
     plannerContext();
     updateHeading(!notes.hidden);
@@ -848,12 +964,12 @@ async function loadMore(e) {
 }
 async function search(offset=0, focus="", dropped=null, undo=null) {
   syncTrip();
+  chips();
   previousTime=undo;
   if (!$("filters").checkValidity()) {
     list.removeAttribute("aria-busy");
     ++searchNumber; controller?.abort(); $("go").disabled=false;
     clearResults(); statusLine.textContent="Choose a valid Vancouver arrival during 2026 or 2027.";
-    if (mobile()) {$("filters").classList.add("editing");$("trip").setAttribute("aria-expanded","true");}
     if (!$("arrival").validity.valid) editTime(); else $("filters").reportValidity();
     return;
   }
@@ -863,6 +979,7 @@ async function search(offset=0, focus="", dropped=null, undo=null) {
   controller = new AbortController();
   closeSuggestions();
   const inputText = address.value.trim();
+  if(mobile() && document.activeElement===address) address.blur();
   if (dropped) {
     // Keep the selected route and destination until the server accepts the pin.
     redraw();
@@ -890,7 +1007,7 @@ async function search(offset=0, focus="", dropped=null, undo=null) {
     clearResults();
     statusLine.textContent = "Finding parking…";
   }
-  $("go").disabled=true; list.setAttribute("aria-busy","true"); closeTrip();
+  $("go").disabled=true; list.setAttribute("aria-busy","true"); updatePeek();
   try {
     const result = await request("/api/search", input, controller.signal);
     if (current !== searchNumber) return;
@@ -911,10 +1028,11 @@ async function search(offset=0, focus="", dropped=null, undo=null) {
     pin = nextPin;
     if (dropped || inputText === address.value.trim()) {
       if (where.address) address.value = chosenLabel = dest.label;
-      address.placeholder = dest.source === "pin" ? dest.label : "Venue, address or intersection";
+      address.placeholder = dest.source === "pin" ? dest.label : "Where are you going?";
     }
-    $("mapnote").textContent = "Drag to move · Tap to drop a pin";
+    $("mapnote").hidden=true;
     syncTrip();
+    $("clear").hidden=!address.value;
     render(focus);
     if (!privatePin && userSearched) recordRecent(dest);
     if (mobile() && sheetLevel()===0 && !dropped) sheet(1);
@@ -930,7 +1048,9 @@ async function search(offset=0, focus="", dropped=null, undo=null) {
     statusLine.textContent = err.name==="TypeError"?"Local server unreachable. Check that ParkIO is running.":err.message;
     statusLine.append(action("Retry",()=>search()));
     if (driver) statusLine.append(action("Remove driving origin",()=>{driver=null;search();}));
+    statusLine.append(action("Search again",()=>{address.focus();address.select();}));
     $("mapnote").textContent = "Tap the map to set your destination";
+    $("mapnote").hidden=false;
     if (err.choices?.length && inputText === address.value.trim()) choices(err.choices);
   } finally {
     if (current===searchNumber) {
@@ -943,10 +1063,10 @@ async function search(offset=0, focus="", dropped=null, undo=null) {
 $("filters").onsubmit = e => {e.preventDefault(); userSearched=true; search();};
 for (const id of ["arrival", "duration", "radius", "event", "sort"]) $(id).onchange = () => search();
 $("info").onclick = () => $("about").showModal();
-$("about").onclick = e => {
-  if (e.target !== $("about")) return;
-  const r = e.target.getBoundingClientRect();
-  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close();
+$("clear").onclick=()=>{
+  address.value="";
+  address.focus();
+  address.dispatchEvent(new Event("input"));
 };
 address.onfocus = () => {
   if (!address.value.trim() || address.value === chosenLabel) {
@@ -960,11 +1080,13 @@ address.oninput = () => {
   ++searchNumber; controller?.abort(); $("go").disabled=false; list.removeAttribute("aria-busy");
   if (!data) statusLine.textContent="Choose a destination to search.";
   const q = address.value.trim(), seq = suggestNumber;
-  if (!q) return quickPicks();
+  if (!q) { address.placeholder="Where are you going?";return quickPicks(); }
   if (q.length < 2) return;
+  address.setAttribute("aria-busy","true");
   debounce = setTimeout(async () => {
     try {
-      const body = await request("/api/suggest?q=" + encodeURIComponent(q));
+      suggestionController=new AbortController();
+      const body = await request("/api/suggest?q=" + encodeURIComponent(q),null,suggestionController.signal);
       if (seq === suggestNumber) choices(body.suggestions);
     } catch {
       if (seq === suggestNumber) {closeSuggestions();message("Suggestions unavailable. Submit an address to retry.");}

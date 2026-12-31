@@ -16,12 +16,21 @@ def choice(k, cost, walk, **extra):
 
 
 class Scores(unittest.TestCase):
+    def test_default_balanced_ties(self):
+        options = [choice(k, 5, 1) for k in ("b", "a")] + [choice("z", 999999, 2)]
+        rows, effective, winners = ranking.rank(options, ranking.weights("balanced"))
+        self.assertEqual(set(winners.values()), {"a"})
+        self.assertEqual(effective["cost"], 4/5)
+        self.assertEqual(effective["walk"], 1/5)
+        self.assertEqual(rows[0]["score"], rows[1]["score"])
+
     def test_ties_partial_data_and_extremes(self):
+        # Exercise normalization of explicit weights, independent of Balanced's walk penalty.
         w = ranking.weights("balanced")
         for options in ([], [choice("one", 0, 2)], [choice("one", None, 1)]):
             ranking.rank(options, w)
         options = [choice(k, 5, 1) for k in ("b","a")] + [choice("z", 999999, 2)]
-        rows, effective, winners = ranking.rank(options, w)
+        rows, effective, winners = ranking.rank(options, w, profile="custom")
         self.assertEqual(set(winners.values()), {"a"})
         self.assertEqual(effective["cost"], 35/60)
         self.assertEqual(effective["walk"], 25/60)
@@ -30,7 +39,7 @@ class Scores(unittest.TestCase):
         self.assertEqual(ranking.bands(rows[:2])[5], "mid")
         self.assertEqual(ranking.bands([choice("x",0,0)])[0], "free")
         a, b = choice("a",5,2), choice("b",5,2,availability=.7,drive=12)
-        rows, effective, _ = ranking.rank([a,b],w)
+        rows, effective, _ = ranking.rank([a,b], w, profile="custom")
         self.assertGreater(b["score"], a["score"])
         self.assertAlmostEqual(sum(effective.values()),1)
         self.assertEqual(ranking.normalize([a], dict.fromkeys(w,0))["cost"],35/60)

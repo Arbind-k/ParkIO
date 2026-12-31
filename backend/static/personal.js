@@ -15,6 +15,18 @@ function field(parent,label,id,value="",type="text",max=100) {
   input.type=type; input.id=id; input.value=value??""; input.maxLength=max;
   l.append(input); parent.append(l); return input;
 }
+function syncSaved(){
+  const saved=new Set(favourites().map(p=>p.parking).filter(Boolean));
+  [...cards.children].forEach((row,i)=>{
+    const btn=row.querySelector(".bookmark");
+    if(!btn)return;
+    const r=options()[i], on=saved.has(r.id);
+    btn.classList.toggle("is-saved",on);
+    btn.title=on?"Manage saved parking":"Save parking";
+    btn.setAttribute("aria-label",btn.title+" · "+shortAddress(r));
+    btn.onclick=on?savedPanel:()=>savePlace(r);
+  });
+}
 function savePlace(r) {
   if (!r&&!data) return message("Search for a destination first.");
   const d=r||data.destination;
@@ -28,7 +40,12 @@ function savePlace(r) {
   c.append(action("Save favourite",()=>{
     const label=name.value.trim(); if(!label){name.focus();return;}
     const item={...pointOf(d),label,pin:true,parking:r?.id||null};
-    if(store.set("favourites",[item,...favourites().filter(p=>p.label!==label)].slice(0,60))) savedPanel();
+    if(store.set("favourites",[item,...favourites().filter(p=>p.label!==label)].slice(0,60))) {
+      savedPanel();
+      const notice=make("p","Saved "+label,"success");
+      notice.setAttribute("role","status");notice.prepend(glyph("check"));
+      $("panel-content").prepend(notice);
+    }
   },"primary"));
 }
 function reusePlace(p) {
@@ -43,21 +60,34 @@ function reusePlace(p) {
   search(0,p.parking||"");
 }
 function savedPanel(){
+  syncSaved();
   const c=panel("Saved places");
-  c.append(action("Save current destination",()=>savePlace(null)));
-  for (const [title,key,items] of [["Favourites","favourites",favourites()],["Recent searches","recent",recentPlaces()]]) {
+  const save=withIcon(action("Save current destination",()=>savePlace(null),"primary"),"bookmark");
+  save.disabled=!data;
+  c.append(save);
+  const all=favourites(),recent=recentPlaces();
+  const groups=[
+    ["Saved parking","bookmark",all.filter(p=>p.parking),all,"favourites","Use the bookmark on a parking card to save a spot."],
+    ["Favourite destinations","pin",all.filter(p=>!p.parking),all,"favourites","Save your destination above to return to it later."],
+    ["Recent searches","clock",recent,recent,"recent","Your recent searches will appear here."]
+  ];
+  for(const [title,icon,items,source,key,empty] of groups){
     c.append(make("h3",title));
-    if(!items.length) line(c,"","No places saved.");
-    for(const p of items){
+    if(!items.length) c.append(make("p",empty,"empty-note"));
+    for(const item of items){
       const row=make("div",undefined,"saved-row");
-      row.append(action((p.parking?"Parking · ":"")+p.label,()=>reusePlace(p)),action("Remove",()=>{
-        store.set(key,items.filter(x=>x!==p)); savedPanel();
-      }));
-      c.append(row);
+      const open=withIcon(action(item.label,()=>reusePlace(item)),icon);
+      const remove=withIcon(action("",()=>{
+        store.set(key,source.filter(x=>x!==item));savedPanel();
+      },"remove"),"x");
+      remove.setAttribute("aria-label","Remove "+item.label);
+      row.append(open,remove);c.append(row);
     }
-    if(items.length) c.append(action("Clear "+title.toLowerCase(),()=>{store.set(key,null);savedPanel();}));
+    if(items.length)c.append(action("Clear "+title.toLowerCase(),()=>{
+      const keep=source.filter(x=>!items.includes(x));store.set(key,keep.length?keep:null);savedPanel();
+    },"link danger"));
   }
-  line(c,"","Saved on this browser. GPS destinations are excluded from recent searches.");
+  line(c,"","Private to this browser. GPS destinations stay out of recent searches.");
 }
 $("saved").onclick=savedPanel;
 
@@ -145,10 +175,12 @@ function untilExpiry(s){
 function tick(){
   const b=$("session");
   b.classList.toggle("running",!!session);
-  b.textContent=session?untilExpiry(session):"My parking";
+  const label=session?untilExpiry(session):"My Parking";
+  if ($("session-label").textContent!==label) $("session-label").textContent=label;
+  b.classList.toggle("ending",!!session && session.end-Date.now()<=900000);
   if(!session)return;
   const remaining=session.end-Date.now();
-  if($("countdown"))$("countdown").textContent=untilExpiry(session);
+  if($("countdown") && $("panel").open) paintTimer(session);
   const due=session.reminders.filter(n=>!session.sent.includes(n)&&remaining<=n*60000&&n*60000<session.end-session.start);
   if(!due.length)return;
   session.sent.push(...due);
@@ -209,7 +241,7 @@ function editSession(source, editing){
     if(end!==draft.end){draft.cost=null;draft.compare=null;draft.sent=[];}
     draft.end=end;
     for (const k of ["level","stall","meter","note"])draft[k]=$("session-"+k).value.trim();
-    if(store.set("session",draft)){session=draft;tick();parkingPanel();}
+    if(store.set("session",draft)){session=draft;tick();parkingPanel();redraw();}
     else line(form,"","Could not save this session. Check local storage.");
   };
 }
@@ -231,15 +263,35 @@ async function beginParking(r){
   }catch {draft.cost=null;draft.unavailable=true;}
   if($("panel").open && c.firstChild?.textContent.startsWith("Rechecking") && n===searchNumber && !session)editSession(draft,false);
 }
+function paintTimer(s) {
+  const left=Math.max(0,s.end-Date.now());
+  const n=Math.ceil(left/1000), h=Math.floor(n/3600);
+  const text=[h,Math.floor(n/60)%60,n%60].map(x=>String(x).padStart(2,"0")).join(":");
+  const count=$("countdown");
+  count.textContent=text;
+  count.parentNode.classList.toggle("ending",left<=900000);
+  $("timer-state").textContent=left>900000?"Time remaining":left>0?"Ending soon":"Timer ended";
+  $("timer-progress").value=Math.min(1,left/(s.end-s.start));
+}
 function parkingPanel(){
   const c=panel("My parking");
   const s=session;
   if(s) {
-    const countdown=make("h3",untilExpiry(s)); countdown.id="countdown"; c.append(countdown);
-    line(c,s.label,stamp(s.start)+" – "+stamp(s.end));
-    line(c,"Estimate",s.cost===null?"Check posted prices":money(s.cost));
+    const timer=make("div",undefined,"timer");
+    const state=make("span"), count=make("strong"), meter=make("progress");
+    state.id="timer-state";count.id="countdown";meter.id="timer-progress";
+    count.setAttribute("role","timer");
+    meter.setAttribute("aria-label","Time remaining");
+    timer.append(state,count,meter,make("b",s.label));
+    c.append(timer);paintTimer(s);
+    const summary=make("dl",undefined,"visit");
+    const fact=(name,value)=>summary.append(make("dt",name),make("dd",value));
+    fact("Started",stamp(s.start));fact("Ends",stamp(s.end));
+    fact("Estimate",s.cost===null?"Check posted prices":money(s.cost)+" CAD");
+    for(const k of ["level","stall","meter","note"]) if(s[k]) fact(k[0].toUpperCase()+k.slice(1),s[k]);
+    c.append(summary);
     line(c,"",s.compare?.explanation);
-    for(const k of ["level","stall","meter","note"])if(s[k])line(c,k[0].toUpperCase()+k.slice(1),s[k]);
+    line(c,"","Keep ParkIO open for reminders. This timer cannot extend payment.");
     const find=action("Find my car",()=>{
       $("panel").close(); if(mobile())sheet(0);
       centerCar(xy(s.latitude,s.longitude));
@@ -262,11 +314,17 @@ function parkingPanel(){
       if(store.set("history",[entry,...historyRows().filter(x=>x.id!==s.id)]) && store.set("session",null)){
         session=null;tick();redraw();parkingPanel();
       }
-    },"primary"));
+    },"outline finish"));
     c.append(action("Delete without recording",()=>{
       if(store.set("session",null)){session=null;tick();redraw();parkingPanel();}
     },"link danger"));
-  } else line(c,"","Select Park here at a parking option to start a timer. Notes and session details stay in this browser.");
+  } else {
+    const empty=make("div",undefined,"empty");
+    empty.append(glyph("car"),make("h3","No active parking session"));
+    line(empty,"","Choose Park here on a result to start a timer and save your level, stall and notes on this device.");
+    empty.append(action("Explore parking",()=>{$("panel").close();if(mobile())sheet(1);},"primary"));
+    c.append(empty);
+  }
   analytics(c);
 }
 function analytics(c){
@@ -290,11 +348,12 @@ function analytics(c){
     for(const v of [month,total(group,"cost"),total(group,"actual"),total(group,"saved")])tr.insertCell().textContent=v;
   }
   c.append(t);
-  line(c,"","Estimated savings compare positive differences with the closest comparable estimate at check-in for the same stay and filters. Missing amounts are omitted. Duration uses elapsed time.");
+  line(c,"","Estimated savings compare positive differences with the shortest comparable walk at check-in for the same stay and filters. Missing amounts are omitted. Duration uses elapsed time.");
   c.append(action("Clear completed history",()=>{store.set("history",null);parkingPanel();},"link danger"));
 }
 $("session").onclick=parkingPanel;
 window.addEventListener("storage",e=>{
+  if(e.key==="parkio:v1:favourites"||e.key===null)syncSaved();
   if(e.key==="parkio:v1:session"||e.key===null){session=store.get("session",null,isActive);tick();redraw();}
 });
 setInterval(tick,1000);
