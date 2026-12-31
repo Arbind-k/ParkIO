@@ -2,15 +2,15 @@
 
 **Local parking planner for supervised testing.** Compare full-stay CAD estimates, street-based walks and mapped drives. The planner runs on your computer. The export is dated December 21, 2026. A result does not establish vacancy, legal permission, entrance access or the final bill.
 
-[Upgrade report and GitHub handoff](ParkIO_Upgrade_Report.md) · [Test results](TESTING.md) · [Privacy](PRIVACY.md)
+[UI redesign report](UI_REDESIGN_REPORT.md) · [Design system](UI_DESIGN_SYSTEM.md) · [Test results](TESTING.md) · [Privacy](PRIVACY.md)
 
-![Rogers Arena comparison showing a two-dollar parking estimate and the closest meter](verification/after/desktop.png)
+Search a destination and set a Vancouver arrival and duration. The highlighted card shows your estimated total, walk and any rate warning. **Get directions** opens the route choices. The number of results counts grouped listings. All availability is unknown.
 
-## Run on macOS in VS Code
+## Run in VS Code on macOS
 
 1. In Finder, double-click the ZIP. Open the extracted **ParkIO** folder in VS Code with **File → Open Folder**. The top level contains `backend`, `ParkIO_Cleaned_Data`, `data` and `audit`.
 2. Choose **Terminal → New Terminal**. Use a current Python 3 with the Vancouver time zone database. Python 3.12 was used for the audit. If Python is missing, install it from [python.org](https://www.python.org/downloads/macos/) and restart the terminal.
-3. Run these commands in that folder.
+3. Select **Terminal → Run Task → ParkIO – Start local server**. You can also start it from the terminal with the following commands.
 
 ```sh
 python3 --version
@@ -23,14 +23,14 @@ python3 -m backend
 ## A three-minute walkthrough
 
 1. Search for **Rogers Arena**. Set **December 28, 2026 at 10 AM**, **2 hours**, **1.5 km**, **Best Value**, with no filters or event override. With balanced preferences and no driving origin, the first stop is **605 Expo Blvd** at **$2.00**. The closest comparable stop is **$5.00**. Compare the three-minute and one-minute walk estimates. Open **Details** to see charges and terms.
-2. Try **Under $5**, remove it, then open **Filters**. Set a maximum walk, clearance or inclusive budget. The comparison count explains the grouping, weights and places that need further checks. **Next results** changes the list and map together. Select **Price map** or open **Tools → Price map by area** to compare prices for this visit.
-3. Test **Event parking** at BC Place. Ordinary totals may disappear. On a regular search, open **Tools → Compare arrival times**. Choose a different start to apply it. Try **550 Taylor Street** at **9:58 PM** for two hours. A 10 PM start can avoid a standard meter charge. The same visit starting earlier needs payment confirmation. Pay on arrival if you park earlier.
-4. Open **Directions** to see the mapped drive, return walk or external directions. **Park here** checks the current rate and lets you save a level, stall or note. End or discard the session under **My parking**. Keep the page open for reminders. **Saved** manages favourites and recent destinations. **Tools** includes appearance, sharing, local reports, a sign check and data deletion.
+2. Open **Filters** and choose **Under $5**. Choose **Apply filters**. Remove the budget pill. Try a walk limit or vehicle height. Use **Show more** to append results. Open **Price map** to compare prices or **More → Price map by area** for area summaries.
+3. Search **BC Place** and turn on **Event parking** in Filters. Compare the new access and price warnings. Clear the override. Use **More → Compare arrival times** to apply another start. Try **550 Taylor Street** at **9:58 PM** for two hours. Compare the estimate with a **10 PM** arrival. A later start is valid only if you actually arrive then.
+4. Select a card or marker and choose **Get directions** to see the drive, return walk or external directions. **Park here** checks the current rate and lets you save a level, stall or note. End or discard a session under **My Parking**. Keep the page open for reminders. **Saved** manages parking, favourites and recent searches. **More** includes appearance settings, sharing, private reports, sign checks and data deletion.
 
 ## Read the map
 
-- Tap the map, drag the coral pin, use the location arrow or select an address suggestion. On mobile, tap the trip summary to edit the time and radius. Drag the results handle or use the plus and minus buttons to change sheet height.
-- Best Value, Closest and Cheapest use a straight-line radius around the destination. Shortest walk uses the estimated walk. **Max drive** measures the road route from the destination, excluding dotted gaps. The separate driver setting in Filters can inform Best Value and Directions. Routes cannot verify sidewalk access, garage doors or temporary closures.
+- Tap the map, drag the coral pin, use the location arrow or select an address suggestion. Tap the arrival or duration to edit it. The radius is under **Filters → Distance**. On a phone, drag the handle or tap its chevrons for a summary, a half sheet or the full list. Swipe the collapsed summary sideways to compare. Lower the sheet to reveal the zoom buttons. The bottom bar opens Explore, Saved, My Parking and More.
+- Best Value, Closest and Cheapest use a straight-line radius around the destination. Shortest walk uses the estimated walk. **Shortest drive** measures the road route from the destination, excluding dotted gaps. The separate driver setting in Filters can inform Best Value and Directions. Routes cannot verify sidewalk access, garage doors or temporary closures.
 - The legacy example still works. At Rogers Arena on December 22, 2026 at 10 AM for two hours, Impark 1888 has a regular $2 estimate and a roughly 92 m mapped drive from the pin. The starting and ending gaps are about 56 m and 13 m. Review [the original route audit](audit/PRICING_AND_ROUTES.md).
 - **Check price** marks uncertain totals, including payments under five minutes or under $1 at a meter. **No meter fee** applies only to the whole requested stay. A 30-minute regular visit at 1221 Thurlow buys a full first hour. Compare actual billed time, taxes, posted signs and access terms before parking.
 - The local snapshot accepts whole minutes in 2026–27 for up to 24 hours. The March 2026 clock transition has a conservative exclusion. Use a fixed in-range date for replay. [Business rules](BUSINESS_RULES.md) explain the limits.
@@ -41,6 +41,7 @@ Open another terminal from the same project root.
 
 ```sh
 python3 -m unittest discover -s backend/tests -v
+python3 -m qa.search_contracts
 python3 ParkIO_Cleaned_Data/06_Documentation/validate.py
 curl -s http://127.0.0.1:8000/api/health | python3 -m json.tool
 curl -s http://127.0.0.1:8000/api/search \
@@ -81,6 +82,10 @@ Omit `--browser` and `--benchmark` for the numerical, dataset, unit and HTTP che
 | Empty results or an imprecise pin | Confirm the arrival and stay, move nearer the intended street, or expand the drive radius. A 422 response requires a different pin. A 409 response requires a choice. |
 | Blank map or old interface | Visit the loopback URL served by Python, then hard-refresh. The HTML file in the legacy data folder is a separate historic guide. |
 | Browser test download fails | Use the numerical suite alone or point `CHROMIUM` to a compatible installed executable. Application startup requires no browser downloads. |
+
+## Applying changes to an existing checkout
+
+Use the separate `ParkIO-UI-Redesign.patch` only if you are updating a matching checkout of the supplied version. The complete ZIP already contains the changes. See [the handoff instructions](UI_REDESIGN_REPORT.md) before applying the patch.
 
 ## Current engineering guide
 

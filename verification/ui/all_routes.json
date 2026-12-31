@@ -1,0 +1,22 @@
+{
+  "sha256": {
+    "backend/assets/roads.json.gz": "bf2275581eb6a281e1fddfba3a68eb004caff5ed689efbd273fee68a8e720350",
+    "backend/geo.py": "c7a7aa12c71c500b62e7444d908d2ad395022ab57f4eb8385d152e168ee032ed",
+    "audit/scripts/reference.py": "1ff92d1312ae270a941e3fd86089449dce26ba272097bb9148f4d2e84b31284e"
+  },
+  "cutoff_m": 12000,
+  "origins": 1260,
+  "targets": 687,
+  "target_labels": 734,
+  "pin_requests": 1250,
+  "rejected_pin_requests": 11,
+  "ordered_pairs": 865620,
+  "counts": {
+    "radius_checks": 137400,
+    "pass": 865620
+  },
+  "max_error_m": 5.4569682106375694e-12,
+  "radius_failures": 0,
+  "failures": 0,
+  "first_failures": []
+}

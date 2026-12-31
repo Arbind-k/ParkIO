@@ -1,7 +1,8 @@
 "use strict";
 // Local map uses the same projection as tools/build_city.py. All routing is server-side.
 let heatMode = false, manualView = false, heatHits=[];
-const colours = {low:"#087358", free:"#087358", mid:"#a35a06", high:"#bc4036", unknown:"#596765"};
+const colours = {low:"#007855", free:"#007855", mid:"#a65b08", high:"#bf403b", unknown:"#626f80"};
+const markerColour=r=>r.needs_check || r.status==="confirm"?colours.unknown:colours[r.colour];
 const routePath = r => showDrive ? r?.driver_path || r?.road_path : r?.walk?.path;
 function drawHeat(){
   // Colour observed cells by their median price band. Never accumulate opacity.
@@ -57,7 +58,7 @@ const gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const landTest = document.createElement("canvas").getContext("2d");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 let shore = [], extent = [4600, 5300], motion = null, pinPreview = null, mapNotice;
-let viewRevision = 0, heatView = null;
+let viewRevision = 0, heatView = null, layerSheet = null;
 function loadMap(map) {
   paths = Object.fromEntries(Object.entries(map.paths).map(([k,v]) => [k, new Path2D(v)]));
   labels = map.labels;
@@ -164,10 +165,10 @@ function fit(animate=true) {
   if (path) points.push(...path.map(p => xy(...p)));
   const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
   const x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys);
-  const top = mobile() ? Math.min(155,H*.38) : H < 420 ? 76 : 112;
+  const top = mobile()? Math.min(H*.69,$("filters").getBoundingClientRect().bottom+(H<340?52:36)) : H < 420 ? 76 : 104;
   const routeTop = $("route").hidden ? H : $("route").getBoundingClientRect().top - canvas.getBoundingClientRect().top;
-  const bottom = Math.max(mobile() ? 48 : 80, Math.min(H*.36,H-routeTop+18));
-  const side = Math.min(W*.19, mobile() || W < 495 ? 54 : 96);
+  const bottom = mobile()?Math.min(H*.19,50):Math.max(80, Math.min(H*.36,H-routeTop+18));
+  const side = Math.min(W*.21, mobile() || W < 495 ? 64 : 96);
   let z = zoomLimit(Math.min(1.32,
     (W - 2*side) / Math.max(250,x2-x1),
     (H - top - bottom) / Math.max(180,y2-y1)));
@@ -183,11 +184,15 @@ function fit(animate=true) {
 function centerPin() {
   if (!pin) return;
   takeControl();
-  camera(pin, Math.max(.65,scale));
+  const reveal=mobile() && H<340 && sheetLevel()!==0;
+  if (reveal) sheet(0);
+  camera(pin, Math.max(.65,scale),reveal?0:190);
 }
 function centerCar(p) {
   takeControl();
-  camera(p,1.2);
+  // Mobile Find my car changes the canvas size. Commit the camera first
+  // so the resize cannot interrupt the trip to the saved coordinate.
+  camera(p,1.2,mobile()?0:190);
 }
 function refreshView() {
   if (manualView || pointers.size) redraw();
@@ -196,7 +201,18 @@ function refreshView() {
 function toggleHeat() {
   heatMode=!heatMode;
   $("heat").setAttribute("aria-pressed",String(heatMode));
-  $("heat").lastChild.textContent=heatMode?"Show markers":"Price map";
+  // Give the shaded view room on short screens, and reveal the map if
+  // someone switches it on from Settings over a fully expanded list.
+  if (heatMode && mobile() && (sheetLevel()===2 || H<340 || innerHeight<=540)) {
+    layerSheet=sheetLevel();
+    sheet(0);
+  } else if (!heatMode) {
+    if (mobile() && layerSheet!==null && sheetLevel()===0) sheet(layerSheet);
+    layerSheet=null;
+  }
+  $("heat").querySelector("span").textContent=heatMode?"Show markers":"Price map";
+  $("price-layer").checked=heatMode;
+  parkingLayout=null;
   if (heatMode) {
     heatView={center,scale,manualView};
     if (!data?.heat?.length) mapHint("No prices to map. Try a wider search.");
@@ -262,18 +278,19 @@ function outsideGrid(ctx,dark) {
     };
     const grid=new Path2D(surroundings.context);
     grid.addPath(surroundings.arterial);
-    // A light halo around mapped streets indicates the neighbouring grid,
-    // without presenting the search boundary as an artificial coastline.
-    for (const w of [255,210,178,148,118,85]) {
-      paint(grid,w,dark?"#36475147":"#e4ebea55");
-    }
-    // Soften the broad halo without blurring the roads themselves.
+    // The backdrop is intentionally diffuse. Draw its wide strokes directly
+    // at the final low resolution, avoiding six full-size strokes and a readback.
     const soft=document.createElement("canvas");
     soft.width=Math.round(tile.width/12);soft.height=Math.round(tile.height/12);
     const blur=soft.getContext("2d");
-    blur.imageSmoothingQuality="high";
-    blur.drawImage(tile,0,0,soft.width,soft.height);
-    c.clearRect(left,top,width,height);
+    blur.scale(soft.width/width,soft.height/height);
+    blur.translate(-left,-top);
+    blur.lineCap=blur.lineJoin="round";
+    blur.strokeStyle=dark?"#36475176":"#e4ebea88";
+    for(const w of [228,160,96]) {
+      blur.lineWidth=w;
+      blur.stroke(grid);
+    }
     c.drawImage(soft,left,top,width,height);
     paint(surroundings.context,6,dark?"#546469a0":"#ffffffb0");
     paint(surroundings.arterial,11,dark?"#758280aa":"#fffbeaee");
@@ -301,7 +318,7 @@ function bridges(ctx,dark,size) {
     ctx.strokeStyle=tint(dark?"#34464b":"#aeb6a6");
     ctx.lineWidth=(weight+3)*size/scale;
     ctx.stroke(path);
-    ctx.strokeStyle=tint(dark?"#627071":"#fff5d5");
+    ctx.strokeStyle=tint(dark?"#627071":"#fff8e5");
     ctx.lineWidth=weight*size/scale;
     ctx.stroke(path);
   }
@@ -333,7 +350,7 @@ function mapBase() {
   ctx.drawImage(tile,-pad,-pad,width/dpr,height/dpr);
 }
 function paintMap(ctx,dark,pad) {
-  ctx.fillStyle = dark ? "#132d3a" : "#b8dbe5";
+  ctx.fillStyle = dark ? "#112f42" : "#b5ddea";
   ctx.fillRect(-pad,-pad,W+2*pad+1,H+2*pad+1);
   if (!paths) return;
   ctx.save();
@@ -353,30 +370,31 @@ function paintMap(ctx,dark,pad) {
   };
   outsideGrid(ctx,dark);
   stroke("coast",dark?"#28434b":"#d9e9e6",Math.max(2,scale*9));
-  fill("coast", dark ? "#2b3c40" : "#f7f6f1");
-  fill("blocks", dark ? "#213236" : "#e4e9e6");
-  fill("parks", dark ? "#24493e" : "#b1d9b5");
+  fill("coast", dark ? "#242f38" : "#f5f4ef");
+  fill("blocks", dark ? "#1d272f" : "#e6eae9");
+  fill("parks", dark ? "#1c453b" : "#badebf");
   const size = Math.min(1.7, Math.max(0.38, scale));
-  stroke("streets", dark ? "#405359" : "#ffffff", 7 * size);
-  stroke("paths", dark ? "#36494e" : "#fcfcf7", 4 * size);
-  stroke("major", dark ? "#46545b" : "#d9cbae", 12 * size);
-  stroke("major", dark ? "#566163" : "#fff7d7", 10 * size);
+  stroke("streets", dark ? "#435360" : "#ffffff", 7 * size);
+  stroke("paths", dark ? "#35434d" : "#fcfcf7", 4 * size);
+  stroke("major", dark ? "#46545b" : "#dad4c4", 12 * size);
+  stroke("major", dark ? "#596471" : "#fff9e7", 10 * size);
   bridges(ctx,dark,size);
   ctx.restore();
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
+  if (!$("street-labels").checked) return;
   for (const [a,b,angle,label,main] of streetLabels()) {
     const [x,y]=screen([a,b]);
     if (x < -85-pad || y < -85-pad || x > W+85+pad || y > H+85+pad) continue;
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate((angle * Math.PI) / 180);
-    ctx.font = (main ? "600 11px" : "10px") + " -apple-system, Arial, 'Liberation Sans', sans-serif";
+    ctx.font = (main ? "600 12px" : "11px") + " -apple-system, Arial, 'Liberation Sans', sans-serif";
     ctx.lineWidth = 3;
-    ctx.strokeStyle = dark ? "#2c3c40" : main ? "#fff9e1" : "#f9fbf8";
+    ctx.strokeStyle = dark ? "#26323c" : main ? "#fff9e1" : "#f9fbf8";
     ctx.strokeText(label, 0, 0);
-    ctx.fillStyle = dark ? "#d0dedd" : main ? "#696953" : "#697873";
+    ctx.fillStyle = dark ? "#d0dedd" : main ? "#555d60" : "#5b6a70";
     ctx.fillText(label, 0, 0);
     ctx.restore();
   }
@@ -434,7 +452,7 @@ function textAt(text, x, y, style, color) {
 }
 function occupied() {
   const frame = canvas.getBoundingClientRect();
-  return [$("mapnote"), $("route"), document.querySelector(".map-tools"), $("legend"), document.querySelector(".zoom"), ...(mobile()?[$("filters")]:[])].filter(n => !n.hidden)
+  return [document.querySelector(".credits"),$("mapnote"), $("route"), document.querySelector(".map-tools"), $("legend"), document.querySelector(".zoom"), ...(mobile()?[$("filters")]:[])].filter(n => !n.hidden)
     .map(n => n.getBoundingClientRect()).filter(r=>r.width && r.height).map(r => ({
       x: r.left - frame.left + r.width / 2, y: r.top - frame.top + r.height / 2, w: r.width, h: r.height,
     }));
@@ -445,7 +463,7 @@ let parkingLayout=null, zoomSettled, lastZoomAt=0;
 function parkLabels(small,font) {
   const rows=options(), first=Math.max(0,rows.length-(data?.page_size || 10));
   const extra=active<first?active:-1;
-  const key=[W,H,rows.length,extra,small].join("/");
+  const key=[W,H,rows.length,extra,small,small?active:0,!!session,heatMode].join("/");
   const same=parkingLayout?.rows===rows && parkingLayout.key===key;
   const old=same?parkingLayout:null;
   const now=performance.now();
@@ -456,7 +474,10 @@ function parkLabels(small,font) {
     zoomSettled=setTimeout(redraw,130);
   }
   if (same && (old.z===scale || now-lastZoomAt<110 || motion || pointers.size || safariPinch)) return old;
-  const cutoff=small?31:36;
+  const cutoff=small?34:40;
+  // The bottom sheet covers the lowest 12 pixels of the mobile canvas.
+  const floor=H-(mobile()?12:0);
+  const compact=mobile() && H<355;
   const [x0,y0]=screen(pin), blocks=occupied();
   if (session) {const [x,y]=screen(xy(session.latitude,session.longitude));blocks.push({x,y,w:34,h:34});}
   blocks.push({x:x0,y:y0-18,w:39,h:48});
@@ -467,7 +488,11 @@ function parkLabels(small,font) {
   const layout={rows,key,z:scale,seen:scale,offsets:new Map(),title,width,dy:null,start:now,animating:false};
   const items=[];
   for (let i=first;i<rows.length;i++) items.push(i);
-  if (extra>=0) items.push(extra);
+  if (extra>=0) items.unshift(extra);
+  if (small && items.includes(active)) {
+    items.splice(items.indexOf(active),1);
+    items.unshift(active);
+  }
   // Reserve every exact point before placing the first bubble. A later
   // parking coordinate can no longer disappear under an earlier price.
   const anchors=items.map(i=>screen(xy(rows[i].latitude,rows[i].longitude)));
@@ -487,7 +512,7 @@ function parkLabels(small,font) {
   }
   for (const i of items) {
     const item=rows[i], [px,py]=screen(xy(item.latitude,item.longitude));
-    const text=item.status==="confirm"?"?":shortMoney(item.estimated_total_cad);
+    const text=item.status==="confirm"?"?":shortMoney(item.estimated_total_cad)+(item.tax_extra?"+":"");
     const w=Math.ceil(ctx.measureText(text).width)+(small?17:44);
     const prev=old?.offsets.get(i);
     let best, minimum=Infinity;
@@ -503,7 +528,7 @@ function parkLabels(small,font) {
       const dx=j<0?prev.dx:Math.round(radius*vx);
       const dy=j<0?prev.dy:Math.round(radius*vy);
       const x=px+dx, y=py+dy;
-      const clip=inside ? Math.max(0,w/2+5-x,x+w/2+5-W)+Math.max(0,cutoff/2+5-y,y+cutoff/2+5-H) : 0;
+      const clip=inside ? Math.max(0,w/2+5-x,x+w/2+5-W)+Math.max(0,cutoff/2+5-y,y+cutoff/2+5-floor) : 0;
       let penalty=Math.hypot(dx,dy)+clip*35+(dy>0?7:0)+Math.abs(dx)*.12;
       if (j<0) penalty*=.78;
       for (const b of blocks) {
@@ -518,6 +543,9 @@ function parkLabels(small,font) {
       if (penalty<minimum) {minimum=penalty;best={dx,dy,w,text};}
       if (j>=0 && j%12===11 && minimum<=cutoff/2+14+18*Math.ceil(j/12)) break;
     }
+    // If a price would cover the search, controls, destination or another
+    // pill in a short viewport, retain the exact tappable dot and card.
+    if (i!==active && (minimum>145 || (compact && Math.hypot(best.dx,best.dy)>57))) continue;
     blocks.push({x:px+best.dx,y:py+best.dy,w,h:cutoff});
     if (prev && !reducedMotion.matches && (prev.dx!==best.dx || prev.dy!==best.dy)) {
       best.from=[prev.dx,prev.dy];
@@ -584,39 +612,42 @@ function draw() {
   if (!pin) return;
   const origin = screen(pinPreview || pin), [ox, oy] = origin;
   const r = selected();
+  const dark=document.documentElement.dataset.theme==="dark";
+  const edge=dark?"#101b24":"#ffffff", walk=dark?"#4de6b3":"#006b54";
   if (heatMode) drawHeat();
   if (!pinPreview && r && showDrive && routePath(r)?.length) {
     const end = screen(xy(r.latitude, r.longitude));
     const track = routePath(r).map(p => screen(xy(...p)));
     const start = r.driver_path && driver ? screen(xy(driver.latitude,driver.longitude)) : origin;
     if (start!==origin) circle(...start,7,"#226bc4","white");
-    linePath([start, track[0]], "#526963", 2, [3,5]);
-    linePath([track[track.length - 1], end], "#526963", 2, [3,5]);
-    linePath(track, "#fff", 8);
-    linePath(track, "#226bc4", 4.5);
+    linePath([start, track[0]], dark?"#d2dfed":"#465e74", 2.5, [1,5]);
+    linePath([track[track.length - 1], end], dark?"#d2dfed":"#465e74", 2.5, [1,5]);
+    linePath(track, edge, 8);
+    linePath(track, dark?"#75b7ff":"#2465c8", 5);
   }
   if (!pinPreview && r && !showDrive && r.walk?.path) {
     const parking = screen(xy(r.latitude, r.longitude));
     const route = r.walk.path.map(p => screen(xy(...p)));
     for (const gap of [[parking, route[0]], [route[route.length-1], origin]]) {
-      linePath(gap, "#fff", 5);
-      linePath(gap, "#147968", 3, [2, 5]);
+      linePath(gap, edge, 5);
+      linePath(gap, dark?"#ccd9e1":"#506e7e", 2.8, [1, 5]);
     }
-    linePath(route, "#fff", 8);
-    linePath(route, "#087665", 4.5);
+    linePath(route, edge, 8);
+    linePath(route, walk, 4.8, [6, 8]);
   }
   const small = H < 420 || W < 495;
-  const font = "bold 13px -apple-system, BlinkMacSystemFont, Arial, 'Liberation Sans', sans-serif";
+  const font = "bold "+(small?13:14)+"px -apple-system, BlinkMacSystemFont, Arial, 'Liberation Sans', sans-serif";
   const layout=drawMarkers(small,font);
   for (const {pt,label,dot,i} of [...markers].reverse()) {
     if (dot) continue;
     linePath([pt,label],"#ffffff",i===active?5:3.5);
-    linePath([pt,label],i===active?"#1c2d30":colours[options()[i].colour],i===active?2.75:1.8);
+    linePath([pt,label],i===active?"#1b2a36":markerColour(options()[i]),i===active?2.75:1.8);
   }
   for (const {label:[x,y], i, w, text,dot} of [...markers].reverse()) {
     if (dot) continue;
-    const fill = i===active ? "#1c2d30" : colours[options()[i].colour];
-    roundedBox(x,y,w,small?31:36,18,fill,"#fff");
+    const fill = i===active ? "#1b2a36" : markerColour(options()[i]);
+    const boost=i===active?4:0;
+    roundedBox(x,y,w+boost,small?31+boost:36+boost,18+boost/2,fill,i===active?"#fff":dark?"#9cabb4":"#fff");
     if (!small) {
       circle(x-w/2+18, y, 12, "#ffffff");
       textAt(String(data.offset+i+1), x-w/2+18,y,"bold 11px Arial",fill);
@@ -628,14 +659,14 @@ function draw() {
     ctx.font=font;
     const tw=pinPreview?Math.ceil(ctx.measureText(title).width+24):layout.width;
     const ty=oy+(pinPreview?-62:layout.dy);
-    roundedBox(ox,ty,tw,30,9,"#fff");
-    textAt(title,ox,ty,font,"#263e3b");
+    roundedBox(ox,ty,tw,30,9,dark?"#202b32":"#fff");
+    textAt(title,ox,ty,font,dark?"#f8fafc":"#263e3b");
   }
   // Draw true location dots last, including while the labels ease into
   // place after a zoom. The point itself is never interpolated or clamped.
   for (const {pt,i,dot} of [...markers].reverse()) {
-    const fill=i===active?"#1c2d30":colours[options()[i].colour];
-    if (i===active) circle(...pt,11,"#1c2d302e");
+    const fill=i===active?"#1b2a36":markerColour(options()[i]);
+    if (i===active) circle(...pt,11,"#1b2a362e");
     circle(...pt,i===active?6.5:dot?3.5:4.7,fill,"white",dot?1.3:2);
     if (i===active) circle(...pt,2.1,"white");
   }
@@ -647,8 +678,10 @@ function draw() {
   ctx.bezierCurveTo(-3, -7, -16, -16, -16, -26);
   ctx.arc(0, -26, 16, Math.PI, 2 * Math.PI);
   ctx.bezierCurveTo(16, -16, 3, -7, 0, 0);
-  ctx.fillStyle = pinPreview && !overLand(pinPreview) ? "#657571" : "#ed593a";
+  ctx.shadowBlur=9;ctx.shadowColor="#18293f55";ctx.shadowOffsetY=3;
+  ctx.fillStyle = pinPreview && !overLand(pinPreview) ? "#657571" : "#ff5a45";
   ctx.fill();
+  ctx.shadowColor="transparent";
   ctx.strokeStyle = "#fff";
   ctx.lineWidth = 2.5;
   ctx.stroke();
@@ -757,7 +790,7 @@ function dropPin(candidate) {
   }
   mapHint("");
   takeControl();
-  highlightPoint(candidate,"#ed593a");
+  highlightPoint(candidate,"#ff5a45");
   search(0,"",candidate);
 }
 function finishPointer(e,cancelled=false) {
@@ -788,8 +821,8 @@ function finishPointer(e,cancelled=false) {
   },{distance:e.pointerType==="touch"?12:8});
   if (nearest.m) {selectRow(nearest.m.i,false,true);return;}
   if (g.drag) return;
-  const hit=m=>Math.abs(m.label[0]-g.start[0])<=m.w/2+2 &&
-    Math.abs(m.label[1]-g.start[1])<=(m.dot?10:18);
+  const hit=m=>Math.abs(m.label[0]-g.start[0])<=Math.max(m.w/2+2,e.pointerType==="touch"?22:0) &&
+    Math.abs(m.label[1]-g.start[1])<=(m.dot?10:e.pointerType==="touch"?22:19);
   const marker=markers.find(m=>!m.dot && hit(m)) || markers.find(hit);
   if (marker) {selectRow(marker.i,false,true);return;}
   const heatHit=heatHits.find(h=>gap([h.x,h.y],g.start)<=h.r);

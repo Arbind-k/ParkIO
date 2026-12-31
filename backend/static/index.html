@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ParkIO · Downtown Vancouver</title>
   <link rel="icon" href="data:,">
+  <script src="/tools.js"></script>
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/planner.css">
   <script src="/app.js" defer></script>
   <script src="/map.js" defer></script>
   <script src="/controls.js" defer></script>
   <script src="/personal.js" defer></script>
-  <script src="/tools.js" defer></script>
 </head>
 <body>
   <header>
@@ -22,40 +22,34 @@
       </svg>
       <span>Park<span>IO</span></span>
     </a>
-    <span class="region">Downtown Vancouver</span>
-    <nav aria-label="Personal tools">
-      <button id="saved">Saved</button>
-      <button id="session">My parking</button>
-      <button id="tools">Tools</button>
-      <select id="theme" aria-label="Colour theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    <span class="region" data-icon="pin">Downtown Vancouver</span>
+    <nav aria-label="Main navigation">
+      <button id="explore" data-icon="map" aria-current="page">Explore</button>
+      <button id="saved" data-icon="bookmark" aria-haspopup="dialog">Saved</button>
+      <button id="session" data-icon="car" aria-haspopup="dialog"><span id="session-label">My Parking</span></button>
+      <button id="tools" data-icon="dots" aria-haspopup="dialog">More</button>
+      <button id="settings" data-icon="settings" title="Settings" aria-label="Settings" aria-haspopup="dialog"></button>
     </nav>
-    <button id="info" type="button" aria-label="About rates and distances">
-      <span>Estimates in CAD</span><span class="info-icon" aria-hidden="true">i</span>
-    </button>
   </header>
   <div id="alert" role="status" hidden><span></span><button aria-label="Dismiss message">×</button></div>
   <main>
-    <form id="filters" autocomplete="off">
-      <div class="heading"><h1><label for="address">Where are you going?</label></h1>
-        <button type="button" id="share">Share</button>
+    <form id="filters" autocomplete="off" role="search">
+      <div class="heading">
+        <h1><label for="address">Find parking</label></h1>
+        <button id="share" type="button" data-icon="share" title="Share search" aria-label="Share search"></button>
       </div>
-      <div class="searchbox">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-        <input id="address" type="search" placeholder="Venue, address or intersection" maxlength="180"
-               aria-label="Destination" aria-controls="suggestions" aria-autocomplete="list" spellcheck="false">
-        <button id="go" type="submit">Search</button>
-        <div id="suggestions" hidden></div>
+      <div class="searchbox" data-icon="search">
+        <input id="address" type="search" placeholder="Where are you going?" maxlength="180" enterkeyhint="search"
+               aria-label="Destination" role="combobox" aria-expanded="false" aria-haspopup="listbox"
+               aria-controls="suggestions" aria-autocomplete="list" spellcheck="false">
+        <button id="clear" type="button" data-icon="x" aria-label="Clear destination" hidden></button>
+        <button id="go" type="submit" class="primary" data-icon="arrow" aria-label="Search for parking"></button>
+        <div id="suggestions" role="listbox" aria-label="Destinations" hidden></div>
       </div>
-      <div class="mobile-trip">
-        <button type="button" id="mobile-arrival" class="time-button" aria-haspopup="dialog" aria-controls="time-dialog">Arrival</button>
-        <button type="button" id="trip" aria-expanded="false" aria-controls="trip-fields">Edit trip</button>
-      </div>
-      <div id="trip-fields"><div class="fields">
-        <label class="arrival-label">Arrival · Vancouver
-          <button type="button" id="open-time" class="time-button" aria-haspopup="dialog" aria-controls="time-dialog">Choose time</button>
-        </label>
+      <div id="trip-fields">
         <input type="datetime-local" id="arrival" min="2026-01-01T00:00" max="2027-12-31T23:59" aria-label="Vancouver arrival" hidden required>
-        <label>Stay<select id="duration">
+        <button type="button" id="open-time" data-icon="calendar" aria-haspopup="dialog" aria-controls="time-dialog"><span>Arrival</span></button>
+        <label class="duration" data-icon="clock"><span class="sr">Duration</span><select id="duration">
           <option value="15">15 min</option><option value="30">30 min</option>
           <option value="45">45 min</option><option value="60">1 hour</option>
           <option value="90">1½ hours</option><option value="120" selected>2 hours</option>
@@ -65,50 +59,33 @@
           <option value="540">9 hours</option><option value="600">10 hours</option>
           <option value="720">12 hours</option><option value="1440">24 hours</option>
         </select></label>
-        <label><span id="radius-label">Radius</span><select id="radius">
+      </div>
+      <div hidden><select id="radius">
           <option value="0.25">0.25 km</option><option value="0.5">0.50 km</option>
           <option value="1">1.00 km</option><option value="1.5" selected>1.50 km</option>
           <option value="3">3.00 km</option><option value="5">5.00 km</option>
           <option value="8">8.00 km</option><option value="12">12.00 km</option>
-        </select></label>
-      </div>
-      <div class="preferences">
-        <label class="check"><input type="checkbox" id="event">Event parking</label>
-        <label class="sort"><span>Sort by</span>
-          <select id="sort">
-            <option value="value" selected>Best Value</option>
-            <option value="cheapest">Cheapest</option>
-            <option value="nearest">Closest to pin</option>
-            <option value="walk">Shortest walk</option>
-            <option value="drive">Shortest drive</option>
-          </select>
-        </label>
-      </div></div>
+        </select><input type="checkbox" id="event" aria-label="Event parking"></div>
     </form>
     <section class="map" aria-label="Parking map">
       <canvas id="map" aria-label="Tap the map or drag the coral pin to set your destination. Arrow keys pan, plus and minus zoom, Home fits results and C centres the pin. You can also search by venue or address."></canvas>
       <div class="map-tools">
-        <button id="collapse" aria-label="Collapse sidebar" aria-expanded="true" title="Toggle sidebar">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16m6-11-3 3 3 3"/></svg>
-        </button>
-        <button id="heat" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>Price map</button>
+        <button id="collapse" data-icon="sidebar" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="filters results" title="Toggle sidebar"></button>
+        <button id="heat" aria-pressed="false" data-icon="layers" aria-label="Price map"><span>Price map</span></button>
         <div id="legend" aria-label="Relative prices"><span>Low / free</span><span>Mid</span><span>High</span><span>Unknown</span></div>
       </div>
-      <div id="mapnote">Drag to move · Tap to drop a pin</div>
+      <div id="mapnote" role="status">Loading map…</div>
       <div id="map-hint" role="status" hidden></div>
-      <div class="zoom">
-        <button id="locate" aria-label="Use my current location as destination" title="Use current location as destination">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 21 3l-7 18-3-8Z"/></svg></button>
-        <button type="button" id="plus" aria-label="Zoom in">+</button>
-        <button type="button" id="minus" aria-label="Zoom out">−</button>
-        <button type="button" id="recenter" title="Centre destination (C)" aria-label="Centre destination">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        </button>
-        <button type="button" id="focus" title="Fit results (Home)" aria-label="Fit results">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/>
-          </svg>
-        </button>
+      <div class="zoom" role="group" aria-label="Map controls">
+        <div>
+          <button id="locate" data-icon="locate" aria-label="Use my current location as destination" title="Use current location"></button>
+          <button id="recenter" data-icon="target" title="Centre destination (C)" aria-label="Centre destination"></button>
+        </div>
+        <div>
+          <button id="plus" data-icon="plus" aria-label="Zoom in"></button>
+          <button id="minus" data-icon="minus" aria-label="Zoom out"></button>
+          <button id="focus" data-icon="fit" title="Fit results (Home)" aria-label="Fit results"></button>
+        </div>
       </div>
       <div id="route" hidden aria-live="polite">
         <div class="route-info"><strong id="map-address"></strong><p id="map-distance"></p></div>
@@ -116,7 +93,7 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="m5 12 2-4 5-1 4 5 4 1M12 7l-2 7 5 3 1 5M10 14l-2 5-4 2" stroke-linejoin="round"/></svg>
         </a>
         <button id="route-toggle" type="button" aria-pressed="false"></button>
-        <button id="nav-open" type="button">Directions</button>
+        <button id="nav-open" type="button" data-icon="navigation" aria-label="Get directions" title="Get directions"></button>
       </div>
       <div class="credits">
         <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
@@ -125,18 +102,25 @@
     </section>
     <section id="results" aria-label="Parking options">
       <div id="sheet-nav">
-        <button id="down" aria-label="Lower results sheet">−</button>
-        <button id="handle" aria-label="Change results sheet height">Parking options</button>
-        <button id="up" aria-label="Raise results sheet">+</button>
+        <button id="down" data-icon="down" aria-label="Lower results sheet"></button>
+        <button id="handle" aria-label="Change results sheet height" aria-controls="list"></button>
+        <button id="up" data-icon="up" aria-label="Raise results sheet"></button>
       </div>
-      <div id="filter-strip"><button id="more">Filters</button><div id="chips" role="group" aria-label="Quick filters"></div>
-        <button id="slide-chips" aria-label="Scroll quick filters" type="button">›</button>
-      </div>
-      <div id="summary" class="sr" role="status"></div>
-      <div id="bar" hidden>
+      <div id="peek"></div>
+      <div id="filter-strip">
         <div id="stats"></div>
-        <button id="tips" type="button" aria-expanded="false" aria-controls="notes" hidden>Community tips</button>
+        <button id="info" data-icon="info" title="About estimates" aria-label="About rates and distances"></button>
+        <label class="sort" data-icon="sort"><span class="sr">Sort by</span><select id="sort">
+            <option value="value" selected>Best Value</option>
+            <option value="cheapest">Cheapest</option>
+            <option value="nearest">Closest to pin</option>
+            <option value="walk">Shortest walk</option>
+            <option value="drive">Shortest drive</option>
+          </select></label>
+        <button id="more" data-icon="sliders" aria-haspopup="dialog" aria-controls="advanced"><span>Filters</span></button>
       </div>
+      <div id="applied" role="group" aria-label="Active filters" hidden></div>
+      <div id="summary" class="sr" role="status"></div>
       <div id="list">
         <div id="status" role="status" aria-live="polite">Loading parking rates…</div>
         <div id="context"></div>
@@ -147,8 +131,27 @@
         <div id="notes" hidden></div>
         <p id="fine" hidden></p>
       </div>
+      <div id="bar" hidden>
+        <div id="jumps"></div>
+        <button id="tips" type="button" aria-expanded="false" aria-controls="notes" hidden>Community tips</button>
+      </div>
     </section>
   </main>
+  <dialog id="preferences" aria-labelledby="preferences-title">
+    <form method="dialog"><button aria-label="Close settings" class="close">×</button></form>
+    <h2 id="preferences-title">Settings</h2>
+    <label>Appearance<select id="theme">
+      <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
+    </select></label>
+    <h3>Map layers</h3>
+    <label class="check"><input type="checkbox" id="street-labels" checked>Street names</label>
+    <label class="check"><input type="checkbox" id="price-layer">Price map</label>
+    <p>Marker colours compare prices for this stay. They give no indication of availability.</p>
+    <button id="about-rates" class="link" data-icon="info">About rates and distances</button>
+    <h3>Privacy</h3>
+    <p>Saved places, reports and parking timers stay in this browser. Opening external directions shares the route with the provider.</p>
+    <button id="clear-storage" class="link danger" data-icon="trash">Clear local data</button>
+  </dialog>
   <dialog id="time-dialog" aria-labelledby="time-title">
     <form method="dialog"><button class="close" aria-label="Cancel time change">×</button></form>
     <h2 id="time-title">Arrival in Vancouver</h2>
@@ -203,15 +206,47 @@
   </dialog>
   <dialog id="advanced" aria-labelledby="advanced-title">
     <form method="dialog"><button class="close" aria-label="Close filters">×</button></form>
-    <h2 id="advanced-title">Parking filters</h2>
+    <h2 id="advanced-title">Filters</h2>
     <form id="custom">
+      <h3>Price</h3>
       <div class="form-grid">
-        <label>Budget (CAD)<input type="number" id="budget" step="0.01" min="0" max="10000" placeholder="Any"></label>
+        <label>Total budget (CAD)<input type="number" id="budget" step="0.01" min="0" max="10000" placeholder="Any"></label>
         <label>Price limit<select id="bound"><option value="max">Up to</option><option value="under">Under</option></select></label>
+      </div>
+      <div class="presets" id="price-presets" aria-label="Budget presets"></div>
+      <label class="check"><input type="checkbox" id="known">Only show priced stays</label>
+      <p>Budgets exclude unknown totals and prices with extra tax.</p>
+      <h3>Distance</h3>
+      <div class="form-grid">
+        <label>Measure by<select id="distance-mode"><option value="radius">Straight line</option><option value="walk">Walk</option><option value="drive">Drive from pin</option></select></label>
+        <label><span id="radius-label">Radius</span><select id="range">
+          <option value="0.25">0.25 km</option><option value="0.5">0.50 km</option>
+          <option value="1">1.00 km</option><option value="1.5" selected>1.50 km</option>
+          <option value="3">3.00 km</option><option value="5">5.00 km</option>
+          <option value="8">8.00 km</option><option value="12">12.00 km</option>
+        </select></label>
         <label>Max walk (min)<input id="minutes" type="number" step="1" min="0" max="300" placeholder="Any"></label>
         <label>Max walk (m)<input id="metres" type="number" step="1" min="0" max="20000" placeholder="Any"></label>
       </div>
       <div class="presets" id="walk-presets"></div>
+      <p id="basis-note">Walk and drive limits use the corresponding distance sort.</p>
+      <h3>Parking type</h3>
+      <label><span class="sr">Parking type</span><select id="kind">
+        <option value="all">All types</option><option value="street">Street meters</option>
+        <option value="lot">Lots &amp; garages</option><option value="parkade">Named parkades</option>
+        <option value="private">Public parking at private sites</option>
+      </select></label>
+      <label class="check"><input type="checkbox" id="open-day">Listed 24/7 access</label>
+      <label class="check"><input type="checkbox" id="card">Meters accepting credit cards</label>
+      <label class="check"><input type="checkbox" id="event-draft">Event parking</label>
+      <h3>Vehicle clearance</h3>
+      <div class="form-grid">
+        <label>Vehicle height<select id="units"><option value="m">Metres</option><option value="ft">Feet and inches</option></select></label>
+        <label id="metric">Height (m)<input id="height" type="number" step="any" min="0.1" max="6" placeholder="Any"></label>
+        <label class="imperial" hidden>Feet<input id="feet" type="number" min="0" max="19"></label>
+        <label class="imperial" hidden>Inches<input id="inches" type="number" step="any" min="0" max="11.999"></label>
+      </div>
+      <p>Only documented clearances qualify. Check your entrance and leave a safety margin.</p>
       <h3>Best Value preferences</h3>
       <select id="profile" aria-label="Ranking preference"><option value="balanced">Balanced</option><option value="money">Save Money</option><option value="walking">Minimize Walking</option><option value="driving">Minimize Driving</option><option value="custom">Custom Preferences</option></select>
       <div id="walk-choice">
@@ -226,19 +261,7 @@
       <div id="weights" hidden></div>
       <button type="button" class="link" id="driver">Use my location as driving origin</button>
       <p>Driving uses your location only when you set it. Preferences stay on this device.</p>
-      <h3>Parking and vehicle</h3>
-      <div class="form-grid">
-        <label>Parking type<select id="kind"><option value="all">All types</option><option value="street">Street meters</option><option value="lot">Lots &amp; garages</option><option value="parkade">Named parkades</option><option value="private">Public at private sites</option></select></label>
-        <label>Vehicle height<select id="units"><option value="m">Metres</option><option value="ft">Feet and inches</option></select></label>
-        <label id="metric">Height (m)<input id="height" type="number" step="any" min="0.1" max="6" placeholder="Any"></label>
-        <label class="imperial" hidden>Feet<input id="feet" type="number" min="0" max="19"></label>
-        <label class="imperial" hidden>Inches<input id="inches" type="number" step="any" min="0" max="11.999"></label>
-      </div>
-      <label class="check"><input type="checkbox" id="open-day">Listed 24/7 access</label>
-      <label class="check"><input type="checkbox" id="card">Street meters accepting credit cards</label>
-      <label class="check"><input type="checkbox" id="known">Only show priced stays</label>
-      <p>Height requires a documented clearance. Budgets exclude unpriced stays and known extra tax. Check final fees and posted vehicle limits.</p>
-      <div class="actions"><button type="button" id="reset">Clear filters</button><button class="primary">Apply</button></div>
+      <div class="actions"><button type="button" id="reset" class="link">Clear all</button><button class="primary">Apply filters</button></div>
     </form>
   </dialog>
   <dialog id="panel" aria-labelledby="panel-title">

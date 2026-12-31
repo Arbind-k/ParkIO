@@ -14,10 +14,14 @@ class Regression(unittest.TestCase):
         engine = Engine()
         fixtures = sorted(Path("verification/before").glob("case*.json"))
         self.assertEqual(len(fixtures), 6)
+        # Historical fixtures predate the bundled community data. Keep their
+        # full pricing/routing contract and check tips against the supplied build.
+        tips = json.loads((Path(__file__).parent / "fixtures/compact_tips.json").read_text())
+        self.assertEqual(set(tips), {p.name for p in fixtures})
         for path in fixtures:
             record = json.loads(path.read_text())
             new = json.loads(json.dumps(engine.search(record["request"])))
-            old = record["response"]
+            old = record["response"] | {"tips": tips[path.name]}
             for result in (old, new):
                 del result["calculation_ms"]
             self.assertEqual(new, old, path.name)

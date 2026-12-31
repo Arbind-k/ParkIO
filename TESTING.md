@@ -1,4 +1,62 @@
-# Verification report
+# ParkIO UI verification · December 30, 2026
+
+## Current results
+
+All commands below run from the directory containing `backend`. The latest evidence is in [verification/ui](verification/ui). The older folders named before and after belong to a previous upgrade. Six compact requests in the older before folder remain regression inputs.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Unmodified Python suite, supplied archive | 163 passed, 2 failed, 0 skipped | [Baseline and rerun](verification/ui/baseline.txt) |
+| Same unmodified suite, redesigned frontend | 163 passed, same 2 failed, 0 skipped | [Baseline and rerun](verification/ui/baseline.txt) |
+| Corrected Python suite | 166 passed, 0 failed, 0 skipped | [Final test log](verification/ui/tests.txt) and [line monitoring](verification/ui/lines.json) |
+| Search contracts | 6 compact and 10 planner responses identical | [Inputs and checksums](qa/search_contracts.py) and [results](verification/ui/searches.txt) |
+| Browser journeys | 86 passed | [Named assertions](verification/ui/journeys.json) |
+| Layout | 124 groups passed in 22 size and theme combinations | [Groups and empty failure lists](verification/ui/responsive.json) |
+| Data | 299 checks passed on each build. Same validator output and reconciliation. | [Validator](verification/ui/validation.csv) and [reconciliation](verification/ui/reconcile.json) |
+| Numerical audits on each build | 11,282 pricing cases, 108 ranking checks, 18 turn cases, 69,550 short meter stays and 28,469 short facility stays. Zero failures. | [Audit summary](verification/ui/numerical.txt) and [short stays](verification/ui/short_stays.json) |
+| Network solver on each build | 865,620 route pairs and 137,400 radius checks. Zero mismatches. | [Network results](verification/ui/all_routes.json) |
+| Venues and optional OCR | 7 named destination coordinates, separate Convention Centre wings and one typeset sign smoke passed on each build | [Inputs and results](verification/ui/numerical.txt) |
+
+These suites overlap. The counts should be read independently. The route audit excluded 11 requested pins during endpoint construction. It tested the bundled network. The facility script reports the existing unlinked target `easy-54`. Missing walks and unknown availability remain explicitly unavailable.
+
+## Resolving baseline failures
+
+1. `Scores.test_ties_partial_data_and_extremes` expected normalised 35/60 cost and 25/60 walk factors while implicitly exercising Balanced. The supplied Balanced policy uses four walking minutes per dollar and reports 4/5 and 1/5 at the first interval. The existing assertions now run explicitly under Custom. A new test checks the default Balanced factors, tie and winner.
+2. `Regression.test_six_compact_contracts` compared the current community tips with an older export. A recursive comparison of the six historical responses against the supplied app isolated differences to the tips arrays after removing calculation time. The original fixtures remain intact. [The additional expected tips](backend/tests/fixtures/compact_tips.json) were captured from the supplied app before editing. Every other response field retains its historical comparison.
+3. The original browser script stopped after 20 successful assertions because it expected page two to replace eight cards. The supplied app appends ten records to ten. The new assertion checks 20 distinct IDs, rank 11 at the join and matching marker count. Updated selectors use the new dialogs and sheet controls. The wheel test waits for the camera to finish zooming before checking preservation across an event toggle.
+
+The separate contract check hashes complete, key-sorted JSON from the unmodified application using the bundled inputs. Only `calculation_ms` is omitted. If an intentional data update changes a hash, compare the complete responses before updating the baseline. CPython 3.12.16 line monitoring observed 3,547 of 3,678 compiled line starts in runtime backend modules. This metric excludes JavaScript and branch coverage.
+
+## Repeat this review
+
+```sh
+python3 -m unittest discover -s backend/tests -v
+python3 -m qa.search_contracts
+python3 ParkIO_Cleaned_Data/06_Documentation/validate.py
+python3 -m qa.venues
+python3 qa/line_checks.py
+```
+
+The last command uses the CPython 3.12 monitoring API. Optional browser checks use Linux WebKitGTK 4.1, GTK, X11, XTest, Bash and curl. The supplied display helper can create an isolated Xorg display. No browser driver or package installation is required to run ParkIO itself. Choose a writable results folder outside the source tree. Run one server at a time.
+
+```sh
+bash qa/serve.sh . bash qa/display.sh python3 qa/journeys.py http://127.0.0.1:8061/ ../parkio-journeys
+bash qa/serve.sh . bash qa/display.sh python3 qa/responsive.py ../parkio-layouts
+bash qa/serve.sh . bash qa/display.sh python3 qa/screens.py ../parkio-screens
+bash qa/serve.sh . bash qa/display.sh python3 qa/measure.py http://127.0.0.1:8061 ../parkio-timing planner
+```
+
+The viewport checks cover 320×568, 375×667, 390×844, 430×932, 844×390, 768×1024, 1024×1366, 1280×720, 1440×900, 1920×1080 and 2560×1440 in both themes. They test widths, visible controls, map and pin positioning, dialog access, scrolling and sheet states. The journeys also exercise 150% zoom, pointer input, keyboard suggestions, stored selections, GPS refusal, sharing, failures, retry and superseded queries. Location and notification permission outcomes use controlled browser substitutes. Session form inputs and expiry tests are local test data.
+
+For numerical scripts, use the optional audit requirements and commands in the archived reproduction section below. The host had SciPy and pyproj but lacked Shapely. Temporary copies moved the Shapely import inside the unused polygon helper to run the turn and all-routes scripts. Neither script needed that helper. The repository audit code is unchanged. The price, ranking, routing and short-stay outputs agreed across builds, including decompressed rows. The external map handoffs, live road conditions, device GPS, real mobile keyboards, browser notification delivery, assistive technology and device-specific browser behaviour need separate checks.
+
+[Performance and scope](UI_REDESIGN_REPORT.md) · [Before and after timing data](verification/ui/performance.json)
+
+---
+
+# Archived verification from the previous upgrade
+
+The remaining notes refer to the older release and its original counts. Use the results above for this UI redesign.
 
 The original and updated copies were exercised separately on the same local Linux host. The attached archive had no Git metadata. The five legacy test modules and the package file present in the supplied backend/tests directory were left untouched. The original tests passed before the changes and are included in the final result.
 

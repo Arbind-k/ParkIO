@@ -1,0 +1,113 @@
+before
+prices
+11282 0 []
+
+rank
+Rank 108 0
+
+target_turns
+Challenged 18 different-way turn cases. Failures 0
+
+short_stays
+{
+  "meter": {
+    "meters": 535,
+    "per_meter": 130,
+    "cases": 69550,
+    "counts": {
+      "meter_minimum_unconfirmed": 27664,
+      "failed": 0,
+      "meter_estimate": 39746,
+      "off_hours_only": 2140
+    }
+  },
+  "facility": {
+    "locations": 128,
+    "targets": 169,
+    "unlinked": [
+      "easy-54"
+    ],
+    "counts": {
+      "cases": 28469,
+      "withheld": 7672,
+      "failed": 0,
+      "estimated": 20718,
+      "check_price": 79
+    },
+    "comparison_cases": 2394,
+    "changed_cases": 74,
+    "changed_sites": 40,
+    "reduced_cases": 63,
+    "reduced_sites": 39
+  }
+}
+
+venues
+BC Place 49.276703 -123.112129
+Rogers Arena 49.277919 -123.109019
+Vancouver Convention Centre East 49.288332 -123.112568
+Vancouver Convention Centre West 49.28894 -123.115826
+Queen Elizabeth Theatre 49.280313 -123.113161
+Orpheum Theatre 49.280165 -123.1206
+Canada Place 49.2878273 -123.1124309
+East or West choice required
+
+ocr
+200 {'text': 'NO PARKING'}
+
+after
+prices
+11282 0 []
+
+rank
+Rank 108 0
+
+target_turns
+Challenged 18 different-way turn cases. Failures 0
+
+short_stays
+{
+  "meter": {
+    "meters": 535,
+    "per_meter": 130,
+    "cases": 69550,
+    "counts": {
+      "meter_minimum_unconfirmed": 27664,
+      "failed": 0,
+      "meter_estimate": 39746,
+      "off_hours_only": 2140
+    }
+  },
+  "facility": {
+    "locations": 128,
+    "targets": 169,
+    "unlinked": [
+      "easy-54"
+    ],
+    "counts": {
+      "cases": 28469,
+      "withheld": 7672,
+      "failed": 0,
+      "estimated": 20718,
+      "check_price": 79
+    },
+    "comparison_cases": 2394,
+    "changed_cases": 74,
+    "changed_sites": 40,
+    "reduced_cases": 63,
+    "reduced_sites": 39
+  }
+}
+
+venues
+BC Place 49.276703 -123.112129
+Rogers Arena 49.277919 -123.109019
+Vancouver Convention Centre East 49.288332 -123.112568
+Vancouver Convention Centre West 49.28894 -123.115826
+Queen Elizabeth Theatre 49.280313 -123.113161
+Orpheum Theatre 49.280165 -123.1206
+Canada Place 49.2878273 -123.1124309
+East or West choice required
+
+ocr
+200 {'text': 'NO PARKING'}

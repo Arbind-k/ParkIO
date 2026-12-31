@@ -1,5 +1,12 @@
 "use strict";
+// This file loads before the stylesheets. Resolve the saved theme before first paint.
+try {
+  const saved=JSON.parse(localStorage.getItem("parkio:v1:theme"));
+  document.documentElement.dataset.theme=["light","dark"].includes(saved)
+    ? saved : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+} catch { /* The storage helper reports inaccessible or malformed settings after startup. */ }
 async function start() {
+  $("mapnote").hidden=false;
   try {
     const [meta, map] = await Promise.all([request("/api/health"), request("/api/map")]);
     zoneOffsets=meta.vancouver_offsets||[];
@@ -7,10 +14,12 @@ async function start() {
     $("arrival").value = meta.default_arrival;
     $("snapshot").textContent = "Latest source check in this snapshot · " + meta.data_date + ".";
     loadMap(map);
+    $("mapnote").hidden=true;
     address.value = where.address;
     restoreShare();
     await search(0,pendingFocus);
   } catch (err) {
+    $("mapnote").textContent="Map unavailable";
     statusLine.textContent = "Could not load ParkIO. Check the local server and retry.";
     statusLine.append(action("Retry",start));
   }
@@ -155,18 +164,13 @@ function signPanel(){
     result.replaceChildren(...analyseSign(box.value,data.arrival,data.duration_minutes).map(t=>make("p",t)));
   },"primary"),result);
 }
-$("tools").onclick=()=>{
-  const c=panel("Parking tools");
-  const theme=$("theme").cloneNode(true);
-  theme.id="choose-theme";theme.value=$("theme").value;
-  theme.onchange=()=>{$("theme").value=theme.value;$("theme").onchange();};
-  const label=make("label","Appearance");label.append(theme);c.append(label);
-  for(const [name,run] of [["Share current search",shareSearch],["Ways to save",showSavings],["Compare arrival times",()=>{
+function compareArrivals(){
     if(!selected())return;
     const body=panel("Compare arrival times");
     line(body,"",shortAddress(selected()));
     const chart=priceChart(selected());chart.open=true;chart.querySelector("summary").hidden=true;body.append(chart);
-  }],["Price map by area",()=>{
+}
+function areaPrices(){
     const body=panel("Prices by area");
     line(body,"","Median comparable estimate per area for the current stay and filters. Counts refer to stops, not vacancies.");
     const areas=new Map();
@@ -180,22 +184,56 @@ $("tools").onclick=()=>{
       const mid=(values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2;
       line(body,area,money(mid)+" · "+values.length+" stops");
     }
-  }],["Check a parking sign",signPanel],["Review local reports",reviewReports],["About rates and distances",()=>{
-    $("panel").close();$("about").showModal();
-  }]]){
-    const row=make("div",undefined,"saved-row"),b=action(name,run);
-    if(name.startsWith("Compare")&&!selected())b.disabled=true;
-    row.append(b);c.append(row);
-  }
-  line(c,"",calendarLoaded?"Local calendar loaded. Check event rates.":"No live event feed. Use Event parking for event-sensitive rates.");
-  line(c,"Privacy","External map links share coordinates only when opened. Saved places, timers and reports stay in this browser.");
-  c.append(action("Clear local data",()=>{
+}
+function clearLocalData(){
     const body=panel("Clear local data?");
     line(body,"","This ends your timer and removes local history, favourites, preferences and reports.");
     body.append(action("Delete from this browser",()=>{
       const ok=["session","reports","recent","favourites","history","preferences","theme"].map(k=>store.set(k,null)).every(Boolean);
       if(ok) location.reload();
     },"link danger"));
-  },"link danger"));
-};
-start();
+}
+function settingsPanel(){
+  $("panel").close();
+  $("price-layer").checked=heatMode;
+  $("preferences").showModal();
+}
+function morePanel(){
+  const c=panel("More");
+  const tool=(name,icon,fn,enabled=true)=>{
+    const b=withIcon(action(name,fn,"tool"),icon);
+    b.disabled=!enabled;
+    b.append(glyph("right"));
+    c.append(b);
+  };
+  tool("Settings","settings",settingsPanel);
+  c.append(make("h3","Plan your visit"));
+  tool("Ways to save","ticket",showSavings,!!data);
+  tool("Compare arrival times","clock",compareArrivals,!!selected());
+  tool("Price map by area","layers",areaPrices,!!data);
+  tool("Share current search","share",shareSearch,!!data);
+  c.append(make("h3","Local information"));
+  tool("Community tips","chat",()=>{
+    $("panel").close();
+    if (document.body.classList.contains("collapsed")) $("collapse").click();
+    setPanel(true);
+  },!!data && !tips.hidden);
+  tool("Check a parking sign","sign",signPanel,!!data);
+  tool("Review local reports","flag",reviewReports);
+  tool("About rates and distances","info",()=>{$("panel").close();$("info").click();});
+  line(c,"",calendarLoaded?"Local calendar loaded. Confirm event prices on site.":
+    "Downtown Vancouver · No live event feed. Select Event parking in Filters to check affected rates.");
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  $("tools").onclick=morePanel;
+  $("settings").onclick=settingsPanel;
+  $("clear-storage").onclick=()=>{$("preferences").close();clearLocalData();};
+  $("about-rates").onclick=()=>{$("preferences").close();$("info").click();};
+  $("price-layer").onchange=toggleHeat;
+  $("street-labels").onchange=()=>{baseCache=null;redraw();};
+  const logo=document.querySelector(".brand svg").cloneNode(true);
+  logo.classList.add("mobile-brand");
+  document.querySelector(".searchbox").prepend(logo);
+  $("go").append(glyph("search"));
+  start();
+});

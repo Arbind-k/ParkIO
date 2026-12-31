@@ -1,5 +1,5 @@
 "use strict";
-const mobile = () => matchMedia("(max-width: 760px), (max-height: 540px)").matches;
+const mobile = () => matchMedia("(max-width: 820px), (max-height: 540px)").matches;
 const action = (label, run, cls = "link") => {
   const button = make("button", label, cls);
   button.type = "button";
@@ -17,6 +17,8 @@ function panel(title) {
   content.replaceChildren();
   if (!$("panel").open) $("panel").showModal();
   $("panel").scrollTop = 0;
+  $("panel-title").tabIndex=-1;
+  $("panel-title").focus({preventScroll:true});
   return content;
 }
 const store = {
@@ -48,7 +50,15 @@ const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 $("theme").value = store.get("theme","system",v => ["dark","light","system"].includes(v));
 function restyle() {
   const choice = $("theme").value;
-  document.documentElement.dataset.theme = choice === "system" ? (systemTheme.matches ? "dark" : "light") : choice;
+  const theme=choice==="system"?(systemTheme.matches?"dark":"light"):choice;
+  const root=document.documentElement;
+  if(root.dataset.theme!==theme) {
+    // Switch foregrounds and backgrounds together, including nested surfaces.
+    root.classList.add("theme-change");
+    root.dataset.theme=theme;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove("theme-change")));
+    if(!reducedMotion.matches)document.body.animate([{opacity:.94},{opacity:1}],{duration:130});
+  }
   redraw();
 }
 systemTheme.addEventListener("change", restyle);
@@ -70,42 +80,77 @@ function rankingInput() {
     ...(profile==="balanced"?{minutes_per_dollar:minutesPerDollar}:{})};
 }
 let filters = {}, driver = null, pendingDriver, driverRequest=0, privatePin = false, pendingFocus = "";
-const presetChips = [
-  ["Free parking",{budget:0}], ...[5,10,20].map(n=>["Under $" + n,{budget:n,under:true}]),
-  ["5 min walk",{walk_minutes:5}],["10 min walk",{walk_minutes:10}],
-  ["Street meters",{type:"street"}],["Parking lots",{type:"lot"}],["24/7",{open_24h:true}]
-];
-function chips() {
-  const group = $("chips"), used = new Set();
-  const scroll = group.scrollLeft;
-  group.replaceChildren();
-  const switchChip = (name, values, active) => {
-    const b = action(name, () => {
-      for (const k of Object.keys(values)) delete filters[k];
-      if ("budget" in values) delete filters.under;
-      if (!active) Object.assign(filters,values);
-      chips(); search();
-      Array.from(group.children).find(el=>el.textContent===name)?.focus({preventScroll:true});
-    },"chip");
-    b.setAttribute("aria-pressed",String(active));
-    group.append(b);
-  };
-  for (const [name, values] of presetChips) {
-    const on = Object.entries(values).every(([k,v]) => filters[k]===v)
-      && (!("budget" in values) || !!values.under === !!filters.under);
-    if (on) Object.keys(values).forEach(k=>used.add(k));
-    switchChip(name,values,on);
-  }
-  const labels = {budget:(filters.under?"Under ":"Up to ")+money(filters.budget),
-    walk_minutes:filters.walk_minutes+" min walk",walk_metres:filters.walk_metres+" m walk",
-    height_m:"Height "+filters.height_m+" m",type:filters.type==="private"?"Public at private sites":"Parkades",known_price:"Priced only",card:"Card meters"};
-  for (const [k,v] of Object.entries(filters)) if (!used.has(k) && k!=="under") switchChip(labels[k],{[k]:v},true);
-  const n = Object.keys(filters).filter(k=>k!=="under").length;
-  $("more").textContent = "Filters" + (n ? " ("+n+")" : "");
-  if (n) group.prepend(action("Clear all",()=>{filters={};chips();search();},"chip clear"));
-  group.scrollLeft = scroll;
+const distanceMode=()=>["walk","drive"].includes($("sort").value)?$("sort").value:"radius";
+function clearFilters() {
+  filters={}; driver=null;
+  $("radius").value="1.5"; $("event").checked=false;
+  chips(); search();
 }
-for (const n of [2,5,10,15,20]) $("walk-presets").append(action(n+" min",()=>{$("minutes").value=n;},"chip"));
+function chips() {
+  const group=$("applied");
+  group.replaceChildren();
+  function remove(label,reset) {
+    const button=action(label,()=>{
+      reset(); chips(); search();
+      (group.querySelector("button")||$("more")).focus({preventScroll:true});
+    },"chip");
+    button.setAttribute("aria-label","Remove "+label);
+    button.append(glyph("x"));
+    group.append(button);
+  }
+  const labels={
+    budget:filters.budget===0 && !filters.under?"Free parking":(filters.under?"Under ":"Up to ")+shortMoney(filters.budget),
+    walk_minutes:filters.walk_minutes+" min walk",walk_metres:filters.walk_metres+" m walk",
+    height_m:"Height "+filters.height_m+" m",
+    type:{street:"Street meters",lot:"Lots & garages",parkade:"Parkades",private:"Private sites"}[filters.type],
+    known_price:"Priced only",card:"Card meters",open_24h:"24/7"
+  };
+  // Keep a filter and its modifier (e.g. an exclusive upper bound) together.
+  for (const k of Object.keys(filters)) if (k!=="under") remove(labels[k],()=>{
+    delete filters[k];
+    if (k==="budget") delete filters.under;
+  });
+  if ($("event").checked) remove("Event parking",()=>{$("event").checked=false;});
+  if ($("radius").value!=="1.5") remove(
+    {radius:"Radius",drive:"Max drive",walk:"Max walk"}[distanceMode()]+" "+$("radius").value+" km",
+    ()=>{$("radius").value="1.5";});
+  if (driver) remove("Driving origin",()=>{driver=null;});
+  const count=group.childElementCount;
+  group.hidden=!count;
+  $("more").querySelector("span").textContent="Filters"+(count?" ("+count+")":"");
+  if (count) group.append(action("Clear all",clearFilters,"clear link"));
+}
+function presets(group,values,field,label) {
+  for(const n of values) {
+    const b=action(label(n),()=>{
+      $(field).value=b.getAttribute("aria-pressed")==="true"?"":n;
+      if (field==="budget") $("bound").value=n?"under":"max";
+      syncPresets();
+    },"chip");
+    b.dataset.value=n;
+    $(group).append(b);
+  }
+}
+function syncPresets(){
+  for(const [id,field] of [["price-presets","budget"],["walk-presets","minutes"]]){
+    for(const b of $(id).children) {
+      const on=$(field).value!=="" && +$(field).value===+b.dataset.value &&
+        (field!=="budget" || ($("bound").value==="under")===!!+b.dataset.value);
+      b.setAttribute("aria-pressed",String(on));
+    }
+  }
+}
+presets("price-presets",[0,5,10,20],"budget",n=>n?"Under $"+n:"Free parking");
+presets("walk-presets",[2,5,10,15,20],"minutes",n=>n+" min");
+$("distance-mode").onchange=()=>{
+  const mode=$("distance-mode").value;
+  $("radius-label").textContent={drive:"Max drive",walk:"Max walk",radius:"Search radius"}[mode];
+  $("basis-note").textContent={
+    drive:"Uses Shortest drive. The limit starts at the destination pin and excludes dotted gaps.",
+    walk:"Uses Shortest walk. The limit follows the estimated walking route.",
+    radius:"Best Value, Cheapest and Closest use a straight-line radius. For a drive limit, choose Drive from pin."
+  }[mode];
+};
 for (const [k,name] of Object.entries({cost:"Stay cost",walk:"Walking time",drive:"Drive distance",availability:"Availability · unavailable"})) {
   const label=make("label",name), control=make("input"), output=make("output");
   control.type="range"; control.min=0; control.max=100; control.id="weight-"+k;
@@ -161,6 +206,11 @@ function fillForm(f) {
 }
 $("more").onclick=()=>{
   fillForm(filters);
+  $("range").value=$("radius").value;
+  $("event-draft").checked=$("event").checked;
+  $("distance-mode").value=distanceMode();
+  $("distance-mode").onchange();
+  syncPresets();
   $("tolerance").value=preferences.minutesPerDollar; $("tolerance").oninput();
   $("profile").value=preferences.profile; $("profile").onchange();
   for (const [k,v] of Object.entries(preferences.weights)) {
@@ -169,7 +219,12 @@ $("more").onclick=()=>{
   pendingDriver=driver; updateDriver();
   $("advanced").showModal(); $("advanced").scrollTop=0;
 };
-$("reset").onclick=()=>fillForm({});
+$("reset").onclick=()=>{
+  fillForm({}); pendingDriver=null; driverRequest++; updateDriver();
+  $("range").value="1.5";$("event-draft").checked=false;
+  $("distance-mode").value="radius";$("distance-mode").onchange();
+  $("inches").setCustomValidity("");syncPresets();
+};
 $("custom").onsubmit=e=>{
   e.preventDefault();
   const f={};
@@ -192,9 +247,13 @@ $("custom").onsubmit=e=>{
   const minutesPerDollar=+$("tolerance").value;
   preferences={profile,minutesPerDollar,weights:Object.fromEntries(Object.keys(defaultPrefs.weights).map(k=>[k,+$("weight-"+k).value]))};
   store.set("preferences",preferences);
+  $("event").checked=$("event-draft").checked;
+  $("radius").value=$("range").value;
+  const mode=$("distance-mode").value;
+  if (mode!==distanceMode()) $("sort").value=mode==="radius"?"value":mode;
   filters=f; driver=pendingDriver; $("advanced").close(); chips(); search();
 };
-$("custom").oninput=()=> $("inches").setCustomValidity("");
+$("custom").oninput=()=>{$("inches").setCustomValidity("");syncPresets();};
 function position(done, error) {
   if (!navigator.geolocation) return error("Location unavailable. Enter a venue or drop a pin.");
   navigator.geolocation.getCurrentPosition(p=>done({latitude:p.coords.latitude,longitude:p.coords.longitude}),
@@ -216,44 +275,138 @@ $("locate").onclick=()=>{
     chosenLabel=address.value=""; search();
   },message);
 };
+// The results scroller owns vertical swipes. The handle captures its own pointer
+// so a drag across the map never turns into a pin drop or a map pan.
+const sheetLevel=()=>Number(document.body.dataset.sheet);
+const results=$("results");
 function sheet(position) {
   const level=Math.max(0,Math.min(2,position));
   document.body.dataset.sheet=level;
   $("down").disabled=level===0;
   $("up").disabled=level===2;
-  $("handle").textContent=level===0?"Show parking":level===2?"Show map":"Parking options";
-  if (level===2) closeTrip();
-  // The canvas resize observer updates the view after layout.
+  $("handle").setAttribute("aria-label",["Expand parking results","Show all results","Show map"][level]);
+  if (level===0 && !notes.hidden && data) {
+    communityReturn=null;
+    setPanel(false);
+  }
+  updatePeek();
 }
-const sheetLevel=()=>Number(document.body.dataset.sheet);
 $("down").onclick=()=>sheet(sheetLevel()-1);
 $("up").onclick=()=>sheet(sheetLevel()+1);
+const handle=$("handle");
+handle.onkeydown=e=>{
+  const position={ArrowUp:sheetLevel()+1,ArrowDown:sheetLevel()-1,Home:0,End:2}[e.key];
+  if (position!==undefined){e.preventDefault();sheet(position);}
+};
+handle.onclick=e=>{if (!e.detail) sheet((sheetLevel()+1)%3);};
 let dragStart=null;
-$("handle").onpointerdown=e=>{
-  dragStart=e.clientY; $("handle").setPointerCapture(e.pointerId);
-};
-$("handle").onpointercancel=()=>dragStart=null;
-$("handle").onpointerup=e=>{
-  if (dragStart===null) return;
-  const dy=dragStart-e.clientY;
+function stopDrag(){
   dragStart=null;
-  if (Math.abs(dy)>18) sheet(sheetLevel()+Math.sign(dy)*(Math.abs(dy)>innerHeight*.48?2:1));
-  else sheet((sheetLevel()+1)%3);
-};
-$("handle").onclick=e=>{if (e.detail===0) sheet((sheetLevel()+1)%3);};
-function closeTrip(){
-  $("filters").classList.remove("editing");
-  $("trip").setAttribute("aria-expanded","false");
+  results.classList.remove("dragging");
+  results.style.removeProperty("height");
 }
-$("trip").onclick=()=>{
-  if (sheetLevel()===2) sheet(1);
-  $("trip").setAttribute("aria-expanded",String($("filters").classList.toggle("editing")));
+handle.onpointerdown=e=>{
+  if(e.button!==0 || dragStart)return;
+  handle.setPointerCapture(e.pointerId);
+  dragStart={id:e.pointerId,y:e.clientY,h:results.offsetHeight,t:e.timeStamp,last:e.clientY,speed:0};
 };
+handle.onpointermove=e=>{
+  const d=dragStart;
+  if (!d || d.id!==e.pointerId) return;
+  const dt=e.timeStamp-d.t;
+  if (dt>0) d.speed=(d.last-e.clientY)/dt;
+  d.last=e.clientY;d.t=e.timeStamp;
+  const delta=d.y-e.clientY;
+  if (Math.abs(delta)<4 && !results.classList.contains("dragging"))return;
+  results.classList.add("dragging");
+  const max=innerHeight-$("filters").getBoundingClientRect().bottom-document.querySelector("header").offsetHeight;
+  results.style.height=Math.max(76,Math.min(max,d.h+delta))+"px";
+};
+handle.onpointercancel=handle.onlostpointercapture=stopDrag;
+handle.onpointerup=e=>{
+  const d=dragStart;
+  if (!d || d.id!==e.pointerId)return;
+  const dy=d.y-e.clientY;
+  const speed=e.timeStamp-d.t<100?d.speed:0;
+  const step=Math.abs(dy)>innerHeight*.50?2:Math.abs(dy)>36 || Math.abs(speed)>.34?1:0;
+  sheet(Math.abs(dy)<5?(sheetLevel()+1)%3:sheetLevel()+Math.sign(dy)*step);
+  stopDrag();
+};
+function updatePeek(){
+  const peek=$("peek");
+  if (!mobile() || sheetLevel()!==0) return;
+  peek.replaceChildren();
+  const r=selected();
+  if (!r) {
+    peek.append(action(list.hasAttribute("aria-busy")?"Finding parking…":"Show results",()=>sheet(1)));
+    return;
+  }
+  const info=action("",()=>{
+    sheet(1);
+    list.scrollTop=cards.children[active].offsetTop;
+  },"peek-summary");
+  const label=make("span"), value=make("span",money(r.estimated_total_cad),"peek-price");
+  label.append(make("strong",shortAddress(r)),make("small",showDrive?routeDistance(r):walkLabel(r)));
+  value.append(make("small",r.tax_extra?"+ tax":r.status==="confirm"?"Check signs":"est. total"));
+  info.append(label,value);
+  const nav=withIcon(action("",()=>directions(r),"primary"),"navigation");
+  nav.setAttribute("aria-label","Get directions to "+shortAddress(r));
+  peek.append(info,nav);
+  if (r.event_sensitive || r.needs_check) peek.append(make("small",r.needs_check?"Check access or fees":"Check event rates","peek-notice"));
+}
+let swipe=null, ignoreTap=false;
+$("peek").onpointerdown=e=>{swipe=[e.clientX,e.clientY];ignoreTap=false;};
+$("peek").onpointercancel=()=>{swipe=null;};
+$("peek").onpointerup=e=>{
+  if (!swipe || !selected()) return;
+  const dx=e.clientX-swipe[0],dy=e.clientY-swipe[1];
+  swipe=null;
+  if (Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.4) {
+    ignoreTap=true;
+    selectRow((active-Math.sign(dx)+options().length)%options().length);
+  }
+};
+$("peek").addEventListener("click",e=>{if(ignoreTap && e.detail)e.stopPropagation();ignoreTap=false;},true);
 $("collapse").onclick=()=>{
   const hidden=document.body.classList.toggle("collapsed");
   $("collapse").setAttribute("aria-expanded",String(!hidden));
   $("collapse").setAttribute("aria-label",hidden?"Show sidebar":"Collapse sidebar");
+  // Keep the same camera through the width transition.
+  manualView=true;
 };
+$("explore").onclick=()=>{
+  if (!notes.hidden && data) setPanel(false);
+  sheet(sheetLevel()===2?1:0);
+};
+function syncViewport(){
+  stopDrag();
+  const viewport=window.visualViewport;
+  const keyboard=viewport && viewport.scale===1 && viewport.height<innerHeight*.78;
+  document.body.classList.toggle("keyboard",!!keyboard);
+  document.documentElement.style.setProperty("--viewport",keyboard?viewport.height+"px":"100dvh");
+  if (mobile() && document.body.classList.contains("collapsed")) $("collapse").click();
+  updatePeek();
+}
+window.addEventListener("resize",syncViewport);
+window.visualViewport?.addEventListener("resize",syncViewport);
+function tabState(id){
+  for (const button of document.querySelectorAll("nav button")) {
+    if (button.id===id) button.setAttribute("aria-current","page");
+    else button.removeAttribute("aria-current");
+  }
+}
+for (const dlg of document.querySelectorAll("dialog")) {
+  dlg.addEventListener("close",()=>{if(!document.querySelector("dialog[open]"))tabState("explore");});
+  dlg.addEventListener("click",e=>{
+    if (e.target!==dlg) return;
+    const r=dlg.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();
+  });
+}
+document.querySelector("nav").addEventListener("click",e=>{
+  const b=e.target.closest("button");
+  if (b && b.id!=="explore") tabState(b.id);
+});
 sheet(1);
 chips();
 
@@ -329,8 +482,11 @@ function external(point,mode="driving",origin=null) {
 function directions(r) {
   if(!r)return;
   const content=panel("Directions");
-  line(content,"Parking",shortAddress(r)); line(content,"Entrance",r.details.entrance);
-  line(content,"","This pin is approximate. Confirm the entrance, street side and gate hours.");
+  line(content,"Parking",shortAddress(r));
+  line(content,"",walkLabel(r)+(r.driver_m!=null?" · "+distanceLabel(r.driver_m)+" drive from your location":
+    r.road_path?.length?" · "+distanceLabel(r.drive_m)+" drive from pin":""));
+  line(content,"Entrance",r.details.entrance);
+  line(content,"","Dotted ends are estimated connections. Confirm the entrance, street side and gate hours.");
   const choose=drive=>{
     $("panel").close(); showDrive=drive;
     if(mobile()) sheet(0);
@@ -349,15 +505,6 @@ function directions(r) {
   line(content,"","External links send route endpoints to the selected provider.");
 }
 $("nav-open").onclick=()=>directions(selected());
-
-$("slide-chips").onclick=()=>{
-  const strip=$("chips");
-  strip.scrollLeft=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-3?0:strip.scrollLeft+strip.clientWidth*.75;
-};
-$("chips").onscroll=()=>{
-  const strip=$("chips");
-  $("slide-chips").textContent=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-3?"‹":"›";
-};
 
 // Hold edits locally until Update prices. Use the same Vancouver wall time
 // as the server, regardless of the browser's time zone. UTC here is only a
@@ -380,16 +527,9 @@ function syncTrip() {
   const value=$("arrival").value;
   if (!value) return;
   const day=tripDay(value), time=clock(value);
-  for (const id of ["mobile-arrival","open-time"]) {
-    const btn=$(id);
-    btn.textContent=day+" · "+time;
-    btn.setAttribute("aria-label","Change Vancouver arrival, "+day+" at "+time);
-  }
-  const stay=$("duration").selectedOptions[0].textContent, order=$("sort").selectedOptions[0].textContent;
-  const shortStay=stay.replace(/ hours?$/,"h").replace(" min","m");
-  const stayText=make("span",shortStay+" · ","trip-duration");
-  $("trip").replaceChildren(stayText,document.createTextNode(order+" ▾"));
-  $("trip").setAttribute("aria-label","Edit trip, "+stay+", "+$("radius").value+" km, "+order);
+  const btn=$("open-time");
+  btn.querySelector("span").textContent=day+" · "+time;
+  btn.setAttribute("aria-label","Change Vancouver arrival, "+day+" at "+time);
 }
 const timeDay=$("time-date"), timeHour=$("time-hour"), timeMinute=$("time-minute");
 timeDay.min=$("arrival").min.slice(0,10);
@@ -542,7 +682,7 @@ function editTime(compare=false) {
   $("time-dialog").showModal();
   $("time-dialog").scrollTop=0;
 }
-$("open-time").onclick=$("mobile-arrival").onclick=()=>editTime();
+$("open-time").onclick=()=>editTime();
 $("time-dialog").addEventListener("close",()=>{
   if (!$("time-dialog").open) {stopQuote();compareContext=null;}
 });

@@ -1,3 +1,16 @@
+# ParkIO status · December 30, 2026
+
+The redesign is ready for local review. The supplied archive targets Downtown Vancouver and uses a December 21, 2026 data snapshot. The frontend still calls the same local Python service. No runtime dependencies, network services, migrations, tariff changes, remote deployments or GitHub pushes were added.
+
+- The desktop, phone and landscape interfaces now share the same results, selection and trip. The 11 requested viewport sizes passed the layout checks in both themes.
+- All 166 final Python tests, 86 browser assertions, 124 viewport check groups, 299 data checks and 16 before/after search comparisons passed. The original suite had two outdated expectations. [Testing notes](TESTING.md) explain the baseline failures and the test changes.
+- The local browser benchmark recorded 565 ms median to initial cards. The previous release's timing and test results below use a different baseline. [Read the current measurements](UI_REDESIGN_REPORT.md).
+- Live vacancy, automatic payment, new cities and a chat assistant are outside the supplied build. Local reminders depend on an open page. Real-device validation, assistive technology checks and current field verification remain necessary before a public release.
+
+Use the [run instructions](README.md), [UI guide](UI_DESIGN_SYSTEM.md) and [redesign report](UI_REDESIGN_REPORT.md). The entries below document earlier development and have historical counts.
+
+---
+
 # ParkIO upgrade log
 
 Source is the supplied ParkIO-main (2) archive. No Git metadata or prior changeset was provided. A disposable local index on feature/parkio-intelligence-upgrade is used only to compare the supplied files. No remote operations.

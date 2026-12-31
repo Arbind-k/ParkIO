@@ -36,7 +36,7 @@ for w,h in [(1440,900),(390,844),(320,670)]:
 if view == "planner":
     page.size(1440,900)
     for name, action in [
-        ("filter", """Array.from($('chips').children).find(e=>e.textContent==='Under $10').click()"""),
+        ("filter", """$('more').click();Array.from($('price-presets').children).find(e=>e.textContent==='Under $10').click();$('custom').requestSubmit()"""),
         ("sort", """$('sort').value=data.sort==='value'?'nearest':'value';$('sort').dispatchEvent(new Event('change'))"""),
         ("selection", "selectRow((active+1)%options().length,false,true)"),
     ]:

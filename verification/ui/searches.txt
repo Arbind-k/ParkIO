@@ -1,0 +1,16 @@
+PASS compact0 Rogers Arena 2026-12-28T10:00
+PASS compact1 BC Place 2026-12-28T10:00
+PASS compact2 550 Taylor Street 2026-12-28T21:58
+PASS compact3 Canada Place 2026-12-28T10:00
+PASS compact4 Rogers Arena 2026-12-28T22:00
+PASS compact5 Rogers Arena 2026-12-28T10:00
+PASS planner0 Rogers Arena 2026-12-28T10:00
+PASS planner1 BC Place 2026-12-28T10:00
+PASS planner2 550 Taylor Street 2026-12-28T21:58
+PASS planner3 Canada Place 2026-12-28T10:00
+PASS planner4 Rogers Arena 2026-12-28T22:00
+PASS planner5 Rogers Arena 2026-12-28T10:00
+PASS planner6 605 Expo Boulevard 2026-12-28T10:00
+PASS planner7 BC Place 2026-12-28T10:00
+PASS planner8 Rogers Arena 2026-12-28T10:00
+PASS planner9 Burrard & Robson 2026-12-28T10:00

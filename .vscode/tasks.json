@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ParkIO – Start local server",
+      "type": "process",
+      "command": "python3",
+      "windows": { "command": "py" },
+      "args": ["-m", "backend"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "ParkIO – Run Python tests",
+      "type": "process",
+      "command": "python3",
+      "windows": { "command": "py" },
+      "args": ["-m", "unittest", "discover", "-s", "backend/tests", "-v"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}
