@@ -30,7 +30,3 @@ Parking prices are estimated in Canadian dollars using 2026–2027 data. Live pa
 
 - OpenStreetMap contributors
 - City of Vancouver Open Data
-
-## License
-
-[MIT License](LICENSE)
