@@ -25,8 +25,3 @@ Press Ctrl+C to stop the server.
 ## Parking Information
 
 Parking prices are estimated in Canadian dollars using 2026–2027 data. Live parking availability is unavailable. Always check posted rates and restrictions.
-
-## Credits
-
-- OpenStreetMap contributors
-- City of Vancouver Open Data
