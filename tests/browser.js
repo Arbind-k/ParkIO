@@ -94,12 +94,63 @@
     await waitUntil(() => count() === 20, "second page");
     check(document.activeElement === node("#cards > :nth-child(11) .select"), "pagination focus");
 
+    check(node("#private-lots").getBoundingClientRect().height > 0 &&
+      node("#bar").scrollWidth <= node("#bar").clientWidth, "parking shortcuts fit the results sheet");
+    click("#street-meters");
+    await waitUntil(ready, "street meter shortcut");
+    check(node("#street-meters").getAttribute("aria-pressed") === "true" &&
+      [...document.querySelectorAll("#cards .meta")].every(m => m.textContent.includes("Street meter")),
+      "meter shortcut filters the full list");
+    click("#more");
+    node("#card").checked = true;
+    click("#custom .primary");
+    await waitUntil(ready, "credit card meters");
+    field("#sort", "cheapest", "change");
+    await waitUntil(ready, "cheapest meters");
+    click("#private-lots");
+    await waitUntil(ready, "private lot shortcut");
+    check(node("#sort").value === "value" && text("#stats") === "7 lots" &&
+      node("#private-lots").getAttribute("aria-pressed") === "true" &&
+      !text("#applied").includes("Card meters") && !text("#cards").includes("Street meter"),
+      "private lots open by value without the meter-only payment filter");
+    check(text("#map-address").includes("770 Pacific") && text("#cards .lot-size").includes("13 spaces total") &&
+      text("#lot-note").includes("No live vacancy") && text("#cards .spot-heading").includes("Cheapest"),
+      "matching lot, total capacity and shared awards");
+    click("#jumps .lot-sort");
+    await waitUntil(ready, "private lots by price");
+    check(node("#sort").value === "cheapest" && text("#jumps") === "Best Value" &&
+      text("#cards > :nth-child(2) .address").includes("200 Burrard"), "cheapest private lots");
+    click("#jumps .lot-sort");
+    await waitUntil(ready, "private lots by value");
+    check(text("#cards > :nth-child(2) .address").includes("655 Richards"), "restore value order");
+    click("#tips");
+    click("#tips");
+    check(!node("#cards").hidden && text("#stats") === "7 lots", "return from tips to private lots");
+    click("#private-lots");
+    await waitUntil(ready, "return to credit card meters");
+    check(node("#sort").value === "cheapest" && text("#applied").includes("Card meters") &&
+      text("#applied").includes("Street meters"), "restore meter filters and sort");
+    click("#street-meters");
+    await waitUntil(ready, "all parking");
+    field("#sort", "value", "change");
+    await waitUntil(ready, "all parking by value");
+    check(text("#stats") === "235 results", "exit meter shortcut");
+
     click("#more");
     field("#budget", "2");
     field("#bound", "max");
     click("#custom .primary");
     await waitUntil(ready, "filtered results");
     check(count() === 1 && text("#stats") === "1 result", "inclusive budget filter");
+    click("#private-lots");
+    await waitUntil(() => !node("#list").hasAttribute("aria-busy") && text("#stats") === "0 lots",
+      "no private lots in budget");
+    check(count() === 0 && !node("#bar").hidden && !node("#all-lots").hidden &&
+      text("#status").includes("No private lots"), "empty private search has an off-street fallback");
+    click("#all-lots");
+    await waitUntil(ready, "all garages and lots");
+    check(count() === 1 && text("#applied").includes("Up to $2") &&
+      text("#applied").includes("Lots & garages"), "broader off-street search keeps budget");
     click("#applied .clear");
     await waitUntil(ready, "cleared filters");
     check(count() === 10, "clear filters");

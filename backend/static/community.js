@@ -218,7 +218,9 @@ function showNotes(community = !!trip.data.reddit?.length) {
 }
 function updateHeading(open) {
   const deals=open ? [] : options().filter(o=>o.budget_pick);
-  const heading=open ? "Tips" : trip.data.total===1?"1 result":trip.data.total+" results";
+  const type=trip.data.filters.type;
+  const unit=type==="private"?"lot":type==="street"?"meter":"result";
+  const heading=open ? "Tips" : trip.data.total+" "+unit+(trip.data.total===1?"":"s");
   $("stats").textContent=heading;
   $("jumps").replaceChildren();
   if (deals.length) {
@@ -229,8 +231,22 @@ function updateHeading(open) {
       row.querySelector(".select").focus({preventScroll:true});
     },"budget-jump");
     $("jumps").append(withIcon(jump,"ticket"));
-  } else if (!open && options().length) $("jumps").append(make("span",timeRange(trip.data.arrival,trip.data.departure),"stay-time"));
-  $("summary").textContent=heading;
+  } else if (!open && type==="private" && trip.data.priced) {
+    const byPrice=trip.data.sort==="cheapest";
+    const label=byPrice?"Best Value":"Cheapest";
+    const button=action(label,()=>{
+      $("sort").value=byPrice?"value":"cheapest";
+      search();
+    },"lot-sort");
+    const pick=trip.data.recommendations[label];
+    button.title="Sort private lots by "+label+(pick?" · "+shortMoney(pick.total):"");
+    $("jumps").append(withIcon(button,byPrice?"sort":"ticket"));
+  } else if (!open && options().length) {
+    const stay=make("span",timeRange(trip.data.arrival,trip.data.departure),"stay-time");
+    stay.prepend(glyph("clock"));
+    $("jumps").append(stay);
+  }
+  $("summary").textContent=!open && type==="private" ? heading+" at private sites, sorted by "+$("sort").selectedOptions[0].textContent : heading;
 }
 let communityReturn=null;
 function setPanel(open, restore = true) {

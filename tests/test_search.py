@@ -127,6 +127,44 @@ class SearchTests(unittest.TestCase):
         self.assertTrue(filtered)
         self.assertTrue(all(o["walk"]["metres"] <= 520 for o in filtered))
 
+    def test_private_lots_rank_their_own_pool_and_use_walking_preference(self):
+        query = dict(address="Vancouver Art Gallery", filters={"type": "private"})
+        plan = self.plan(**query)
+        cheap = self.plan(**query, sort="cheapest")
+        longer_walk = self.plan(**query, minutes_per_dollar=10)
+        self.assertEqual(plan["recommendations"], cheap["recommendations"])
+        best, lowest = plan["options"][0], cheap["options"][0]
+        self.assertEqual((best["id"], lowest["id"]), ("i695", "i563"))
+        self.assertGreater(best["estimated_total_cad"], lowest["estimated_total_cad"])
+        self.assertLess(best["walk"]["minutes"], lowest["walk"]["minutes"])
+        self.assertEqual(longer_walk["options"][0]["id"], lowest["id"])
+        costs = [row["estimated_total_cad"] for row in cheap["options"]]
+        self.assertEqual(costs, sorted(costs))
+        for row in plan["options"]:
+            self.assertIn(row["parking_type"], ("lot", "parkade"))
+            self.assertTrue(row["private_site"])
+            self.assertFalse(row["limited_access"])
+            self.assertIsNone(row["availability"]["probability"])
+            self.assertTrue(row["walk"]["path"])
+        self.assertEqual(best["capacity_reported"], 605)
+        self.assertEqual(lowest["capacity_reported"], 13)
+        unreported = next(o for o in plan["options"] if o["id"].startswith("precise-the-post"))
+        self.assertNotIn("capacity_reported", unreported)
+
+    def test_private_lots_respect_limits_and_never_substitute_meters(self):
+        filtered = self.plan(filters={"type": "private", "budget": 6, "walk_minutes": 8})
+        self.assertEqual([o["id"] for o in filtered["options"]], ["i563"])
+        self.assertNotIn("free_later", filtered)
+        self.assertEqual([point[-1] for point in filtered["heat"]], ["i563"])
+        empty = self.plan(filters={"type": "private", "budget": 2})
+        self.assertEqual((empty["options"], empty["recommendations"], empty["heat"]), ([], {}, []))
+        lots = self.plan(filters={"type": "lot", "budget": 2})
+        self.assertEqual(lots["options"][0]["id"], "i1888")
+        meters = self.plan(filters={"type": "street", "card": True})
+        self.assertTrue(meters["options"])
+        self.assertTrue(all(o["credit_card"] and o["parking_type"] == "street"
+                            and "capacity_reported" not in o for o in meters["options"]))
+
     def test_event_actions_and_alternative_stays(self):
         data = [{"venue": "Rogers Arena", "name": "Fixture", "source": "https://example.org/game",
                  "start": "2027-01-15T18:00", "end": "2027-01-15T19:00",

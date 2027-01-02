@@ -346,8 +346,15 @@ def option_details(option, candidate, attrs, lineup, routes, current):
 
 def page_details(result, inventory, request, routes, lineup, calendar, current):
     for candidate, option in zip(lineup.page, result["options"], strict=True):
-        attrs = inventory.features[candidate["row"]["location_id"]]
+        key = candidate["row"]["location_id"]
+        attrs = inventory.features[key]
         option_details(option, candidate, attrs, lineup, routes, current)
+        # Keep the reported size tied to the exact facility, even where two
+        # entrances share an address. It never contributes to availability or rank.
+        if attrs["private_site"]:
+            capacity = inventory.locations[key].get("capacity_reported") or ""
+            if capacity.isdecimal() and int(capacity) > 0:
+                option["capacity_reported"] = int(capacity)
         curve = alternatives(inventory, candidate, request, calendar)
         option["alternatives"] = curve
         steps = saving_steps(candidate, curve)

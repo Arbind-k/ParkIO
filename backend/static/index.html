@@ -120,16 +120,22 @@
       <div id="summary" class="sr" role="status"></div>
       <div id="list">
         <div id="status" role="status" aria-live="polite">Loading parking rates…</div>
+        <div id="lot-note" hidden>Public parking at private sites. No live vacancy data.</div>
         <div id="context"></div>
         <div id="timing" aria-live="polite" hidden></div>
         <div id="cards"></div>
         <div id="picks"></div>
         <div id="pager" hidden></div>
+        <button type="button" id="all-lots" class="link" hidden>See all lots &amp; garages</button>
         <div id="notes" hidden></div>
         <p id="fine" hidden></p>
       </div>
-      <div id="bar" hidden>
+      <div id="bar" role="group" aria-label="Parking shortcuts" hidden>
         <div id="jumps"></div>
+        <button id="street-meters" type="button" data-icon="meter" aria-pressed="false" aria-controls="list">Street meters</button>
+        <button id="private-lots" type="button" data-icon="parking" aria-pressed="false" aria-controls="list">
+          <span class="meter-hint" aria-hidden="true">Meters full?</span>Private lots
+        </button>
         <button id="tips" type="button" aria-expanded="false" aria-controls="notes" hidden>Community tips</button>
       </div>
     </section>
@@ -191,6 +197,7 @@
     <p><b>Walk estimates</b> follow nearby streets from parking to your pin at 80 metres a minute. Dotted ends include estimated access to the street. Sidewalks, crossings, stairs and gates can change the route. Drop the pin at your entrance for a closer estimate.</p>
     <p><b>Shortest walk</b> limits results by estimated walk. <b>Closest to pin</b>, <b>Best Value</b> and <b>Cheapest</b> use a straight-line radius. The walking icon opens directions in Google Maps.</p>
     <p><b>Community tips</b> compares regular estimates for your stay. Offers depend on eligibility. Check signs and sources before relying on a report.</p>
+    <p><b>Meters full?</b> Choose <b>Private lots</b> to compare public parking at private properties. Prices and walks are ranked again for those lots. Space counts show total capacity. Check availability at the entrance.</p>
     <p><b>Best Value</b> shows up to eight ranked spots, then the two lowest prices at other addresses. Use <b>Cheapest</b> to sort the whole list by price.</p>
     <p><b>Shortest drive</b> measures mapped roads from the destination pin to parking. Dotted gaps at each end are excluded. Check the entrance before driving.</p>
     <h3>How we pick parking</h3>
@@ -231,7 +238,7 @@
       <label><span class="sr">Parking type</span><select id="kind">
         <option value="all">All types</option><option value="street">Street meters</option>
         <option value="lot">Lots &amp; garages</option><option value="parkade">Named parkades</option>
-        <option value="private">Public parking at private sites</option>
+        <option value="private">Private lots with public access</option>
       </select></label>
       <label class="check"><input type="checkbox" id="open-day">Listed 24/7 access</label>
       <label class="check"><input type="checkbox" id="card">Meters accepting credit cards</label>

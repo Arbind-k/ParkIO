@@ -22,12 +22,45 @@ function rankingInput() {
 }
 let pendingDriver, driverRequest = 0;
 const distanceMode=()=>["walk","drive"].includes($("sort").value)?$("sort").value:"radius";
+
+// Restore the previous type, meter payment filter and sort when leaving
+// private lots. Preserve any changes to the stay, budget or walk limit.
+let beforeLots = null;
+function parkingShortcut(type) {
+  const filters = {...trip.filters};
+  if (filters.type === "private" && type !== "lot") {
+    if (type === "private") type = beforeLots?.type;
+    if (beforeLots) {
+      $("sort").value = beforeLots.sort;
+      if (beforeLots.card) filters.card = true;
+    }
+  } else if (type === "private") {
+    beforeLots = {type:filters.type, card:filters.card, sort:$("sort").value};
+    $("sort").value = "value";
+  } else if (type === "street" && filters.type === "street") {
+    type = undefined;
+    delete filters.card;
+  }
+  if (type) filters.type = type;
+  else delete filters.type;
+  if (type === "private" || type === "lot") delete filters.card;
+  trip.filters = filters;
+  search();
+}
+
 function clearFilters() {
   trip.filters={}; trip.driver=null;
   $("radius").value="1.5"; $("event").checked=false;
   chips(); search();
 }
 function chips() {
+  const privateLots = trip.filters.type === "private";
+  if (!privateLots) beforeLots = null;
+  $("private-lots").setAttribute("aria-pressed", String(privateLots));
+  $("street-meters").setAttribute("aria-pressed", String(trip.filters.type === "street"));
+  $("private-lots").title = privateLots ? "Return to previous parking results" :
+    "Meters full? Compare private lots and parkades by Best Value";
+  $("street-meters").title = trip.filters.type === "street" ? "Show all parking" : "Show street meters only";
   const group=$("applied");
   group.replaceChildren();
   function remove(label,reset) {
@@ -43,7 +76,7 @@ function chips() {
     budget:trip.filters.budget===0 && !trip.filters.under?"Free parking":(trip.filters.under?"Under ":"Up to ")+shortMoney(trip.filters.budget),
     walk_minutes:trip.filters.walk_minutes+" min walk",walk_metres:trip.filters.walk_metres+" m walk",
     height_m:"Height "+trip.filters.height_m+" m",
-    type:{street:"Street meters",lot:"Lots & garages",parkade:"Parkades",private:"Private sites"}[trip.filters.type],
+    type:{street:"Street meters",lot:"Lots & garages",parkade:"Parkades",private:"Private lots"}[trip.filters.type],
     known_price:"Priced only",card:"Card meters",open_24h:"24/7"
   };
   // Keep a filter and its modifier (e.g. an exclusive upper bound) together.
@@ -103,11 +136,16 @@ function setHeight(value) {
   $("inches").value=value===null?"":(inches%12).toFixed(3);
 }
 const updateDriver=()=>{$("driver").textContent=pendingDriver?"Remove driving origin":"Use my location as driving origin";};
+function syncMeterPayment() {
+  $("card").disabled = !["all", "street"].includes($("kind").value);
+  if ($("card").disabled) $("card").checked = false;
+}
 function fillForm(f) {
   $("budget").value=f.budget??""; $("bound").value=f.under?"under":"max";
   $("minutes").value=f.walk_minutes??""; $("metres").value=f.walk_metres??"";
   $("kind").value=f.type||"all"; $("open-day").checked=!!f.open_24h;
   $("known").checked=!!f.known_price; $("card").checked=!!f.card;
+  syncMeterPayment();
   $("units").value="m"; setHeight(f.height_m??null);
 }
 function position(done, error) {
@@ -218,6 +256,10 @@ function locateDestination() {
 
 function initFilters(onSearch) {
   search = onSearch;
+  $("street-meters").onclick = () => parkingShortcut("street");
+  $("private-lots").onclick = () => parkingShortcut("private");
+  $("all-lots").onclick = () => parkingShortcut("lot");
+  $("kind").onchange = syncMeterPayment;
   presets("price-presets",[0,5,10,20],"budget",n=>n?"Under $"+n:"Free parking");
   presets("walk-presets",[2,5,10,15,20],"minutes",n=>n+" min");
   $("distance-mode").onchange = describeDistance;

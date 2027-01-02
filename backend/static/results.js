@@ -22,10 +22,18 @@ function render(focus) {
   selection.expanded = -1;
   selection.showDrive = trip.data.sort === "drive";
   tips.hidden = !trip.data.tips?.length && !trip.data.reddit?.length;
-  $("bar").hidden = !options().length && tips.hidden;
-  statusLine.textContent = options().length ? "" : (trip.filters.budget===0 ? "No supported $0 stays. " : "No matching parking. ") +
-    "Increase your budget, walk limit or radius. Try another arrival time or clear filters.";
+  // Keep shortcuts available even when there are no meters or tips nearby.
+  $("bar").hidden = false;
+  const type = trip.data.filters.type;
+  $("lot-note").hidden = type !== "private" || !options().length;
+  $("all-lots").hidden = type !== "private";
+  statusLine.textContent = "";
   if (!options().length) {
+    const reason = type === "private" ? "No private lots match this stay." :
+      trip.filters.budget === 0 ? "No supported $0 stays." : "No matching parking.";
+    statusLine.textContent = type === "street" ?
+      "No street meters match this stay. Choose Private lots below or adjust your filters." :
+      reason + " Try a different time, budget or distance.";
     if (!$("applied").hidden) statusLine.append(action("Clear all",clearFilters));
     statusLine.append(action("Change distance",()=>$("more").click()));
   }
@@ -55,7 +63,7 @@ function render(focus) {
   const match=options().findIndex(o=>o.id===focus);
   selectRow(Math.max(0,match),false,false,true);
   if (match>0) list.scrollTop=cards.children[match].offsetTop;
-  if (focus && match >= 0) revealFocus(selected());
+  if (selected() && (match >= 0 || type === "private")) revealFocus(selected());
   if (focus && match<0) message("That parking option is no longer in this search. Showing current matches.");
 }
 
@@ -70,6 +78,7 @@ function clearResults() {
   cards.textContent = "";
   notes.textContent = "";
   $("bar").hidden = timing.hidden = $("route").hidden = true;
+  $("lot-note").hidden = $("all-lots").hidden = true;
   $("elapsed").hidden = $("fine").hidden = true;
   statusLine.hidden = false;
   statusLine.className = "";

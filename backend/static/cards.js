@@ -43,6 +43,7 @@ function details(r, index) {
   }
   if (r.open_24h) line(d,"Access","Listed 24/7");
   if (r.private_site) line(d,"Site","Public parking listed at a privately held property. Ownership of individual spaces is unconfirmed.");
+  if (r.capacity_reported) line(d,"Capacity",r.capacity_reported+" spaces in total. Current vacancies are unknown.");
   if (r.clearance_m) line(d,"Posted clearance",r.clearance_m+" m · check your entrance");
   else if (!meter) line(d,"Clearance","Check vehicle height on site");
   if (r.credit_card) line(d,"Payment","Credit card listed at meter");
@@ -123,10 +124,17 @@ function rowItem(r, i, selectRow, directions) {
   rank.setAttribute("aria-label","Rank "+rank.textContent);
   heading.append(rank);
   const award=r.badges.find(b=>b===({value:"Best Value",nearest:"Closest",cheapest:"Cheapest"})[trip.data.sort]) || r.badges[0];
+  const privateLots=trip.data.filters.type==="private";
   if (award || r.status==="waived" || r.private_site) {
     const tag=make("span",award || (r.status==="waived"?"No meter fee":"Private site"),"badge");
     if(award==="Best Value")tag.classList.add("value");
     heading.append(tag);
+    if (privateLots) {
+      for (const label of ["Best Value","Cheapest"]) {
+        if (label!==award && r.badges.includes(label))
+          heading.append(make("span",label,label==="Best Value"?"badge value":"badge"));
+      }
+    }
   }
   const price=make("span",money(r.estimated_total_cad),"price");
   if (Number.isFinite(r.estimated_total_cad)) {
@@ -141,6 +149,12 @@ function rowItem(r, i, selectRow, directions) {
   if(trip.data.sort==="drive")meta.append(make("span",km(r.driving_km)+" drive"));
   else if(!r.walk.path)meta.append(make("span",km(r.distance_km)+" away"));
   meta.append(make("span",kind));
+  if (privateLots) {
+    const capacity=r.capacity_reported ? r.capacity_reported+" spaces total" : "";
+    const lot=[r.operator,r.lot_number && "Lot "+r.lot_number].filter(Boolean).join(" ");
+    const facility=[lot,capacity].filter(Boolean).join(" · ");
+    if (facility) location.append(make("span",facility,"lot-size"));
+  }
   btn.append(heading,make("strong",title,"address"),price,meta,location);
   const best=trip.data.recommendations["Best Value"];
   if (r.budget_pick && best && canCompare(r)) {
