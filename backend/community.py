@@ -53,7 +53,7 @@ def eligible_prices(bins):
 
 
 def reports(bins, query, maximum):
-    if not query["include_tips"]:
+    if not query.include_tips:
         return []
     prices = eligible_prices(bins)
     leads = []
@@ -62,7 +62,7 @@ def reports(bins, query, maximum):
             continue
         key = row.get("_related")
         rate = prices.get(key)
-        if rate and query.get("event") == "event" and rate.get("event_sensitive"):
+        if rate and query.stay.event == "event" and rate.get("event_sensitive"):
             rate = None
         leads.append((row, rate))
 

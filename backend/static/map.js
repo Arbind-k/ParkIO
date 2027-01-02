@@ -1,13 +1,19 @@
-"use strict";
+import { clearBaseCache, loadLayers, mapBase } from "./basemap.js";
+import { shortMoney } from "./format.js";
+import { options, selection, trip } from "./state.js";
+import { $, mobile } from "./ui.js";
+
+let getRoute, getSession, search, selectRow, sheet, sheetLevel;
+
 // Keep the local map projection in sync with geo.py. All routing is server-side.
 let heatMode = false, manualView = false, heatHits=[];
 const colours = {low:"#007855", free:"#007855", mid:"#a65b08", high:"#bf403b", unknown:"#626f80"};
 const markerColour=r=>r.needs_check || r.status==="confirm"?colours.unknown:colours[r.colour];
-const routePath = r => showDrive ? r?.driver_path || r?.road_path : r?.walk?.path;
+const routePath = (r, drive) => drive ? r?.driver_path || r?.road_path : r?.walk?.path;
 function drawHeat(){
   // Colour observed cells by their median price band. Never accumulate opacity.
   const cells=new Map(), size=Math.min(52,Math.max(9,scale*70));
-  for (const [lat,lng,price,band,,id] of data?.heat||[]) {
+  for (const [lat,lng,price,band,,id] of trip.data?.heat||[]) {
     const [x,y]=xy(lat,lng);
     const key=[Math.floor(x*scale/size),Math.floor(y*scale/size)].join(",");
     if (!cells.has(key)) cells.set(key,[]);
@@ -36,7 +42,6 @@ let W = 1,
   center = xy(49.282, -123.12),
   pin = null,
   paths,
-  labels,
   markers = [],
   scheduled = false;
 const screen = ([x, y]) => [
@@ -61,8 +66,6 @@ let shore = [], extent = [4600, 5300], motion = null, pinPreview = null, mapNoti
 let viewRevision = 0, heatView = null, layerSheet = null;
 function loadMap(map) {
   paths = Object.fromEntries(Object.entries(map.paths).map(([k,v]) => [k, new Path2D(v)]));
-  labels = map.labels;
-  setSurroundings(map.surroundings);
   shore = [];
   const coastline=new Path2D();
   const xs = [], ys = [];
@@ -91,7 +94,8 @@ function loadMap(map) {
       coastline.closePath();
     }
   }
-  paths.coast=shore.length?coastline:paths.land;
+  paths.coast = shore.length ? coastline : paths.land;
+  loadLayers(paths, map.labels, map.surroundings);
   if (shore.length) extent = [Math.max(...xs)-Math.min(...xs), Math.max(...ys)-Math.min(...ys)];
   draw();
 }
@@ -156,12 +160,13 @@ function camera(c,z,duration=190) {
   redraw();
 }
 function fit(animate=true) {
+  const {option, drive} = getRoute();
   if (!pin || W<2 || H<2 || (mobile() && H<=110)) {redraw(); return;}
   const points = [pin,...options().map(r=>xy(r.latitude,r.longitude))];
   manualView = false;
-  if (heatMode && data?.heat) points.push(...data.heat.map(p=>xy(p[0],p[1])));
-  if (showDrive && driver && selected()?.driver_path) points.push(xy(driver.latitude,driver.longitude));
-  const path = routePath(selected());
+  if (heatMode && trip.data?.heat) points.push(...trip.data.heat.map(p=>xy(p[0],p[1])));
+  if (drive && trip.driver && option?.driver_path) points.push(xy(trip.driver.latitude,trip.driver.longitude));
+  const path = routePath(option, drive);
   if (path) points.push(...path.map(p => xy(...p)));
   const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
   const x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys);
@@ -215,189 +220,13 @@ function toggleHeat() {
   parkingLayout=null;
   if (heatMode) {
     heatView={center,scale,manualView};
-    if (!data?.heat?.length) mapHint("No prices to map. Try a wider search.");
+    if (!trip.data?.heat?.length) mapHint("No prices to map. Try a wider search.");
     if (!manualView) fit(); else redraw();
   } else if (heatView && !manualView) {
     manualView=heatView.manualView;
     camera(heatView.center,heatView.scale);
     heatView=null;
   } else redraw();
-}
-$("heat").onclick=toggleHeat;
-// Resolve collisions in map space, independent of the visible rectangle.
-// The same street labels now slide in and out at both edges of a pan.
-let streetPlan;
-function streetLabels() {
-  const band=Math.round(9*Math.log2(scale));
-  const minor=scale>=.39;
-  if (streetPlan?.band===band && streetPlan.minor===minor && streetPlan.source===labels)
-    return streetPlan.visible;
-  const z=2**(band/9),visible=[],grid=new Map(),byName=new Map();
-  for (const l of labels) {
-    const [a,b,,,main]=l;
-    if (!main && !minor) continue;
-    const x=a*z,y=b*z,col=Math.floor(x/96),row=Math.floor(y/54);
-    const same=byName.get(l[3]) || [];
-    if (same.some(p=>Math.hypot(x-p.x,y-p.y)<240)) continue;
-    let conflict=false;
-    for (let i=col-1;i<=col+1 && !conflict;i++) {
-      for(let j=row-1;j<=row+1;j++) {
-        const cell=grid.get(i*65536+j);
-        if (cell && Math.abs(x-cell.x)<96 && Math.abs(y-cell.y)<54) {conflict=true;break;}
-      }
-    }
-    if (conflict) continue;
-    same.push({x,y});byName.set(l[3],same);
-    grid.set(col*65536+row,{x,y});
-    visible.push(l);
-  }
-  streetPlan={source:labels,band,minor,visible};
-  return visible;
-}
-// Neighbouring roads are only context. Make a muted, feathered background
-// from the existing road network once, outside of the pan/zoom loop.
-let surroundings, neighbourhood, baseCache;
-function setSurroundings(lines) {
-  baseCache=neighbourhood=null;
-  surroundings=lines && Object.fromEntries(Object.entries(lines).map(([k,v])=>[k,new Path2D(v)]));
-}
-function outsideGrid(ctx,dark) {
-  if (!surroundings) return;
-  const left=-1300, top=2400, width=7500, height=4600;
-  if (center[1]+(H/2+180)/scale<top) return;
-  if (!neighbourhood || neighbourhood.dark!==dark) {
-    const tile=document.createElement("canvas");
-    const density=.34;
-    tile.width=width*density;tile.height=height*density;
-    const c=tile.getContext("2d");
-    c.scale(density,density);
-    c.translate(-left,-top);
-    c.lineCap=c.lineJoin="round";
-    const paint=(path,w,colour)=>{
-      c.strokeStyle=colour;c.lineWidth=w;c.stroke(path);
-    };
-    const grid=new Path2D(surroundings.context);
-    grid.addPath(surroundings.arterial);
-    // The backdrop is intentionally diffuse. Draw its wide strokes directly
-    // at the final low resolution, avoiding six full-size strokes and a readback.
-    const soft=document.createElement("canvas");
-    soft.width=Math.round(tile.width/12);soft.height=Math.round(tile.height/12);
-    const blur=soft.getContext("2d");
-    blur.scale(soft.width/width,soft.height/height);
-    blur.translate(-left,-top);
-    blur.lineCap=blur.lineJoin="round";
-    blur.strokeStyle=dark?"#36475176":"#e4ebea88";
-    for(const w of [228,160,96]) {
-      blur.lineWidth=w;
-      blur.stroke(grid);
-    }
-    c.drawImage(soft,left,top,width,height);
-    paint(surroundings.context,6,dark?"#546469a0":"#ffffffb0");
-    paint(surroundings.arterial,11,dark?"#758280aa":"#fffbeaee");
-    c.globalCompositeOperation="destination-in";
-    for (const [x,y,u,v,lo,hi] of [[left,0,left+width,0,.17,.73],[0,top,0,top+height,.15,.70]]) {
-      const fade=c.createLinearGradient(x,y,u,v);
-      fade.addColorStop(0,"transparent");fade.addColorStop(lo,"black");
-      fade.addColorStop(hi,"black");fade.addColorStop(1,"transparent");
-      c.fillStyle=fade;c.fillRect(left,top,width,height);
-    }
-    neighbourhood={tile,dark};
-  }
-  ctx.drawImage(neighbourhood.tile,left,top,width,height);
-}
-function bridges(ctx,dark,size) {
-  if (!surroundings) return;
-  // Leave the far end of Lions Gate soft where the local graph ends.
-  const tint=colour=>{
-    const fade=ctx.createLinearGradient(0,-840,0,-130);
-    fade.addColorStop(0,colour+"00");fade.addColorStop(1,colour);
-    return fade;
-  };
-  ctx.save();
-  for (const [path,weight] of [[surroundings.approach,10],[surroundings.crossing,11]]) {
-    ctx.strokeStyle=tint(dark?"#34464b":"#aeb6a6");
-    ctx.lineWidth=(weight+3)*size/scale;
-    ctx.stroke(path);
-    ctx.strokeStyle=tint(dark?"#627071":"#fff8e5");
-    ctx.lineWidth=weight*size/scale;
-    ctx.stroke(path);
-  }
-  ctx.restore();
-}
-// Draw the static streets once with extra space on each side. A normal drag
-// then copies one bitmap and repaints only the route and interactive markers.
-function mapBase() {
-  const dark=document.documentElement.dataset.theme==="dark", dpr=window.devicePixelRatio||1;
-  const pad=Math.round(Math.min(180,Math.max(72,W*.18)));
-  const width=Math.ceil((W+pad*2)*dpr),height=Math.ceil((H+pad*2)*dpr);
-  if (!paths || motion || pointers.size>1 || safariPinch ||
-      width*height>9000000 || performance.now()-lastZoomAt<110) {
-    paintMap(ctx,dark,0);
-    return;
-  }
-  const key=[W,H,dpr,dark,scale].join("/");
-  const [dx,dy]=baseCache?.key===key?baseCache.center.map((v,i)=>(v-center[i])*scale):[Infinity,Infinity];
-  if (Math.abs(dx)<pad-1 && Math.abs(dy)<pad-1) {
-    ctx.drawImage(baseCache.tile,dx-pad,dy-pad,width/dpr,height/dpr);
-    return;
-  }
-  const tile=baseCache?.tile || document.createElement("canvas");
-  if (tile.width!==width || tile.height!==height) {tile.width=width;tile.height=height;}
-  const paint=tile.getContext("2d");
-  paint.setTransform(dpr,0,0,dpr,pad*dpr,pad*dpr);
-  paintMap(paint,dark,pad);
-  baseCache={key,tile,center:[...center]};
-  ctx.drawImage(tile,-pad,-pad,width/dpr,height/dpr);
-}
-function paintMap(ctx,dark,pad) {
-  ctx.fillStyle = dark ? "#112f42" : "#b5ddea";
-  ctx.fillRect(-pad,-pad,W+2*pad+1,H+2*pad+1);
-  if (!paths) return;
-  ctx.save();
-  ctx.translate(W / 2, H / 2);
-  ctx.scale(scale, scale);
-  ctx.translate(-center[0], -center[1]);
-  ctx.lineJoin = "round";
-  ctx.lineCap = "round";
-  const fill = (key, c) => {
-    ctx.fillStyle = c;
-    ctx.fill(paths[key]);
-  };
-  const stroke = (key, c, w) => {
-    ctx.lineWidth = w / scale;
-    ctx.strokeStyle = c;
-    ctx.stroke(paths[key]);
-  };
-  outsideGrid(ctx,dark);
-  stroke("coast",dark?"#28434b":"#d9e9e6",Math.max(2,scale*9));
-  fill("coast", dark ? "#242f38" : "#f5f4ef");
-  fill("blocks", dark ? "#1d272f" : "#e6eae9");
-  fill("parks", dark ? "#1c453b" : "#badebf");
-  const size = Math.min(1.7, Math.max(0.38, scale));
-  stroke("streets", dark ? "#435360" : "#ffffff", 7 * size);
-  stroke("paths", dark ? "#35434d" : "#fcfcf7", 4 * size);
-  stroke("major", dark ? "#46545b" : "#dad4c4", 12 * size);
-  stroke("major", dark ? "#596471" : "#fff9e7", 10 * size);
-  bridges(ctx,dark,size);
-  ctx.restore();
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.lineJoin = "round";
-  if (!$("street-labels").checked) return;
-  for (const [a,b,angle,label,main] of streetLabels()) {
-    const [x,y]=screen([a,b]);
-    if (x < -85-pad || y < -85-pad || x > W+85+pad || y > H+85+pad) continue;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate((angle * Math.PI) / 180);
-    ctx.font = (main ? "600 12px" : "11px") + " -apple-system, Arial, 'Liberation Sans', sans-serif";
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = dark ? "#26323c" : main ? "#fff9e1" : "#f9fbf8";
-    ctx.strokeText(label, 0, 0);
-    ctx.fillStyle = dark ? "#d0dedd" : main ? "#555d60" : "#5b6a70";
-    ctx.fillText(label, 0, 0);
-    ctx.restore();
-  }
 }
 function linePath(pts, color, w, dash = []) {
   ctx.beginPath();
@@ -461,9 +290,10 @@ function occupied() {
 // results or viewport change, never because the user panned or tapped a pin.
 let parkingLayout=null, zoomSettled, lastZoomAt=0;
 function parkLabels(small,font) {
-  const rows=options(), first=Math.max(0,rows.length-(data?.page_size || 10));
-  const extra=active<first?active:-1;
-  const key=[W,H,rows.length,extra,small,small?active:0,!!session,heatMode].join("/");
+  const session = getSession();
+  const rows=options(), first=Math.max(0,rows.length-(trip.data?.page_size || 10));
+  const extra=selection.active<first?selection.active:-1;
+  const key=[W,H,rows.length,extra,small,small?selection.active:0,!!session,heatMode].join("/");
   const same=parkingLayout?.rows===rows && parkingLayout.key===key;
   const old=same?parkingLayout:null;
   const now=performance.now();
@@ -481,7 +311,7 @@ function parkLabels(small,font) {
   const [x0,y0]=screen(pin), blocks=occupied();
   if (session) {const [x,y]=screen(xy(session.latitude,session.longitude));blocks.push({x,y,w:34,h:34});}
   blocks.push({x:x0,y:y0-18,w:39,h:48});
-  let title=data?.destination.label || "Destination";
+  let title=trip.data?.destination.label || "Destination";
   if (title.length>32) title=title.slice(0,30).trimEnd()+"…";
   ctx.font=font;
   const width=Math.ceil(ctx.measureText(title).width+24);
@@ -489,9 +319,9 @@ function parkLabels(small,font) {
   const items=[];
   for (let i=first;i<rows.length;i++) items.push(i);
   if (extra>=0) items.unshift(extra);
-  if (small && items.includes(active)) {
-    items.splice(items.indexOf(active),1);
-    items.unshift(active);
+  if (small && items.includes(selection.active)) {
+    items.splice(items.indexOf(selection.active),1);
+    items.unshift(selection.active);
   }
   // Reserve every exact point before placing the first bubble. A later
   // parking coordinate can no longer disappear under an earlier price.
@@ -545,7 +375,7 @@ function parkLabels(small,font) {
     }
     // If a price would cover the search, controls, destination or another
     // pill in a short viewport, retain the exact tappable dot and card.
-    if (i!==active && (minimum>145 || (compact && Math.hypot(best.dx,best.dy)>57))) continue;
+    if (i!==selection.active && (minimum>145 || (compact && Math.hypot(best.dx,best.dy)>57))) continue;
     blocks.push({x:px+best.dx,y:py+best.dy,w,h:cutoff});
     if (prev && !reducedMotion.matches && (prev.dx!==best.dx || prev.dy!==best.dy)) {
       best.from=[prev.dx,prev.dy];
@@ -564,7 +394,7 @@ function drawMarkers(small,font) {
   const ease=1-(1-t)**3;
   if (t<1) redraw();
   for (let i=0;i<rows.length;i++) {
-    if (heatMode && i!==active) continue;
+    if (heatMode && i!==selection.active) continue;
     const item=rows[i],pt=screen(xy(item.latitude,item.longitude));
     const o=layout.offsets.get(i);
     if (!o) {
@@ -582,7 +412,7 @@ function drawMarkers(small,font) {
     // A clipped label keeps moving with its anchor across the edge. Never
     // clamp it to the frame or reassign a visible neighbour to its slot.
     const marker={pt,label,i,w,text};
-    if (i===active) markers.unshift(marker); else markers.push(marker);
+    if (i===selection.active) markers.unshift(marker); else markers.push(marker);
   }
   return layout;
 }
@@ -602,7 +432,9 @@ function paintPulse() {
   redraw();
 }
 function draw() {
-  mapBase();
+  const session = getSession();
+  const moving = motion || pointers.size > 1 || safariPinch || performance.now() - lastZoomAt < 110;
+  mapBase(ctx, {W, H, center, scale, screen, moving});
   markers = []; heatHits = [];
   if (!pin && session) {
     const pt=screen(xy(session.latitude,session.longitude));
@@ -611,21 +443,21 @@ function draw() {
   }
   if (!pin) return;
   const origin = screen(pinPreview || pin), [ox, oy] = origin;
-  const r = selected();
+  const {option: r, drive} = getRoute();
   const dark=document.documentElement.dataset.theme==="dark";
   const edge=dark?"#101b24":"#ffffff", walk=dark?"#4de6b3":"#006b54";
   if (heatMode) drawHeat();
-  if (!pinPreview && r && showDrive && routePath(r)?.length) {
+  if (!pinPreview && r && drive && routePath(r, drive)?.length) {
     const end = screen(xy(r.latitude, r.longitude));
-    const track = routePath(r).map(p => screen(xy(...p)));
-    const start = r.driver_path && driver ? screen(xy(driver.latitude,driver.longitude)) : origin;
+    const track = routePath(r, drive).map(p => screen(xy(...p)));
+    const start = r.driver_path && trip.driver ? screen(xy(trip.driver.latitude,trip.driver.longitude)) : origin;
     if (start!==origin) circle(...start,7,"#226bc4","white");
     linePath([start, track[0]], dark?"#d2dfed":"#465e74", 2.5, [1,5]);
     linePath([track[track.length - 1], end], dark?"#d2dfed":"#465e74", 2.5, [1,5]);
     linePath(track, edge, 8);
     linePath(track, dark?"#75b7ff":"#2465c8", 5);
   }
-  if (!pinPreview && r && !showDrive && r.walk?.path) {
+  if (!pinPreview && r && !drive && r.walk?.path) {
     const parking = screen(xy(r.latitude, r.longitude));
     const route = r.walk.path.map(p => screen(xy(...p)));
     for (const gap of [[parking, route[0]], [route[route.length-1], origin]]) {
@@ -640,17 +472,17 @@ function draw() {
   const layout=drawMarkers(small,font);
   for (const {pt,label,dot,i} of [...markers].reverse()) {
     if (dot) continue;
-    linePath([pt,label],"#ffffff",i===active?5:3.5);
-    linePath([pt,label],i===active?"#1b2a36":markerColour(options()[i]),i===active?2.75:1.8);
+    linePath([pt,label],"#ffffff",i===selection.active?5:3.5);
+    linePath([pt,label],i===selection.active?"#1b2a36":markerColour(options()[i]),i===selection.active?2.75:1.8);
   }
   for (const {label:[x,y], i, w, text,dot} of [...markers].reverse()) {
     if (dot) continue;
-    const fill = i===active ? "#1b2a36" : markerColour(options()[i]);
-    const boost=i===active?4:0;
-    roundedBox(x,y,w+boost,small?31+boost:36+boost,18+boost/2,fill,i===active?"#fff":dark?"#9cabb4":"#fff");
+    const fill = i===selection.active ? "#1b2a36" : markerColour(options()[i]);
+    const boost=i===selection.active?4:0;
+    roundedBox(x,y,w+boost,small?31+boost:36+boost,18+boost/2,fill,i===selection.active?"#fff":dark?"#9cabb4":"#fff");
     if (!small) {
       circle(x-w/2+18, y, 12, "#ffffff");
-      textAt(String(data.offset+i+1), x-w/2+18,y,"bold 11px Arial",fill);
+      textAt(String(trip.data.offset+i+1), x-w/2+18,y,"bold 11px Arial",fill);
     }
     textAt(text, x+(small?0:12), y, font, "#fff");
   }
@@ -665,10 +497,10 @@ function draw() {
   // Draw true location dots last, including while the labels ease into
   // place after a zoom. The point itself is never interpolated or clamped.
   for (const {pt,i,dot} of [...markers].reverse()) {
-    const fill=i===active?"#1b2a36":markerColour(options()[i]);
-    if (i===active) circle(...pt,11,"#1b2a362e");
-    circle(...pt,i===active?6.5:dot?3.5:4.7,fill,"white",dot?1.3:2);
-    if (i===active) circle(...pt,2.1,"white");
+    const fill=i===selection.active?"#1b2a36":markerColour(options()[i]);
+    if (i===selection.active) circle(...pt,11,"#1b2a362e");
+    circle(...pt,i===selection.active?6.5:dot?3.5:4.7,fill,"white",dot?1.3:2);
+    if (i===selection.active) circle(...pt,2.1,"white");
   }
   paintPulse();
   ctx.save();
@@ -707,32 +539,6 @@ function zoomBy(factor,p=[W/2,H/2],duration=120) {
   camera(c,z,duration);
   if (motion) motion.wheel=true;
 }
-$("plus").onclick = () => zoomBy(1.5);
-$("minus").onclick = () => zoomBy(1/1.5);
-$("focus").onclick = () => { viewRevision++; fit(); };
-$("recenter").onclick = centerPin;
-canvas.addEventListener("wheel", e => {
-  e.preventDefault();
-  if (!paths || pointers.size || safariPinch || !e.deltaY) return;
-  const pixels=e.deltaY*(e.deltaMode===1 ? 16 : e.deltaMode===2 ? H : 1);
-  const change=Math.max(-.38,Math.min(.38,-pixels*(e.ctrlKey ? .009 : .0026)));
-  // Precision trackpads already deliver smooth deltas. Apply them before
-  // the next frame rather than restarting a new animation on every event.
-  zoomBy(Math.exp(change),point(e),e.ctrlKey || Math.abs(pixels)<48 ? 0 : 95);
-}, {passive:false});
-// Safari on macOS sends trackpad pinch events through GestureEvent.
-canvas.addEventListener("gesturestart", e=>{
-  e.preventDefault();
-  if (pointers.size<2) {takeControl(); safariPinch=1;}
-}, {passive:false});
-canvas.addEventListener("gesturechange", e=>{
-  e.preventDefault();
-  if (safariPinch && pointers.size<2 && e.scale>0) {
-    zoomBy(e.scale/safariPinch, Number.isFinite(e.clientX)?point(e):[W/2,H/2], 0);
-    safariPinch=e.scale;
-  }
-}, {passive:false});
-canvas.addEventListener("gestureend", e=>{e.preventDefault();safariPinch=null;redraw();},{passive:false});
 function pinchGeometry() {
   const [a,b]=pointers.values();
   return {mid:[(a[0]+b[0])/2,(a[1]+b[1])/2],dist:Math.max(8,gap(a,b))};
@@ -767,20 +573,6 @@ function movePointer(e) {
   }
   g.last=p; redraw();
 }
-canvas.onpointerdown=e=>{
-  if (!paths || e.button!==0 || pointers.size>=2) return;
-  motion=null;
-  canvas.setPointerCapture(e.pointerId);
-  const p=point(e);
-  pointers.set(e.pointerId,p);
-  if (pointers.size===1) beginPan(p);
-  else {
-    takeControl(); safariPinch=null;
-    if (gesture?.drag) pinPreview=null;
-    gesture=pinchGeometry(); redraw();
-  }
-};
-canvas.onpointermove=movePointer;
 function dropPin(candidate) {
   pinPreview=null;
   if (!candidate || !overLand(candidate)) {
@@ -832,30 +624,140 @@ function finishPointer(e,cancelled=false) {
   }
   dropPin(world(g.start));
 }
-canvas.onpointerup=e=>finishPointer(e);
-canvas.onpointercancel=canvas.onlostpointercapture=e=>finishPointer(e,true);
-new ResizeObserver(() => {
-  const w=canvas.clientWidth, h=canvas.clientHeight, dpr=window.devicePixelRatio||1;
-  if (!w || !h || (W===w && H===h && canvas.width===Math.round(w*dpr))) return;
-  W=w; H=h;
-  canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  motion=null;
-  if (manualView) scale=zoomLimit(scale);
-  refreshView();
-}).observe(canvas);
-canvas.tabIndex=0;
-canvas.onkeydown=e=>{
-  const steps={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
-  if (Object.hasOwn(steps,e.key)) {
-    e.preventDefault(); takeControl();
-    center=onLand(center.map((n,i)=>n+steps[e.key][i]*60/scale));
-    redraw();
-  } else if (["+","=","-"].includes(e.key)) {
-    e.preventDefault(); zoomBy(e.key==="-"?1/1.5:1.5);
-  } else if (e.key==="Home") {
-    e.preventDefault(); $("focus").click();
-  } else if (e.key.toLowerCase()==="c" && !e.metaKey && !e.ctrlKey) {
-    e.preventDefault(); centerPin();
+
+function initMap(handlers) {
+  ({ getRoute, getSession, search, selectRow, sheet, sheetLevel } = handlers);
+  $("heat").onclick=toggleHeat;
+  $("plus").onclick = () => zoomBy(1.5);
+  $("minus").onclick = () => zoomBy(1/1.5);
+  $("focus").onclick = () => { viewRevision++; fit(); };
+  $("recenter").onclick = centerPin;
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    if (!paths || pointers.size || safariPinch || !e.deltaY) return;
+    const pixels=e.deltaY*(e.deltaMode===1 ? 16 : e.deltaMode===2 ? H : 1);
+    const change=Math.max(-.38,Math.min(.38,-pixels*(e.ctrlKey ? .009 : .0026)));
+    // Precision trackpads already deliver smooth deltas. Apply them before
+    // the next frame rather than restarting a new animation on every event.
+    zoomBy(Math.exp(change),point(e),e.ctrlKey || Math.abs(pixels)<48 ? 0 : 95);
+  }, {passive:false});
+  // Safari on macOS sends trackpad pinch events through GestureEvent.
+  canvas.addEventListener("gesturestart", e=>{
+    e.preventDefault();
+    if (pointers.size<2) {takeControl(); safariPinch=1;}
+  }, {passive:false});
+  canvas.addEventListener("gesturechange", e=>{
+    e.preventDefault();
+    if (safariPinch && pointers.size<2 && e.scale>0) {
+      zoomBy(e.scale/safariPinch, Number.isFinite(e.clientX)?point(e):[W/2,H/2], 0);
+      safariPinch=e.scale;
+    }
+  }, {passive:false});
+  canvas.addEventListener("gestureend", e=>{e.preventDefault();safariPinch=null;redraw();},{passive:false});
+  canvas.onpointerdown=e=>{
+    if (!paths || e.button!==0 || pointers.size>=2) return;
+    motion=null;
+    canvas.setPointerCapture(e.pointerId);
+    const p=point(e);
+    pointers.set(e.pointerId,p);
+    if (pointers.size===1) beginPan(p);
+    else {
+      takeControl(); safariPinch=null;
+      if (gesture?.drag) pinPreview=null;
+      gesture=pinchGeometry(); redraw();
+    }
+  };
+  canvas.onpointermove=movePointer;
+  canvas.onpointerup=e=>finishPointer(e);
+  canvas.onpointercancel=canvas.onlostpointercapture=e=>finishPointer(e,true);
+  new ResizeObserver(() => {
+    const w=canvas.clientWidth, h=canvas.clientHeight, dpr=window.devicePixelRatio||1;
+    if (!w || !h || (W===w && H===h && canvas.width===Math.round(w*dpr))) return;
+    W=w; H=h;
+    canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    motion=null;
+    if (manualView) scale=zoomLimit(scale);
+    refreshView();
+  }).observe(canvas);
+  canvas.tabIndex=0;
+  canvas.onkeydown=e=>{
+    const steps={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowDown:[0,1],ArrowUp:[0,-1]};
+    if (Object.hasOwn(steps,e.key)) {
+      e.preventDefault(); takeControl();
+      center=onLand(center.map((n,i)=>n+steps[e.key][i]*60/scale));
+      redraw();
+    } else if (["+","=","-"].includes(e.key)) {
+      e.preventDefault(); zoomBy(e.key==="-"?1/1.5:1.5);
+    } else if (e.key==="Home") {
+      e.preventDefault(); $("focus").click();
+    } else if (e.key.toLowerCase()==="c" && !e.metaKey && !e.ctrlKey) {
+      e.preventDefault(); centerPin();
+    }
+  };
+}
+
+// Only the map owns camera and pointer state. Record the camera revision so
+// a completed search cannot undo a pan made while its request was pending.
+function beginPinPreview(point) {
+  pinPreview = point;
+  return viewRevision;
+}
+
+function clearPinPreview(force = false) {
+  if (force || !gesture?.drag) pinPreview = null;
+  redraw();
+}
+
+function currentPin() {
+  return pin && ll(...pin);
+}
+
+function placePin(point, resetCamera = true) {
+  if (resetCamera) manualView = false;
+  pin = xy(point.latitude, point.longitude);
+}
+
+function acceptDestination(destination, revision, dropped) {
+  const next = xy(destination.latitude, destination.longitude);
+  if (revision === viewRevision && !dropped && (!pin || gap(next, pin) > .05)) {
+    manualView = false;
+    heatView = null;
   }
+  pin = next;
+}
+
+function highlightOption(row) {
+  highlightPoint(xy(row.latitude, row.longitude), "#087665");
+}
+
+function revealOption(row) {
+  const [x, y] = screen(xy(row.latitude, row.longitude));
+  if (x < 30 || x > W-30 || y < 45 || y > H-86) fit();
+  else redraw();
+}
+
+function showSelection(row, changed, fromMap, initial) {
+  if (initial && !manualView && !pointers.size) fit(false);
+  else if (changed && !fromMap && !initial && row) revealOption(row);
+  else redraw();
+}
+
+function revealFocus(row) {
+  if (manualView && !pointers.size) revealOption(row);
+}
+
+function preserveCamera() {
+  manualView = true;
+}
+
+function invalidateBase() {
+  clearBaseCache();
+  redraw();
+}
+
+export {
+  acceptDestination, beginPinPreview, centerCar, clearPinPreview, currentPin, fit,
+  heatMode, highlightOption, initMap, invalidateBase, ll, loadMap, mapHint, placePin,
+  preserveCamera, redraw, reducedMotion, revealFocus, showSelection, toggleHeat, xy,
 };

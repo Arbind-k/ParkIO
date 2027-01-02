@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 from functools import lru_cache
 
@@ -17,8 +18,17 @@ from .clock import GATES, Stay, hours_ok, matches, minute, valid
 # guarantee a payment channel. These are review triggers, never price floors.
 OLDER_STATION_MIN_CENTS = 100
 NEWER_STATION_STEP_MIN = 5
-METER_END = 22 * 60
 METER_START = 9 * 60
+METER_EVENING = 18 * 60
+METER_END = 22 * 60
+METER_WINDOWS = ((0, METER_START), (METER_START, METER_EVENING),
+                 (METER_EVENING, METER_END), (METER_END, 1440))
+
+
+def meter_covers(stay, has_waiver):
+    """Without published off-hours terms a meter must fit the paid window."""
+    return has_waiver or (stay.start >= METER_START and stay.end <= METER_END)
+
 
 # Scope the hold to the conflicting export rows. A new tariff import should
 # reconcile both the billing unit and the tax basis before lifting it.
@@ -63,133 +73,122 @@ def total(parts, warnings, kind, **extra):
     }
 
 
+def meter_band(rate, start, end):
+    if start in (0, METER_END):
+        return (
+            rate["product"] == "meter_off_hours"
+            and rate["use_policy"] == "conditions_only"
+            and rate["eligibility"] == "public_if_legal"
+            and rate["start_local"] and minute(rate["start_local"]) == METER_END
+            and rate["end_local"] and minute(rate["end_local"]) == METER_START
+            and rate["amount_cad"] and cents(rate["amount_cad"]) == 0
+        )
+    return (
+        rate["product"] == "hourly"
+        and rate["use_policy"] == "meter_estimate"
+        and rate["eligibility"] == "public"
+        and rate["start_local"] and minute(rate["start_local"]) == start
+        and rate["end_local"] and minute(rate["end_local"]) == end
+    )
+
+
+def meter_intervals(stay):
+    """Intersect the stay with each window on the arrival day and the next."""
+    for day in range(2):
+        for start, end in METER_WINDOWS:
+            lo = max(stay.start, start + day * 1440)
+            hi = min(stay.end, end + day * 1440)
+            if lo < hi:
+                yield day, start, end, lo, hi
+
+
+def meter_charges(stay, spans):
+    # Round the running total so splitting an hour never adds an extra cent.
+    parts = []
+    cent_minutes = 0
+    rounded = 0
+    for lo, hi, rate, hourly_cents, limit in spans:
+        minutes = hi - lo
+        cent_minutes += minutes * hourly_cents
+        amount = (cent_minutes + 30) // 60 - rounded
+        rounded += amount
+        label = "Off-hours meter waiver"
+        if hourly_cents:
+            label = f"{minutes} min at ${hourly_cents / 100:.2f}/h"
+        parts.append(charge(
+            stay, lo, hi, amount, label, rate,
+            hourly_cad=cad(hourly_cents), limit_minutes=limit, stay_minutes=minutes,
+        ))
+    return parts
+
+
+def meter_schedule(rates, stay):
+    schedule = []
+    for rate in rates:
+        if rate["use_policy"] != "meter_estimate" or rate["product"] != "hourly":
+            continue
+        if not rate["amount_cad"] or not matches(rate["days"], stay) or not valid(rate, stay.day):
+            continue
+        schedule.append({
+            "from": rate["start_local"],
+            "until": rate["end_local"],
+            "hourly_cad": float(rate["amount_cad"]),
+            "limit_minutes": int(rate["limit_minutes"]) if rate["limit_minutes"] else None,
+        })
+    return sorted(schedule, key=lambda row: row["from"])
+
+
 def meter_estimate(rates, s: Stay, enforce=True):
     """Raw time-weighted arithmetic for audit. Use meter_quote for public results."""
-    parts = []
-    warnings = []
-    paid = []
     spans = []
-    for d in range(2):
-        for a, b in [
-            (0, METER_START),
-            (METER_START, 1080),
-            (1080, METER_END),
-            (METER_END, 1440),
-        ]:
-            lo = max(s.start, a + 1440 * d)
-            hi = min(s.end, b + 1440 * d)
-            if hi <= lo:
-                continue
-            night = a in (0, METER_END)
-            rows = [
-                r
-                for r in rates
-                if matches(r["days"], s, d)
-                and valid(r, s.date_at(d))
-                and (
-                    (
-                        night
-                        and r["product"] == "meter_off_hours"
-                        and r["use_policy"] == "conditions_only"
-                        and r["eligibility"] == "public_if_legal"
-                        and r["start_local"] == "22:00"
-                        and r["end_local"] == "09:00"
-                        and r["amount_cad"]
-                        and cents(r["amount_cad"]) == 0
-                    )
-                    or (
-                        not night
-                        and r["product"] == "hourly"
-                        and r["use_policy"] == "meter_estimate"
-                        and r["eligibility"] == "public"
-                        and r["start_local"]
-                        and minute(r["start_local"]) == a
-                        and r["end_local"]
-                        and minute(r["end_local"]) == b
-                    )
-                )
-            ]
-            if len(rows) != 1:
-                return None
-            r = rows[0]
-            if not r["amount_cad"]:
-                return None
-            value = cents(r["amount_cad"])
-            if night:
-                if spans and spans[-1][2]["rate_id"] == r["rate_id"]:
-                    spans[-1] = (spans[-1][0], hi, r, 0, None)
-                else:
-                    spans.append((lo, hi, r, 0, None))
-                continue
-            if value <= 0:
-                return None
-            limit = int(r["limit_minutes"]) if r["limit_minutes"] else None
-            if enforce and (
-                (limit and hi - lo > limit)
-                or (not limit and r["unit_limit_status"] != "no_limit_in_export")
-            ):
-                return None
-            paid.append((lo, hi, limit))
-            spans.append((lo, hi, r, value, limit))
+    paid = []
+    warnings = []
+    for day, start, end, lo, hi in meter_intervals(s):
+        rows = [
+            rate for rate in rates
+            if matches(rate["days"], s, day)
+            and valid(rate, s.date_at(day))
+            and meter_band(rate, start, end)
+        ]
+        if len(rows) != 1 or not rows[0]["amount_cad"]:
+            return None
+        rate = rows[0]
+        if start in (0, METER_END):
+            # Merge the same overnight waiver across midnight.
+            if spans and spans[-1][2]["rate_id"] == rate["rate_id"]:
+                lo = spans.pop()[0]
+            spans.append((lo, hi, rate, 0, None))
+            continue
+
+        hourly_cents = cents(rate["amount_cad"])
+        if hourly_cents <= 0:
+            return None
+        limit = int(rate["limit_minutes"]) if rate["limit_minutes"] else None
+        if enforce and limit and hi - lo > limit:
+            return None
+        if enforce and not limit and rate["unit_limit_status"] != "no_limit_in_export":
+            return None
+        paid.append((hi - lo, limit))
+        spans.append((lo, hi, rate, hourly_cents, limit))
+
+    if not spans:
+        return None
     if len(paid) > 1:
+        # A rate change never extends the first posted stay limit.
+        first_limit = paid[0][1]
+        if enforce and first_limit and sum(minutes for minutes, _ in paid) > first_limit:
+            return None
         warnings.append(
             "Rate changes during the stay. Verify the continuous parking limit before paying."
         )
-        # Never use a rate change to extend a signed stay automatically.
-        if enforce and paid[0][2] and sum(b - a for a, b, _ in paid) > paid[0][2]:
-            return None
-    if not spans:
-        return None
-    if any(x[3] == 0 for x in spans):
+    if any(hourly_cents == 0 for _, _, _, hourly_cents, _ in spans):
         warnings.append(
-            "No standard meter charge from 22:00 to 09:00 only where parking remains permitted. Check overnight signs."
+            f"No standard meter charge from {s.stamp(METER_END)} to {s.stamp(METER_START)} "
+            "only where parking remains permitted. Check overnight signs."
         )
     warnings.append("Check the payment zone, posted limits and temporary restrictions.")
-    charge_units = 0
-    rounded = 0
-    for lo, hi, r, value, limit in spans:
-        charge_units += (hi - lo) * value
-        amount = (charge_units + 30) // 60 - rounded
-        rounded += amount
-        label = (
-            f"{hi - lo} min at ${value / 100:.2f}/h"
-            if value
-            else "Off-hours meter waiver"
-        )
-        parts.append(
-            charge(
-                s,
-                lo,
-                hi,
-                amount,
-                label,
-                r,
-                hourly_cad=cad(value),
-                limit_minutes=limit,
-                stay_minutes=hi - lo,
-            )
-        )
-    schedule = [
-        {
-            "from": r["start_local"],
-            "until": r["end_local"],
-            "hourly_cad": float(r["amount_cad"]),
-            "limit_minutes": int(r["limit_minutes"]) if r["limit_minutes"] else None,
-        }
-        for r in rates
-        if r["use_policy"] == "meter_estimate"
-        and r["product"] == "hourly"
-        and r["amount_cad"]
-        and matches(r["days"], s)
-        and valid(r, s.day)
-    ]
-    schedule.sort(key=lambda x: x["from"])
-    return total(
-        parts,
-        warnings,
-        "meter_estimate" if paid else "off_hours_only",
-        schedule=schedule,
-    )
+    basis = "meter_estimate" if paid else "off_hours_only"
+    return total(meter_charges(s, spans), warnings, basis, schedule=meter_schedule(rates, s))
 
 
 def meter_quote(rates, stay: Stay):
@@ -458,11 +457,11 @@ def segment(active, n):
         product = r["product"]
         key = "flat" if product in FLATS else product
         by_unit[key, r["minutes"] if product == "duration" else ""].append(r)
-    if any(len(rows) > 1 and choose(rows) is None for rows in by_unit.values()):
-        return None
     groups = defaultdict(list)
     for rows in by_unit.values():
-        r = choose(rows) if len(rows) > 1 else rows[0]
+        r = choose(rows)
+        if r is None:
+            return None
         groups[r["product"]].append(r)
     active = [r for rows in groups.values() for r in rows]
     flat = choose(groups["evening_flat"] + groups["flat"])
@@ -555,6 +554,9 @@ def continuous_units(intervals, bands):
     An identical unit product must cover the entire merged span. Keep separate
     rates, flats, coverage gaps and any cheaper capped calculation intact.
     """
+    starting = defaultdict(list)
+    for lo, _, rate in bands:
+        starting[lo].append(rate)
     groups = []
     for lo, hi, active in intervals:
         base = [r for r in active if r["product"] in UNITS]
@@ -563,7 +565,7 @@ def continuous_units(intervals, bands):
         elif any(r["product"] == "per_interval" for r in base):
             # segment() uses the explicit interval ahead of an hourly fallback.
             base = [r for r in base if r["product"] != "hourly"]
-        starts = any(a == lo and r in base for a, _, r in bands)
+        starts = any(rate in base for rate in starting[lo])
         if not base or starts or not groups or base != groups[-1][0]:
             groups.append((base, []))
         groups[-1][1].append((lo, hi, active))
@@ -631,56 +633,49 @@ def apply_daily_caps(public, s, intervals, parts):
     return savings
 
 
-def facility_estimate(site, rates, hours, s, station=None, board=()):
-    key = site["location_id"]
-    if site["use_policy"] != "manual_comparison" or site["access"] not in (
-        "public",
-        "limited_public",
-    ):
-        return None
-    if not 1 <= s.duration <= 1440 or not hours_ok(key, hours, s):
-        return None
-    if key == "easy-62":
-        return park_estimate(rates, station, s, board)
-    if key == "easy-65" and s.day.year >= 2027:
-        # Keep distinct future charges and source IDs for the stated Board period.
-        if s.day.year > 2027:
-            return None
-        future = {
-            "hourly": "Hourly",
-            "day_cap": "Weekend and holiday day",
-            "evening_flat": "Evening",
-        }
-        prices = {
-            r["product"]: r for r in board if r["lot"] == "65" and valid(r, s.day)
-        }
-        if not set(future.values()).issubset(prices):
-            return None
-
-        def refresh(r):
-            f = prices.get(future.get(r["product"]))
-            if not f:
-                return r
-            return dict(
-                r,
-                amount_cad=f["approved_2027_cad"],
-                rate_id=f["schedule_id"],
-                source_url=f["source_url"],
-            )
-
-        rates = [refresh(r) for r in rates]
+def site_rates(key, rates, s, board):
+    """Apply published exceptions before interpreting the ordinary products."""
     if key.startswith("easy-63") and s.day.year >= 2027:
         return None
     if key == "precise-dennys-on-davie" and s.duration > 240:
         return None
-    event_rates = [
+    if key != "easy-65" or s.day.year < 2027:
+        return rates
+    # Keep distinct future charges and source IDs for the stated Board period.
+    if s.day.year > 2027:
+        return None
+    future = {
+        "hourly": "Hourly",
+        "day_cap": "Weekend and holiday day",
+        "evening_flat": "Evening",
+    }
+    prices = {
+        r["product"]: r for r in board if r["lot"] == "65" and valid(r, s.day)
+    }
+    if not set(future.values()).issubset(prices):
+        return None
+    updated = []
+    for rate in rates:
+        replacement = prices.get(future.get(rate["product"]))
+        if replacement:
+            rate = dict(rate, amount_cad=replacement["approved_2027_cad"],
+                        rate_id=replacement["schedule_id"], source_url=replacement["source_url"])
+        updated.append(rate)
+    return updated
+
+
+def event_products(rates, s):
+    return [
         brief_rate(r)
         for r in rates
         if r["product"].startswith("event")
         and r["use_policy"] != "hold"
         and valid(r, s.day)
     ]
-    event_sensitive = (
+
+
+def has_event_terms(site, rates, s):
+    return (
         # An unpublished or disputed event price still blocks a regular quote.
         any(
             (
@@ -693,9 +688,10 @@ def facility_estimate(site, rates, hours, s, station=None, board=()):
         )
         or "event" in site["conditions"].lower()
     )
-    if s.event == "event" and event_sensitive:
-        return None
-    public = [
+
+
+def public_rates(rates):
+    return [
         r
         for r in rates
         if r["use_policy"] == "manual_comparison"
@@ -705,8 +701,24 @@ def facility_estimate(site, rates, hours, s, station=None, board=()):
         and cents(r["amount_cad"]) > 0
         and not r["upper_amount_cad"]
     ]
-    if not public:
-        return None
+
+
+def tax_treatment(public):
+    """The export describes tax across eligible products, before time filtering."""
+    codes = {r["tax"] for r in public}
+    if "extra" in codes:
+        return "extra"
+    if "check" in codes:
+        return "check"
+    return None
+
+
+def tax_extra(quote):
+    return quote.get("_tax") == "extra"
+
+
+def facility_warnings(site, hours, s, public, event_sensitive, tax):
+    key = site["location_id"]
     warnings = [
         "Compare the posted price and gate hours before entering. This is a planning estimate."
     ]
@@ -714,9 +726,9 @@ def facility_estimate(site, rates, hours, s, station=None, board=()):
         warnings.append(
             "Regular rates only. Event pricing can replace them. Check the posted tariff for your visit."
         )
-    if any(r["tax"] == "extra" for r in public):
+    if tax == "extra":
         warnings.append("Tax is extra.")
-    elif any(r["tax"] == "check" for r in public):
+    elif tax == "check":
         warnings.append("Check taxes and fees.")
     if key == "easy-65" and s.day.year >= 2027:
         warnings.append("Approved Board fees. Check on-site implementation.")
@@ -744,9 +756,12 @@ def facility_estimate(site, rates, hours, s, station=None, board=()):
             for r in public
         ):
             return None
+    return warnings
 
+
+def tariff_bands(public, s):
+    """Clip recurring windows to the stay, preserving export order."""
     bands = []
-    cuts = {s.start, s.end}
     for r in public:
         if r["product"] not in CAPS | UNITS | FLATS:
             continue
@@ -767,27 +782,36 @@ def facility_estimate(site, rates, hours, s, station=None, board=()):
             return None
         for lo, hi in windows(r, s):
             bands.append((lo, hi, r))
-            cuts.update((lo, hi))
-    # Piecewise rates can change independently of a garage opening or closing.
-    parts = []
-    savings = 0
-    discounts = []
-    failure = False
-    boundaries = sorted(cuts)
+    return bands
+
+
+def tightest_ceiling(active):
+    # A higher cap expiring cannot restart the lower cap or the base ticket.
+    ceilings = [r for r in active if r["product"] in CAPS - {"day_price"}]
+    if len(ceilings) < 2 or len({r["product"] for r in ceilings}) != len(ceilings):
+        return active
+    tightest = min(ceilings, key=lambda r: cents(r["amount_cad"]))
+    return [r for r in active if r not in ceilings or r is tightest]
+
+
+def billing_intervals(bands, s, warnings):
+    # Start and end events avoid rescanning all bands for each interval.
+    # Band order breaks ties, including which source ID appears in a quote.
+    starts, ends = defaultdict(list), defaultdict(list)
+    for index, (lo, hi, rate) in enumerate(bands):
+        starts[lo].append(index)
+        ends[hi].append(index)
+    boundaries = sorted({s.start, s.end, *starts, *ends})
     intervals = []
+    live = set()
     for lo, hi in zip(boundaries, boundaries[1:]):
-        active = [r for a, b, r in bands if a <= lo and hi <= b]
-        # An overlapping, higher ceiling expiring mid-session must not
-        # restart the lower ceiling or start a second billing interval.
-        ceilings = [r for r in active if r["product"] in CAPS - {"day_price"}]
-        if len(ceilings) > 1 and len({r["product"] for r in ceilings}) == len(ceilings):
-            tightest = min(ceilings, key=lambda r: cents(r["amount_cad"]))
-            active = [r for r in active if r not in ceilings or r is tightest]
-        if (
-            intervals
-            and intervals[-1][2] == active
-            and not any(a == lo and r in active for a, _, r in bands)
-        ):
+        # Windows are half-open. A band starting and ending at midnight
+        # contributes a boundary, but must never become billable.
+        live.update(starts[lo])
+        live.difference_update(ends[lo])
+        active = tightest_ceiling([bands[i][2] for i in sorted(live)])
+        restarted = any(bands[i][2] in active for i in starts[lo])
+        if intervals and intervals[-1][2] == active and not restarted:
             intervals[-1] = (intervals[-1][0], hi, active)
         else:
             intervals.append((lo, hi, active))
@@ -798,11 +822,25 @@ def facility_estimate(site, rates, hours, s, station=None, board=()):
                 "Assumes one continuous purchase across a change in the maximum charge. Check at the lot."
             )
         intervals = continuous
+    return intervals
+
+
+@dataclass
+class Bill:
+    parts: list
+    savings_cents: int
+    discounts: list
+
+
+def bill_intervals(public, s, intervals, warnings):
+    parts = []
+    savings = 0
+    discounts = []
     for lo, hi, active in intervals:
         billed = segment(active, hi - lo)
         if not billed:
-            failure = True
-            break
+            # An eligible early bird can stand alone. Never retain a partial fee.
+            return Bill([], 0, [])
         amount, r, desc, saved = billed
         if saved:
             discounts.append(desc)
@@ -810,20 +848,20 @@ def facility_estimate(site, rates, hours, s, station=None, board=()):
         parts.append(
             charge(s, lo, hi, amount, desc, r, **billing_details(r, active, hi - lo))
         )
-    if failure:
-        parts = []
-        discounts = []
-        savings = 0
-    if parts:
-        adjustments = apply_daily_caps(public, s, intervals, parts)
-        if adjustments is None:
-            return None
-        if adjustments:
-            savings += adjustments
-            discounts.append("Daily maximum")
-            warnings.append(
-                "Assumes the published daily cap resets at its listed start. Confirm at the lot."
-            )
+    adjustments = apply_daily_caps(public, s, intervals, parts)
+    if adjustments is None:
+        return None
+    if adjustments:
+        savings += adjustments
+        discounts.append("Daily maximum")
+        warnings.append(
+            "Assumes the published daily cap resets at its listed start. Confirm at the lot."
+        )
+    return Bill(parts, savings, discounts)
+
+
+def best_pass(public, s, bill):
+    parts = bill.parts
     cost = sum(cents(str(x["amount_cad"])) for x in parts) if parts else None
     options = []
     for r in public:
@@ -839,25 +877,22 @@ def facility_estimate(site, rates, hours, s, station=None, board=()):
             and (not r["end_local"] or s.end <= minute(r["end_local"]))
         ):
             options.append((cents(r["amount_cad"]), r, "24-hour ticket"))
-    # A pass may reduce a calculated fee. It never fills an unknown pricing gap.
-    if options:
-        amount, r, desc = min(options, key=lambda t: t[0])
-        if (cost is not None and amount < cost) or (
-            cost is None and desc == "Early bird"
-        ):
-            savings = cost - amount if cost is not None else 0
-            discounts = [desc]
-            parts = [
-                charge(
-                    s,
-                    s.start,
-                    s.end,
-                    amount,
-                    desc + " · " + r["terms"],
-                    r,
-                    **billing_details(r, [r], s.duration),
-                )
-            ]
+    if not options:
+        return bill
+    amount, rate, label = min(options, key=lambda option: option[0])
+    # The snapshot allows a standalone early bird, but a 24-hour ticket
+    # may only improve a known, complete interval quote.
+    if cost is None and label != "Early bird":
+        return bill
+    if cost is not None and amount >= cost:
+        return bill
+    part = charge(s, s.start, s.end, amount, label + " · " + rate["terms"], rate,
+                  **billing_details(rate, [rate], s.duration))
+    return Bill([part], cost - amount if cost is not None else 0, [label])
+
+
+def facility_result(key, public, s, bill, warnings, event_rates, event_sensitive, tax):
+    parts = bill.parts
     if not parts:
         return None
     if key in CONFLICTS:
@@ -878,11 +913,47 @@ def facility_estimate(site, rates, hours, s, station=None, board=()):
         parts,
         warnings,
         "manual_comparison",
-        savings_cad=cad(savings),
-        discount=", ".join(dict.fromkeys(discounts)) or None,
+        savings_cad=cad(bill.savings_cents),
+        discount=", ".join(dict.fromkeys(bill.discounts)) or None,
+        _tax=tax,
         event_rates=event_rates,
         event_sensitive=event_sensitive,
         tariffs=[
             brief_rate(r) for r in public if valid(r, s.day) and matches(r["days"], s)
         ],
     )
+
+
+def facility_estimate(site, rates, hours, s, station=None, board=()):
+    key = site["location_id"]
+    if site["use_policy"] != "manual_comparison" or site["access"] not in (
+        "public",
+        "limited_public",
+    ):
+        return None
+    if not 1 <= s.duration <= 1440 or not hours_ok(key, hours, s):
+        return None
+    if key == "easy-62":
+        return park_estimate(rates, station, s, board)
+    rates = site_rates(key, rates, s, board)
+    if not rates:
+        return None
+    sensitive = has_event_terms(site, rates, s)
+    if sensitive and s.event == "event":
+        return None
+    public = public_rates(rates)
+    if not public:
+        return None
+    tax = tax_treatment(public)
+    warnings = facility_warnings(site, hours, s, public, sensitive, tax)
+    if warnings is None:
+        return None
+    bands = tariff_bands(public, s)
+    if bands is None:
+        return None
+    intervals = billing_intervals(bands, s, warnings)
+    bill = bill_intervals(public, s, intervals, warnings)
+    if bill is None:
+        return None
+    bill = best_pass(public, s, bill)
+    return facility_result(key, public, s, bill, warnings, event_products(rates, s), sensitive, tax)

@@ -1,88 +1,15 @@
-"use strict";
-// This file loads before the stylesheets. Resolve the saved theme before first paint.
-try {
-  const saved=JSON.parse(localStorage.getItem("parkio:v1:theme"));
-  document.documentElement.dataset.theme=["light","dark"].includes(saved)
-    ? saved : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-} catch { /* The storage helper reports inaccessible or malformed settings after startup. */ }
-async function start() {
-  $("mapnote").hidden=false;
-  try {
-    const [meta, map] = await Promise.all([request("/api/health"), request("/api/map")]);
-    zoneOffsets=meta.vancouver_offsets||[];
-    ocrAvailable=meta.sign_ocr; calendarLoaded=meta.calendar_loaded;
-    $("arrival").value = meta.default_arrival;
-    $("snapshot").textContent = "Latest source check in this snapshot · " + meta.data_date + ".";
-    loadMap(map);
-    $("mapnote").hidden=true;
-    if (!searchNumber) {
-      address.value = where.address;
-      restoreShare();
-    }
-    await search(0,pendingFocus);
-  } catch (err) {
-    $("mapnote").textContent="Map unavailable";
-    statusLine.textContent = "Could not load ParkIO. Check the local server and retry.";
-    statusLine.append(action("Retry",start));
-  }
-}
+import { fetchJSON } from "./api.js";
+import { setPanel } from "./community.js";
+import { money, timeRange } from "./format.js";
+import { heatMode, invalidateBase, toggleHeat } from "./map.js";
+import { shareSearch } from "./personal.js";
+import { reviewReports } from "./reports.js";
+import { compareArrivals, showSavings } from "./savings.js";
+import { selected, trip } from "./state.js";
+import { store } from "./storage.js";
+import { $, action, field, glyph, line, make, panel, tips, withIcon } from "./ui.js";
+
 let ocrAvailable=false, calendarLoaded=false;
-const categories={
-  available:"Parking available",full:"Parking full",leaving:"Leaving soon",price:"Incorrect price",
-  location:"Incorrect location",closed:"Temporary closure",restriction:"New restriction",
-  meter:"Meter out of service",hours:"Incorrect hours",clearance:"Incorrect clearance"
-};
-function reports(){
-  const entries=store.get("reports",[],list=>Array.isArray(list)&&list.every(r=>r &&
-    typeof r.id==="string" && Object.hasOwn(categories,r.category) && validTimestamp(r.time) &&
-    validTimestamp(r.expires) && typeof r.label==="string" && typeof r.note==="string" &&
-    ["unverified","reviewed"].includes(r.status)));
-  const current=entries.filter(r=>r.expires>Date.now());
-  if (current.length!==entries.length)store.set("reports",current);
-  return current;
-}
-function reportForm(r){
-  const c=panel("Report parking conditions");
-  line(c,"",shortAddress(r));
-  line(c,"","Private to this browser. Reports expire automatically and never change published estimates or vacancy predictions.");
-  const label=make("label","What did you observe?");
-  const category=make("select"); category.id="report-category";
-  for(const [value,name] of Object.entries(categories)){
-    const opt=make("option",name);opt.value=value;category.append(opt);
-  }
-  label.append(category);c.append(label);
-  const note=field(c,"Optional detail · no personal information","report-detail","","text",120);
-  const warning=make("p"); warning.setAttribute("role","alert");c.append(warning);
-  c.append(action("Save local report",()=>{
-    const list=reports(),cat=category.value,now=Date.now();
-    if(!Object.hasOwn(categories,cat)||note.value.length>120||!r.id)return;
-    if(list.some(item=>item.id===r.id && item.category===cat && now-item.time<300000)){
-      warning.textContent="You already reported this within five minutes.";return;
-    }
-    if(list.filter(item=>now-item.time<60000).length>=5){
-      warning.textContent="Five reports in one minute. Please wait.";return;
-    }
-    const ttl=["available","full","leaving"].includes(cat)?15:1440;
-    if(store.set("reports",[{id:r.id,label:shortAddress(r),category:cat,time:now,expires:now+ttl*60000,
-      note:note.value.trim(),status:"unverified"},...list].slice(0,100)))reviewReports();
-  },"primary"));
-}
-function reviewReports(){
-  const c=panel("Local reports"),items=reports();
-  line(c,"","Visible only on this device. A personal review does not verify a rate or parking availability.");
-  if(!items.length)line(c,"","No active reports. Open parking details and choose Report.");
-  items.forEach(item=>{
-    c.append(make("h3",categories[item.category]+" · "+item.label));
-    line(c,item.status,stamp(item.time)+" · expires "+stamp(item.expires));
-    line(c,"",item.note);
-    const buttons=make("div",undefined,"actions");
-    if(item.status==="unverified")buttons.append(action("Mark reviewed",()=>{
-      item.status="reviewed";store.set("reports",items);reviewReports();
-    }));
-    buttons.append(action("Remove",()=>{store.set("reports",items.filter(r=>r!==item));reviewReports();}));
-    c.append(buttons);
-  });
-}
 function analyseSign(text,arrival,duration){
   const message=["Read every sign at the exact stall. This check cannot establish permission."];
   const value=text.toUpperCase().replace(/[–—]/g,"-").trim();
@@ -153,8 +80,8 @@ async function signPhoto(file,box,result){
 }
 function signPanel(){
   const c=panel("Check a parking sign");
-  if(!data) {line(c,"","Set your trip first.");return;}
-  line(c,"Your stay",data.arrival.slice(0,10)+" · "+timeRange(data.arrival,data.departure));
+  if(!trip.data) {line(c,"","Set your trip first.");return;}
+  line(c,"Your stay",trip.data.arrival.slice(0,10)+" · "+timeRange(trip.data.arrival,trip.data.departure));
   const label=make("label","Enter or correct the sign text");
   const box=make("textarea");box.rows=5;box.maxLength=2000;box.id="sign-text";
   const result=make("div");result.setAttribute("role","status");
@@ -165,20 +92,14 @@ function signPanel(){
     file.onchange=()=>{box.value="";signPhoto(file.files[0],box,result);file.value="";};
   }else line(c,"","Photo reading is off. Enter the text below. Include times, days, exceptions and arrows.");
   label.append(box);c.append(label,action("Check this stay",()=>{
-    result.replaceChildren(...analyseSign(box.value,data.arrival,data.duration_minutes).map(t=>make("p",t)));
+    result.replaceChildren(...analyseSign(box.value,trip.data.arrival,trip.data.duration_minutes).map(t=>make("p",t)));
   },"primary"),result);
-}
-function compareArrivals(){
-    if(!selected())return;
-    const body=panel("Compare arrival times");
-    line(body,"",shortAddress(selected()));
-    const chart=priceChart(selected());chart.open=true;chart.querySelector("summary").hidden=true;body.append(chart);
 }
 function areaPrices(){
     const body=panel("Prices by area");
     line(body,"","Median comparable estimate per area for the current stay and filters. Counts refer to stops, not vacancies.");
     const areas=new Map();
-    for(const [,,price,,area] of data?.heat||[]){
+    for(const [,,price,,area] of trip.data?.heat||[]){
       if(!areas.has(area))areas.set(area,[]);
       areas.get(area).push(price);
     }
@@ -212,32 +133,35 @@ function morePanel(){
   };
   tool("Settings","settings",settingsPanel);
   c.append(make("h3","Plan your visit"));
-  tool("Ways to save","ticket",showSavings,!!data);
+  tool("Ways to save","ticket",showSavings,!!trip.data);
   tool("Compare arrival times","clock",compareArrivals,!!selected());
-  tool("Price map by area","layers",areaPrices,!!data);
-  tool("Share current search","share",shareSearch,!!data);
+  tool("Price map by area","layers",areaPrices,!!trip.data);
+  tool("Share current search","share",shareSearch,!!trip.data);
   c.append(make("h3","Local information"));
   tool("Community tips","chat",()=>{
     $("panel").close();
     if (document.body.classList.contains("collapsed")) $("collapse").click();
     setPanel(true);
-  },!!data && !tips.hidden);
-  tool("Check a parking sign","sign",signPanel,!!data);
+  },!!trip.data && !tips.hidden);
+  tool("Check a parking sign","sign",signPanel,!!trip.data);
   tool("Review local reports","flag",reviewReports);
   tool("About rates and distances","info",()=>{$("panel").close();$("info").click();});
   line(c,"",calendarLoaded?"Local calendar loaded. Confirm event prices on site.":
     "Downtown Vancouver · No live event feed. Select Event parking in Filters to check affected rates.");
 }
-document.addEventListener("DOMContentLoaded",()=>{
+
+function initTools() {
   $("tools").onclick=morePanel;
   $("settings").onclick=settingsPanel;
   $("clear-storage").onclick=()=>{$("preferences").close();clearLocalData();};
   $("about-rates").onclick=()=>{$("preferences").close();$("info").click();};
   $("price-layer").onchange=toggleHeat;
-  $("street-labels").onchange=()=>{baseCache=null;redraw();};
-  const logo=document.querySelector(".brand svg").cloneNode(true);
-  logo.classList.add("mobile-brand");
-  document.querySelector(".searchbox").prepend(logo);
-  $("go").append(glyph("search"));
-  start();
-});
+  $("street-labels").onchange = invalidateBase;
+}
+
+function setCapabilities(meta) {
+  ocrAvailable = meta.sign_ocr;
+  calendarLoaded = meta.calendar_loaded;
+}
+
+export { initTools, setCapabilities };

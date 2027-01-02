@@ -1,5 +1,17 @@
-"use strict";
-let userSearched=false;
+import { request } from "./api.js";
+import { chips, rankingInput } from "./controls.js";
+import { distanceLabel, external, money, monthKey, shortAddress, stamp } from "./format.js";
+import { centerCar, placePin, redraw, xy } from "./map.js";
+import { sheet } from "./sheet.js";
+import { options, selected, trip } from "./state.js";
+import { store } from "./storage.js";
+import {
+  $, action, address, cards, field, glyph, line, links, make, message, mobile, panel,
+  withIcon,
+} from "./ui.js";
+
+let search;
+
 const validPoint=p=>p && Number.isFinite(p.latitude) && Number.isFinite(p.longitude) &&
   p.latitude>=49.254 && p.latitude<=49.325 && p.longitude>=-123.177 && p.longitude<=-123.076;
 const pointOf=p=>({latitude:p.latitude,longitude:p.longitude});
@@ -9,11 +21,6 @@ const favourites=()=>store.get("favourites",[],a=>Array.isArray(a)&&a.every(isPl
 function recordRecent(d) {
   const place={...pointOf(d),label:d.label,pin:d.source==="pin"};
   store.set("recent",[place,...recentPlaces().filter(p=>p.label!==d.label)].slice(0,6));
-}
-function field(parent,label,id,value="",type="text",max=100) {
-  const l=make("label",label), input=make("input");
-  input.type=type; input.id=id; input.value=value??""; input.maxLength=max;
-  l.append(input); parent.append(l); return input;
 }
 function syncSaved(){
   const saved=new Set(favourites().map(p=>p.parking).filter(Boolean));
@@ -28,8 +35,8 @@ function syncSaved(){
   });
 }
 function savePlace(r) {
-  if (!r&&!data) return message("Search for a destination first.");
-  const d=r||data.destination;
+  if (!r&&!trip.data) return message("Search for a destination first.");
+  const d=r||trip.data.destination;
   const c=panel("Save a favourite");
   line(c,"",r?shortAddress(r):d.label);
   const name=field(c,"Name","place-name",r?shortAddress(r):d.label,"text",100);
@@ -50,12 +57,12 @@ function savePlace(r) {
 }
 function reusePlace(p) {
   $("panel").close();
-  privatePin=!!p.pin; userSearched=true;
+  trip.privatePin=!!p.pin; trip.userSearched=true;
   if (p.pin) {
-    manualView=false; pin=xy(p.latitude,p.longitude); where=pointOf(p);
-    address.value=chosenLabel="";
+    placePin(p); trip.where=pointOf(p);
+    address.value=trip.chosenLabel="";
   } else {
-    address.value=chosenLabel=p.label; where={address:p.label};
+    address.value=trip.chosenLabel=p.label; trip.where={address:p.label};
   }
   search(0,p.parking||"");
 }
@@ -63,7 +70,7 @@ function savedPanel(){
   syncSaved();
   const c=panel("Saved places");
   const save=withIcon(action("Save current destination",()=>savePlace(null),"primary"),"bookmark");
-  save.disabled=!data;
+  save.disabled=!trip.data;
   c.append(save);
   const all=favourites(),recent=recentPlaces();
   const groups=[
@@ -89,16 +96,14 @@ function savedPanel(){
   }
   line(c,"","Private to this browser. GPS destinations stay out of recent searches.");
 }
-$("saved").onclick=savedPanel;
-
 function shareSearch(){
   if($("panel").open)$("panel").close();
-  if(!data) return message("Run a search before sharing.");
-  if(privatePin) return message("Private locations are excluded. Enter a public destination to share.");
-  const params=new URLSearchParams({at:data.arrival,stay:data.duration_minutes,radius:$("radius").value,
-    order:data.sort,event:data.event_parking?"1":"0",filters:JSON.stringify(data.filters)});
-  if(where.address) params.set("place",where.address);
-  else {params.set("lat",data.destination.latitude);params.set("lon",data.destination.longitude);}
+  if(!trip.data) return message("Run a search before sharing.");
+  if(trip.privatePin) return message("Private locations are excluded. Enter a public destination to share.");
+  const params=new URLSearchParams({at:trip.data.arrival,stay:trip.data.duration_minutes,radius:$("radius").value,
+    order:trip.data.sort,event:trip.data.event_parking?"1":"0",filters:JSON.stringify(trip.data.filters)});
+  if(trip.where.address) params.set("place",trip.where.address);
+  else {params.set("lat",trip.data.destination.latitude);params.set("lon",trip.data.destination.longitude);}
   if(selected()) params.set("spot",selected().id);
   const url=location.origin+location.pathname+"#"+params;
   const c=panel("Share this search");
@@ -110,7 +115,6 @@ function shareSearch(){
     catch {input.select();line(c,"","Copy the selected link with your keyboard.");}
   },"primary"));
 }
-$("share").onclick=shareSearch;
 function restoreShare(){
   if(!location.hash)return;
   const params=new URLSearchParams(location.hash.slice(1)),get=k=>params.get(k);
@@ -136,9 +140,9 @@ function restoreShare(){
     if (f.under && f.budget===undefined)throw Error();
     for(const [k,v] of Object.entries(values))$(k).value=v;
     $("arrival").value=at;$("event").checked=get("event")==="1";
-    filters=f;chips();pendingFocus=get("spot")||"";
-    if(place){where={address:place};address.value=chosenLabel=place;}
-    else {pin=xy(point.latitude,point.longitude);where=point;address.value=chosenLabel="";}
+    trip.filters=f;chips();trip.pendingFocus=get("spot")||"";
+    if(place){trip.where={address:place};address.value=trip.chosenLabel=place;}
+    else {placePin(point, false);trip.where=point;address.value=trip.chosenLabel="";}
   }catch{message("Invalid shared search. Opening the default destination.");}
   history.replaceState(null,"",location.pathname);
 }
@@ -155,18 +159,6 @@ let session=store.get("session",null,isActive);
 const historyRows=()=>store.get("history",[],a=>Array.isArray(a)&&a.every(s=>s&&typeof s.id==="string"&&
   typeof s.label==="string"&&/^\d{4}-\d\d$/.test(s.month)&&validCost(s.cost)&&validCost(s.actual)&&
   validCost(s.minutes)&&validCost(s.walk)&&validCost(s.saved)));
-let zoneOffsets=[];
-function localInstant(t){
-  const rule=zoneOffsets.findLast(([start])=>t>=start*1000);
-  if(rule && t<Date.UTC(2028,0,3)) return {instant:t+rule[1]*1000,timeZone:"UTC"};
-  return {instant:t,timeZone:"America/Vancouver"};
-}
-function formatInstant(t,locale,options){
-  const {instant,timeZone}=localInstant(t);
-  return new Intl.DateTimeFormat(locale,{...options,timeZone}).format(instant);
-}
-const monthKey=t=>formatInstant(t,"sv-SE",{year:"numeric",month:"2-digit"});
-const stamp=t=>formatInstant(t,"en-CA",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"});
 function untilExpiry(s){
   const left=s.end-Date.now();
   if(left<=0)return "Timer ended";
@@ -247,21 +239,21 @@ function editSession(source, editing){
 }
 async function beginParking(r){
   if(session){parkingPanel();return;}
-  const original=data, now=Date.now(), n=searchNumber;
-  const draft={id:now+"-"+r.id, ...pointOf(r),label:shortAddress(r), destination:{...pointOf(data.destination),label:data.destination.label},
-    start:now,end:now+data.duration_minutes*60000,walk:r.walk.metres??null,cost:null,compare:null,
+  const original=trip.data, now=Date.now(), n=trip.revision;
+  const draft={id:now+"-"+r.id, ...pointOf(r),label:shortAddress(r), destination:{...pointOf(trip.data.destination),label:trip.data.destination.label},
+    start:now,end:now+trip.data.duration_minutes*60000,walk:r.walk.metres??null,cost:null,compare:null,
     level:"",stall:"",meter:r.payment_zone||"",note:"",reminders:[15,0],sent:[],notify:false};
   const c=panel("Checking the current rate");
   line(c,"","Rechecking this parking location for a stay starting now.");
   try{
-    const current=await request("/api/search",{...where,view:"planner",focus:r.id,
+    const current=await request("/api/search",{...trip.where,view:"planner",focus:r.id,
       ...rankingInput(), sort:original.sort, event:original.event_parking?"event":"unknown",duration_minutes:original.duration_minutes,
       radius_km:+$("radius").value,filters:original.filters,limit:1});
     const match=current.options.find(o=>o.id===r.id);
     draft.start=current.arrival_epoch*1000; draft.end=current.departure_epoch*1000;
     if(match){draft.cost=match.tax_extra?null:match.estimated_total_cad;draft.compare=match.comparison??null;}
   }catch {draft.cost=null;draft.unavailable=true;}
-  if($("panel").open && c.firstChild?.textContent.startsWith("Rechecking") && n===searchNumber && !session)editSession(draft,false);
+  if($("panel").open && c.firstChild?.textContent.startsWith("Rechecking") && n===trip.revision && !session)editSession(draft,false);
 }
 function paintTimer(s) {
   const left=Math.max(0,s.end-Date.now());
@@ -351,13 +343,24 @@ function analytics(c){
   line(c,"","Estimated savings compare positive differences with the shortest comparable walk at check-in for the same stay and filters. Missing amounts are omitted. Duration uses elapsed time.");
   c.append(action("Clear completed history",()=>{store.set("history",null);parkingPanel();},"link danger"));
 }
-$("session").onclick=parkingPanel;
-window.addEventListener("storage",e=>{
-  if(e.key==="parkio:v1:favourites"||e.key===null)syncSaved();
-  if(e.key==="parkio:v1:session"||e.key===null){session=store.get("session",null,isActive);tick();redraw();}
-});
-setInterval(tick,1000);
-document.addEventListener("visibilitychange",tick);
-tick();
-// Following another search link while ParkIO is already open must re-validate it.
-window.addEventListener("hashchange",()=>{if(location.hash)location.reload();});
+
+function initPersonal(onSearch) {
+  search = onSearch;
+  $("saved").onclick=savedPanel;
+  $("share").onclick=shareSearch;
+  $("session").onclick=parkingPanel;
+  window.addEventListener("storage",e=>{
+    if(e.key==="parkio:v1:favourites"||e.key===null)syncSaved();
+    if(e.key==="parkio:v1:session"||e.key===null){session=store.get("session",null,isActive);tick();redraw();}
+  });
+  setInterval(tick,1000);
+  document.addEventListener("visibilitychange",tick);
+  tick();
+  // Following another search link while ParkIO is already open must re-validate it.
+  window.addEventListener("hashchange",()=>{if(location.hash)location.reload();});
+}
+
+export {
+  beginParking, favourites, initPersonal, recentPlaces, recordRecent, restoreShare,
+  reusePlace, savePlace, session, shareSearch, syncSaved, validPoint, validTimestamp,
+};

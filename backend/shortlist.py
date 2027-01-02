@@ -1,4 +1,4 @@
-"""Compact parking results for the map. Pricing stays in the existing engine."""
+"""Build compact map cards from priced rows and separate community reports."""
 
 from __future__ import annotations
 
@@ -6,7 +6,10 @@ from datetime import timedelta
 from decimal import Decimal, ROUND_HALF_UP
 
 from . import community
+from .candidates import later_prices
+from .results import annotate
 from .clock import minute
+from .pricing import tax_extra
 from .geo import norm
 
 MAX_PAID = 5
@@ -52,7 +55,7 @@ def pick(bins, query):
 
     def rank(row):
         price = row["estimated_total_cad"]
-        if query["sort"] == "cheapest":
+        if query.sort == "cheapest":
             return (price, *proximity(row))
         return (row["_range_m"], price, *proximity(row)[1:])
 
@@ -64,7 +67,7 @@ def pick(bins, query):
         r for r in bins["no_meter_fee"]
         if r.get("estimated_total_cad") == 0 and r.get("price_basis") == "off_hours_only"
     ]
-    limit = query["limit"]
+    limit = query.limit
     paid = list(distinct(sorted(paid, key=rank), min(MAX_PAID, limit)))
     waived = list(distinct(sorted(waived, key=proximity), min(MAX_WAIVED, limit)))
     spots = sorted(paid + waived, key=rank)
@@ -74,9 +77,21 @@ def pick(bins, query):
     if not spots:
         unpriced = bins["check_price"] + bins["event_rates"]
         spots = list(distinct(sorted(unpriced, key=proximity), min(MAX_PAID, limit)))
-    if not query["include_tips"]:
-        return spots, []
+    tips = pick_tips(bins, spots, limit) if query.include_tips else []
+    return spots, tips
 
+
+def tip_order(row):
+    # Operator terms and event rates take precedence over unverified reports.
+    priority = 2
+    if row.get("offer_id"):
+        priority = 0
+    elif row.get("event_rates"):
+        priority = 1
+    return priority, proximity(row)
+
+
+def pick_tips(bins, spots, limit):
     # Prefer operator terms over an unverified report at the same address.
     tips = {}
     shown_events = {
@@ -90,12 +105,7 @@ def pick(bins, query):
             key = address_key(row)
             if key not in shown_events:
                 tips.setdefault(key, row)
-    def tip_order(row):
-        # Keep a time-eligible offer or a posted event rate from being
-        # crowded out by unverified curb reports.
-        priority = 0 if row.get("offer_id") else 1 if row.get("event_rates") else 2
-        return priority, proximity(row)
-    return spots, sorted(tips.values(), key=tip_order)[:min(MAX_TIPS, limit)]
+    return sorted(tips.values(), key=tip_order)[:min(MAX_TIPS, limit)]
 
 
 def fields(row, keys):
@@ -149,7 +159,7 @@ def spot(row, stay, later, path):
     details = fields(row, "entrance nearby_address hours access_note")
     if row.get("access_confidence") == "review" and "access_note" not in details:
         details["access_note"] = "Check the entrance and street level before driving."
-    if "Tax is extra." in row.get("warnings", []):
+    if tax_extra(row):
         result["tax_extra"] = True
     if row.get("event_rates"):
         details["event_rates"] = event_info(row)
@@ -193,14 +203,16 @@ def reddit_tip(row, rate, walks):
         result["quote"] = dict(
             location_id=rate["location_id"],
             total_cad=rate["estimated_total_cad"],
-            tax_extra="Tax is extra." in rate.get("warnings", []),
+            tax_extra=tax_extra(rate),
             event_sensitive=bool(rate.get("event_sensitive")),
             source_url=rate.get("source_url"),
         )
     return result
 
 
-def build(bins, query, stay, origin, road, drive, annotate, reprice, delayed, walks, selection=None):
+def build(inventory, query, routes, bins, delayed, selection=None):
+    origin, road, drive, walks = routes.origin, routes.road, routes.drive, routes.walks
+    stay = query.stay
     spots, tips = selection if selection is not None else pick(bins, query)
     destination = fields(origin, "latitude longitude label source nearby_address")
     if origin["source"] == "pin":
@@ -216,28 +228,30 @@ def build(bins, query, stay, origin, road, drive, annotate, reprice, delayed, wa
         departure=departure.isoformat(timespec="minutes"),
         duration_minutes=stay.duration,
         currency="CAD",
-        sort=query["sort"],
-        event_parking=query["event"] == "event",
+        sort=query.sort,
+        event_parking=stay.event == "event",
         distance_basis={"drive": "drive_from_pin", "walk": "walk_to_pin"}.get(
-            query["sort"], "straight_line_from_pin"
+            query.sort, "straight_line_from_pin"
         ),
         options=[],
     )
     for row in spots:
-        annotate(row)
-        later = reprice(row, stay) if row["estimated_total_cad"] else []
+        annotate(row, inventory.route_sites, routes)
+        later = []
+        if not query.plan and row["estimated_total_cad"]:
+            later = later_prices(inventory, row, stay)
         path = drive.path(row["_snap"], row["_state"])
         option = spot(row, stay, later, path)
         option["walk"] = walk_info(walks, row)
         output["options"].append(option)
-    reports = community.reports(bins, query, min(MAX_TIPS, query["limit"]))
+    reports = community.reports(bins, query, min(MAX_TIPS, query.limit))
     if reports:
         output["reddit"] = []
         for row, rate in reports:
             entry = reddit_tip(row, rate, walks)
             # An unrelated refund in the same building cannot substantiate
             # an unconfirmed shopper claim. Surface only checked matches.
-            if row["topic"] == "reddit_checked" and query["event"] != "event":
+            if row["topic"] == "reddit_checked" and stay.event != "event":
                 waivers = [
                     fields(o, "eligibility conditions limit_minutes source_url")
                     for o in bins["conditional_free"]

@@ -143,8 +143,19 @@ class Places:
         self.index = defaultdict(list)
         self.city = city
         self.address_grid = defaultdict(list)
+        self._index_civic_points(city["addresses"])
+        # Precedence is significant. Civic addresses win over entrances and venues.
+        self._index_addresses(city, osm)
+        self._index_parking(locations)
+        self._index_venues(osm, locations)
+        self._add_aliases()
+        self._add_intersections()
+        self._prefer_primary_points()
+        self.keys = tuple(sorted(self.index))
+
+    def _index_civic_points(self, addresses):
         by_address = defaultdict(list)
-        for addr in city["addresses"]:
+        for addr in addresses:
             self.address_grid[self._block(*addr[1:])].append(addr)
             by_address[norm(addr[0])].append(addr[1:])
         self.spreads = {
@@ -153,52 +164,55 @@ class Places:
             if len(points) > 1
         }
 
-        def insert(name, y, x, kind):
-            if not name:
-                return
-            key = norm(name)
-            if not key:
-                return
-            candidates = self.index[key]
-            if candidates and (
-                kind == "address"
-                or (
-                    kind == "City address"
-                    and self.spreads.get(key, 0) <= self.AMBIGUOUS_CIVIC_M
-                )
-            ):
-                return
-            if (
-                candidates
-                and kind == "landmark"
-                and any(c["source"] in ("City address", "address") for c in candidates)
-            ):
-                return
-            y, x = float(y), float(x)
-            if any(
-                metres((y, x), (v["latitude"], v["longitude"])) < self.CLUSTER_M
-                for v in candidates
-            ):
-                return
-            item = {"label": name, "latitude": y, "longitude": x, "source": kind}
-            if kind == "City address" and self.spreads.get(key, 0) > self.CLUSTER_M:
-                item["address_spread_m"] = round(self.spreads[key], 2)
-            candidates.append(item)
-            if " & " in key:
-                self.index[" & ".join(reversed(key.split(" & ")))].append(item)
+    def _insert(self, name, y, x, kind):
+        if not name:
+            return
+        key = norm(name)
+        if not key:
+            return
+        candidates = self.index[key]
+        if candidates and (
+            kind == "address"
+            or (
+                kind == "City address"
+                and self.spreads.get(key, 0) <= self.AMBIGUOUS_CIVIC_M
+            )
+        ):
+            return
+        if (
+            candidates
+            and kind == "landmark"
+            and any(c["source"] in ("City address", "address") for c in candidates)
+        ):
+            return
+        y, x = float(y), float(x)
+        if any(
+            metres((y, x), (v["latitude"], v["longitude"])) < self.CLUSTER_M
+            for v in candidates
+        ):
+            return
+        item = {"label": name, "latitude": y, "longitude": x, "source": kind}
+        if kind == "City address" and self.spreads.get(key, 0) > self.CLUSTER_M:
+            item["address_spread_m"] = round(self.spreads[key], 2)
+        candidates.append(item)
+        if " & " in key:
+            self.index[" & ".join(reversed(key.split(" & ")))].append(item)
 
+    def _index_addresses(self, city, osm):
         for name, y, x in city["addresses"]:
-            insert(name, y, x, "City address")
+            self._insert(name, y, x, "City address")
         for name, y, x in city["junctions"]:
-            insert(name, y, x, "intersection")
+            self._insert(name, y, x, "intersection")
         for name, y, x in osm["addresses"]:
             if self.boundary.contains(y, x):
-                insert(name, y, x, "address")
+                self._insert(name, y, x, "address")
+
+    def _index_parking(self, locations):
         for rec in locations:
             if rec["kind"] == "street_meter":
                 block = rec["address_label"].split("-")[-1]
                 if norm(block) not in self.index and re.match(r"^\d+ ", block):
-                    insert(
+                    self._insert(
                         block.title(),
                         rec["latitude"],
                         rec["longitude"],
@@ -210,18 +224,22 @@ class Places:
                 re.fullmatch(r"\d+ [a-zA-Z .]+", entrance)
                 and norm(entrance) not in self.index
             ):
-                insert(
+                self._insert(
                     entrance, rec["latitude"], rec["longitude"], "entrance reference"
                 )
             name = rec["address_label"].split(" · ")[-1]
             if norm(name) not in self.index and re.match(r"^\d+\s", name):
-                insert(name, rec["latitude"], rec["longitude"], "facility address")
+                self._insert(name, rec["latitude"], rec["longitude"], "facility address")
+
+    def _index_venues(self, osm, locations):
         for name, y, x in osm["places"]:
             if self.boundary.contains(y, x):
-                insert(name, y, x, "landmark")
+                self._insert(name, y, x, "landmark")
         for rec in locations:
             if rec["kind"] != "street_meter" and norm(rec["name"]) not in self.index:
-                insert(rec["name"], rec["latitude"], rec["longitude"], "facility")
+                self._insert(rec["name"], rec["latitude"], rec["longitude"], "facility")
+
+    def _add_aliases(self):
         # Name aliases resolve to existing points in the data.
         for alias, target in [
             ("English Bay", "English Bay Beach"),
@@ -264,6 +282,8 @@ class Places:
             self.index[norm("Vancouver Convention Centre")] = [
                 m for wing in wings for m in wing
             ]
+
+    def _add_intersections(self):
         for k, v in list(self.index.items()):
             if " & " in k:
                 no_suffix = re.sub(r" (?:st|ave|dr|blvd|rd|pl|cres|ln)(?= & |$)", "", k)
@@ -271,6 +291,8 @@ class Places:
                     self.index[no_suffix].extend(
                         item for item in v if item not in self.index[no_suffix]
                     )
+
+    def _prefer_primary_points(self):
         for special in [
             "Stanley Park",
             "Canada Place",
@@ -280,7 +302,6 @@ class Places:
             key = norm(special)
             if self.index.get(key):
                 self.index[key] = self.index[key][:1]
-        self.keys = tuple(sorted(self.index))
 
     @staticmethod
     def _block(lat, lon):
@@ -325,7 +346,7 @@ class Places:
         for _, _, k in sorted(entries):
             for item in self.index[k]:
                 if item not in res:
-                    res.append(item)
+                    res.append(item.copy())
                 if len(res) == limit:
                     return res
         return res
@@ -344,9 +365,9 @@ class Places:
                 for p in self.index[k]
             ]
         if len(matches) == 1:
-            return matches[0]
+            return matches[0].copy()
         if len(matches) > 1:
-            raise SearchError("Choose a specific address or map pin.", 409, matches[:8])
+            raise SearchError("Choose a specific address or map pin.", 409, [p.copy() for p in matches[:8]])
         raise SearchError(
             "Address not found in the downtown area. Try a suggestion or drop a pin.",
             404,
